@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="author" content="© 2026 7th Frontier, Inc. All Rights Reserved.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'sha256-cpsHMZ0oiiD/91kOhbFZ28xadZp+DyhBATzHWfXi17I=' 'sha256-qw6VpvNBbT7szSBnze7Yn9fiONr/BEutezFN5DSbA/8=' 'sha256-4EupS2ecbqBJmSSt3SHTBfIftBzlLgqJi7v8gVbCztk='; font-src 'self'; script-src 'self' 'sha256-Zne5Z6h7n4weyj6/vOklq9Nv5ZzEtvScXCA84XCnh0A='; connect-src 'none'; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'sha256-cpsHMZ0oiiD/91kOhbFZ28xadZp+DyhBATzHWfXi17I=' 'sha256-uYJBeDJm0cJS0g1qj1xshy9LgpBcVvPsUaKVt4VyJSA=' 'sha256-4EupS2ecbqBJmSSt3SHTBfIftBzlLgqJi7v8gVbCztk='; font-src 'self'; script-src 'self' 'sha256-Zne5Z6h7n4weyj6/vOklq9Nv5ZzEtvScXCA84XCnh0A='; connect-src 'none'; media-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AEON: Universal Dynamics Reactor</title>
 <meta name="description" content="AEON is a single-file fractal explorer and sacred-geometry studio. 58 fractal types, 99 patterns, zero dependencies. Open the file and create.">
@@ -643,7 +643,6 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
   letter-spacing: .01em;
   line-height: 1.7;
   white-space: pre-wrap;
-  border-left: 2px solid var(--accent);
 }
 .math-cite {
   font-family: var(--font-mono);
@@ -803,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.13.0</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.13.1</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1101,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.13.0</h2>
+    <h2>AEON · v7.13.1</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1163,25 +1162,18 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.13.0.</h2>
-    <p class="section-lede">The geometry catalog keeps only figures you can shape, and eight new ones join it · 2026-11-27</p>
+    <h2 class="section-title">What's new<br>in 7.13.1.</h2>
+    <p class="section-lede">What's New cards no longer repeat their headline · 2026-11-30</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Typing a command name in Cmd-K lists that command first.</strong> Typing &quot;export&quot; listed figures such as Quat. Julia above Export image, because the catalog was always shown before the commands and a figure's search words could hold the typed letters scattered through them. Results now come in the order of how well they match, so &quot;export&quot;, &quot;gallery&quot;, &quot;reset&quot; and &quot;save&quot; each put their command first, and Enter runs it.</li>
-    <li><strong>Fill Opacity on the polyhedra now shows with Fill faces.</strong> On Uniform Polyhedron, the four star polyhedra and Composite Polyhedron, the slider used to follow the Fill switch, which these solids do not use, so it showed when it changed nothing and hid when the faces were filled. It now appears while Fill faces is on.</li>
-    <li><strong>Eight new figures, each one shaped by its own controls.</strong> Guilloche Rosette, Moiré, Times-Table Circle, Pursuit Whirl, Doyle Spiral, Spirolateral, Frieze Band and Loxodrome Sphere join the catalog, each with its own sliders for its form.</li>
-    <li><strong>They sit where they belong in the Catalog.</strong> Times-Table and Spirolateral join Number Theory, Moiré, Pursuit Whirl and Doyle Spiral join Algorithmic, Guilloche joins Algebraic Curves, Frieze and Loxodrome join Topology &amp; Symmetry. Each has a preview, a page in the figure's info, and a Random params roll that stays inside shapes worth looking at.</li>
-    <li><strong>Cyclic CA has States and Threshold sliders, and Butterfly Curve has a Wings slider.</strong> Fewer states grow large spirals and more break them into turbulence; a higher threshold holds cells back longer. Wings folds the butterfly into 2 to 8 wings, with 4 drawing the classic curve.</li>
-    <li><strong>Composite Polyhedron has a Copies menu.</strong> It repeats the outer solid 2, 5 or 10 times, through the center and around a fivefold axis, so a tetrahedron makes the Stella Octangula, the compound of five tetrahedra and the compound of ten tetrahedra, and a cube the compound of five cubes. The ten tetrahedra are also a new preset.</li>
-    <li><strong>Exports carry their provenance in their own file metadata.</strong> JPEG, TIFF, EXR, GIF and SVG exports, and WebM video the app encodes itself, now record the app version, what was drawn, the pixel size, the renderers and the link that reopens the piece, as PNG exports already did. <code>reactor-render</code> writes the same fields into its PNG and JPEG files. Formats the browser writes as finished files, such as WebP and MP4, are unchanged.</li>
-    <li><strong><code>reactor-render --state</code> renders a saved piece at full size.</strong> It opens a .aeon project, a share link (or a file holding one) or a PNG the app exported, the way the app does, and saves it through the app's own export, so layers, blend, opacity, Transparent background, keyframes and the saved export settings all come along. <code>--size</code> sets the image size (3840x2160 by default), and the image is rendered at that size, never resized. If the export would come out at any other size, nothing is written.</li>
+    <li><strong>A What's New card no longer repeats its headline as the first line.</strong> The 7.11.12 and 7.11.14 cards opened with the headline again in slightly different words. The card generator now drops a first line that restates the headline, and both cards are regenerated.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.13.0</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.13.1</p>
 </footer>
 
 <script>

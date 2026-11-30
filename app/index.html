@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-xYInXbTJ3B1Bdt9Rc9YIJ3JbH5VtrXftXoaLnM7Zrrg=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-6xJfuPZ1soIv2H7DEe/Rds7SmY5cve1pawPZWhqzo2A=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4381,12 +4381,12 @@
 
 
 
-<!-- build: a23a7f5cd978 -->
+<!-- build: a4cda9805b22 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.13.0
+ * AEON -- Universal Dynamics Reactor v7.13.1
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7555,7 +7555,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.13.0';
+const APP_VERSION='7.13.1';
 
 
 
@@ -7564,10 +7564,10 @@ const APP_VERSION='7.13.0';
 
 
 
-const MISSION_BUILD_HASH='a23a7f5cd978';
-const MISSION_GIT_SHA='39989bc248c6e902e46377ac73f0aa19434f2d8a';
+const MISSION_BUILD_HASH='a4cda9805b22';
+const MISSION_GIT_SHA='c8362f2f2ce3d8e79ea4a5d7f7a03ba2e3183b5d';
 
-const MISSION_RENDER_HASH='b025495c89da';
+const MISSION_RENDER_HASH='e702d78d9984';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -16816,7 +16816,13 @@ return {ok:true,inner,bg:S.bgColor};
 
 
 
+
+
 async function _svgCompositeBody(visible, f, opts){
+const release=await _layerRenderAcquire();
+try{ return await _svgCompositeBodyHeld(visible, f, opts); }finally{ release(); }
+}
+async function _svgCompositeBodyHeld(visible, f, opts){
 const activeLayer=COMP_LAYERS[_activeCompLayerIdx];
 const liveState=structuredClone(S);
 const parts=[]; let omitted=0;
@@ -16866,7 +16872,7 @@ if(opts.allowRaster){
 
 
 
-const tmp=await _renderLayerToCanvas((layer===activeLayer)?{params:liveState,transparentBg:layer.transparentBg}:layer);
+const tmp=await _renderLayerToCanvasOnce((layer===activeLayer)?{params:liveState,transparentBg:layer.transparentBg}:layer);
 
 
 
@@ -50222,6 +50228,15 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.13.1',
+date:'2026-11-30',
+headline:'What\'s New cards no longer repeat their headline.',
+items:[
+'<strong>A What\'s New card no longer repeats its headline as the first line.</strong> The 7.11.12 and 7.11.14 cards opened with the headline again in slightly different words. The card generator now drops a first line that restates the headline, and both cards are regenerated.',
+],
+},
+{
+
 version:'7.13.0',
 date:'2026-11-27',
 headline:'The geometry catalog keeps only figures you can shape, and eight new ones join it.',
@@ -50283,7 +50298,7 @@ version:'7.11.14',
 date:'2026-11-18',
 headline:'A layer stays where its sliders say, however it got there.',
 items:[
-'<strong>A layer now stays where its sliders say, however it got there.</strong> 7.11.12 said a hand-edited share link could no longer open a layer off the canvas, and that was not yet true: a link, a drag of the move handle or an opened .aeon file could still put a layer\'s position past the X and Y sliders\' ends or its size past the Scale slider\'s, while the sliders showed their ends. All of them now keep a layer within what the sliders show.',
+'7.11.12 said a hand-edited share link could no longer open a layer off the canvas, and that was not yet true: a link, a drag of the move handle or an opened .aeon file could still put a layer\'s position past the X and Y sliders\' ends or its size past the Scale slider\'s, while the sliders showed their ends. All of them now keep a layer within what the sliders show.',
 '<strong>A layer\'s Move, Scale and Rotate fields show the value the layer actually takes.</strong> Typing a number past a field\'s range, such as 400 in Rotate, and pressing Tab or Enter turned the layer only as far as the range allows (180) while the field went on reading 400. The field now changes to the value in use, and a field emptied and left goes back to it.',
 ],
 },
@@ -50293,7 +50308,7 @@ version:'7.11.12',
 date:'2026-11-16',
 headline:'A share link of a single layer keeps its position, rotation, opacity and blend.',
 items:[
-'<strong>A share link of a single layer now keeps the layer\'s position, rotation, opacity, blend and transparent background.</strong> Sharing one used to point you to Save Project instead; two or more layers still do, and links made earlier open as they always did. A hand-edited link can no longer open the layer off the canvas: its position and size stay within what the app itself writes.',
+'Sharing one used to point you to Save Project instead; two or more layers still do, and links made earlier open as they always did. A hand-edited link can no longer open the layer off the canvas: its position and size stay within what the app itself writes.',
 ],
 },
 {
@@ -50310,15 +50325,6 @@ items:[
 '<strong>Large exports of Indra\'s Pearls show more of the pattern, not bigger dots.</strong> An export or print drew the same 20,000 points as the on-screen preview, each blown up to the output size, so a 4096 or 8192 export looked coarse and blocky. The point count now grows with the output\'s pixel area, up to 16 times as many, so the export fills in finer structure and comes out a little denser than the preview, never thinner. A large window or a high-density screen also gets a denser on-screen picture.',
 '<strong>An export can no longer pick up another layer\'s settings partway through.</strong> With two or more layers and Live Composite off, a layer preview refreshing while an image export was running could put that layer\'s settings into the export, so the saved file mixed two layers. Exports now finish before any layer preview refreshes, and if the picture changes during an export anyway, nothing is saved and you are told to try again.',
 '<strong>Quick SVG export waits its turn.</strong> Starting it while another export or a screen recording was running no longer runs both at once; it refuses, as Print SVG already did.',
-],
-},
-{
-
-version:'7.11.8',
-date:'2026-11-13',
-headline:'A paused cellular automaton opened from a link no longer keeps the computer busy.',
-items:[
-'A shared link to Game of Life or another time-evolving pattern with animation on and playback paused redrew the same frame many times a second for as long as the view stayed open, with the render bar flowing the whole time. It now opens paused and still, and Play starts it as usual.',
 ],
 },
 ];
