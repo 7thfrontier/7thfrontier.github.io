@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-6xJfuPZ1soIv2H7DEe/Rds7SmY5cve1pawPZWhqzo2A=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-S+axOTtDXU3Gkunw9DSUcxg7q97KblX6KmgH/tURpOk=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -69,17 +69,17 @@
     <link rel="mask-icon" href="./icons/safari-pinned-tab.svg" color="#C68642">
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
     <meta name="theme-color" content="#0F0E0C">
-    <meta name="description" content="AEON: fractal explorer and sacred-geometry studio. 58 fractal types, 99 geometric patterns, deep zoom past 10⁶⁰, 51 curated palettes.">
+    <meta name="description" content="AEON: fractal explorer and sacred-geometry studio. 58 fractal types, 79 geometric patterns, deep zoom past 10⁶⁰, 51 curated palettes.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://7thfrontier.github.io/app/">
     <meta property="og:title" content="AEON: Universal Dynamics Reactor">
-    <meta property="og:description" content="Fractal explorer and sacred-geometry studio. 58 fractal types, 99 geometric patterns, deep zoom past 10⁶⁰, 51 palettes.">
+    <meta property="og:description" content="Fractal explorer and sacred-geometry studio. 58 fractal types, 79 geometric patterns, deep zoom past 10⁶⁰, 51 palettes.">
     <meta property="og:image" content="https://7thfrontier.github.io/icons/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="AEON: Universal Dynamics Reactor">
-    <meta name="twitter:description" content="Fractal explorer and sacred-geometry studio. 58 fractal types, 99 geometric patterns, deep zoom past 10⁶⁰.">
+    <meta name="twitter:description" content="Fractal explorer and sacred-geometry studio. 58 fractal types, 79 geometric patterns, deep zoom past 10⁶⁰.">
     <meta name="twitter:image" content="https://7thfrontier.github.io/icons/og-card.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3086,6 +3086,21 @@
           <div class="ctrl-hint mt-2">Placed at the center of the first row. Other characters are dropped.</div>
         </div>
       </div>
+      <div id="life-panel" class="is-hidden">
+        <div class="rp-sub-head">Life-like Automaton</div>
+        <div class="ctrl"><label for="lifeRulePreset">Rule preset</label>
+          <select id="lifeRulePreset">
+            <option value="B3/S23">Game of Life · B3/S23</option>
+            <option value="B3678/S34678">Day &amp; Night · B3678/S34678</option>
+            <option value="B2/S/C3">Brian's Brain · B2/S/C3</option>
+            <option value="">Custom</option>
+          </select>
+        </div>
+        <div class="ctrl"><label for="lifeRule">Rule</label>
+          <input type="text" id="lifeRule" maxlength="24" value="B3/S23" spellcheck="false" autocomplete="off" class="input-mono-13">
+          <details class="ctrl-hint-toggle mt-2"><summary>B is the neighbor counts that bring a dead cell to life, S the counts that keep a live one alive.</summary><div class="ctrl-hint">Add /C and a number above 2 for dying states: a live cell that does not survive fades through them before it is dead · B2/S/C3 is Brian's Brain</div></details>
+        </div>
+      </div>
       
       <div id="kleinian-panel" class="is-hidden">
         <div class="rp-sub-head">Indra's Pearls (Maskit slice μ)</div>
@@ -3101,9 +3116,35 @@
       </div>
       
       <div id="polytope4d-panel" class="is-hidden">
-        <div class="rp-sub-head">4D Projection</div>
+        <div class="rp-sub-head">4D Polytope</div>
+        <div class="ctrl mb-4"><label for="polytope4d">Polytope</label>
+          <select id="polytope4d">
+            <optgroup label="Convex regular">
+              <option value="5-cell">5-cell (4-Simplex)</option>
+              <option value="8-cell" selected>Tesseract (8-cell)</option>
+              <option value="16-cell">16-cell</option>
+              <option value="24-cell">24-cell</option>
+              <option value="120-cell">120-cell</option>
+              <option value="600-cell">600-cell</option>
+            </optgroup>
+            <optgroup label="Star (Schläfli-Hess)">
+              <option value="icosahedral-120">Icosahedral 120-cell</option>
+              <option value="small-stellated-120">Small Stellated 120-cell</option>
+              <option value="great-120">Great 120-cell</option>
+              <option value="grand-120">Grand 120-cell</option>
+              <option value="great-stellated-120">Great Stellated 120-cell</option>
+              <option value="grand-stellated-120">Grand Stellated 120-cell</option>
+              <option value="great-grand-120">Great Grand 120-cell</option>
+              <option value="great-icosahedral-120">Great Icosahedral 120-cell</option>
+              <option value="grand-600">Grand 600-cell</option>
+              <option value="long-chord-600">600-cell (long chord)</option>
+            </optgroup>
+          </select>
+        </div>
         <div class="ctrl mb-4"><label>Projection</label><div class="seg" id="seg-schlegel"><button type="button" class="seg-opt active" data-geo-prop="use4DSchlegel" data-geo-val="false" data-geo-seg="seg-schlegel">Stereographic</button><button type="button" class="seg-opt" data-geo-prop="use4DSchlegel" data-geo-val="true" data-geo-seg="seg-schlegel">Schlegel</button></div></div>
         <details class="ctrl-hint-toggle mt-2"><summary>Two ways to flatten a 4D shape into 3D · pick whichever reads more clearly for this shape.</summary><div class="ctrl-hint">Schlegel = the classic nested "cube-in-cube" edge graph (flattens one cell to a frame) · Stereographic = round pole-projection from the 4-sphere. Simple convex polytopes open in Schlegel; the dense 120/600-cell and star polytopes open in stereographic. (Also reachable via ?schlegel.)</div></details>
+        <div class="ctrl mt-4"><label for="p4dPersp">Perspective <span class="badge" id="p4dPersp-v">1.00</span></label><div class="slider-row"><input type="range" id="p4dPersp" min="0" max="1" step="0.05" value="1" aria-describedby="slider-keys-hint"></div></div>
+        <div class="ctrl-hint mt-2">1 is the classic view · 0 moves the eye infinitely far away, the orthographic shadow with no perspective.</div>
         <div class="ctrl mt-4"><label for="polytope4dWRate">w-rotation rate <span class="badge" id="polytope4dWRate-v">1.00</span></label><div class="slider-row"><input type="range" id="polytope4dWRate" min="0" max="3" step="0.05" value="1" aria-describedby="slider-keys-hint"></div></div>
         <div class="ctrl-hint mt-2">Modulates auto-rotation through the xw / zw planes when geometry animation is on.</div>
       </div>
@@ -3147,6 +3188,11 @@
         <label class="row-meta-clickable"><input type="checkbox" id="upSnub"> Snub</label>
         <div class="ctrl"><label for="upDual">Dual <span class="badge" id="upDual-v">0.00</span></label><div class="slider-row"><input type="range" id="upDual" min="0" max="1" step="0.05" value="0" aria-describedby="slider-keys-hint"></div></div>
         <details class="ctrl-hint-toggle mt-2"><summary>Truncate runs 0 to 4: solid, truncated, rectified, truncated dual, dual.</summary><div class="ctrl-hint">Bevel 1 gives the rhombi- forms, and the great rhombi- form between 1 and 3 · Snub twists the faces apart · Dual 1 is the Catalan solid, and 0.5 the solid with its dual · Fill faces shows the faces</div></details>
+      </div>
+      <div id="star-panel" class="is-hidden">
+        <div class="rp-sub-head">Star Polyhedron</div>
+        <div class="ctrl"><label for="starStellation">Stellation <span class="badge" id="starStellation-v">1 · {5/2, 5}</span></label><div class="slider-row"><input type="range" id="starStellation" min="1" max="4" step="1" value="1" aria-describedby="slider-keys-hint"></div></div>
+        <details class="ctrl-hint-toggle mt-2"><summary>Stellation 1 to 3 are the dodecahedron's three stellations, and 4 is the great icosahedron.</summary><div class="ctrl-hint">Fill faces is on when you open it · Stellations 1 and 4 share all 30 edges, so only their faces tell them apart</div></details>
       </div>
       <div id="kolam-panel" class="is-hidden">
         <div class="rp-sub-head">Kolam</div>
@@ -4381,12 +4427,12 @@
 
 
 
-<!-- build: a4cda9805b22 -->
+<!-- build: 65b5edbd5f31 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.13.1
+ * AEON -- Universal Dynamics Reactor v7.14.0
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7555,7 +7601,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.13.1';
+const APP_VERSION='7.14.0';
 
 
 
@@ -7564,10 +7610,10 @@ const APP_VERSION='7.13.1';
 
 
 
-const MISSION_BUILD_HASH='a4cda9805b22';
-const MISSION_GIT_SHA='c8362f2f2ce3d8e79ea4a5d7f7a03ba2e3183b5d';
+const MISSION_BUILD_HASH='65b5edbd5f31';
+const MISSION_GIT_SHA='ad259480aa2edb6b9d23fda3fe151c3bd6b1c32a';
 
-const MISSION_RENDER_HASH='e702d78d9984';
+const MISSION_RENDER_HASH='64a444456655';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -8249,6 +8295,7 @@ lsysCustomAngle:60,
 
 caRule:90,            
 caStart:'center',     
+lifeRule:'B3/S23',    
 caBits:'',            
 
 
@@ -8277,6 +8324,8 @@ polyFill:false,
 
 
 polytope4dWRate:1.0,
+polytope4d:'8-cell',  
+p4dPersp:1,           
 
 raySteps:400,         
 hitEps:0.0008,        
@@ -8339,6 +8388,7 @@ dataSeedsShareMode:'live',
 
 spectreCurvature:0.15,
 penroseSet:'sun',   
+starStellation:1,   
 monotileShape:60,   
 
 customFormula3D:`vec3 z=p; float dr=1.0; float r=length(z);
@@ -8997,17 +9047,10 @@ return ok;
 
 const _PLATONIC_DISPATCH=new Set([
 'uniform-polyhedron',
-'small-stellated-dodecahedron','great-dodecahedron','great-stellated-dodecahedron',
-'great-icosahedron',
+'star-polyhedron',
 'composite-poly',
 ]);
-const _POLYTOPE4D_DISPATCH=new Set([
-'five-cell','tesseract','sixteen-cell','twenty-four-cell','one-twenty-cell','six-hundred-cell',
-'icosahedral-one-twenty-cell','small-stellated-one-twenty-cell','great-six-hundred-cell',
-'grand-six-hundred-cell','great-one-twenty-cell','grand-one-twenty-cell',
-'great-stellated-one-twenty-cell','grand-stellated-one-twenty-cell',
-'great-grand-one-twenty-cell','great-icosahedral-one-twenty-cell',
-]);
+const _POLYTOPE4D_DISPATCH=new Set(['polytope-4d']);
 
 
 const _OTHER_DISPATCH=new Set([
@@ -9021,8 +9064,8 @@ const _OTHER_DISPATCH=new Set([
 'recaman',
 'epicycloid','superformula','harmonograph','maurer-rose','poincare-disk',
 'domain-coloring',
-'hyperbolic-tiling','aperiodic-monotile','elementary-ca','game-of-life',
-'brians-brain','day-and-night','gray-scott',
+'hyperbolic-tiling','aperiodic-monotile','elementary-ca','life-like-ca',
+'gray-scott',
 ]);
 
 
@@ -9216,7 +9259,7 @@ for(const n of [
 
 'u_maxIter','u_type','u_juliaC','u_escRad','u_power','u_phoenixP',
 
-'u_colorCycle','u_colorOffset','u_colorAlgo',
+'u_colorCycle','u_colorOffset','u_colorAlgo','u_cayleyU',
 'u_interiorColor','u_interiorMode',
 'u_trapMode','u_trapSize','u_trapMix',
 
@@ -9778,6 +9821,7 @@ gl.uniform3f(u('u_interiorColor'),ic[0]/255,ic[1]/255,ic[2]/255);
 gl.uniform1f(u('u_clearInterior'),_exportTransparentAlpha?1:0);   
 gl.uniform1f(u('u_colorCycle'),S.colorCycle);
 gl.uniform1f(u('u_colorOffset'),S.colorOffset);
+if(S.fractalType==='newton_cayley')gl.uniform1f(u('u_cayleyU'),_cayleyCycleU());   
 _uploadColorFieldUniforms(u); 
 gl.uniform1i(u('u_trapMode'),S.trapMode||0);
 gl.uniform1f(u('u_trapSize'),S.trapSize||1.0);
@@ -10625,12 +10669,29 @@ if(S.interiorMode==='angle'){const a=(Math.atan2(zy,zx)/(2*Math.PI)+.5);return _
 return 0;
 }
 
+
+
+
+function _okLab(c){const l=v=>{const x=v*(1/255);return x<=0.04045?x*(1/12.92):((x+0.055)*(1/1.055))**2.4;},R=l(c[0]),G=l(c[1]),B=l(c[2]);
+const L=Math.cbrt(0.4122214708*R+0.5363325363*G+0.0514459929*B),M=Math.cbrt(0.2119034982*R+0.6806995451*G+0.1073969566*B),Q=Math.cbrt(0.0883024619*R+0.2817188376*G+0.6299787005*B);
+return[0.2104542553*L+0.793617785*M-0.0040720468*Q,1.9779984951*L-2.428592205*M+0.4505937099*Q,0.0259040371*L+0.7827717662*M-0.808675766*Q];}
+function _cayleyCycleU(){
+const f=_cayleyCycleU,cyc=S.colorCycle,off=S.colorOffset,ic=S.interiorColor||[10,0,16];
+const key=[S.palette,cyc,off,S.colorWarp,S.colorWarpAmt,S.colorRepeat,S.colorPhase,S.bgColor,ic.join()].join('|');
+if(f._k===key)return f._u;
+const bg=hexRgb(S.bgColor||'#000000'),at=u=>{const c=palRGBA(_resTcpu(u*cyc+off)),a=c[3];return _okLab(a<0.999?[0,1,2].map(i=>bg[i]*(1-a)+c[i]*a):c);};
+const refs=[0,0.40636,0.59364,1-1e-6].map(at).concat([_okLab(ic)]);
+let best=-1,bu=0.2032;
+for(let k=0;k<256;k++){const u=k/256,p=at(u);let m=Infinity;for(const r of refs)m=Math.min(m,Math.hypot(p[0]-r[0],p[1]-r[1],p[2]-r[2]));if(m>best){best=m;bu=u;}}
+f._k=key;f._u=bu;return bu;
+}
+
 function _newtonOpacT(zx,zy,iter){
 if(iter>=Math.max(1,S.maxIter))return 0;
 const a=Math.atan2(zy,zx)/(2*Math.PI)+0.5;
 const t=_resTcpu(a*S.colorCycle+S.colorOffset);
 
-return S.fractalType==='newton_cayley'&&(zx*zx+zy*zy<1e-6||(zx-1)*(zx-1)+zy*zy<1e-6)?_resTcpu(0.2032*S.colorCycle+S.colorOffset):t;
+return S.fractalType==='newton_cayley'&&(zx*zx+zy*zy<1e-6||(zx-1)*(zx-1)+zy*zy<1e-6)?_resTcpu(_cayleyCycleU()*S.colorCycle+S.colorOffset):t;
 }
 
 function newtonRGB(iter, zx, zy){
@@ -11687,8 +11748,7 @@ _setPillProgress('CPU RENDER',null);_pill().classList.remove('show');if(typeof _
 const GEO_3D_TYPES=new Set([
 'uniform-polyhedron',
 
-'small-stellated-dodecahedron','great-dodecahedron','great-stellated-dodecahedron',
-'great-icosahedron','composite-poly',
+'star-polyhedron','composite-poly',
 ]);
 
 function isGeo3D(){return GEO_3D_TYPES.has(S.pattern)}
@@ -13040,8 +13100,7 @@ const GTYPE_LABELS={
 
 'uniform-polyhedron':'Uniform Polyhedron',
 
-'small-stellated-dodecahedron':'Small Stellated Dodecahedron','great-dodecahedron':'Great Dodecahedron',
-'great-stellated-dodecahedron':'Great Stellated Dodecahedron','great-icosahedron':'Great Icosahedron',
+'star-polyhedron':'Star Polyhedron',
 'composite-poly':'Composite Polyhedron',
 
 'islamic-star':'Islamic Star','penrose':'Penrose Tiling','rose-curve':'Rose Curve',
@@ -13058,7 +13117,7 @@ const GTYPE_LABELS={
 'kleinian':"Indra's Pearls",
 
 'dla':'DLA','elementary-ca':'Elementary CA',
-'game-of-life':'Game of Life','brians-brain':"Brian's Brain",'day-and-night':'Day & Night',
+'life-like-ca':'Life-like Automaton',
 'gray-scott':'Gray-Scott','lenia':'Lenia','gierer-meinhardt':'Gierer–Meinhardt','cyclic-ca':'Cyclic CA',
 
 'recaman':"Recamán's Sequence",
@@ -13072,16 +13131,7 @@ const GTYPE_LABELS={
 'gyroid':'Gyroid','schwarz-p':'Schwarz P Surface','schwarz-d':'Schwarz D Surface',
 'enneper':'Enneper Surface','scherk':'Scherk Surface','geodesic-polyhedron':'Geodesic Polyhedron',
 
-'five-cell':'5-cell (4-Simplex)','tesseract':'Tesseract (8-cell)','sixteen-cell':'16-cell',
-'twenty-four-cell':'24-cell','one-twenty-cell':'120-cell','six-hundred-cell':'600-cell',
-'icosahedral-one-twenty-cell':'Icosahedral 120-cell',
-'small-stellated-one-twenty-cell':'Small Stellated 120-cell',
-'great-six-hundred-cell':'600-cell (long chord)','grand-six-hundred-cell':'Grand 600-cell',
-'great-one-twenty-cell':'Great 120-cell','grand-one-twenty-cell':'Grand 120-cell',
-'great-stellated-one-twenty-cell':'Great Stellated 120-cell',
-'grand-stellated-one-twenty-cell':'Grand Stellated 120-cell',
-'great-grand-one-twenty-cell':'Great Grand 120-cell',
-'great-icosahedral-one-twenty-cell':'Great Icosahedral 120-cell',
+'polytope-4d':'4D Polytope',
 
 'cassini-ovals':'Cassini Ovals',
 'lissajous-knot':'Lissajous Knot',
@@ -13996,9 +14046,7 @@ const PATTERN_CONFIG={
 'kleinian':{minLayers:2,layers:'Depth',hint:'Limit-set recursion depth (2–6)',sym:false,rot:true,defaultLayers:3,maxLayers:6},
 'dla':{layers:'Particles',hint:'Aggregation size (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
 'elementary-ca':{layers:'Scale',hint:'Grid resolution (1–4) · rows follow playback',sym:false,rot:true,defaultLayers:3,maxLayers:4},
-'game-of-life':{layers:'Grid',hint:'Grid resolution (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
-'brians-brain':{layers:'Grid',hint:'Grid resolution (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
-'day-and-night':{layers:'Grid',hint:'Grid resolution (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
+'life-like-ca':{layers:'Grid',hint:'Grid resolution (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
 'gray-scott':{layers:'Grid',hint:'Grid resolution & steps (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
 'lenia':{layers:'Grid',hint:'Grid resolution (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
 'gierer-meinhardt':{layers:'Grid',hint:'Grid resolution (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
@@ -14022,20 +14070,11 @@ const _3D_PANELS=[
 ];
 
 
-const _CE_PLAYBACK_PATS=new Set(['game-of-life','brians-brain','day-and-night','gray-scott','lenia','gierer-meinhardt','elementary-ca','cyclic-ca']);
+const _CE_PLAYBACK_PATS=new Set(['life-like-ca','gray-scott','lenia','gierer-meinhardt','elementary-ca','cyclic-ca']);
 
 
-const _4D_PATTERN_SET=new Set([
+const _4D_PATTERN_SET=new Set(['polytope-4d']);   
 
-'five-cell','tesseract','sixteen-cell',
-'twenty-four-cell','one-twenty-cell','six-hundred-cell',
-
-'icosahedral-one-twenty-cell','small-stellated-one-twenty-cell',
-'great-six-hundred-cell','grand-six-hundred-cell',
-'great-one-twenty-cell','grand-one-twenty-cell',
-'great-stellated-one-twenty-cell','grand-stellated-one-twenty-cell',
-'great-grand-one-twenty-cell','great-icosahedral-one-twenty-cell'
-]);
 
 
 
@@ -14043,7 +14082,7 @@ const _4D_PATTERN_SET=new Set([
 
 
 const _SCHLEGEL_DEFAULT_SET=new Set([
-'five-cell','tesseract','sixteen-cell','twenty-four-cell'
+'5-cell','8-cell','16-cell','24-cell'
 ]);
 
 
@@ -14057,7 +14096,7 @@ const _SCHLEGEL_DEFAULT_SET=new Set([
 
 const _SEED_AFFECTED_GEO=new Set([
 'mandala','voronoi','truchet',
-'game-of-life','brians-brain','day-and-night',
+'life-like-ca',
 'gray-scott','lenia','gierer-meinhardt',
 'kleinian','dla',
 ]);
@@ -14402,6 +14441,15 @@ const cb=document.getElementById('caBits'); if(cb)cb.value=S.caBits||'';
 const cbr=document.getElementById('caBits-row'); if(cbr)cbr.classList.toggle('is-hidden',S.caStart!=='bits');
 }
 }
+const lfp=document.getElementById('life-panel');
+if(lfp){
+lfp.classList.toggle('is-hidden',S.pattern!=='life-like-ca');
+if(S.pattern==='life-like-ca'){
+const k=_lifeRule().key, lr=document.getElementById('lifeRule'), lps=document.getElementById('lifeRulePreset');
+if(lr&&document.activeElement!==lr)lr.value=k;   
+if(lps)lps.value=_LIFE_PRESETS.includes(k)?k:'';
+}
+}
 
 const klp=document.getElementById('kleinian-panel');
 if(klp){
@@ -14429,6 +14477,9 @@ const p4dp=document.getElementById('polytope4d-panel');
 if(p4dp){
 p4dp.classList.toggle('is-hidden',!_is4D);
 if(_is4D){
+const ps=document.getElementById('polytope4d'); if(ps)ps.value=_p4dMember();
+const pp=document.getElementById('p4dPersp'), ppv=S.p4dPersp!=null?S.p4dPersp:1;
+if(pp){pp.value=ppv; const b=document.getElementById('p4dPersp-v'); if(b)b.textContent=(+ppv).toFixed(2);}
 const wr=document.getElementById('polytope4dWRate');
 const v=S.polytope4dWRate!=null?S.polytope4dWRate:1.0;
 if(wr){wr.value=v; const b=document.getElementById('polytope4dWRate-v'); if(b)b.textContent=(+v).toFixed(2);}
@@ -14591,6 +14642,12 @@ const e=document.getElementById(id);if(e){const v=+S[k]||0;e.value=v;document.ge
 
 for(const id of ['upTrunc','upBevel']){const r=document.getElementById(id);const row=r&&r.closest('.ctrl');if(row)row.classList.toggle('is-hidden',!!S.upSnub);}
 }
+}
+const stp=document.getElementById('star-panel');
+if(stp){
+stp.classList.toggle('is-hidden',S.pattern!=='star-polyhedron');
+const ss=document.getElementById('starStellation'),k=_starStellation();
+if(ss&&S.pattern==='star-polyhedron'){ss.value=k;document.getElementById('starStellation-v').textContent=_starStellationLabel(k);}
 }
 const kop=document.getElementById('kolam-panel');
 if(kop){
@@ -14805,8 +14862,10 @@ let _userInitiatedPatternChange=false;
 
 function _patternPickDefaults(pattern){
 const d={geoScale:1,geoRotation:0};
-if(_4D_PATTERN_SET.has(pattern))d.use4DSchlegel=_SCHLEGEL_DEFAULT_SET.has(pattern);
+if(_4D_PATTERN_SET.has(pattern))d.use4DSchlegel=_SCHLEGEL_DEFAULT_SET.has(_p4dMember());   
 if(pattern==='voronoi')d.fill=true;
+
+if(pattern==='star-polyhedron')d.polyFill=true;
 return d;
 }
 
@@ -14912,11 +14971,14 @@ p=p||(typeof S!=='undefined'?S.pattern:'');
 let tog=null;
 try{ tog=(typeof PATTERN_3D_DRAWERS!=='undefined')?PATTERN_3D_DRAWERS.get(p):null; }catch(_e){}
 const use3D=!!(tog&&S[tog[0]]);
-const key=p+'|'+(use3D?1:0);
+
+let mfn=null;
+try{ const f=(typeof PATTERN_DRAWERS!=='undefined')?PATTERN_DRAWERS.get(p):null; if(!use3D&&f&&typeof f.memberDrawer==='function')mfn=f.memberDrawer(); }catch(_e){}
+const key=p+'|'+(use3D?1:0)+(typeof mfn==='function'?'|'+mfn.name:'');
 if(_FILL_CAP_CACHE.has(key))return _FILL_CAP_CACHE.get(key);
 let ok=true;
 try{
-const fn=use3D?tog[1]:((typeof PATTERN_DRAWERS!=='undefined')?PATTERN_DRAWERS.get(p):null);
+const fn=typeof mfn==='function'?mfn:use3D?tog[1]:((typeof PATTERN_DRAWERS!=='undefined')?PATTERN_DRAWERS.get(p):null);
 if(typeof fn==='function'){
 
 
@@ -17981,6 +18043,33 @@ else if(b){ const o=(cols-b.length)>>1; for(let i=0;i<b.length;i++)row[o+i]=b.ch
 else row[(cols/2)|0]=1;
 return row;
 }
+
+function _lifeRun(N,gens,seed,b,s,c,p,q,stop){
+const B=new Uint8Array(9),K=new Uint8Array(9);for(const n of b)B[n]=1;for(const n of s)K[n]=1;
+let cur=new Uint8Array(N*N),nxt=new Uint8Array(N*N);
+const rng=mulberry32(seed);
+for(let i=0;i<cur.length;i++)cur[i]=rng()<p?1:0;
+const accum=new Float32Array(N*N);
+for(let g=0;g<gens;g++){
+const a=q===1?(g+1)/gens:Math.round((g+1)*q/gens);
+for(let y=0;y<N;y++){
+for(let x=0;x<N;x++){
+let n=0;
+for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+if(dx===0&&dy===0)continue;
+if(cur[((y+dy+N)%N)*N+((x+dx+N)%N)]===1)n++;
+}
+const i=y*N+x,st=cur[i];
+const v=st===0?B[n]:st===1?(K[n]?1:(c>2?2:0)):(st+1<c?st+1:0);
+nxt[i]=v;
+if(v)accum[i]=Math.max(accum[i],a);
+}
+}
+[cur,nxt]=[nxt,cur];
+if(stop&&stop())break;
+}
+return accum;
+}
 const _GEOM_WORKER_SRC = `
 'use strict';
 
@@ -18031,88 +18120,9 @@ function computeGrayScott(opts){
   }
   return {v:v.buffer};
 }
-function computeGameOfLife(opts){
-  const N=opts.N, gens=opts.gens, seed=opts.seed;
-  const cells=new Uint8Array(N*N);
-  const rng=mulberry32(seed);
-  for(let i=0;i<cells.length;i++)cells[i]=rng()<0.32?1:0;
-  const accum=new Float32Array(N*N);
-  let cur=cells, nxt=new Uint8Array(N*N);
-  for(let g=0;g<gens;g++){
-    for(let y=0;y<N;y++){
-      for(let x=0;x<N;x++){
-        let n=0;
-        for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-          if(dx===0&&dy===0)continue;
-          const xx=(x+dx+N)%N, yy=(y+dy+N)%N;
-          n+=cur[yy*N+xx];
-        }
-        const alive=cur[y*N+x];
-        nxt[y*N+x]=(alive&&(n===2||n===3))||(!alive&&n===3)?1:0;
-        if(nxt[y*N+x])accum[y*N+x]=Math.max(accum[y*N+x],(g+1)/gens);   
-      }
-    }
-    [cur,nxt]=[nxt,cur];
-  }
-  return {accum:accum.buffer};
-}
-function computeBriansBrain(opts){
-  const N=opts.N, gens=opts.gens||80, seed=opts.seed;
-  const cells=new Uint8Array(N*N);
-  const rng=mulberry32(seed);
-  for(let i=0;i<cells.length;i++)cells[i]=rng()<0.30?1:0;
-  const accum=new Uint8Array(N*N);
-  let cur=cells, nxt=new Uint8Array(N*N);
-  for(let g=0;g<gens;g++){
-    for(let y=0;y<N;y++){
-      for(let x=0;x<N;x++){
-        let alive=0;
-        for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-          if(dx===0&&dy===0)continue;
-          if(cur[((y+dy+N)%N)*N+((x+dx+N)%N)]===1)alive++;
-        }
-        const s=cur[y*N+x];
-        if(s===0)nxt[y*N+x]=(alive===2)?1:0;
-        else if(s===1)nxt[y*N+x]=2;
-        else nxt[y*N+x]=0;
-        if(nxt[y*N+x])accum[y*N+x]=Math.max(accum[y*N+x], Math.round((g+1)*255/gens));   
-      }
-    }
-    const tmp=cur; cur=nxt; nxt=tmp;
-  }
-  return {accum:accum.buffer};
-}
-function computeDayAndNight(opts){
-  const N=opts.N, gens=opts.gens||80, seed=opts.seed;
-  const cells=new Uint8Array(N*N);
-  const rng=mulberry32(seed);
-  
-  
-  
-  
-  
-  for(let i=0;i<cells.length;i++)cells[i]=rng()<0.3?1:0;
-  const accum=new Float32Array(N*N);
-  let cur=cells, nxt=new Uint8Array(N*N);
-  for(let g=0;g<gens;g++){
-    for(let y=0;y<N;y++){
-      for(let x=0;x<N;x++){
-        let n=0;
-        for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-          if(dx===0&&dy===0)continue;
-          n+=cur[((y+dy+N)%N)*N+((x+dx+N)%N)];
-        }
-        const alive=cur[y*N+x];
-        let next;
-        if(alive){next=(n===3||n===4||n===6||n===7||n===8)?1:0}
-        else     {next=(n===3||n===6||n===7||n===8)?1:0}
-        nxt[y*N+x]=next;
-        if(next)accum[y*N+x]=Math.max(accum[y*N+x], (g+1)/gens);   
-      }
-    }
-    const tmp=cur; cur=nxt; nxt=tmp;
-  }
-  return {accum:accum.buffer};
+${_lifeRun.toString()}
+function computeLifeLike(opts){
+  return {accum:_lifeRun(opts.N,opts.gens,opts.seed,opts.b,opts.s,opts.c,opts.p,opts.q).buffer};
 }
 function computeElementaryCA(opts){
   const rule=opts.rule|0, rows=opts.rows|0, cols=opts.cols|0;
@@ -18363,9 +18373,7 @@ self.addEventListener('message', function(e){
   const {id, task, opts} = e.data;
   let result;
   if(task==='gray-scott')result=computeGrayScott(opts);
-  else if(task==='game-of-life')result=computeGameOfLife(opts);
-  else if(task==='brians-brain')result=computeBriansBrain(opts);
-  else if(task==='day-and-night')result=computeDayAndNight(opts);
+  else if(task==='life-like-ca')result=computeLifeLike(opts);
   else if(task==='elementary-ca')result=computeElementaryCA(opts);
   else if(task==='dla')result=computeDLA(opts);
   else if(task==='hyperbolic')result=computeHyperbolic(opts);
@@ -18472,9 +18480,6 @@ _workerComputeCache.set(key, value);
 
 
 
-
-
-
 function _layerSeedStateHash(){return [S.layers||3, S.seed||1].join('_');}
 
 
@@ -18490,9 +18495,6 @@ return (Math.round((+v || 0) / _GRAY_SCOTT_STEP) * _GRAY_SCOTT_STEP).toFixed(5);
 function _grayScottStateHash(){
 return [S.layers||3, _gsQuantize(S.grayScottF), _gsQuantize(S.grayScottK), S.seed||1].join('_');
 }
-function _golStateHash(){return _layerSeedStateHash();}
-function _bbStateHash(){return _layerSeedStateHash();}
-function _dnStateHash(){return _layerSeedStateHash();}
 function _caStateHash(){
 const st=S.caStart==='random'||S.caStart==='bits'?S.caStart:'center';
 return [S.layers||3, S.caRule|0, st, st==='bits'?S.caBits||'':st==='random'?S.seed|0:''].join('_');
@@ -20959,8 +20961,8 @@ let choices;
 if(S.mode==='geometry'){
 choices=pattern==='hyperbolic-tiling'
 ? [['#hyperP','Try polygon sides','Change the number of sides in each tile.']]
-: pattern==='tesseract'
-? [['#seg-schlegel .seg-opt','Try a 4D projection','Compare two ways to flatten the tesseract.']]
+: pattern==='polytope-4d'
+? [['#seg-schlegel .seg-opt','Try a 4D projection','Compare two ways to flatten a 4D polytope.']]
 : pattern==='sri-yantra'
 ? [['#symmetry','Try symmetry','Change the rotational structure.'],['#layers','Try layers','Add or remove depth levels.']]
 : [['#layers','Try layers','Change the construction depth.'],['#geoScale','Try scale','Change the pattern size.']];
@@ -21683,14 +21685,13 @@ const LP_TYPE_ALIASES = {
 'metatrons-cube':'sacred geometry','sri-yantra':'sacred geometry tantra','mandala':'sacred geometry',
 'star-of-david':'hexagram magen','fibonacci-lattice':'golden phyllotaxis','harmonograph':'pendulum lissajous','celtic-knot':'interlace','torus-knot':'topology knot','islamic-star':'girih arabesque tiling','penrose':'aperiodic tiling kite dart p1 p2 p3 pentagon star boat rhombus rhombi',
 'maurer-rose':'rose curve rhodonea','rose-curve':'rhodonea','apollonian':'gasket circle packing','ford-circles':'farey circle packing','steiner-chain':'circle packing','chladni':'cymatics vibration nodal','voronoi':'cell tessellation nearest neighbor','l-system':'turtle lindenmayer grammar rewriting','phyllotaxis':'sunflower golden spiral seed packing','hilbert-curve':'space filling','pythagoras-tree':'recursive branching binary','truchet':'tiling','girih':'islamic tiling strapwork','superformula':'gielis supershape','poincare-disk':'hyperbolic geometry','hyperbolic-tiling':'poincare schlafli','aperiodic-monotile':'aperiodic einstein tiling hat spectre turtle monotile chiral','kleinian':'indras pearls limit set group','domain-coloring':'complex function phase','dla':'diffusion limited aggregation dendrite',
-'elementary-ca':'cellular automaton wolfram rule 30 elementary','game-of-life':'cellular automaton conway life ca','brians-brain':'cellular automaton ca','day-and-night':'cellular automaton ca','gray-scott':'reaction diffusion turing pattern','lenia':'continuous cellular automaton artificial life ca','gierer-meinhardt':'reaction diffusion turing pattern','cyclic-ca':'cellular automaton ca spiral',
+'elementary-ca':'cellular automaton wolfram rule 30 elementary','life-like-ca':'cellular automaton conway game of life brian\'s brain brians brain day and night rule b3/s23 generations ca','gray-scott':'reaction diffusion turing pattern','lenia':'continuous cellular automaton artificial life ca','gierer-meinhardt':'reaction diffusion turing pattern','cyclic-ca':'cellular automaton ca spiral',
 'recaman':'sequence oeis number theory','times-table':'number theory modular multiplication cardioid nephroid string art chord','spirolateral':'number theory turtle walk',
 'moire':'moire interference op art grating','pursuit-whirl':'pursuit curve mice problem whirl string art polygon','doyle-spiral':'circle packing hexagonal logarithmic spiral',
 'frieze':'frieze group border symmetry band ornament','loxodrome':'rhumb line sphere spiral mercator',
 'zellij-rosette':'cultural sacred geometry islamic tiling','rose-window':'cultural sacred geometry gothic tracery','kolam':'cultural sacred geometry rangoli sona lusona sand drawing mirror curve',
 'mobius-strip':'topology nonorientable surface','klein-bottle':'topology nonorientable surface','wallpaper':'symmetry group plane tiling','quasicrystal':'aperiodic penrose symmetry','gyroid':'minimal surface tpms','schwarz-p':'minimal surface tpms','schwarz-d':'minimal surface tpms diamond','enneper':'minimal surface','scherk':'minimal surface','geodesic-polyhedron':'dome buckminster fuller sphere spherical icosahedron dodecahedron elliptic tessellation goldberg dual',
-'five-cell':'4d polytope simplex pentachoron','tesseract':'4d polytope hypercube 8-cell octachoron','sixteen-cell':'4d polytope hexadecachoron cross','twenty-four-cell':'4d polytope icositetrachoron','one-twenty-cell':'4d polytope hecatonicosachoron dodecaplex','six-hundred-cell':'4d polytope hexacosichoron tetraplex',
-'icosahedral-one-twenty-cell':'4d star polytope schlafli hess regular','small-stellated-one-twenty-cell':'4d star polytope schlafli hess regular','great-six-hundred-cell':'4d star polytope schlafli hess regular','grand-six-hundred-cell':'4d star polytope schlafli hess regular','great-one-twenty-cell':'4d star polytope schlafli hess regular','grand-one-twenty-cell':'4d star polytope schlafli hess regular','great-stellated-one-twenty-cell':'4d star polytope schlafli hess regular','grand-stellated-one-twenty-cell':'4d star polytope schlafli hess regular','great-grand-one-twenty-cell':'4d star polytope schlafli hess regular','great-icosahedral-one-twenty-cell':'4d star polytope schlafli hess regular',
+'polytope-4d':'4d polytope regular simplex pentachoron tesseract hypercube 8-cell octachoron 16-cell hexadecachoron cross 24-cell icositetrachoron 120-cell hecatonicosachoron dodecaplex 600-cell hexacosichoron tetraplex star schlafli hess stellated grand great',
 'cassini-ovals':'algebraic curve oval lemniscate bernoulli figure eight','lissajous-knot':'algebraic curve knot','butterfly-curve':'algebraic curve fay','fermat-spiral':'parabolic spiral','guilloche':'guilloche banknote engraving rosette epitrochoid spirograph','reuleaux':'constant width polygon curve',
 'voderberg':'spiral tiling enneagon','ammann-beenker':'aperiodic tiling octagonal','pinwheel':'aperiodic tiling conway radin',
 'hopf-fibration':'topology sphere bundle 4d',
@@ -21699,7 +21700,7 @@ const LP_TYPE_ALIASES = {
 
 'uniform-polyhedron':'platonic archimedean catalan solid polyhedron tetrahedron cube octahedron dodecahedron icosahedron cuboctahedron icosidodecahedron snub truncated rhombic wythoff dual',
 'composite-poly':'polyhedral compound composite stella octangula star tetrahedron kepler five tetrahedra chiral five cubes',
-'small-stellated-dodecahedron':'kepler poinsot star polyhedron regular','great-dodecahedron':'kepler poinsot star polyhedron regular','great-stellated-dodecahedron':'kepler poinsot star polyhedron regular','great-icosahedron':'kepler poinsot star polyhedron regular',
+'star-polyhedron':'kepler poinsot star polyhedron regular stellated stellation small great dodecahedron icosahedron pentagram',
 };
 
 
@@ -22307,7 +22308,7 @@ drawMetatronsCube3D,drawFibonacciLattice3D,drawPhyllotaxis3D,
 drawPlatonic,_drawSinglePolyhedron,
 
 
-_polyFaces,_polyDual,_drawUniformPolyhedron,_uniformSolid,_compoundCopies,_upApply,_upDistances,_upGroup,_upPoint,_upSnubPoint,
+_polyFaces,_polyDual,_drawUniformPolyhedron,_uniformSolid,_starMember,_starStellation,_compoundCopies,_upApply,_upDistances,_upGroup,_upPoint,_upSnubPoint,
 drawStarOfDavid,drawFibonacciLattice,
 drawLissajous,drawCelticKnot,drawSpirograph,
 drawHypocycloid,drawTorusKnot,drawIslamicStar,drawPenrose,
@@ -22601,6 +22602,7 @@ _histEqInPlace,
 
 
 
+_okLab, _cayleyCycleU,   
 _resTcpu, _interiorOpacT, _newtonOpacT,
 colorT, newtonRGB, interiorRGB,
 ]
@@ -26102,7 +26104,7 @@ en: {
 'tour.ui.canvas.title':       'The canvas',
 'tour.ui.canvas.body':        'Every fractal and pattern, still or animated, draws here. Click to zoom, drag to pan, or pinch on a touch screen.',
 'tour.ui.modes.title':        'Switch render modes',
-'tour.ui.modes.body':         'Fractals (58) or Geometry (99 patterns). Switch here, and the Inspector changes to fit what you picked.',
+'tour.ui.modes.body':         'Fractals (58) or Geometry (79 patterns). Switch here, and the Inspector changes to fit what you picked.',
 'tour.ui.inspire.title':      'The catalog',
 'tour.ui.inspire.body':       'Every type and pattern has a card here, along with your favorites, your recent picks and the Showcase. Press / to search, or try Curated random.',
 'tour.ui.palette.title':      'Color & palette',
@@ -26552,6 +26554,7 @@ struct Params {
   clearInterior: u32,  
   rotC:        f32,   
   rotS:        f32,   
+  cayleyU:     f32,   
 }
 @group(0) @binding(0) var<uniform> p: Params;
 @group(0) @binding(1) var<storage, read_write> out: array<u32>;
@@ -26750,7 +26753,7 @@ fn newtonTime(pixel: vec2<f32>) -> vec2<f32> {
     
     
     if (p.formulaId == 16u && (dot(z, z) < 1e-12 || dot(z - vec2<f32>(1.0, 0.0), z - vec2<f32>(1.0, 0.0)) < 1e-12)) {
-      return vec2<f32>(0.2032, pow(1.0 - f32(i) / f32(p.maxIter), 0.35));
+      return vec2<f32>(p.cayleyU, pow(1.0 - f32(i) / f32(p.maxIter), 0.35));
     }
     
     if (dot(dz, dz) < eps * eps) {
@@ -28318,6 +28321,7 @@ dv.setFloat32(72, (_ic[2] || 0) / 255, true);
 dv.setUint32( 76, _exportTransparentAlpha ? 1 : 0, true); 
 dv.setFloat32(80, _vcs[0], true); 
 dv.setFloat32(84, _vcs[1], true); 
+dv.setFloat32(88, S.fractalType === 'newton_cayley' ? _cayleyCycleU() : 0, true); 
 
 
 
@@ -29092,6 +29096,7 @@ uniform int u_interiorMode;
 uniform vec3 u_interiorColor;
 uniform float u_colorCycle;
 uniform float u_colorOffset;
+uniform float u_cayleyU;   
 uniform sampler2D u_palette;
 uniform int u_trapMode;
 uniform float u_trapSize;
@@ -29806,7 +29811,7 @@ void main(){
     else if(u_type==12&&(dot(z,z)<1e-6||dot(z-vec2(1,0),z-vec2(1,0))<1e-6)){
       
       
-      float t=fract(.2032*u_colorCycle+u_colorOffset);float b=pow(1.-it/mi,.35);col=pal(t)*b;_opacT=_resT(t);
+      float t=fract(u_cayleyU*u_colorCycle+u_colorOffset);float b=pow(1.-it/mi,.35);col=pal(t)*b;_opacT=_resT(t);
     }
     else if(u_type==99&&u_customBasin==1){
       
@@ -32185,6 +32190,23 @@ if(Math.abs(d-maxNonAnti)<0.05)eds.push([i,j]);
 return eds;
 })();
 SOLIDS['great-icosahedron']={verts:icoVerts,edges:giEdges};
+
+
+
+const adj=(E)=>{const m=new Map();for(const[a,b]of E){for(const[x,y]of[[a,b],[b,a]]){if(!m.has(x))m.set(x,new Set());m.get(x).add(y);}}return m;};
+const ico=adj(SOLIDS.icosahedron.edges);
+
+const ringOf=(v,E)=>{const g=adj(E),set=[...ico.get(v)],out=[set[0]];while(out.length<5){const u=out[out.length-1];out.push(set.find(x=>!out.includes(x)&&g.get(u).has(x)));}return out;};
+SOLIDS['small-stellated-dodecahedron'].faces=icoVerts.map((_,v)=>ringOf(v,ssdEdges));
+SOLIDS['great-dodecahedron'].faces=icoVerts.map((_,v)=>ringOf(v,SOLIDS.icosahedron.edges));
+const gi=adj(giEdges),tri=[];
+for(const[a,b]of giEdges)for(const c of gi.get(a))if(c>b&&gi.get(b).has(c))tri.push([a,b,c]);
+SOLIDS['great-icosahedron'].faces=tri;
+
+const gs=adj(gsdEdges),pent=[];
+const walk=(p)=>{const u=p[p.length-1];if(p.length===5){if(gs.get(u).has(p[0])&&p[1]<p[4])pent.push(p);return;}for(const x of gs.get(u))if(x>p[0]&&!p.includes(x))walk([...p,x]);};
+dodecVerts.forEach((_,a)=>walk([a]));
+SOLIDS['great-stellated-dodecahedron'].faces=pent;
 })();
 
 
@@ -33408,8 +33430,14 @@ _drawSinglePolyhedron(c,bR,inner,innerScaleFactor);
 return;
 }
 if(S.pattern==='uniform-polyhedron')return _drawUniformPolyhedron(c,bR);
+if(S.pattern==='star-polyhedron')return _drawSinglePolyhedron(c,bR,_starMember(),1.0);
 _drawSinglePolyhedron(c,bR,S.pattern,1.0);
 }
+
+
+function _starMember(v){return['small-stellated-dodecahedron','great-dodecahedron','great-stellated-dodecahedron','great-icosahedron'][_starStellation(v)-1];}
+function _starStellation(v=S.starStellation){const k=Math.round(+v);return Number.isFinite(k)?Math.max(1,Math.min(4,k)):1;}
+function _starStellationLabel(v){const k=_starStellation(v);return k+' · '+['{5/2, 5}','{5, 5/2}','{5/2, 3}','{3, 5/2}'][k-1];}
 
 function _polyDual(solid){
 if(solid.dual)return solid.dual;
@@ -33490,7 +33518,16 @@ const solid=typeof name==='string'?SOLIDS[name]:name;if(!solid)return;
 const verts=solid.verts,edges=solid.edges,total=edges.length,scale=bR*1.2*(scaleMult||1);
 const projected=verts.map(([x,y,z])=>{const[rx,ry,rz]=rot3D(x,y,z,S.rotX,S.rotY),[px,py]=project(rx,ry,rz,scale);return{x:px,y:py,z:rz}});
 
-if(S.polyFill){
+if(S.polyFill&&solid.faces){
+
+
+const fs=solid.faces.map((f,idx)=>({f,idx,z:f.reduce((s,i)=>s+projected[i].z,0)/f.length})).sort((a,b)=>b.z-a.z);
+for(const{f,idx,z}of fs){
+c.globalAlpha=(.15+.25*Math.max(0,Math.min(1,(1.5-z)/3)))*S.fillOpacity*am;
+c.fillStyle=geoElemColor(idx,fs.length,Math.abs(z),2);
+c.beginPath();f.forEach((i,j)=>{const p=projected[i];if(j)c.lineTo(p.x,p.y);else c.moveTo(p.x,p.y);});c.closePath();c.fill();
+}
+}else if(S.polyFill){
 
 
 
@@ -37480,8 +37517,8 @@ for(let a=0;a<=M;a++){line(true,a);line(false,a);}
 c.restore();
 }
 const TIMED_PATTERNS=new Set([
-'kleinian','dla','elementary-ca','game-of-life',
-'brians-brain','day-and-night','gray-scott','lenia','gierer-meinhardt','cyclic-ca',
+'kleinian','dla','elementary-ca','life-like-ca',
+'gray-scott','lenia','gierer-meinhardt','cyclic-ca',
 ]);
 
 
@@ -37613,8 +37650,7 @@ const PATTERN_DRAWERS=new Map([
 ['aperiodic-monotile',drawAperiodicMonotile],
 ['kleinian',drawKleinian],['dla',drawDLA],
 ['elementary-ca',drawElementaryCA],
-['game-of-life',drawGameOfLife],['brians-brain',drawBriansBrain],
-['day-and-night',drawDayAndNight],['gray-scott',drawGrayScott],
+['life-like-ca',drawLifeLike],['gray-scott',drawGrayScott],
 ['lenia',drawLenia],['gierer-meinhardt',drawGiererMeinhardt],['cyclic-ca',drawCyclicCA],
 ['recaman',drawRecaman],
 ['mobius-strip',drawMobiusStrip],
@@ -37623,19 +37659,7 @@ const PATTERN_DRAWERS=new Map([
 ['geodesic-polyhedron',drawGeodesicPolyhedron],
 ['klein-bottle',drawKleinBottle],
 ['wallpaper',drawWallpaper],['quasicrystal',drawQuasicrystal],
-['tesseract',draw8cell],['five-cell',draw5cell],
-['sixteen-cell',draw16cell],['twenty-four-cell',draw24cell],
-['one-twenty-cell',draw120cell],['six-hundred-cell',draw600cell],
-['icosahedral-one-twenty-cell',drawIcosahedral120Cell],
-['small-stellated-one-twenty-cell',drawSmallStellated120Cell],
-['great-six-hundred-cell',drawGreat600Cell],
-['grand-six-hundred-cell',drawGrand600Cell],
-['great-one-twenty-cell',drawGreat120Cell],
-['grand-one-twenty-cell',drawGrand120Cell],
-['great-stellated-one-twenty-cell',drawGreatStellated120Cell],
-['grand-stellated-one-twenty-cell',drawGrandStellated120Cell],
-['great-grand-one-twenty-cell',drawGreatGrand120Cell],
-['great-icosahedral-one-twenty-cell',drawGreatIcosahedral120Cell],
+['polytope-4d',drawPolytope4D],
 ['cassini-ovals',drawCassiniOvals],
 ['lissajous-knot',drawLissajousKnot],
 ['reuleaux',drawReuleaux],
@@ -40997,6 +41021,10 @@ gma:(S.gmA!=null&&Math.abs(S.gmA-0.04)>1e-5)?+S.gmA.toFixed(3):undefined,
 gmb:(S.gmB!=null&&Math.abs(S.gmB-0.06)>1e-5)?+S.gmB.toFixed(3):undefined,
 spc:(S.spectreCurvature!=null&&Math.abs(S.spectreCurvature-0.15)>1e-5)?+S.spectreCurvature.toFixed(2):undefined,
 mts:(Number.isFinite(+S.monotileShape)&&Math.round(S.monotileShape)!==60)?Math.round(S.monotileShape):undefined,
+p4d:(typeof S.polytope4d==='string'&&S.polytope4d!=='8-cell')?S.polytope4d:undefined,
+p4p:(Number.isFinite(+S.p4dPersp)&&Math.abs(S.p4dPersp-1)>1e-3)?+(+S.p4dPersp).toFixed(2):undefined,
+lfr:(typeof S.lifeRule==='string'&&S.lifeRule!=='B3/S23')?S.lifeRule:undefined,
+sts:(Number.isFinite(+S.starStellation)&&Math.round(S.starStellation)!==1)?Math.round(S.starStellation):undefined,
 p4w:(S.polytope4dWRate!=null&&Math.abs(S.polytope4dWRate-1)>1e-3)?+S.polytope4dWRate.toFixed(2):undefined,
 
 xa:(S.chaosA!=null&&(_isAttr||Math.abs(S.chaosA-10)>1e-4))?+S.chaosA.toFixed(4):undefined,
@@ -41281,6 +41309,10 @@ gma:  { type:'number', min:0.01,  max:0.07 },
 gmb:  { type:'number', min:0.035, max:0.3 },                           
 spc:  { type:'number', min:0,     max:0.5 },                           
 mts:  { type:'int',    min:0,     max:90 },                            
+sts:  { type:'int',    min:1,     max:4 },                             
+p4d:  { type:'enum',   values:['5-cell','8-cell','16-cell','24-cell','120-cell','600-cell','icosahedral-120','small-stellated-120','great-120','grand-120','great-stellated-120','grand-stellated-120','great-grand-120','great-icosahedral-120','grand-600','long-chord-600'] },   
+p4p:  { type:'number', min:0,     max:1 },                             
+lfr:  { type:'string', maxLen:24, match:/^B[0-8]*\/S[0-8]*(\/C([3-9]|1\d|2[0-5]))?$/ },   
 p4w:  { type:'number', min:0,     max:3 },                             
 xa:   { type:'number', min:-20,   max:40 },                            
 xb:   { type:'number', min:-30,   max:60 },                            
@@ -41651,7 +41683,7 @@ glowIntensity: _HASH_SCHEMA.gi, dashPattern: _HASH_SCHEMA.dp, mirrorK: _HASH_SCH
 dashLen: _HASH_SCHEMA.dln, dashGap: _HASH_SCHEMA.dgp, dashOffset: _HASH_SCHEMA.dof,
 lineCap: _HASH_SCHEMA.lcp, lineJoin: _HASH_SCHEMA.ljn,
 fillRule: _HASH_SCHEMA.frl, fillBlend: _HASH_SCHEMA.fbl,
-spirographD: _HASH_SCHEMA.spd, caRule: _HASH_SCHEMA.car, caStart: _HASH_SCHEMA.cas, flowerFigure: _HASH_SCHEMA.flf, kolamStyle: _HASH_SCHEMA.kst, kolamExtra: _HASH_SCHEMA.kex, upSym: _HASH_SCHEMA.ups, upTrunc: _HASH_SCHEMA.upt, upBevel: _HASH_SCHEMA.upb, upDual: _HASH_SCHEMA.upd, monotileShape: _HASH_SCHEMA.mts, compoundCopies: _HASH_SCHEMA.cpc, penroseSet: _HASH_SCHEMA.pns, caBits: _HASH_SCHEMA.cab, hyperP: _HASH_SCHEMA.hp, hyperQ: _HASH_SCHEMA.hq,
+spirographD: _HASH_SCHEMA.spd, caRule: _HASH_SCHEMA.car, caStart: _HASH_SCHEMA.cas, flowerFigure: _HASH_SCHEMA.flf, kolamStyle: _HASH_SCHEMA.kst, kolamExtra: _HASH_SCHEMA.kex, upSym: _HASH_SCHEMA.ups, upTrunc: _HASH_SCHEMA.upt, upBevel: _HASH_SCHEMA.upb, upDual: _HASH_SCHEMA.upd, monotileShape: _HASH_SCHEMA.mts, starStellation: _HASH_SCHEMA.sts, lifeRule: _HASH_SCHEMA.lfr, polytope4d: _HASH_SCHEMA.p4d, p4dPersp: _HASH_SCHEMA.p4p, compoundCopies: _HASH_SCHEMA.cpc, penroseSet: _HASH_SCHEMA.pns, caBits: _HASH_SCHEMA.cab, hyperP: _HASH_SCHEMA.hp, hyperQ: _HASH_SCHEMA.hq,
 grayScottF: _HASH_SCHEMA.gsf, grayScottK: _HASH_SCHEMA.gsk, polytope4dWRate: _HASH_SCHEMA.p4w,
 leniaMu: _HASH_SCHEMA.lnm, leniaSigma: _HASH_SCHEMA.lns, leniaR: _HASH_SCHEMA.lnr, gmA: _HASH_SCHEMA.gma, gmB: _HASH_SCHEMA.gmb, spectreCurvature: _HASH_SCHEMA.spc,
 chaosA: _HASH_SCHEMA.xa, chaosB: _HASH_SCHEMA.xb, chaosC: _HASH_SCHEMA.xc, chaosD: _HASH_SCHEMA.xd,
@@ -42087,7 +42119,7 @@ if(snap.ift==null) S.ifsCustomTf=null;
 }
 
 
-const _SNAP_FIELD_MAP=[['im','interiorMode'],['mqd','mandalaQuadrants'],['bg','bgColor'],['aaq','aa'],['jmr','juliaMorphR'],['so','strokeOpacity'],['fo','fillOpacity'],['gi','glowIntensity'],['dp','dashPattern'],['dln','dashLen'],['dgp','dashGap'],['dof','dashOffset'],['lcp','lineCap'],['ljn','lineJoin'],['frl','fillRule'],['fbl','fillBlend'],['mrk','mirrorK'],['spd','spirographD'],['car','caRule'],['cas','caStart'],['flf','flowerFigure'],['kst','kolamStyle'],['kex','kolamExtra'],['ups','upSym'],['upt','upTrunc'],['upb','upBevel'],['upd','upDual'],['mts','monotileShape'],['cpc','compoundCopies'],['pns','penroseSet'],['cab','caBits'],['hp','hyperP'],['hq','hyperQ'],['gsf','grayScottF'],['gsk','grayScottK'],['p4w','polytope4dWRate'],['xa','chaosA'],['xb','chaosB'],['xc','chaosC'],['xd','chaosD'],['cx0','chaosX0'],['cy0','chaosY0'],['cz0','chaosZ0'],['xit','chaosIter'],['cgv','cgVertices'],['cgr','cgRatio'],['bbx0','buddhabrotBBXMin'],['bbx1','buddhabrotBBXMax'],['bby0','buddhabrotBBYMin'],['bby1','buddhabrotBBYMax'],['bmi','buddhabrotMinIter'],['fbr','flameBrightness'],['fga','flameGamma'],['fit','flameIter'],['fvi','flameVibrancy'],['asp','animSpeed'],['afp','animFps'],['fls','flowSpeed'],['adir','animDir'],['lnm','leniaMu'],['lns','leniaSigma'],['lnr','leniaR'],['gma','gmA'],['gmb','gmB'],['spc','spectreCurvature'],['vrot','viewRot']];
+const _SNAP_FIELD_MAP=[['im','interiorMode'],['mqd','mandalaQuadrants'],['bg','bgColor'],['aaq','aa'],['jmr','juliaMorphR'],['so','strokeOpacity'],['fo','fillOpacity'],['gi','glowIntensity'],['dp','dashPattern'],['dln','dashLen'],['dgp','dashGap'],['dof','dashOffset'],['lcp','lineCap'],['ljn','lineJoin'],['frl','fillRule'],['fbl','fillBlend'],['mrk','mirrorK'],['spd','spirographD'],['car','caRule'],['cas','caStart'],['flf','flowerFigure'],['kst','kolamStyle'],['kex','kolamExtra'],['ups','upSym'],['upt','upTrunc'],['upb','upBevel'],['upd','upDual'],['mts','monotileShape'],['sts','starStellation'],['lfr','lifeRule'],['p4d','polytope4d'],['p4p','p4dPersp'],['cpc','compoundCopies'],['pns','penroseSet'],['cab','caBits'],['hp','hyperP'],['hq','hyperQ'],['gsf','grayScottF'],['gsk','grayScottK'],['p4w','polytope4dWRate'],['xa','chaosA'],['xb','chaosB'],['xc','chaosC'],['xd','chaosD'],['cx0','chaosX0'],['cy0','chaosY0'],['cz0','chaosZ0'],['xit','chaosIter'],['cgv','cgVertices'],['cgr','cgRatio'],['bbx0','buddhabrotBBXMin'],['bbx1','buddhabrotBBXMax'],['bby0','buddhabrotBBYMin'],['bby1','buddhabrotBBYMax'],['bmi','buddhabrotMinIter'],['fbr','flameBrightness'],['fga','flameGamma'],['fit','flameIter'],['fvi','flameVibrancy'],['asp','animSpeed'],['afp','animFps'],['fls','flowSpeed'],['adir','animDir'],['lnm','leniaMu'],['lns','leniaSigma'],['lnr','leniaR'],['gma','gmA'],['gmb','gmB'],['spc','spectreCurvature'],['vrot','viewRot']];
 
 function _rollbackSharedStateApply(rollbackS, rollbackFlameSystem, rollbackLutData, rollbackLutName){
 Object.assign(S, rollbackS);   
@@ -43089,8 +43121,10 @@ selectPattern(_p);applied=true;
 
 
 const _set=params.get('set'), _fv=typeof FIGURE_VARIANTS!=='undefined'&&FIGURE_VARIANTS[_p];
-if(_set&&_fv&&!_fv.member&&_fv.info&&Object.prototype.hasOwnProperty.call(_fv.info,_set)){
-S[_fv.key]=_set;
+
+const _sk=_set&&_fv&&typeof _fv.set==='function'?_fv.set(_set):_set;
+if(_sk&&_fv&&!_fv.member&&_fv.info&&Object.prototype.hasOwnProperty.call(_fv.info,_sk)){
+S[_fv.key]=/^\d+$/.test(_sk)?+_sk:_sk;   
 if(typeof _syncPatternPanels==='function')_syncPatternPanels();
 if(typeof scheduleRender==='function')scheduleRender();
 }
@@ -44619,6 +44653,7 @@ const INSPIRE_GEO=[
 function _applyGeoPreset(p){
 if(p.pattern==='flower-of-life')S.flowerFigure=p.flowerFigure||'flower';
 if(p.pattern==='uniform-polyhedron')_applyUniformMember(p.member||'icosidodecahedron');
+if(p.pattern==='polytope-4d')S.polytope4d=p.member||'8-cell';   
 if(p.pattern&&typeof selectPattern==='function')selectPattern(p.pattern);
 if(p.layers!==undefined){
 S.layers=p.layers;
@@ -44786,6 +44821,7 @@ fixed3deg: v => parseFloat(v).toFixed(3)+'°',
 fixed1deg: v => parseFloat(v).toFixed(1)+'°',
 fixed2x:   v => parseFloat(v).toFixed(2)+'×',
 monotileShape: v => _monotileShapeLabel(v),
+starStellation: v => _starStellationLabel(v),
 intStr:    v => String(parseInt(v,10)),
 m1d:       v => (parseInt(v, 10)/1e6).toFixed(1)+'M',
 k0d:       v => (parseInt(v, 10)/1000).toFixed(0)+'K',
@@ -44823,6 +44859,8 @@ upSym: v => (v==='tetrahedral'||v==='octahedral')?v:'icosahedral',
 compoundCopies: v => [2,5,10].includes(+v)?+v:1,
 penroseSet: v => (v==='p1'||v==='p2'||v==='p3')?v:'sun',
 caBits:   v => String(v||'').replace(/[^01]/g,'').slice(0,1023),
+
+lifeRule: v => { const r=_lifeRuleParse(v); return r?r.key:undefined; },
 };
 
 
@@ -44908,6 +44946,9 @@ const INPUT_DISPATCH = {
 'upTrunc':         { s:'upTrunc',         parse:'float', badge:'upTrunc-v',         fmt:'fixed2',  render:true },
 'upBevel':         { s:'upBevel',         parse:'float', badge:'upBevel-v',         fmt:'fixed2',  render:true },
 'upDual':          { s:'upDual',          parse:'float', badge:'upDual-v',          fmt:'fixed2',  render:true },
+'lifeRule':        { s:'lifeRule',        parse:'lifeRule', render:true,
+side:()=>{ const ps=document.getElementById('lifeRulePreset'); if(ps)ps.value=_LIFE_PRESETS.includes(S.lifeRule)?S.lifeRule:''; } },
+'lifeRulePreset':  { handler:(_,v)=>{ if(!_LIFE_PRESETS.includes(v))return; S.lifeRule=v; _syncPatternPanels(); scheduleRender(); } },
 'caBits':          { s:'caBits',          parse:'caBits',  render:true,
 side:()=>{ const el=document.getElementById('caBits'); if(el&&el.value!==S.caBits)el.value=S.caBits; } },
 
@@ -44916,6 +44957,9 @@ side:()=>{ _workerComputeCache.clear(); } },
 'kleinianMuIm':    { s:'kleinianMuIm',    parse:'float', badge:'kleinianMuIm-v',    fmt:'fixed2',  render:true,
 side:()=>{ _workerComputeCache.clear(); } },
 'polytope4dWRate': { s:'polytope4dWRate', parse:'float', badge:'polytope4dWRate-v', fmt:'fixed2',  render:true },
+
+'polytope4d':      { handler:(_,v)=>{ if(_p4dMember(v)!==v)return; S.polytope4d=v; S.use4DSchlegel=_SCHLEGEL_DEFAULT_SET.has(v); _syncPatternPanels(); scheduleRender(); } },
+'p4dPersp':        { s:'p4dPersp',        parse:'float', badge:'p4dPersp-v',        fmt:'fixed2',  render:true },
 'grayScottF':      { s:'grayScottF',      parse:'float', badge:'grayScottF-v',      fmt:'fixed4',  render:true, side:()=>_gsSyncK() },
 'grayScottK':      { s:'grayScottK',      parse:'float', badge:'grayScottK-v',      fmt:'fixed4',  render:true },
 
@@ -44928,6 +44972,7 @@ side:()=>{ _workerComputeCache.clear(); } },
 
 'spectreCurvature':{ s:'spectreCurvature',parse:'float', badge:'spectreCurvature-v',fmt:'fixed2',  render:true },
 'monotileShape':   { s:'monotileShape',   parse:'int',   badge:'monotileShape-v',   fmt:'monotileShape', render:true, side:()=>_syncPatternPanels() },
+'starStellation':  { s:'starStellation',  parse:'int',   badge:'starStellation-v',  fmt:'starStellation', render:true },
 
 'raySteps':        { s:'raySteps',        parse:'int',   badge:'raySteps-v',        fmt:'intStr',  render:true },
 'hitEps':          { s:'hitEps',          parse:'float', badge:'hitEps-v',          fmt:'fixed4',  render:true },
@@ -46594,7 +46639,7 @@ blurb:"Seven heptagons meeting at every vertex on the Poincaré disk, a tessella
 preset:{pattern:'hyperbolic-tiling',hyperP:7,hyperQ:3,layers:4,pal:'ocean'} },
 { title:"Tesseract", mode:'geometry', tags:['4D','polytope'],
 blurb:"The four-dimensional hypercube, its sixteen vertices projected down into three-space and then onto the plane.",
-preset:{pattern:'tesseract',layers:1,sym:4,pal:'forest'} },
+preset:{pattern:'polytope-4d',member:'8-cell',layers:1,sym:4,pal:'forest'} },
 ];
 
 
@@ -48089,9 +48134,7 @@ const CATALOG_GROUPS = [
 ] },
 { mode: 'geometry', label: "Computational", items: [
 ["elementary-ca", "Elementary CA", "▦"],
-["game-of-life", "Game of Life", "▩"],
-["brians-brain", "Brian's Brain", "▨"],
-["day-and-night", "Day & Night", "◐"],
+["life-like-ca", "Life-like Automaton", "▩"],
 ["gray-scott", "Gray-Scott", "≈"],
 ["lenia", "Lenia", "⊚"],
 ["gierer-meinhardt", "Gierer-Meinhardt", "≣"],
@@ -48122,25 +48165,8 @@ const CATALOG_GROUPS = [
 ["hopf-fibration", "Hopf Fibration", "#infinity"],
 ["frieze", "Frieze Band", "▥"],
 ] },
-{ mode: 'geometry', label: "4D Regular Polytopes", items: [
-["five-cell", "5-cell (4-Simplex)", "⬠"],
-["tesseract", "Tesseract (8-cell)", "⊞"],
-["sixteen-cell", "16-cell", "#diamond"],
-["twenty-four-cell", "24-cell", "⊠"],
-["one-twenty-cell", "120-cell", "⬢"],
-["six-hundred-cell", "600-cell", "⬡"],
-] },
-{ mode: 'geometry', label: "Schläfli-Hess Star 4-Polytopes", items: [
-["icosahedral-one-twenty-cell", "Icosahedral 120-cell", "#sparkle"],
-["small-stellated-one-twenty-cell", "Small Stellated 120-cell", "✧"],
-["great-six-hundred-cell", "600-cell (long chord)", "✺"],
-["grand-six-hundred-cell", "Grand 600-cell", "✷"],
-["great-one-twenty-cell", "Great 120-cell", "✶"],
-["grand-one-twenty-cell", "Grand 120-cell", "✸"],
-["great-stellated-one-twenty-cell", "Great Stellated 120-cell", "✹"],
-["grand-stellated-one-twenty-cell", "Grand Stellated 120-cell", "✻"],
-["great-grand-one-twenty-cell", "Great Grand 120-cell", "❂"],
-["great-icosahedral-one-twenty-cell", "Great Icosahedral 120-cell", "❄"],
+{ mode: 'geometry', label: "4D Polytopes", items: [
+["polytope-4d", "4D Polytope", "⊞"],
 ] },
 { mode: 'geometry', label: "Algebraic Curves", items: [
 ["cassini-ovals", "Cassini Ovals", "⊙"],
@@ -48162,10 +48188,7 @@ const CATALOG_GROUPS = [
 ["composite-poly", "Composite (Stella ⊂ Cubocta)", "⊛"],
 ] },
 { mode: 'geometry', label: "Kepler-Poinsot Star Polyhedra", items: [
-["small-stellated-dodecahedron", "Small Stellated Dodecahedron", "✶"],
-["great-dodecahedron", "Great Dodecahedron", "✷"],
-["great-stellated-dodecahedron", "Great Stellated Dodecahedron", "✺"],
-["great-icosahedron", "Great Icosahedron", "#sparkle"],
+["star-polyhedron", "Star Polyhedron", "✶"],
 ] },
 ];
 
@@ -50228,6 +50251,19 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.14.0',
+date:'2026-12-01',
+headline:'The star polyhedra, life-like automata and 4D polytopes each become one figure you can shape, and Newton Cayley\'s fourth basin stands out on every palette.',
+items:[
+'<strong>The four Kepler–Poinsot star polyhedra are now one figure, Star Polyhedron, with a Stellation slider.</strong> Stellation 1 to 3 grow the dodecahedron\'s faces out step by step into the small stellated dodecahedron, the great dodecahedron and the great stellated dodecahedron. Stellation 4 is the great icosahedron. Each draws the same edges as before, and Fill faces now fills each solid\'s true faces, pentagrams included. It turns on when you pick the figure, because the small stellated dodecahedron and the great icosahedron share all 30 edges and only their faces tell them apart.',
+'<strong>Game of Life, Day &amp; Night and Brian\'s Brain are now one figure, Life-like Automaton, with a Rule.</strong> The Rule menu has the three as presets, and the Rule field takes any rule in B/S notation: B lists the neighbor counts that bring a dead cell to life and S the counts that keep a live one. Add /C and a number above 2 for dying states, as in Brian\'s Brain, B2/S/C3. Each preset draws exactly what its old figure drew, and Show guides now outlines the grid for every rule, as it did for Game of Life.',
+'<strong>The sixteen 4D polytopes are now one figure, 4D Polytope, with a Polytope menu and a Perspective slider.</strong> The menu holds the six convex regular 4-polytopes (5-cell, tesseract, 16-cell, 24-cell, 120-cell and 600-cell) and the ten star polytopes, each drawn as before and opening in the projection it always had. Perspective is new: at 1 the view is the classic one, and lowering it moves the eye away until the picture is the orthographic shadow, with no perspective at all.',
+'<strong>The geometry catalog now holds 79 figures,</strong> now that the four star polyhedra, the three life-like rules and the sixteen 4D polytopes are one figure each.',
+'<strong>Newton Cayley\'s fourth basin now stands out on every palette.</strong> The orbits caught on the 0 and 1 cycle now take the palette color farthest from the three root basins and the interior. On the default palette it was a dark plum beside root 0\'s near-black; it is now a light lavender.',
+],
+},
+{
+
 version:'7.13.1',
 date:'2026-11-30',
 headline:'What\'s New cards no longer repeat their headline.',
@@ -50309,22 +50345,6 @@ date:'2026-11-16',
 headline:'A share link of a single layer keeps its position, rotation, opacity and blend.',
 items:[
 'Sharing one used to point you to Save Project instead; two or more layers still do, and links made earlier open as they always did. A hand-edited link can no longer open the layer off the canvas: its position and size stay within what the app itself writes.',
-],
-},
-{
-
-version:'7.11.11',
-date:'2026-11-16',
-headline:'Geometry bookmarks and tours open the way they were saved, and large exports fill in finer detail.',
-items:[
-'<strong>Sharing a single layer that is moved, turned, faded, blended or set on a transparent background now says the link leaves that out.</strong> The link used to open the layer unturned with no notice; it now points you to Save Project, as it already did for two or more layers.',
-'<strong>An Expedition that moves from a fractal into a geometry pattern now frames the pattern the way switching modes by hand does.</strong> It used to keep the fractal\'s canvas framing.',
-'<strong>A bookmark without a saved center or zoom opens again.</strong> An imported or hand-edited geometry bookmark missing one of them failed to open and stayed on the previous view; a missing field now takes its default.',
-'<strong>A geometry bookmark or share link opened from a fractal view now shows the picture it was saved from.</strong> It used to keep the fractal\'s canvas framing, so the pattern came out slightly off from the live view.',
-'<strong>Pattern Rotation and Layer Rotate now turn the same way as View Rotation.</strong> A positive angle on any of the three turns the picture counterclockwise; Pattern Rotation and Layer Rotate used to turn it clockwise, so the same number gave mirror-image turns in one panel. Links, bookmarks, saved states, projects and presets made earlier still show the picture they always did, and the arrow keys and a drag on a pattern still turn it the way they did.',
-'<strong>Large exports of Indra\'s Pearls show more of the pattern, not bigger dots.</strong> An export or print drew the same 20,000 points as the on-screen preview, each blown up to the output size, so a 4096 or 8192 export looked coarse and blocky. The point count now grows with the output\'s pixel area, up to 16 times as many, so the export fills in finer structure and comes out a little denser than the preview, never thinner. A large window or a high-density screen also gets a denser on-screen picture.',
-'<strong>An export can no longer pick up another layer\'s settings partway through.</strong> With two or more layers and Live Composite off, a layer preview refreshing while an image export was running could put that layer\'s settings into the export, so the saved file mixed two layers. Exports now finish before any layer preview refreshes, and if the picture changes during an export anyway, nothing is saved and you are told to try again.',
-'<strong>Quick SVG export waits its turn.</strong> Starting it while another export or a screen recording was running no longer runs both at once; it refuses, as Print SVG already did.',
 ],
 },
 ];
@@ -50528,7 +50548,7 @@ palette:'ocean',colorCycle:2,colorOffset:0.15}
 },
 {
 title:'Tesseract',
-snap:{mode:'geometry',pattern:'tesseract',layers:1,symmetry:4,geoAnimate:true,
+snap:{mode:'geometry',pattern:'polytope-4d',polytope4d:'8-cell',layers:1,symmetry:4,geoAnimate:true,
 palette:'forest',colorCycle:1.5,colorOffset:0}
 }
 ];
@@ -51034,10 +51054,8 @@ const PATTERN_INFO={
 'dla':{title:'Diffusion-Limited Aggregation',body:'Growth model proposed by Witten and Sander (1981). Random walkers attach to a seed cluster on contact, producing branching aggregates with empirical Hausdorff dimension ≈ 1.71 in 2D. Models electrodeposition, Hele-Shaw flow, mineral dendrites. No analytic proof of the dimension is known.'},
 
 'elementary-ca':{title:'Elementary Cellular Automaton',body:'Wolfram (1983): one-dimensional 2-state CA with 3-cell neighborhood, indexed by rule number 0–255. Rule 30 is chaotic (used by Wolfram as a PRNG); rule 90 produces the discrete Sierpiński triangle; rule 110 is Turing-complete (Cook 2004). Wolfram classifies long-time behavior into four classes; rule 110 is the canonical "Class 4" edge-of-chaos.'},
-'game-of-life':{title:"Conway's Game of Life",body:'2D 2-state CA with the Moore-neighborhood rule B3/S23 (born with 3 alive neighbors; survives with 2 or 3). Devised by John Conway (1970). Provably Turing-complete (Berlekamp–Conway–Guy 1982; Rendell 2002 explicit universal Turing machine).'},
+'life-like-ca':{title:'Life-like Automaton',body:'A two-dimensional cellular automaton on a square grid in which each cell looks at its eight neighbors. The Rule is written B/S: the B digits are the neighbor counts that bring a dead cell to life, the S digits the counts that keep a live one alive. B3/S23 is John Conway\'s Game of Life (1970). A third part, C, gives the number of states: with C above 2 a live cell that does not survive passes through dying states before it is dead, and only live cells count as neighbors, as in Brian\'s Brain, B2/S/C3. The picture keeps every cell\'s latest live generation, so the trails show where the pattern has been.'},
 'cyclic-ca':{title:'Cyclic Cellular Automaton',body:'A cellular automaton on K cyclic states introduced by David Griffeath ("cyclic space", early 1990s). A cell in state s advances to the successor (s+1) mod K when at least a threshold number of its neighbors already hold that successor; otherwise it waits. From a random soup the rule passes through a debris stage, then self-organizes into rotating spiral cores and outward-travelling waves that eventually tile the lattice. It is a discrete relative of excitable media such as the Belousov-Zhabotinsky reaction, with the color cycle making the wave fronts read directly.'},
-'brians-brain':{title:"Brian's Brain",body:'Three-state 2D CA (Brian Silverman, 1994). States: dead, alive, dying. Dead → alive iff exactly 2 alive neighbors; alive → dying always; dying → dead always. Despite simple rules, produces strikingly different "spaceships" and propagating waves than Game of Life.'},
-'day-and-night':{title:'Day & Night CA',body:'Symmetric Life-like CA with rule B3678/S34678 (Nathan Thompson, 1997). Has the unusual property that swapping alive ↔ dead leaves the rule invariant (hence "Day & Night"). Produces blobby symmetric patterns with self-similar regions.'},
 'gray-scott':{title:'Gray-Scott Reaction-Diffusion',body:'Two-species PDE: ∂_t U = D_u ∇²U − UV² + F(1−U); ∂_t V = D_v ∇²V + UV² − (F+k)V. Parameter (F,k) plane traverses spots, stripes, labyrinths, U-skate, and self-replication regimes (Pearson 1993). Direct visual realization of Turing\'s 1952 morphogenesis paper.'},
 
 'aperiodic-monotile':{title:'Aperiodic Monotile',body:'One tile that covers the plane only without ever repeating, across the family it belongs to. Tile(a,b) is a 14-sided polygon whose edges turn by multiples of 30°, with two kinds of edge of lengths a and b; Shape sets their ratio as an angle. At 60° it is the hat (Smith, Myers, Kaplan and Goodman-Strauss, arXiv:2303.10798, 2023), the first single tile proven to tile only aperiodically, and at 30° the turtle. Every Tile(a,b) with a and b positive and unequal tiles exactly as the hat does, so the picture is the hat tiling with its edges stretched; at 0° and 90° one kind of edge vanishes, leaving the comet and the chevron, which can also tile periodically. At 45° the two lengths are equal and the tile becomes the Spectre (arXiv:2305.17743, 2023), which tiles without any mirror images.'},
@@ -51053,11 +51071,8 @@ const PATTERN_INFO={
 'domain-coloring':{title:'Domain Coloring',body:'A visualization of a holomorphic function f:ℂ→ℂ. Each pixel z is colored by f(z): hue carries arg f(z); brightness encodes log|f(z)| (continuous or banded one octave apart). Zeros → full-spectrum rosettes; poles → reversed rosettes; essential singularities (exp(1/z) near 0) → Picard wraparound. Introduced as "phase plots" by Frank Farris (1997) and developed by Elias Wegert (Visual Complex Functions, Birkhäuser 2012). Library: z², 1/z, z^n−1, Möbius, finite Blaschke products, exp(1/z), Weierstrass ℘, Γ (Lanczos g=7), and Riemann ζ via eta-series acceleration.'},
 
 
-'small-stellated-dodecahedron':{title:'Small Stellated Dodecahedron',body:'Kepler–Poinsot star polyhedron {5/2, 5}: 12 pentagrammic faces, 30 edges, 12 vertices. Each vertex meets 5 pentagrams. Dual: Great Dodecahedron {5, 5/2}. Discovered by Johannes Kepler (Harmonices Mundi, 1619). Vertices = icosahedron vertices; edges connect golden-ratio-stretched chords.'},
-'great-dodecahedron':{title:'Great Dodecahedron',body:'Kepler–Poinsot star polyhedron {5, 5/2}: 12 pentagonal faces interpenetrating, 30 edges, 12 vertices. Same vertex and edge graph as the icosahedron, but pentagons fold across each other in a 5/2 vertex figure. Dual: Small Stellated Dodecahedron {5/2, 5}. Discovered by Louis Poinsot ("Mémoire sur les polygones et les polyèdres", J. de l\'École Polytechnique, 1810).'},
-'great-stellated-dodecahedron':{title:'Great Stellated Dodecahedron',body:'Kepler–Poinsot star polyhedron {5/2, 3}: 12 pentagrammic faces, 30 edges, 20 vertices. Vertices = dodecahedron vertices; each edge joins two vertices φ² dodecahedron edges apart, three meeting at each vertex, and every face is a regular pentagram. Dual: Great Icosahedron {3, 5/2}. Kepler 1619 (Harmonices Mundi).'},
+'star-polyhedron':{title:'Star Polyhedron',body:'The four regular star polyhedra, named for Kepler and Poinsot. Their faces pass through one another, yet every face is a regular polygon or pentagram and every vertex looks alike. Stellation 1 to 3 extend the faces of the dodecahedron step by step into the small stellated dodecahedron {5/2, 5}, the great dodecahedron {5, 5/2} and the great stellated dodecahedron {5/2, 3}. Stellation 4 is the great icosahedron {3, 5/2}, a stellation of the icosahedron. Kepler described the two stellated dodecahedra in Harmonices Mundi (1619), Poinsot the other two in 1810, and Cauchy proved in 1813 that there are no more. Fill faces is on when you open it: the small stellated dodecahedron and the great icosahedron share all 30 edges, so only their faces tell them apart.'},
 'uniform-polyhedron':{title:'Uniform Polyhedron',body:'One kaleidoscope draws every convex uniform solid. Three mirrors meet at the center in the symmetry of the tetrahedron, octahedron or icosahedron, and one point placed between them is reflected into every vertex. Where the point sits decides the solid: at a corner it is a Platonic solid, between two corners a truncation, and with Bevel the rhombi- and great rhombi- forms; Snub keeps only the rotations. Each of the 5 Platonic and 13 Archimedean solids is a setting of these controls, and Dual turns each into its dual, the 13 Catalan solids among them. The construction is Wythoff\'s (1918), set out in full by Coxeter, Longuet-Higgins and Miller (1954).'},
-'great-icosahedron':{title:'Great Icosahedron',body:'Kepler–Poinsot star polyhedron {3, 5/2}: 20 triangular faces meeting in five-fold pentagrammic vertex figures. 30 edges, 12 vertices. Same vertex set as the icosahedron. Dual: Great Stellated Dodecahedron {5/2, 3}. Discovered by Poinsot (1810). Cauchy proved (1813) that there are exactly four regular Kepler–Poinsot polyhedra.'},
 
 'composite-poly':{title:'Composite Polyhedron',body:'A meta-mode that nests one polyhedron inside another, drawn as concentric wireframes with the inner solid scaled and aligned to the outer. 11 curated presets are available: seven nestings (Stella Octangula ⊂ Cuboctahedron, Cube ⊂ Dodecahedron, Tetrahedron ⊂ Octahedron / Vector Equilibrium, Icosahedron ⊂ Dodecahedron / dual pair, Truncated Icosahedron + Dodecahedron, Stella Octangula + Cube, Great Icosahedron ⊂ Dodecahedron) and four compounds drawn on their own (Stella Octangula, the Compounds of Five Tetrahedra, Ten Tetrahedra and Five Cubes). The Copies menu repeats the outer solid up to ten times, turned through the center and around a fivefold axis. Curated nestings draw on Kepler 1619, Hess 1876, and Coxeter 1948.'},
 
@@ -51080,24 +51095,9 @@ const PATTERN_INFO={
 'wallpaper':{title:'Wallpaper Group',body:'The 17 plane crystallographic groups, discrete subgroups of the Euclidean motion group containing two linearly independent translations. Classified by Yevgraf Fyodorov (1891) and independently by George Pólya (1924); Pólya\'s exposition inspired M. C. Escher. Notation: p1, p2, pm, pg, cm, pmm, pmg, pgg, cmm, p4, p4m, p4g, p3, p3m1, p31m, p6, p6m (IUC). All 17 are realized in the Alhambra (Granada, ~1350 CE), a fact Escher discovered on his 1936 visit. Each group is drawn on its own lattice (oblique, rectangular, centered, square or hexagonal) with a letter F, which has no symmetry of its own, so every turn, mirror and glide in the picture belongs to the group: three-fold turns in p3, p3m1 and p31m, six-fold in p6 and p6m. Adjust S.layers (1-17) to cycle groups.'},
 'quasicrystal':{title:'Quasicrystal',body:'Long-range ordered but non-periodic structure with classically-forbidden rotational symmetries (5-, 8-, 10-, 12-fold). Mathematically modeled by de Bruijn\'s cut-and-project from a higher-dimensional periodic lattice (1981) and by Penrose tilings (1974). Physically discovered by Dan Shechtman (1982; Nobel 2011) in rapidly-cooled Al-Mn alloys despite Linus Pauling\'s public dismissal. The visualization here sums 5 plane waves at angles k·π/5, contouring bright fringes to expose the 10-fold quasiperiodic order.'},
 
-'five-cell':{title:'5-cell {3,3,3} (4-Simplex)',body:'The 4-dimensional analogue of the tetrahedron, 5 vertices, 10 edges, 10 triangular faces, 5 tetrahedral cells. Self-dual (its dual is also a 5-cell). Schläfli symbol {3,3,3}. Discovered by Ludwig Schläfli (1850s, posthumous publication 1901). Stereographic projection from S³ to ℝ³ shown here; rotation in the so(4) Lie algebra.'},
-'tesseract':{title:'Tesseract {4,3,3} (8-cell)',body:'4D hypercube, 16 vertices = {±1}⁴, 32 edges, 24 squares, 8 cubic cells. Schläfli symbol {4,3,3}. Salvador Dalí\'s "Crucifixion (Corpus Hypercubus)" (1954) depicts an unfolded tesseract net. Coordinated by Charles Howard Hinton ("A New Era of Thought", 1888) who popularized the term "tesseract".'},
-'sixteen-cell':{title:'16-cell {3,3,4} (4D orthoplex)',body:'Cross-polytope in 4D, 8 vertices = ±e_i, 24 edges, 32 triangular faces, 16 tetrahedral cells. Schläfli symbol {3,3,4}. Dual to the tesseract. The 8 vertices are the unit vectors and their negatives along the 4 axes. Discovered by Schläfli, Theorie der vielfachen Kontinuität (1852, posthumous 1901).'},
-'twenty-four-cell':{title:'24-cell {3,4,3}',body:'Self-dual regular 4-polytope with 24 vertices, 96 edges, 96 triangular faces, 24 octahedral cells. Schläfli symbol {3,4,3}. <em>Unique</em>: there is no analogue of the 24-cell in any other dimension. Vertices are the 24 minimal-length vectors of the D₄ root lattice, equivalently all permutations of (±1, ±1, 0, 0). Symmetry group F₄ (Coxeter rank-4 group, order 1152).'},
-'one-twenty-cell':{title:'120-cell {5,3,3}',body:'600 vertices, 1200 edges, 720 pentagonal faces, 120 dodecahedral cells. Schläfli symbol {5,3,3}. Discovered by Schläfli (1850s). Coordinates use the golden ratio φ; the H₄ root system has 120 roots, which are the vertices of the dual 600-cell. Dual to the 600-cell. Most complex of the 6 convex regular 4-polytopes; analogue of the dodecahedron in 4D.'},
-'six-hundred-cell':{title:'600-cell {3,3,5}',body:'120 vertices, 720 edges, 1200 triangular faces, 600 tetrahedral cells. Schläfli symbol {3,3,5}. Dual to the 120-cell. Vertices include those of the 16-cell (8), the tesseract (16 scaled), and 96 even permutations of (±½, ±φ/2, ±1/(2φ), 0). 4D analogue of the icosahedron. Discovered by Schläfli (1850s).'},
+'polytope-4d':{title:'4D Polytope',body:'The regular polytopes of four dimensions, drawn by projecting them into three dimensions and then onto the screen. Ludwig Schläfli found the six convex ones in the 1850s, the tesseract (8-cell) best known among them. Ten more are star polytopes, whose faces or cells pass through one another; Schläfli found four of them and Edmund Hess the other six in 1883. Nine of those are here, all on the 600-cell\'s vertices, with a long-chord wireframe of the 600-cell in place of the tenth. Projection chooses between the Schlegel view, which looks into one cell as if through a window, and the stereographic view from the 4-sphere; Perspective moves the eye out until the picture is the orthographic shadow.'},
 
-'icosahedral-one-twenty-cell':{title:'Icosahedral 120-cell {3, 5, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 1200 triangular faces and 120 icosahedral cells. Its edges are exactly the convex 600-cell’s, so the picture draws one whole cell solid, and the faces faintly when Fill is on: an icosahedron here, where the 600-cell’s cells are tetrahedra. Dual: Small Stellated 120-cell {5/2, 5, 3}. One of the six star 4-polytopes Edmund Hess added in 1883 (“Einleitung in die Lehre von der Kugelteilung”) to complete the set Schläfli had begun in the 1850s (published posthumously 1901).'},
-'small-stellated-one-twenty-cell':{title:'Small Stellated 120-cell {5/2, 5, 3}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 1200 edges, 720 pentagram faces and 120 cells, each a small stellated dodecahedron {5/2, 5}. The picture draws one whole cell solid, and the faces faintly when Fill is on. Dual: Icosahedral 120-cell {3, 5, 5/2}. Source: Hess, “Einleitung in die Lehre von der Kugelteilung” (1883), which catalogued the complete set of 10 Schläfli–Hess star 4-polytopes; enumerated again in Coxeter, Regular Polytopes (1948).'},
-'great-six-hundred-cell':{title:'600-cell (long-chord wireframe)',body:'Non-canonical edge selection on the 600-cell vertex set (120 vertices). 2400 edges rendered: the chord-1 shell (1200 edges) superimposed with the √3 shell (1200 edges), both distinct from the 720-edge {3,3,5} canonical skeleton. Useful for visual exploration of the H₄ root system’s chord spectrum. Of the 10 regular star 4-polytopes, the 9 on this vertex set are cataloged separately in this app, each drawn from its faces and cells. The 10th, the Great Grand Stellated 120-cell {5/2, 3, 3}, has 600 vertices (the 120-cell’s), so it cannot be drawn on these 120; it is not in this catalog.'},
-'grand-six-hundred-cell':{title:'Grand 600-cell {3, 3, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 1200 triangular faces and 600 tetrahedral cells, the most cells of any star 4-polytope. It has the same edges and faces as the Great Icosahedral 120-cell {3, 5/2, 5}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a tetrahedron here, a great icosahedron there. Dual: Great Grand Stellated 120-cell {5/2, 3, 3} (not independently implemented in this catalog). Schläfli found it and its dual in the 1850s (published 1901); Hess added the other six in 1883. Coxeter’s Regular Polytopes (1948, ch. 14) shows the ten are all there are.'},
 
-'great-one-twenty-cell':{title:'Great 120-cell {5, 5/2, 5}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagonal faces and 120 cells, each a great dodecahedron {5, 5/2}. Self-dual (its Schläfli symbol reads the same both ways). It has the same edges as the Grand 120-cell {5, 3, 5/2}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a great dodecahedron on 12 vertices here, a dodecahedron on 20 there. The great dodecahedron is a form Schläfli’s own Euler-characteristic criterion excluded; Hess found this polytope in 1883 (“Einleitung in die Lehre von der Kugelteilung”), one of the six he added past Schläfli’s four.'},
-'grand-one-twenty-cell':{title:'Grand 120-cell {5, 3, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagonal faces and 120 dodecahedral cells. It has the same edges as the Great 120-cell {5, 5/2, 5}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a dodecahedron on 20 vertices here, a great dodecahedron on 12 there. Dual: Great Stellated 120-cell {5/2, 3, 5}. One of the four star 4-polytopes Schläfli found in the 1850s (published posthumously 1901); catalogued alongside the other nine in Hess, “Einleitung in die Lehre von der Kugelteilung” (1883).'},
-'great-stellated-one-twenty-cell':{title:'Great Stellated 120-cell {5/2, 3, 5}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagram faces and 120 cells, each a great stellated dodecahedron {5/2, 3}. It has the same edges as the Grand Stellated 120-cell {5/2, 5, 5/2}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a great stellated dodecahedron on 20 vertices here, a small stellated dodecahedron on 12 there. Dual: Grand 120-cell {5, 3, 5/2}. One of the four Schläfli found in the 1850s (published posthumously 1901); catalogued with the other nine in Hess, “Einleitung in die Lehre von der Kugelteilung” (1883); enumerated again in Coxeter, Regular Polytopes (1948).'},
-'grand-stellated-one-twenty-cell':{title:'Grand Stellated 120-cell {5/2, 5, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagram faces and 120 cells, each a small stellated dodecahedron {5/2, 5}. Self-dual (its Schläfli symbol reads the same both ways). It has the same edges as the Great Stellated 120-cell {5/2, 3, 5}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a small stellated dodecahedron on 12 vertices here, a great stellated dodecahedron on 20 there. Both its faces and its cells are stars. Discovered by Edmund Hess (1883); enumerated in Coxeter, Regular Polytopes (1948).'},
-'great-grand-one-twenty-cell':{title:'Great Grand 120-cell {5, 5/2, 3}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 1200 edges, 720 pentagonal faces and 120 cells, each a great dodecahedron {5, 5/2}. The picture draws one whole cell solid, and the faces faintly when Fill is on. Dual: Great Icosahedral 120-cell {3, 5/2, 5}. One of the six star 4-polytopes Hess added in 1883, past Schläfli’s own Euler-characteristic exclusion criterion; enumerated again in Coxeter, Regular Polytopes (1948).'},
-'great-icosahedral-one-twenty-cell':{title:'Great Icosahedral 120-cell {3, 5/2, 5}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 1200 triangular faces and 120 cells, each a great icosahedron {3, 5/2}. It has the same edges and faces as the Grand 600-cell {3, 3, 5/2}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a great icosahedron here, a tetrahedron there. Dual: Great Grand 120-cell {5, 5/2, 3}. One of the six star 4-polytopes Hess added in 1883 (“Einleitung in die Lehre von der Kugelteilung”), past Schläfli’s own exclusion criterion; enumerated again in Coxeter, Regular Polytopes (1948).'},
 
 'cassini-ovals':{title:'Cassini Ovals',body:'Quartic locus |z² - c²| = a² (Giovanni Domenico Cassini, 1680). For a > c the curve is a single oval; for a = c it degenerates to the Lemniscate of Bernoulli; for a < c it splits into two separate ovals (each enclosing one focus). Cassini, then favoring the Tychonic geo-heliocentric model, proposed that the Sun orbits the Earth on one of these ovals (with the Earth at one focus). Kepler\'s heliocentric ellipse (Earth orbiting the Sun, eccentricity 0.0167) is correct.'},
 'lissajous-knot':{title:'Lissajous Knot',body:'Closed 3D curve x(t) = cos(n_x t + φ_x), y(t) = cos(n_y t + φ_y), z(t) = cos(n_z t). For coprime (n_x, n_y, n_z) and generic phases, the curve forms a knot. The curve is a knot when the three frequencies are pairwise coprime and none of n_x φ_y − n_y φ_x, n_y φ_z − n_z φ_y, n_z φ_x − n_x φ_z is a multiple of π. Bogle, Hearst, Jones and Stoilov ("Lissajous knots", 1994) introduced them; the four drawn here are the three-twist knot 5_2, the stevedore knot 6_1, the square knot and 8_21.'},
@@ -51233,6 +51233,36 @@ info:{'compound-ten-tetrahedra':{title:'Compound of Ten Tetrahedra',body:'Ten re
 'stella-octangula':{title:'Stella Octangula',body:'Compound of two regular tetrahedra inscribed in a cube, Kepler\'s figure from Harmonices Mundi (1619), originally illustrated in De Stella Octangula (a section of Kepler\'s 1611 Strena seu de Nive Sexangula). 8 vertices = cube vertices, partitioned into the two tetrahedra by the parity of sign₁·sign₂·sign₃. Each tetrahedron is its own dual (tetrahedra are self-dual); the two tetrahedra of the compound are mutually dual under the cube\'s central inversion. Their intersection is the regular octahedron.'},
 'compound-five-tetrahedra':{title:'Compound of Five Tetrahedra',body:'Five regular tetrahedra inscribed in a regular dodecahedron, permuted by the icosahedral rotation group A₅ (order 60); each tetrahedron is fixed by an order-12 subgroup, giving 60/12 = 5 copies. The 20 vertices of the compound are the 20 dodecahedron vertices, with each dodec vertex used by exactly 1 of the 5 tetrahedra (4 verts per tet × 5 = 20). Chiral (left- and right-handed forms are distinct under direct isometries). Edmund Hess described all five regular compounds (1876).'},
 'compound-five-cubes':{title:'Compound of Five Cubes',body:'Five cubes inscribed in a regular dodecahedron, related by the icosahedral rotation group. The 20 vertices of the compound are the 20 dodecahedron vertices, with each dodec vertex shared by exactly 2 of the 5 cubes. The compound has the same vertices as the dodecahedron but is invariant under a smaller subgroup. Edmund Hess described all five regular compounds (1876).'}},
+construction:{}},
+
+'polytope-4d':{key:'polytope4d',
+info:{'5-cell':{title:'5-cell {3,3,3} (4-Simplex)',body:'The 4-dimensional analogue of the tetrahedron, 5 vertices, 10 edges, 10 triangular faces, 5 tetrahedral cells. Self-dual (its dual is also a 5-cell). Schläfli symbol {3,3,3}. Discovered by Ludwig Schläfli (1850s, posthumous publication 1901). Stereographic projection from S³ to ℝ³ shown here; rotation in the so(4) Lie algebra.'},
+'8-cell':{title:'Tesseract {4,3,3} (8-cell)',body:'4D hypercube, 16 vertices = {±1}⁴, 32 edges, 24 squares, 8 cubic cells. Schläfli symbol {4,3,3}. Salvador Dalí\'s "Crucifixion (Corpus Hypercubus)" (1954) depicts an unfolded tesseract net. Coordinated by Charles Howard Hinton ("A New Era of Thought", 1888) who popularized the term "tesseract".'},
+'16-cell':{title:'16-cell {3,3,4} (4D orthoplex)',body:'Cross-polytope in 4D, 8 vertices = ±e_i, 24 edges, 32 triangular faces, 16 tetrahedral cells. Schläfli symbol {3,3,4}. Dual to the tesseract. The 8 vertices are the unit vectors and their negatives along the 4 axes. Discovered by Schläfli, Theorie der vielfachen Kontinuität (1852, posthumous 1901).'},
+'24-cell':{title:'24-cell {3,4,3}',body:'Self-dual regular 4-polytope with 24 vertices, 96 edges, 96 triangular faces, 24 octahedral cells. Schläfli symbol {3,4,3}. <em>Unique</em>: there is no analogue of the 24-cell in any other dimension. Vertices are the 24 minimal-length vectors of the D₄ root lattice, equivalently all permutations of (±1, ±1, 0, 0). Symmetry group F₄ (Coxeter rank-4 group, order 1152).'},
+'120-cell':{title:'120-cell {5,3,3}',body:'600 vertices, 1200 edges, 720 pentagonal faces, 120 dodecahedral cells. Schläfli symbol {5,3,3}. Discovered by Schläfli (1850s). Coordinates use the golden ratio φ; the H₄ root system has 120 roots, which are the vertices of the dual 600-cell. Dual to the 600-cell. Most complex of the 6 convex regular 4-polytopes; analogue of the dodecahedron in 4D.'},
+'600-cell':{title:'600-cell {3,3,5}',body:'120 vertices, 720 edges, 1200 triangular faces, 600 tetrahedral cells. Schläfli symbol {3,3,5}. Dual to the 120-cell. Vertices include those of the 16-cell (8), the tesseract (16 scaled), and 96 even permutations of (±½, ±φ/2, ±1/(2φ), 0). 4D analogue of the icosahedron. Discovered by Schläfli (1850s).'},
+'icosahedral-120':{title:'Icosahedral 120-cell {3, 5, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 1200 triangular faces and 120 icosahedral cells. Its edges are exactly the convex 600-cell’s, so the picture draws one whole cell solid, and the faces faintly when Fill is on: an icosahedron here, where the 600-cell’s cells are tetrahedra. Dual: Small Stellated 120-cell {5/2, 5, 3}. One of the six star 4-polytopes Edmund Hess added in 1883 (“Einleitung in die Lehre von der Kugelteilung”) to complete the set Schläfli had begun in the 1850s (published posthumously 1901).'},
+'small-stellated-120':{title:'Small Stellated 120-cell {5/2, 5, 3}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 1200 edges, 720 pentagram faces and 120 cells, each a small stellated dodecahedron {5/2, 5}. The picture draws one whole cell solid, and the faces faintly when Fill is on. Dual: Icosahedral 120-cell {3, 5, 5/2}. Source: Hess, “Einleitung in die Lehre von der Kugelteilung” (1883), which catalogued the complete set of 10 Schläfli–Hess star 4-polytopes; enumerated again in Coxeter, Regular Polytopes (1948).'},
+'great-120':{title:'Great 120-cell {5, 5/2, 5}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagonal faces and 120 cells, each a great dodecahedron {5, 5/2}. Self-dual (its Schläfli symbol reads the same both ways). It has the same edges as the Grand 120-cell {5, 3, 5/2}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a great dodecahedron on 12 vertices here, a dodecahedron on 20 there. The great dodecahedron is a form Schläfli’s own Euler-characteristic criterion excluded; Hess found this polytope in 1883 (“Einleitung in die Lehre von der Kugelteilung”), one of the six he added past Schläfli’s four.'},
+'grand-120':{title:'Grand 120-cell {5, 3, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagonal faces and 120 dodecahedral cells. It has the same edges as the Great 120-cell {5, 5/2, 5}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a dodecahedron on 20 vertices here, a great dodecahedron on 12 there. Dual: Great Stellated 120-cell {5/2, 3, 5}. One of the four star 4-polytopes Schläfli found in the 1850s (published posthumously 1901); catalogued alongside the other nine in Hess, “Einleitung in die Lehre von der Kugelteilung” (1883).'},
+'great-stellated-120':{title:'Great Stellated 120-cell {5/2, 3, 5}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagram faces and 120 cells, each a great stellated dodecahedron {5/2, 3}. It has the same edges as the Grand Stellated 120-cell {5/2, 5, 5/2}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a great stellated dodecahedron on 20 vertices here, a small stellated dodecahedron on 12 there. Dual: Grand 120-cell {5, 3, 5/2}. One of the four Schläfli found in the 1850s (published posthumously 1901); catalogued with the other nine in Hess, “Einleitung in die Lehre von der Kugelteilung” (1883); enumerated again in Coxeter, Regular Polytopes (1948).'},
+'grand-stellated-120':{title:'Grand Stellated 120-cell {5/2, 5, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 720 pentagram faces and 120 cells, each a small stellated dodecahedron {5/2, 5}. Self-dual (its Schläfli symbol reads the same both ways). It has the same edges as the Great Stellated 120-cell {5/2, 3, 5}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a small stellated dodecahedron on 12 vertices here, a great stellated dodecahedron on 20 there. Both its faces and its cells are stars. Discovered by Edmund Hess (1883); enumerated in Coxeter, Regular Polytopes (1948).'},
+'great-grand-120':{title:'Great Grand 120-cell {5, 5/2, 3}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 1200 edges, 720 pentagonal faces and 120 cells, each a great dodecahedron {5, 5/2}. The picture draws one whole cell solid, and the faces faintly when Fill is on. Dual: Great Icosahedral 120-cell {3, 5/2, 5}. One of the six star 4-polytopes Hess added in 1883, past Schläfli’s own Euler-characteristic exclusion criterion; enumerated again in Coxeter, Regular Polytopes (1948).'},
+'great-icosahedral-120':{title:'Great Icosahedral 120-cell {3, 5/2, 5}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 1200 triangular faces and 120 cells, each a great icosahedron {3, 5/2}. It has the same edges and faces as the Grand 600-cell {3, 3, 5/2}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a great icosahedron here, a tetrahedron there. Dual: Great Grand 120-cell {5, 5/2, 3}. One of the six star 4-polytopes Hess added in 1883 (“Einleitung in die Lehre von der Kugelteilung”), past Schläfli’s own exclusion criterion; enumerated again in Coxeter, Regular Polytopes (1948).'},
+'grand-600':{title:'Grand 600-cell {3, 3, 5/2}',body:'Regular star 4-polytope: 120 vertices (the 600-cell’s), 720 edges, 1200 triangular faces and 600 tetrahedral cells, the most cells of any star 4-polytope. It has the same edges and faces as the Great Icosahedral 120-cell {3, 5/2, 5}, so the picture draws one whole cell solid, and the faces faintly when Fill is on: a tetrahedron here, a great icosahedron there. Dual: Great Grand Stellated 120-cell {5/2, 3, 3} (not independently implemented in this catalog). Schläfli found it and its dual in the 1850s (published 1901); Hess added the other six in 1883. Coxeter’s Regular Polytopes (1948, ch. 14) shows the ten are all there are.'},
+'long-chord-600':{title:'600-cell (long-chord wireframe)',body:'Non-canonical edge selection on the 600-cell vertex set (120 vertices). 2400 edges rendered: the chord-1 shell (1200 edges) superimposed with the √3 shell (1200 edges), both distinct from the 720-edge {3,3,5} canonical skeleton. Useful for visual exploration of the H₄ root system’s chord spectrum. Of the 10 regular star 4-polytopes, the 9 on this vertex set are cataloged separately in this app, each drawn from its faces and cells. The 10th, the Great Grand Stellated 120-cell {5/2, 3, 3}, has 600 vertices (the 120-cell’s), so it cannot be drawn on these 120; it is not in this catalog.'}},
+construction:{}},
+'life-like-ca':{key:'lifeRule',set:(v)=>{const r=_lifeRuleParse(v);return r&&r.key;},
+info:{'B3/S23':{title:"Conway's Game of Life",body:'2D 2-state CA with the Moore-neighborhood rule B3/S23 (born with 3 alive neighbors; survives with 2 or 3). Devised by John Conway (1970). Provably Turing-complete (Berlekamp–Conway–Guy 1982; Rendell 2002 explicit universal Turing machine).'},
+'B3678/S34678':{title:'Day & Night CA',body:'Symmetric Life-like CA with rule B3678/S34678 (Nathan Thompson, 1997). Has the unusual property that swapping alive ↔ dead leaves the rule invariant (hence "Day & Night"). Produces blobby symmetric patterns with self-similar regions.'},
+'B2/S/C3':{title:"Brian's Brain",body:'Three-state 2D CA (Brian Silverman, 1994). States: dead, alive, dying. Dead → alive iff exactly 2 alive neighbors; alive → dying always; dying → dead always. Despite simple rules, produces strikingly different "spaceships" and propagating waves than Game of Life.'}},
+construction:{}},
+'star-polyhedron':{key:'starStellation',
+info:{1:{title:'Small Stellated Dodecahedron',body:'Kepler–Poinsot star polyhedron {5/2, 5}: 12 pentagrammic faces, 30 edges, 12 vertices. Each vertex meets 5 pentagrams. Dual: Great Dodecahedron {5, 5/2}. Discovered by Johannes Kepler (Harmonices Mundi, 1619). Vertices = icosahedron vertices; edges connect golden-ratio-stretched chords.'},
+2:{title:'Great Dodecahedron',body:'Kepler–Poinsot star polyhedron {5, 5/2}: 12 pentagonal faces interpenetrating, 30 edges, 12 vertices. Same vertex and edge graph as the icosahedron, but pentagons fold across each other in a 5/2 vertex figure. Dual: Small Stellated Dodecahedron {5/2, 5}. Discovered by Louis Poinsot ("Mémoire sur les polygones et les polyèdres", J. de l\'École Polytechnique, 1810).'},
+3:{title:'Great Stellated Dodecahedron',body:'Kepler–Poinsot star polyhedron {5/2, 3}: 12 pentagrammic faces, 30 edges, 20 vertices. Vertices = dodecahedron vertices; each edge joins two vertices φ² dodecahedron edges apart, three meeting at each vertex, and every face is a regular pentagram. Dual: Great Icosahedron {3, 5/2}. Kepler 1619 (Harmonices Mundi).'},
+4:{title:'Great Icosahedron',body:'Kepler–Poinsot star polyhedron {3, 5/2}: 20 triangular faces meeting in five-fold pentagrammic vertex figures. 30 edges, 12 vertices. Same vertex set as the icosahedron. Dual: Great Stellated Dodecahedron {5/2, 3}. Discovered by Poinsot (1810). Cauchy proved (1813) that there are exactly four regular Kepler–Poinsot polyhedra.'}},
 construction:{}},
 };
 
@@ -54181,56 +54211,49 @@ c.strokeRect(ox,oy,W2,H2);c.restore();
 }
 
 
-function drawGameOfLife(c,bR){
-const N=Math.round(64+(Math.max(1,Math.min(5,S.layers||3))-1)*64);
 
 
 
-const _legacyGens=Math.max(20,Math.min(200,(S.lsysAngle||60)|0))||60;
-const gens=(S.ceIter|0)>0?Math.max(1,Math.min(2000,S.ceIter|0)):_legacyGens;
+const _LIFE_PRESETS=['B3/S23','B3678/S34678','B2/S/C3'];
 
-const stateKey='gol:'+_golStateHash()+':'+N+':'+gens;
+function _lifeRuleParse(v){
+const m=/^B([0-8]*)\/?S([0-8]*)(?:\/?C(\d{1,2}))?$/i.exec(String(v==null?'':v).replace(/\s+/g,''));
+if(!m)return null;
+const d=(t)=>[...new Set(t)].map(Number).sort((x,y)=>x-y),b=d(m[1]),s=d(m[2]),c=Math.max(2,Math.min(25,+m[3]||2));
+return {key:'B'+b.join('')+'/S'+s.join('')+(c>2?'/C'+c:''),b,s,c};
+}
+function _lifeRule(v=S.lifeRule){return _lifeRuleParse(v)||_lifeRuleParse('B3/S23');}
+
+
+
+function _lifeParams(key){return key==='B3/S23'?{n0:64,dn:64,p:0.32,gens:60}:{n0:96,dn:48,p:0.30,gens:80};}
+function drawLifeLike(c,bR){
+const r=_lifeRule(),P=_lifeParams(r.key),q=r.c>2?255:1;
+const N=Math.round(P.n0+(Math.max(1,Math.min(5,S.layers||3))-1)*P.dn);
+
+const gens=(S.ceIter|0)>0?Math.max(1,Math.min(2000,S.ceIter|0)):P.gens;
+const stateKey='life:'+_layerSeedStateHash()+':'+r.key+':'+N+':'+gens;
 const cached=_workerComputeCache.get(stateKey);
 if(cached && cached.accum){
-_renderGameOfLifeFromAccum(c, bR, cached.accum, N);
+_renderLifeFromAccum(c, bR, cached.accum, N, q);
 return;
 }
 let _caWorkerActive = _geomJobsInFlight.has(stateKey);
 if(typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
-const job=_runInGeomWorker('game-of-life',{N,gens,seed:S.seed||1});
+const job=_runInGeomWorker('life-like-ca',{N,gens,seed:S.seed||1,b:r.b,s:r.s,c:r.c,p:P.p,q});
 if(job){
 _geomJobsInFlight.add(stateKey);
 _caWorkerActive = true;
 job.then(({accum})=>{
-const arr=new Float32Array(accum);
-_workerComputeCacheSet(stateKey,{accum:arr});
+_workerComputeCacheSet(stateKey,{accum:new Float32Array(accum)});
 scheduleRender();
-}).catch(_workerCatch('Game of Life')).finally(()=>_geomJobsInFlight.delete(stateKey));
+}).catch(_workerCatch('Life-like Automaton')).finally(()=>_geomJobsInFlight.delete(stateKey));
 }
 }
-const cells=new Uint8Array(N*N);
-const rng=mulberry32(S.seed||1);
-for(let i=0;i<cells.length;i++)cells[i]=rng()<0.32?1:0;
-const accum=new Float32Array(N*N);
-let cur=cells, nxt=new Uint8Array(N*N);
-for(let g=0;g<gens;g++){
-for(let y=0;y<N;y++){
-for(let x=0;x<N;x++){
-let n=0;
-for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-if(dx===0&&dy===0)continue;
-const xx=(x+dx+N)%N, yy=(y+dy+N)%N;
-n+=cur[yy*N+xx];
-}
-const alive=cur[y*N+x];
-nxt[y*N+x]=(alive&&(n===2||n===3))||(!alive&&n===3)?1:0;
-if(nxt[y*N+x])accum[y*N+x]=Math.max(accum[y*N+x],(g+1)/gens);   
-}
-}
-[cur,nxt]=[nxt,cur];
-if(_caWorkerActive && _drawStart && Date.now()-_drawStart>120)break; 
-}
-_renderGameOfLifeFromAccum(c, bR, accum, N);
+
+
+const accum=_lifeRun(N,gens,S.seed||1,r.b,r.s,r.c,P.p,q,()=>_caWorkerActive && _drawStart && Date.now()-_drawStart>120);
+_renderLifeFromAccum(c, bR, accum, N, q);
 }
 
 
@@ -54305,15 +54328,16 @@ c.restore();
 }
 
 
-function _renderGameOfLifeFromAccum(c, bR, accum, N){
+
+function _renderLifeFromAccum(c, bR, accum, N, q){
 const cellSize=bR*5.5/N;
 const ox=-N*cellSize/2, oy=-N*cellSize/2;
 for(let y=0;y<N;y++){
 for(let x=0;x<N;x++){
 const a=accum[y*N+x];
 if(a>0){
-const dist=Math.sqrt((x-N/2)**2+(y-N/2)**2);
-c.globalAlpha=a*S.strokeOpacity;
+const dist=Math.hypot(x-N/2,y-N/2);
+c.globalAlpha=(a/q)*S.strokeOpacity;
 c.fillStyle=geoElemColor(y*N+x,N*N,dist,N*Math.SQRT1_2,{field:true});
 c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 }
@@ -54697,148 +54721,8 @@ c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 
 
 
-function drawBriansBrain(c,bR){
-const N=Math.round(96+(Math.max(1,Math.min(5,S.layers||3))-1)*48);
-
-const gens=(S.ceIter|0)>0?Math.max(1,Math.min(2000,S.ceIter|0)):80;
-
-const stateKey='bb:'+_bbStateHash()+':'+N+':'+gens;
-const cached=_workerComputeCache.get(stateKey);
-if(cached && cached.accum){
-_renderBriansBrainFromAccum(c, bR, cached.accum, N);
-return;
-}
-let _caWorkerActive = _geomJobsInFlight.has(stateKey);
-if(typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
-const job=_runInGeomWorker('brians-brain',{N,gens,seed:S.seed||1});
-if(job){
-_geomJobsInFlight.add(stateKey);
-_caWorkerActive = true;
-job.then(({accum})=>{
-const arr=new Uint8Array(accum);
-_workerComputeCacheSet(stateKey,{accum:arr});
-scheduleRender();
-}).catch(_workerCatch("Brian's Brain")).finally(()=>_geomJobsInFlight.delete(stateKey));
-}
-}
-const cells=new Uint8Array(N*N);
-const rng=mulberry32(S.seed||1);
-for(let i=0;i<cells.length;i++)cells[i]=rng()<0.30?1:0;
-const accum=new Uint8Array(N*N);
-let cur=cells, nxt=new Uint8Array(N*N);
-for(let g=0;g<gens;g++){
-for(let y=0;y<N;y++){
-for(let x=0;x<N;x++){
-let alive=0;
-for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-if(dx===0&&dy===0)continue;
-if(cur[((y+dy+N)%N)*N+((x+dx+N)%N)]===1)alive++;
-}
-const s=cur[y*N+x];
-if(s===0)nxt[y*N+x]=(alive===2)?1:0;
-else if(s===1)nxt[y*N+x]=2;
-else nxt[y*N+x]=0;
-if(nxt[y*N+x])accum[y*N+x]=Math.max(accum[y*N+x], Math.round((g+1)*255/gens));   
-}
-}
-[cur,nxt]=[nxt,cur];
-if(_caWorkerActive && _drawStart && Date.now()-_drawStart>120)break; 
-}
-_renderBriansBrainFromAccum(c, bR, accum, N);
-}
 
 
-function _renderBriansBrainFromAccum(c, bR, accum, N){
-const cellSize=bR*5.5/N;
-const ox=-N*cellSize/2, oy=-N*cellSize/2;
-for(let y=0;y<N;y++){
-for(let x=0;x<N;x++){
-const a=accum[y*N+x];
-if(a>0){
-const dist=Math.hypot(x-N/2,y-N/2);
-c.globalAlpha=(a/255)*S.strokeOpacity;
-c.fillStyle=geoElemColor(y*N+x, N*N, dist, N*Math.SQRT1_2,{field:true});
-c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
-}
-}
-}
-c.globalAlpha=S.strokeOpacity;
-}
-
-
-function drawDayAndNight(c,bR){
-const N=Math.round(96+(Math.max(1,Math.min(5,S.layers||3))-1)*48);
-
-const gens=(S.ceIter|0)>0?Math.max(1,Math.min(2000,S.ceIter|0)):80;
-
-const stateKey='dn:'+_dnStateHash()+':'+N+':'+gens;
-const cached=_workerComputeCache.get(stateKey);
-if(cached && cached.accum){
-_renderDayAndNightFromAccum(c, bR, cached.accum, N);
-return;
-}
-let _caWorkerActive = _geomJobsInFlight.has(stateKey);
-if(typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
-const job=_runInGeomWorker('day-and-night',{N,gens,seed:S.seed||1});
-if(job){
-_geomJobsInFlight.add(stateKey);
-_caWorkerActive = true;
-job.then(({accum})=>{
-const arr=new Float32Array(accum);
-_workerComputeCacheSet(stateKey,{accum:arr});
-scheduleRender();
-}).catch(_workerCatch('Day & Night')).finally(()=>_geomJobsInFlight.delete(stateKey));
-}
-}
-const cells=new Uint8Array(N*N);
-const rng=mulberry32(S.seed||1);
-
-
-
-
-for(let i=0;i<cells.length;i++)cells[i]=rng()<0.3?1:0;
-const accum=new Float32Array(N*N);
-let cur=cells, nxt=new Uint8Array(N*N);
-for(let g=0;g<gens;g++){
-for(let y=0;y<N;y++){
-for(let x=0;x<N;x++){
-let n=0;
-for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-if(dx===0&&dy===0)continue;
-n+=cur[((y+dy+N)%N)*N+((x+dx+N)%N)];
-}
-const alive=cur[y*N+x];
-
-let next;
-if(alive){next=(n===3||n===4||n===6||n===7||n===8)?1:0}
-else     {next=(n===3||n===6||n===7||n===8)?1:0}
-nxt[y*N+x]=next;
-if(next)accum[y*N+x]=Math.max(accum[y*N+x], (g+1)/gens);   
-}
-}
-[cur,nxt]=[nxt,cur];
-if(_caWorkerActive && _drawStart && Date.now()-_drawStart>120)break; 
-}
-_renderDayAndNightFromAccum(c, bR, accum, N);
-}
-
-
-function _renderDayAndNightFromAccum(c, bR, accum, N){
-const cellSize=bR*5.5/N;
-const ox=-N*cellSize/2, oy=-N*cellSize/2;
-for(let y=0;y<N;y++){
-for(let x=0;x<N;x++){
-const a=accum[y*N+x];
-if(a>0){
-const dist=Math.hypot(x-N/2,y-N/2);
-c.globalAlpha=a*S.strokeOpacity;
-c.fillStyle=geoElemColor(y*N+x, N*N, dist, N*Math.SQRT1_2,{field:true});
-c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
-}
-}
-}
-c.globalAlpha=S.strokeOpacity;
-}
 
 
 function drawLenia(c, bR){
@@ -57814,16 +57698,7 @@ let _p4dPhase = 0, _p4dLastMs = null;
 
 
 
-const FOUR_D_POLYTOPE_PATTERNS = new Set([
-'five-cell','tesseract','sixteen-cell','twenty-four-cell',
-'one-twenty-cell','six-hundred-cell',
-
-'icosahedral-one-twenty-cell','small-stellated-one-twenty-cell',
-'great-six-hundred-cell','grand-six-hundred-cell',
-'great-one-twenty-cell','grand-one-twenty-cell',
-'great-stellated-one-twenty-cell','grand-stellated-one-twenty-cell',
-'great-grand-one-twenty-cell','great-icosahedral-one-twenty-cell',
-]);
+const FOUR_D_POLYTOPE_PATTERNS = new Set(['polytope-4d']);   
 
 
 
@@ -58119,9 +57994,14 @@ return [x2, y, z2, w3];
 let _maxR4=0;
 if(S.use4DSchlegel){for(const v of verts){const r4=Math.hypot(v[0],v[1],v[2],v[3]);if(r4>_maxR4)_maxR4=r4;}}
 const _camW=_maxR4>2.0?_maxR4+0.5:2.0;
+
+
+
+const _pp=Math.max(0,Math.min(1,S.p4dPersp!=null&&Number.isFinite(+S.p4dPersp)?+S.p4dPersp:1));
 const proj3=rotated.map(([x,y,z,w])=>{
 if(S.use4DSchlegel){
 const camW=_camW;
+if(_pp<1){const k=1/(1-_pp*w/camW);return [x*k, y*k, z*k];}
 const denom=camW - w;
 if(Math.abs(denom)<1e-6)return [0,0,0];
 const k=camW/denom;
@@ -58129,7 +58009,7 @@ return [x*k, y*k, z*k];
 }
 const r=Math.sqrt(x*x+y*y+z*z+w*w) || 1;
 const wn=w/r;
-const k=1/(1.05 - wn); 
+const k=1/(1.05 - _pp*wn); 
 return [(x/r)*k, (y/r)*k, (z/r)*k];
 });
 
@@ -58340,6 +58220,32 @@ const phi=PHI;
 _draw4DPolytope(c, bR, _verts120cell(), 2/(phi*phi));
 }
 function draw600cell(c, bR){_draw4DPolytope(c, bR, _verts600cell(), PSI);}
+
+
+
+
+const _P4D_DRAWERS={
+'5-cell':draw5cell,
+'8-cell':draw8cell,
+'16-cell':draw16cell,
+'24-cell':draw24cell,
+'120-cell':draw120cell,
+'600-cell':draw600cell,
+'icosahedral-120':drawIcosahedral120Cell,
+'small-stellated-120':drawSmallStellated120Cell,
+'great-120':drawGreat120Cell,
+'grand-120':drawGrand120Cell,
+'great-stellated-120':drawGreatStellated120Cell,
+'grand-stellated-120':drawGrandStellated120Cell,
+'great-grand-120':drawGreatGrand120Cell,
+'great-icosahedral-120':drawGreatIcosahedral120Cell,
+'grand-600':drawGrand600Cell,
+'long-chord-600':drawGreat600Cell,
+};
+function _p4dMember(v=S.polytope4d){return Object.prototype.hasOwnProperty.call(_P4D_DRAWERS,v)?v:'8-cell';}
+function drawPolytope4D(c, bR){_P4D_DRAWERS[_p4dMember()](c, bR);}
+
+drawPolytope4D.memberDrawer=()=>_P4D_DRAWERS[_p4dMember()];
 
 
 

@@ -5,7 +5,7 @@
     120
   ],
   "canvas": "1440x900",
-  "totalBytes": 525850,
+  "totalBytes": 473747,
   "entries": [
     {
       "mode": "fractal",
@@ -299,7 +299,7 @@
       "mode": "fractal",
       "type": "newton_cayley",
       "file": "fractal-newton_cayley.jpg",
-      "bytes": 3133
+      "bytes": 3158
     },
     {
       "mode": "fractal",
@@ -375,12 +375,6 @@
     },
     {
       "mode": "geometry",
-      "type": "brians-brain",
-      "file": "geometry-brians-brain.jpg",
-      "bytes": 4749
-    },
-    {
-      "mode": "geometry",
       "type": "butterfly-curve",
       "file": "geometry-butterfly-curve.jpg",
       "bytes": 2681
@@ -414,12 +408,6 @@
       "type": "cyclic-ca",
       "file": "geometry-cyclic-ca.jpg",
       "bytes": 3782
-    },
-    {
-      "mode": "geometry",
-      "type": "day-and-night",
-      "file": "geometry-day-and-night.jpg",
-      "bytes": 4990
     },
     {
       "mode": "geometry",
@@ -471,12 +459,6 @@
     },
     {
       "mode": "geometry",
-      "type": "five-cell",
-      "file": "geometry-five-cell.jpg",
-      "bytes": 1317
-    },
-    {
-      "mode": "geometry",
       "type": "flower-of-life",
       "file": "geometry-flower-of-life.jpg",
       "bytes": 7377
@@ -492,12 +474,6 @@
       "type": "frieze",
       "file": "geometry-frieze.jpg",
       "bytes": 4605
-    },
-    {
-      "mode": "geometry",
-      "type": "game-of-life",
-      "file": "geometry-game-of-life.jpg",
-      "bytes": 5216
     },
     {
       "mode": "geometry",
@@ -525,75 +501,9 @@
     },
     {
       "mode": "geometry",
-      "type": "grand-one-twenty-cell",
-      "file": "geometry-grand-one-twenty-cell.jpg",
-      "bytes": 2357
-    },
-    {
-      "mode": "geometry",
-      "type": "grand-six-hundred-cell",
-      "file": "geometry-grand-six-hundred-cell.jpg",
-      "bytes": 2191
-    },
-    {
-      "mode": "geometry",
-      "type": "grand-stellated-one-twenty-cell",
-      "file": "geometry-grand-stellated-one-twenty-cell.jpg",
-      "bytes": 2173
-    },
-    {
-      "mode": "geometry",
       "type": "gray-scott",
       "file": "geometry-gray-scott.jpg",
       "bytes": 1558
-    },
-    {
-      "mode": "geometry",
-      "type": "great-dodecahedron",
-      "file": "geometry-great-dodecahedron.jpg",
-      "bytes": 2465
-    },
-    {
-      "mode": "geometry",
-      "type": "great-grand-one-twenty-cell",
-      "file": "geometry-great-grand-one-twenty-cell.jpg",
-      "bytes": 2421
-    },
-    {
-      "mode": "geometry",
-      "type": "great-icosahedral-one-twenty-cell",
-      "file": "geometry-great-icosahedral-one-twenty-cell.jpg",
-      "bytes": 2175
-    },
-    {
-      "mode": "geometry",
-      "type": "great-icosahedron",
-      "file": "geometry-great-icosahedron.jpg",
-      "bytes": 2712
-    },
-    {
-      "mode": "geometry",
-      "type": "great-one-twenty-cell",
-      "file": "geometry-great-one-twenty-cell.jpg",
-      "bytes": 2339
-    },
-    {
-      "mode": "geometry",
-      "type": "great-six-hundred-cell",
-      "file": "geometry-great-six-hundred-cell.jpg",
-      "bytes": 2806
-    },
-    {
-      "mode": "geometry",
-      "type": "great-stellated-dodecahedron",
-      "file": "geometry-great-stellated-dodecahedron.jpg",
-      "bytes": 2739
-    },
-    {
-      "mode": "geometry",
-      "type": "great-stellated-one-twenty-cell",
-      "file": "geometry-great-stellated-one-twenty-cell.jpg",
-      "bytes": 2195
     },
     {
       "mode": "geometry",
@@ -639,12 +549,6 @@
     },
     {
       "mode": "geometry",
-      "type": "icosahedral-one-twenty-cell",
-      "file": "geometry-icosahedral-one-twenty-cell.jpg",
-      "bytes": 2340
-    },
-    {
-      "mode": "geometry",
       "type": "islamic-star",
       "file": "geometry-islamic-star.jpg",
       "bytes": 3270
@@ -678,6 +582,12 @@
       "type": "lenia",
       "file": "geometry-lenia.jpg",
       "bytes": 5294
+    },
+    {
+      "mode": "geometry",
+      "type": "life-like-ca",
+      "file": "geometry-life-like-ca.jpg",
+      "bytes": 5216
     },
     {
       "mode": "geometry",
@@ -729,12 +639,6 @@
     },
     {
       "mode": "geometry",
-      "type": "one-twenty-cell",
-      "file": "geometry-one-twenty-cell.jpg",
-      "bytes": 3521
-    },
-    {
-      "mode": "geometry",
       "type": "parabolic-art",
       "file": "geometry-parabolic-art.jpg",
       "bytes": 2624
@@ -762,6 +666,12 @@
       "type": "poincare-disk",
       "file": "geometry-poincare-disk.jpg",
       "bytes": 1736
+    },
+    {
+      "mode": "geometry",
+      "type": "polytope-4d",
+      "file": "geometry-polytope-4d.jpg",
+      "bytes": 2456
     },
     {
       "mode": "geometry",
@@ -825,30 +735,6 @@
     },
     {
       "mode": "geometry",
-      "type": "six-hundred-cell",
-      "file": "geometry-six-hundred-cell.jpg",
-      "bytes": 2926
-    },
-    {
-      "mode": "geometry",
-      "type": "sixteen-cell",
-      "file": "geometry-sixteen-cell.jpg",
-      "bytes": 1270
-    },
-    {
-      "mode": "geometry",
-      "type": "small-stellated-dodecahedron",
-      "file": "geometry-small-stellated-dodecahedron.jpg",
-      "bytes": 2712
-    },
-    {
-      "mode": "geometry",
-      "type": "small-stellated-one-twenty-cell",
-      "file": "geometry-small-stellated-one-twenty-cell.jpg",
-      "bytes": 2426
-    },
-    {
-      "mode": "geometry",
       "type": "spirograph",
       "file": "geometry-spirograph.jpg",
       "bytes": 1152
@@ -873,6 +759,12 @@
     },
     {
       "mode": "geometry",
+      "type": "star-polyhedron",
+      "file": "geometry-star-polyhedron.jpg",
+      "bytes": 2653
+    },
+    {
+      "mode": "geometry",
       "type": "steiner-chain",
       "file": "geometry-steiner-chain.jpg",
       "bytes": 2397
@@ -882,12 +774,6 @@
       "type": "superformula",
       "file": "geometry-superformula.jpg",
       "bytes": 1855
-    },
-    {
-      "mode": "geometry",
-      "type": "tesseract",
-      "file": "geometry-tesseract.jpg",
-      "bytes": 2456
     },
     {
       "mode": "geometry",
@@ -906,12 +792,6 @@
       "type": "truchet",
       "file": "geometry-truchet.jpg",
       "bytes": 8846
-    },
-    {
-      "mode": "geometry",
-      "type": "twenty-four-cell",
-      "file": "geometry-twenty-four-cell.jpg",
-      "bytes": 1957
     },
     {
       "mode": "geometry",
