@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-S+axOTtDXU3Gkunw9DSUcxg7q97KblX6KmgH/tURpOk=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-ImCPBjTXUa5FEKXJVoAP2YlGksBal42OZ9HrjSmIwWo=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4427,12 +4427,12 @@
 
 
 
-<!-- build: 65b5edbd5f31 -->
+<!-- build: 731000fc5013 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.14.0
+ * AEON -- Universal Dynamics Reactor v7.14.1
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7601,7 +7601,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.14.0';
+const APP_VERSION='7.14.1';
 
 
 
@@ -7610,10 +7610,10 @@ const APP_VERSION='7.14.0';
 
 
 
-const MISSION_BUILD_HASH='65b5edbd5f31';
-const MISSION_GIT_SHA='ad259480aa2edb6b9d23fda3fe151c3bd6b1c32a';
+const MISSION_BUILD_HASH='731000fc5013';
+const MISSION_GIT_SHA='bb102d65dc97435604eb0f4d03cd8d138dbb1e1b';
 
-const MISSION_RENDER_HASH='64a444456655';
+const MISSION_RENDER_HASH='d0dd420f2699';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -50251,6 +50251,16 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.14.1',
+date:'2026-12-02',
+headline:'Video exports keep every frame, and an edited project file gives one clear error.',
+items:[
+'<strong>An edited project file gives one clear error when opened.</strong> If a saved .aeon project was changed outside the app, Reactor shows the specific "modified outside the app" message without adding a second generic "Could not open that project file" message.',
+'<strong>A video export no longer drops a frame where the browser cannot encode WebM frames directly.</strong> In that fallback, a frame that reached the recorder just after its time slot was lost; the recorder now waits for each frame to be written before it moves on.',
+],
+},
+{
+
 version:'7.14.0',
 date:'2026-12-01',
 headline:'The star polyhedra, life-like automata and 4D polytopes each become one figure you can shape, and Newton Cayley\'s fourth basin stands out on every palette.',
@@ -50336,15 +50346,6 @@ headline:'A layer stays where its sliders say, however it got there.',
 items:[
 '7.11.12 said a hand-edited share link could no longer open a layer off the canvas, and that was not yet true: a link, a drag of the move handle or an opened .aeon file could still put a layer\'s position past the X and Y sliders\' ends or its size past the Scale slider\'s, while the sliders showed their ends. All of them now keep a layer within what the sliders show.',
 '<strong>A layer\'s Move, Scale and Rotate fields show the value the layer actually takes.</strong> Typing a number past a field\'s range, such as 400 in Rotate, and pressing Tab or Enter turned the layer only as far as the range allows (180) while the field went on reading 400. The field now changes to the value in use, and a field emptied and left goes back to it.',
-],
-},
-{
-
-version:'7.11.12',
-date:'2026-11-16',
-headline:'A share link of a single layer keeps its position, rotation, opacity and blend.',
-items:[
-'Sharing one used to point you to Save Project instead; two or more layers still do, and links made earlier open as they always did. A hand-edited link can no longer open the layer off the canvas: its position and size stay within what the app itself writes.',
 ],
 },
 ];
@@ -56089,7 +56090,12 @@ let _fpGlSnap=null;
 let _fpLastGoodAttractor=null;
 const recorder=wc?null:new MediaRecorder(stream,{mimeType,videoBitsPerSecond:o.bitrate});
 const chunks=[];
-if(recorder)recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data);};
+let _recBytes=0,_recWake=null;
+if(recorder)recorder.ondataavailable=e=>{if(e.data&&e.data.size>0){chunks.push(e.data);_recBytes+=e.data.size;}if(_recWake){const w=_recWake;_recWake=null;w();}};
+
+
+
+let _recConfirm=/^video\/webm/.test(mimeType)&&!!recorder&&typeof recorder.requestData==='function';
 const done=recorder&&new Promise(resolve=>recorder.onstop=resolve);
 
 
@@ -56217,7 +56223,7 @@ _fpGlSnap=null;
 }
 await new Promise(r=>requestAnimationFrame(()=>r()));
 
-if(recorder)recorder.resume(); const _recT0=performance.now();
+if(recorder)recorder.resume(); const _recT0=performance.now(), _recB0=_recBytes;
 if(wc){ await wc.add(frame(_fpGlSnap||cv),f); }   
 else if(writer){
 
@@ -56249,6 +56255,10 @@ videoTrack.requestFrame();
 
 if(recorder){
 await new Promise(r=>setTimeout(r,Math.max(0,(f+1)*dt*1000-_recMs-(performance.now()-_recT0))));
+for(const _t0=performance.now();_recConfirm&&_recBytes<=_recB0;){
+if(performance.now()-_t0>500){_recConfirm=false;break;}
+await new Promise(r=>{_recWake=r;setTimeout(r,100);recorder.requestData();});
+}
 recorder.pause(); _recMs+=performance.now()-_recT0;
 }
 framesDone=f+1;
@@ -60390,7 +60400,7 @@ _layerStatus('Error: ' + err.message);
 
 
 
-if (typeof showToast === 'function') showToast(t('file.open-failed'), 'error');
+if (typeof showToast === 'function' && !(err && err.toastShown)) showToast(t('file.open-failed'), 'error');
 console.error('Project import error', err);
 }
 };
@@ -60449,14 +60459,12 @@ if (!project || !project.state) throw new Error('Invalid .aeon project file');
 
 
 
-
-
-
-
 if (project._stamp != null && typeof _stampChecksum === 'function'
 && _stampChecksum(project) !== project._stamp) {
 if (typeof showToast === 'function') showToast(t('layer.project-stamp-mismatch'), 'error');
-throw new Error('Invalid .aeon project file: content does not match its stamp (modified outside the app)');
+const error = new Error('Invalid .aeon project file: content does not match its stamp (modified outside the app)');
+error.toastShown = true;
+throw error;
 }
 
 
