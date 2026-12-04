@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-agoHaQJA09YeGiB+k3lNQvxlXSwvcxHDocRqXKyC0Jc=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-chaZ0ceRFZmcRo/E8O8PBfEofBT1UpPDg2uHQzUTvRI=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -3107,6 +3107,7 @@
         <div class="ctrl"><label for="kleinianMuRe">Re(μ) <span class="badge" id="kleinianMuRe-v">1.50</span></label><div class="slider-row"><input type="range" id="kleinianMuRe" min="-2" max="2" step="0.01" value="1.5" aria-describedby="slider-keys-hint"></div></div>
         <div class="ctrl"><label for="kleinianMuIm">Im(μ) <span class="badge" id="kleinianMuIm-v">0.50</span></label><div class="slider-row"><input type="range" id="kleinianMuIm" min="-2" max="2" step="0.01" value="0.5" aria-describedby="slider-keys-hint"></div></div>
         <details class="ctrl-hint-toggle mt-2"><summary>Shifts the pattern between a solid interior and a torn, fractal edge.</summary><div class="ctrl-hint">μ ≈ 1.5+0.5i = quasi-Fuchsian interior (default). 1.91+0.05i = near the real-axis Apollonian cusp. 2+0i = Apollonian cusp. 0+2i = degenerate vertical cusp. Below the discreteness boundary the limit set tears apart.</div></details>
+        <div class="ctrl-hint mt-2 is-hidden" id="kleinian-sparse-note" role="status">At this μ the orbit collapses onto a few clusters, so only a scattered row of points draws. Move μ back toward the default 1.5+0.5i to see the full chain.</div>
       </div>
       
       <div id="polyhedron-panel" class="is-hidden">
@@ -4427,12 +4428,12 @@
 
 
 
-<!-- build: fd402aec5e2b -->
+<!-- build: 3916d4722cd9 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.14.2
+ * AEON -- Universal Dynamics Reactor v7.14.3
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7601,7 +7602,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.14.2';
+const APP_VERSION='7.14.3';
 
 
 
@@ -7610,10 +7611,10 @@ const APP_VERSION='7.14.2';
 
 
 
-const MISSION_BUILD_HASH='fd402aec5e2b';
-const MISSION_GIT_SHA='90c6090dfdaa34a8977e2051769e8374aeaba603';
+const MISSION_BUILD_HASH='3916d4722cd9';
+const MISSION_GIT_SHA='456c7780f8d8d5c6dc2bb0b43116aa0a5b4b6fcd';
 
-const MISSION_RENDER_HASH='ae7d4600bb90';
+const MISSION_RENDER_HASH='f9ad39dcb013';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -16679,6 +16680,7 @@ rotate(a){ const c=Math.cos(a), s=Math.sin(a); this._m = _svgMM(this._m,[c,s,-s,
 scale(x,y){ this._m = _svgMM(this._m,[x,0,0,(y===undefined?x:y),0,0]); },
 transform(a,b,c,d,e,f){ this._m = _svgMM(this._m,[a,b,c,d,e,f]); },
 setTransform(a,b,c,d,e,f){ this._m = (a===undefined)?[1,0,0,1,0,0]:[a,b,c,d,e,f]; },
+getTransform(){ const m=this._m; return {a:m[0],b:m[1],c:m[2],d:m[3],e:m[4],f:m[5]}; },
 };
 
 
@@ -31791,7 +31793,7 @@ else S.rotX+=step;
 const deg=e.shiftKey?15:5;
 S.geoRotation=((S.geoRotation+(e.key==='ArrowRight'?-deg:deg))%360+360)%360;   
 const re=document.getElementById('geoRotation'),rb=document.getElementById('rotation-v');
-if(re)re.value=S.geoRotation;if(rb)rb.textContent=S.geoRotation.toFixed(1)+'°';
+if(re)re.value=S.geoRotation;if(rb)rb.textContent=_fmtMinus(S.geoRotation.toFixed(1)+'°');
 } else {
 const fac=e.shiftKey?1.25:1.05;
 S.geoScale=e.key==='ArrowUp'?Math.min(5,S.geoScale*fac):Math.max(.2,S.geoScale/fac);
@@ -39371,7 +39373,7 @@ if (typeof _syncInputsFromState === 'function') _syncInputsFromState();
 
 
 
-{ const _gr = document.getElementById('geoRotation'); if (_gr) { const _grv = document.getElementById('rotation-v'); if (_grv) _grv.textContent = (S.geoRotation || 0).toFixed(1) + '°'; }
+{ const _gr = document.getElementById('geoRotation'); if (_gr) { const _grv = document.getElementById('rotation-v'); if (_grv) _grv.textContent = _fmtMinus((S.geoRotation || 0).toFixed(1) + '°'); }
 const _gs = document.getElementById('geoScale'); if (_gs) { const _gsv = document.getElementById('geoScale-v'); if (_gsv) _gsv.textContent = (S.geoScale || 1).toFixed(1) + '×'; } }
 
 
@@ -39390,8 +39392,8 @@ const _jr = document.getElementById('juliaReal'), _ji = document.getElementById(
 if (_jr && S.juliaReal != null) _jr.value = S.juliaReal;
 if (_ji && S.juliaImag != null) _ji.value = S.juliaImag;
 const _jrv = document.getElementById('juliaReal-v'), _jiv = document.getElementById('juliaImag-v');
-if (_jrv && S.juliaReal != null) _jrv.textContent = (+S.juliaReal).toFixed(3);
-if (_jiv && S.juliaImag != null) _jiv.textContent = (+S.juliaImag).toFixed(3);
+if (_jrv && S.juliaReal != null) _jrv.textContent = _fmtMinus((+S.juliaReal).toFixed(3));
+if (_jiv && S.juliaImag != null) _jiv.textContent = _fmtMinus((+S.juliaImag).toFixed(3));
 if (typeof renderJuliaPad === 'function') renderJuliaPad();
 }
 if (_appliedKeys.has('symmetry')) {
@@ -44678,7 +44680,7 @@ if(el){el.value=p.hyperQ;const vl=document.getElementById('hyperQ-v');if(vl)vl.t
 if(p.rot!==undefined){
 S.geoRotation=p.rot;
 const el=document.getElementById('geoRotation');
-if(el){el.value=p.rot;const vl=document.getElementById('rotation-v');if(vl)vl.textContent=p.rot.toFixed(1)+'°';}
+if(el){el.value=p.rot;const vl=document.getElementById('rotation-v');if(vl)vl.textContent=_fmtMinus(p.rot.toFixed(1)+'°');}
 }
 if(p.scale!==undefined){
 S.geoScale=p.scale;
@@ -46852,7 +46854,7 @@ const lvEl=document.getElementById('layers-v');if(lvEl)lvEl.textContent=S.layers
 const sEl=document.getElementById('symmetry');if(sEl)sEl.value=S.symmetry;
 const svEl=document.getElementById('symmetry-v');if(svEl)svEl.textContent=S.symmetry;
 const rEl=document.getElementById('geoRotation');if(rEl)rEl.value=S.geoRotation;
-const rvEl=document.getElementById('rotation-v');if(rvEl)rvEl.textContent=S.geoRotation.toFixed(1)+'°';
+const rvEl=document.getElementById('rotation-v');if(rvEl)rvEl.textContent=_fmtMinus(S.geoRotation.toFixed(1)+'°');
 }
 document.getElementById('seed-field').value=S.seed;const _sbsi=document.getElementById('sb-seed-input');if(_sbsi)_sbsi.value=S.seed;drawSwatches();syncBuilderToPalette();scheduleRender();
 }
@@ -47034,8 +47036,8 @@ if(S.mode==='fractal'){
 document.getElementById('fractalType').value=S.fractalType;
 document.getElementById('maxIter').value=S.maxIter;document.getElementById('maxIter-v').textContent=S.maxIter;
 document.getElementById('escRad').value=S.escRad;document.getElementById('escRad-v').textContent=S.escRad;
-document.getElementById('juliaReal').value=S.juliaReal;document.getElementById('juliaReal-v').textContent=S.juliaReal.toFixed(3);
-document.getElementById('juliaImag').value=S.juliaImag;document.getElementById('juliaImag-v').textContent=S.juliaImag.toFixed(3);
+document.getElementById('juliaReal').value=S.juliaReal;document.getElementById('juliaReal-v').textContent=_fmtMinus(S.juliaReal.toFixed(3));
+document.getElementById('juliaImag').value=S.juliaImag;document.getElementById('juliaImag-v').textContent=_fmtMinus(S.juliaImag.toFixed(3));
 document.getElementById('ifsIter').value=S.ifsIter;document.getElementById('ifsIter-v').textContent='1.0M';
 document.getElementById('interiorColor').value='#0a0010';
 document.querySelectorAll('#seg-aa .seg-opt').forEach((b,i)=>b.classList.toggle('active',i===0));
@@ -47059,7 +47061,7 @@ document.getElementById('layers-v').textContent=S.layers;
 document.getElementById('symmetry').value=S.symmetry;
 document.getElementById('symmetry-v').textContent=S.symmetry;
 document.getElementById('geoRotation').value=S.geoRotation;
-document.getElementById('rotation-v').textContent=S.geoRotation.toFixed(1)+'°';
+document.getElementById('rotation-v').textContent=_fmtMinus(S.geoRotation.toFixed(1)+'°');
 document.getElementById('geoScale').value=S.geoScale;
 document.getElementById('geoScale-v').textContent=S.geoScale.toFixed(1)+'×';
 document.getElementById('lineWeight').value=S.lineWeight;
@@ -50210,6 +50212,20 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.14.3',
+date:'2026-12-04',
+headline:'Exports keep each frame whole, and Kleinian figures stay smooth on large screens.',
+items:[
+'<strong>A layer thumbnail no longer draws into a PNG sequence while it exports.</strong> A layer thumbnail that refreshed while a PNG sequence was exporting an IFS, attractor or other density figure rendered into the frame being painted. It now waits for the export to finish and redraws then.',
+'<strong>Negative Julia c and rotation readouts show a true minus sign everywhere.</strong> After a reset, a gallery or data-seed load, Inspire, a keyboard nudge or a recording, the Julia c and rotation readouts showed a hyphen for a negative value, where the slider itself shows a minus sign.',
+'<strong>A PNG sequence export no longer lets a layer thumbnail, a cache refresh or a Catalog tile render in the middle of a frame.</strong> The export now keeps the canvas to itself from the moment a frame\'s picture is set until it is saved, and that other work runs between frames, so it cannot swap in another layer\'s settings or resize the canvas under the frame being captured.',
+'<strong>Record Video and Frame-Exact exports get the same protection.</strong> Each frame keeps the canvas to itself from the moment its picture is set until it reaches the video encoder, so a layer thumbnail, a cache refresh or a Catalog tile waits for the gap between frames instead of rendering into one.',
+'<strong>Kleinian figures stay smooth while they move.</strong> Dragging, zooming, rotating or animating one on a large or high-DPI screen no longer stutters. While the view moves it draws as many of its points as fit about 12 ms a frame, and the full set again as soon as it stops, so the still picture is unchanged. On a 2160 px canvas a frame took 38 ms before.',
+'<strong>Indra\'s Pearls says why a picture is nearly empty.</strong> Near the corners of the μ square, Im(μ) at -2 for one, the orbit collapses onto a few clusters and only a scattered row of points draws. The Indra\'s Pearls panel now says so and points back toward the default μ. The default view and the cusps named in the panel\'s hint show no note.',
+],
+},
+{
+
 version:'7.14.2',
 date:'2026-12-03',
 headline:'Opening a saved piece restores every control, and Indra\'s Pearls fills its frame.',
@@ -50296,15 +50312,6 @@ date:'2026-11-23',
 headline:'Turning WebGPU off no longer leaves a WebGPU frame on screen.',
 items:[
 'A WebGPU render still waiting or drawing when a WebGL render followed, as when WebGPU was switched off mid-render, could finish afterwards and cover the WebGL picture with a frame from the engine just turned off, until the next render. The WebGL render now cancels any WebGPU frame still pending.',
-],
-},
-{
-
-version:'7.11.15',
-date:'2026-11-19',
-headline:'What\'s New lists every release with a change you would notice, small fixes included.',
-items:[
-'It used to skip the small fix releases, so it had stopped at 7.11.2: it now also shows 7.11.8, 7.11.11, 7.11.12 and 7.11.14, and the Application menu is marked unread whenever a new entry arrives. A release with only behind-the-scenes work adds no entry and no unread mark.',
 ],
 },
 ];
@@ -53650,8 +53657,8 @@ if(miEl){miEl.value=snap.maxIter;document.getElementById('maxIter-v').textConten
 
 
 {const _er=document.getElementById('escRad'),_erv=document.getElementById('escRad-v');if(_er)_er.value=S.escRad;if(_erv)_erv.textContent=S.escRad;}
-{const _jr=document.getElementById('juliaReal'),_jrv=document.getElementById('juliaReal-v');if(_jr)_jr.value=S.juliaReal;if(_jrv)_jrv.textContent=(S.juliaReal||0).toFixed(3);}
-{const _ji=document.getElementById('juliaImag'),_jiv=document.getElementById('juliaImag-v');if(_ji)_ji.value=S.juliaImag;if(_jiv)_jiv.textContent=(S.juliaImag||0).toFixed(3);}
+{const _jr=document.getElementById('juliaReal'),_jrv=document.getElementById('juliaReal-v');if(_jr)_jr.value=S.juliaReal;if(_jrv)_jrv.textContent=_fmtMinus((S.juliaReal||0).toFixed(3));}
+{const _ji=document.getElementById('juliaImag'),_jiv=document.getElementById('juliaImag-v');if(_ji)_ji.value=S.juliaImag;if(_jiv)_jiv.textContent=_fmtMinus((S.juliaImag||0).toFixed(3));}
 
 
 
@@ -54425,7 +54432,11 @@ const iters=_klBudget(bR);
 const stateKey='kl:'+_klStateHash()+':'+iters;
 const cached=_workerComputeCache.get(stateKey);
 if(cached && cached.pts){
-_renderKleinianFromPoints(c, bR, cached.pts, cached.count, R);
+const lim=_klMovingLimit(c, bR, cached.count), t0=performance.now();
+const fr=_renderKleinianFromPoints(c, bR, cached.pts, cached.count, R, lim);
+_klSparseNote(!!(fr&&fr.sparse));
+const ms=performance.now()-t0, n=Math.min(lim||cached.count, cached.count);
+if(n>=1000)_klMsPerPt=_klMsPerPt?_klMsPerPt*0.6+0.4*ms/n:ms/n;
 return;
 }
 if(typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
@@ -54548,7 +54559,6 @@ return Math.round(base*mul);
 }
 
 
-
 function _klFrame(pts, count){
 const xs=new Float64Array(count), ys=new Float64Array(count);
 for(let i=0;i<count;i++){ xs[i]=pts[i*2]; ys[i]=pts[i*2+1]; }
@@ -54558,14 +54568,60 @@ const x0=q(xs,0.05), x1=q(xs,0.95), y0=q(ys,0.05), y1=q(ys,0.95);
 return {cx:(x0+x1)/2, cy:(y0+y1)/2, span:Math.max(x1-x0, y1-y0)||1};
 }
 
-function _renderKleinianFromPoints(c, bR, pts, count, R){
+
+function _klSparse(pts, count, f){
+const G=64, h=f.span/2, seen=new Uint8Array(G*G), step=Math.max(1, count/4096);
+let n=0;
+for(let j=0;j<count;j+=step){
+const i=j|0, u=Math.floor((pts[i*2]-f.cx+h)/f.span*G), v=Math.floor((pts[i*2+1]-f.cy+h)/f.span*G);
+if(u>=0&&u<G&&v>=0&&v<G&&!seen[v*G+u]){ seen[v*G+u]=1; if(++n>=45)return false; }
+}
+return true;
+}
+
+
+function _klSparseNote(on){
+if((typeof _exportOwnsCanvas==='function'&&_exportOwnsCanvas())||(typeof _layerSwapInProgress==='function'&&_layerSwapInProgress()))return;
+const el=document.getElementById('kleinian-sparse-note');
+if(el&&el.classList.contains('is-hidden')===on)el.classList.toggle('is-hidden', !on);
+}
+
+
+const _KL_MOVING_MS=12, _KL_MOVING_GAP_MS=100;
+let _klMsPerPt=0;
+const _klLastView=new WeakMap();
+function _klMovingLimit(c, bR, count){
+const cvs=c&&c.canvas;
+if(!cvs||typeof c.getTransform!=='function')return 0;
+const prev=_klLastView.get(cvs);
+if(prev&&prev.open)return prev.lim;
+const m=c.getTransform(), key=[m.a,m.b,m.c,m.d,m.e,m.f,cvs.width,cvs.height,bR].join(','), now=performance.now();
+const view={key, t:now, lim:0, open:true};
+_klLastView.set(cvs, view);
+queueMicrotask(()=>{ view.open=false; view.t=performance.now(); });
+if(!prev||prev.key===key||now-prev.t>=_KL_MOVING_GAP_MS||!_klMsPerPt)return 0;
+if(typeof _exportOwnsCanvas==='function'&&_exportOwnsCanvas())return 0;
+const lim=Math.max(_klBudget(CANVAS_SIZE*0.15), Math.floor(_KL_MOVING_MS/_klMsPerPt));
+if(lim>=count)return 0;
+view.lim=lim;
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(_klLastView.get(cvs)===view&&typeof scheduleRender==='function')scheduleRender(); }));
+return lim;
+}
+
+
+const _klBounds=new WeakMap();   
+function _renderKleinianFromPoints(c, bR, pts, count, R, limit){
 if(!count)return;
-const {cx, cy, span}=_klFrame(pts, count);
+let b=_klBounds.get(pts);
+if(!b||b.count!==count){ b=_klFrame(pts, count); b.count=count; b.sparse=_klSparse(pts, count, b); _klBounds.set(pts, b); }
+const {cx, cy, span}=b;
 const scale=R*1.6/span;
 const mark=_klMarkPx(bR);
+const step=limit>0&&limit<count?count/limit:1;
 c.save();
-for(let i=0;i<count;i++){
-const x=(pts[i*2]-cx)*scale, y=(pts[i*2+1]-cy)*scale;
+for(let j=0;j<count;j+=step){
+const i=j|0, x=(pts[i*2]-cx)*scale, y=(pts[i*2+1]-cy)*scale;
 const dist=Math.hypot(x,y);
 if(dist>R*1.7)continue;
 c.globalAlpha=Math.min(1, 0.25+0.5*S.strokeOpacity);
@@ -54574,6 +54630,7 @@ c.fillRect(x, y, mark, mark);
 }
 c.globalAlpha=S.strokeOpacity;
 c.restore();
+return b;
 }
 
 
@@ -56070,6 +56127,7 @@ if(recorder)recorder.onerror=e=>{ _recorderErr=(e&&e.error)||new Error('MediaRec
 let framesDone=0, aborted=false, stopped=false;
 const usPerFrame=1e6/o.fps;
 let _rdMotion=()=>{};
+let _fpTurn=null;   
 try{
 
 
@@ -56096,6 +56154,9 @@ for(let f=0;f<o.totalFrames;f++){
 if(o.shouldAbort&&o.shouldAbort()){aborted=true;break;}
 
 
+if(_fpTurn)_fpTurn(); _fpTurn=await _layerRenderAcquire();
+
+
 const elapsed=(f===o.totalFrames-1)?o.totalSec:f*dt;
 _animInterpolate(elapsed);
 _cancelScheduledRender();
@@ -56105,7 +56166,8 @@ _cancelScheduledRender();
 
 
 if(o.totalSec>0)S.flameMotionTime=Math.min(1, elapsed/o.totalSec);
-if(typeof _motionFrameTransparentActive==='function')await _motionFrameTransparentActive();   
+
+if(typeof _motionFrameTransparentActive==='function'){ _fpTurn(); await _motionFrameTransparentActive(); _fpTurn=await _layerRenderAcquire(); }   
 
 
 
@@ -56239,6 +56301,7 @@ await done;
 if(_recorderErr)throw _recorderErr;
 return {blob:new Blob(chunks,{type:mimeType.split(';')[0]}), mimeType, framesDone, aborted};
 } finally {
+if(_fpTurn)_fpTurn();   
 _rdMotion();   
 if(typeof _restoreLayerCachesAfterMotionExport==='function')_restoreLayerCachesAfterMotionExport();   
 try{ if(writer) writer.close(); }catch(_){_swallowed('_runFramePump', _);}        
@@ -56394,6 +56457,7 @@ _motionBusy='pngseq';
 
 let _pngOrigW=null,_pngOrigH=null,_pngOrigGlW=null,_pngOrigGlH=null,_pngOrigGW=null,_pngOrigGH=null;
 let _pngPrevTA=null;
+let _pngTurn=null;   
 let _rdPngMotion=()=>{};
 try {
 if(btn)btn.textContent='⏹ Stop PNG Sequence';
@@ -56482,6 +56546,9 @@ let _pngGlSnap=null;
 _pngPrevTA=_exportTransparentAlpha; _exportTransparentAlpha=!!exportTransparent;
 for(let i=0;i<totalFrames;i++){
 if(_animRecorder==='PNG_SEQ_ABORT')break;
+
+
+if(_pngTurn)_pngTurn(); _pngTurn=await _layerRenderAcquire();
 if(st)st.textContent=`Rendering ${i+1}/${totalFrames}…`;
 
 
@@ -56499,7 +56566,8 @@ _cancelScheduledRender();
 
 
 if(totalSec>0)S.flameMotionTime=Math.min(1, _pngFrameT/totalSec);
-if(typeof _motionFrameTransparentActive==='function')await _motionFrameTransparentActive();   
+
+if(typeof _motionFrameTransparentActive==='function'){ _pngTurn(); await _motionFrameTransparentActive(); _pngTurn=await _layerRenderAcquire(); }   
 
 
 
@@ -56719,6 +56787,7 @@ st.textContent=_animRecorder==='PNG_SEQ_ABORT'
 :`Saved ${saved} frame${saved===1?'':'s'}${dirHandle?' to chosen folder':' as ZIP'}`;
 }
 } finally {
+if(_pngTurn)_pngTurn();   
 if(_pngPrevTA!==null)_exportTransparentAlpha=_pngPrevTA;   
 if(typeof _restoreLayerCachesAfterMotionExport==='function')_restoreLayerCachesAfterMotionExport();   
 _animRecorder=null;
@@ -57277,7 +57346,7 @@ S.geoRotation=r<0?r+360:r;
 if(!_geoRotSlider)_geoRotSlider=document.getElementById('geoRotation');
 if(!_geoRotBadge)_geoRotBadge=document.getElementById('rotation-v');
 if(_geoRotSlider)_geoRotSlider.value=S.geoRotation;
-if(_geoRotBadge)_geoRotBadge.textContent=S.geoRotation.toFixed(1)+'°';
+if(_geoRotBadge)_geoRotBadge.textContent=_fmtMinus(S.geoRotation.toFixed(1)+'°');
 
 
 
@@ -58351,13 +58420,13 @@ async function _refreshMissingLayerThumbsOnce() {
 
 
 for (const layer of COMP_LAYERS.filter(l => !l.thumb)) {
+if (typeof _exportOwnsCanvas === 'function' && _exportOwnsCanvas()) { setTimeout(_refreshMissingLayerThumbs, 250); return; }   
 
 const W2 = cv.width, H2 = cv.height, dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
 const [tw, th] = _layerRenderPx(layer, W2, H2, Math.ceil(36 * dpr) / Math.min(W2, H2));
 
 const lt = await (typeof _isDensityLayer === 'function' && _isDensityLayer(layer) ? _densityCellRender(layer, _DENSITY_PREVIEW_SCALE) : _renderLayerAtPx(layer, tw, th));
-const tc = document.createElement('canvas');
-tc.width = 36; tc.height = 36;
+const tc = document.createElement('canvas'); tc.width = 36; tc.height = 36;
 _drawCover(tc.getContext('2d'), lt, 36, 36);
 layer.thumb = tc.toDataURL('image/jpeg', 0.75);
 _freeCanvas(lt);   

@@ -1,6 +1,10 @@
-Opening a saved piece restores every control, and Indra's Pearls fills its frame · 2026-12-03
+Exports keep each frame whole, and Kleinian figures stay smooth on large screens · 2026-12-04
 
-- **Opening a saved piece or undoing now shows every control at its saved value.** The Quaternion Julia c sliders, the complex tau sliders and the Lyapunov sequence kept the values from before the load; each now shows what the piece saved, badge included.
-- **Indra's Pearls fills its frame.** The default view framed every orbit point, so a few far points set the scale and the chain read as a faint sliver across a mostly empty frame. It now frames the central 90% of the points, and the chain fills the view.
+- **A layer thumbnail no longer draws into a PNG sequence while it exports.** A layer thumbnail that refreshed while a PNG sequence was exporting an IFS, attractor or other density figure rendered into the frame being painted. It now waits for the export to finish and redraws then.
+- **Negative Julia c and rotation readouts show a true minus sign everywhere.** After a reset, a gallery or data-seed load, Inspire, a keyboard nudge or a recording, the Julia c and rotation readouts showed a hyphen for a negative value, where the slider itself shows a minus sign.
+- **A PNG sequence export no longer lets a layer thumbnail, a cache refresh or a Catalog tile render in the middle of a frame.** The export now keeps the canvas to itself from the moment a frame's picture is set until it is saved, and that other work runs between frames, so it cannot swap in another layer's settings or resize the canvas under the frame being captured.
+- **Record Video and Frame-Exact exports get the same protection.** Each frame keeps the canvas to itself from the moment its picture is set until it reaches the video encoder, so a layer thumbnail, a cache refresh or a Catalog tile waits for the gap between frames instead of rendering into one.
+- **Kleinian figures stay smooth while they move.** Dragging, zooming, rotating or animating one on a large or high-DPI screen no longer stutters. While the view moves it draws as many of its points as fit about 12 ms a frame, and the full set again as soon as it stops, so the still picture is unchanged. On a 2160 px canvas a frame took 38 ms before.
+- **Indra's Pearls says why a picture is nearly empty.** Near the corners of the μ square, Im(μ) at -2 for one, the orbit collapses onto a few clusters and only a scattered row of points draws. The Indra's Pearls panel now says so and points back toward the default μ. The default view and the cusps named in the panel's hint show no note.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.
