@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-ImCPBjTXUa5FEKXJVoAP2YlGksBal42OZ9HrjSmIwWo=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-agoHaQJA09YeGiB+k3lNQvxlXSwvcxHDocRqXKyC0Jc=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4427,12 +4427,12 @@
 
 
 
-<!-- build: 731000fc5013 -->
+<!-- build: fd402aec5e2b -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.14.1
+ * AEON -- Universal Dynamics Reactor v7.14.2
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7601,7 +7601,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.14.1';
+const APP_VERSION='7.14.2';
 
 
 
@@ -7610,10 +7610,10 @@ const APP_VERSION='7.14.1';
 
 
 
-const MISSION_BUILD_HASH='731000fc5013';
-const MISSION_GIT_SHA='bb102d65dc97435604eb0f4d03cd8d138dbb1e1b';
+const MISSION_BUILD_HASH='fd402aec5e2b';
+const MISSION_GIT_SHA='90c6090dfdaa34a8977e2051769e8374aeaba603';
 
-const MISSION_RENDER_HASH='d0dd420f2699';
+const MISSION_RENDER_HASH='ae7d4600bb90';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -44825,6 +44825,8 @@ starStellation: v => _starStellationLabel(v),
 intStr:    v => String(parseInt(v,10)),
 m1d:       v => (parseInt(v, 10)/1e6).toFixed(1)+'M',
 k0d:       v => (parseInt(v, 10)/1000).toFixed(0)+'K',
+mk:        v => { const n=parseInt(v,10), m=n/1e6; return m>=1?m.toFixed(1)+'M':(n/1000).toFixed(0)+'K'; },
+len:       v => String(String(v).length),
 sec:       v => v+'s',
 
 rOrAuto:   v => (parseFloat(v)>0)?parseFloat(v).toFixed(2):'auto',
@@ -44874,10 +44876,10 @@ return (v||'').replace(/[^ABabRrLl]/g,'').toUpperCase().replace(/R/g,'A').replac
 function _syncViewRotUI(){ const v=Math.round(+S.viewRot||0), el=document.getElementById('viewRot'), b=document.getElementById('viewRot-v'); if(el)el.value=String(v); if(b)b.textContent=v+'°'; }
 const INPUT_DISPATCH = {
 
-'juliaReal':       { handler:(_,v)=>updateJulia('juliaReal',v) },
-'juliaImag':       { handler:(_,v)=>updateJulia('juliaImag',v) },
+'juliaReal':       { sync:()=>S.juliaReal, badge:'juliaReal-v', fmt:'fixed3', handler:(_,v)=>updateJulia('juliaReal',v) },
+'juliaImag':       { sync:()=>S.juliaImag, badge:'juliaImag-v', fmt:'fixed3', handler:(_,v)=>updateJulia('juliaImag',v) },
 'juliaMorphR':     { s:'juliaMorphR',     parse:'float', badge:'juliaMorphR-v',     fmt:'fixed2' },
-'zoomSlider':      { handler:(_,v)=>setZoom(v) },
+'zoomSlider':      { sync:()=>Math.min(500,S.zoom), handler:(_,v)=>setZoom(v) },
 'viewRot':         { s:'viewRot',         parse:'int',   badge:'viewRot-v',         fmt:'deg',     render:true },   
 
 'mb-power':        { s:'mandelbulbPower', parse:'int',   badge:'mb-power-v',        fmt:'raw',     render:true },
@@ -44948,7 +44950,7 @@ const INPUT_DISPATCH = {
 'upDual':          { s:'upDual',          parse:'float', badge:'upDual-v',          fmt:'fixed2',  render:true },
 'lifeRule':        { s:'lifeRule',        parse:'lifeRule', render:true,
 side:()=>{ const ps=document.getElementById('lifeRulePreset'); if(ps)ps.value=_LIFE_PRESETS.includes(S.lifeRule)?S.lifeRule:''; } },
-'lifeRulePreset':  { handler:(_,v)=>{ if(!_LIFE_PRESETS.includes(v))return; S.lifeRule=v; _syncPatternPanels(); scheduleRender(); } },
+'lifeRulePreset':  { sync:()=>_LIFE_PRESETS.includes(S.lifeRule)?S.lifeRule:'', handler:(_,v)=>{ if(!_LIFE_PRESETS.includes(v))return; S.lifeRule=v; _syncPatternPanels(); scheduleRender(); } },
 'caBits':          { s:'caBits',          parse:'caBits',  render:true,
 side:()=>{ const el=document.getElementById('caBits'); if(el&&el.value!==S.caBits)el.value=S.caBits; } },
 
@@ -44958,7 +44960,7 @@ side:()=>{ _workerComputeCache.clear(); } },
 side:()=>{ _workerComputeCache.clear(); } },
 'polytope4dWRate': { s:'polytope4dWRate', parse:'float', badge:'polytope4dWRate-v', fmt:'fixed2',  render:true },
 
-'polytope4d':      { handler:(_,v)=>{ if(_p4dMember(v)!==v)return; S.polytope4d=v; S.use4DSchlegel=_SCHLEGEL_DEFAULT_SET.has(v); _syncPatternPanels(); scheduleRender(); } },
+'polytope4d':      { sync:()=>_p4dMember(), handler:(_,v)=>{ if(_p4dMember(v)!==v)return; S.polytope4d=v; S.use4DSchlegel=_SCHLEGEL_DEFAULT_SET.has(v); _syncPatternPanels(); scheduleRender(); } },
 'p4dPersp':        { s:'p4dPersp',        parse:'float', badge:'p4dPersp-v',        fmt:'fixed2',  render:true },
 'grayScottF':      { s:'grayScottF',      parse:'float', badge:'grayScottF-v',      fmt:'fixed4',  render:true, side:()=>_gsSyncK() },
 'grayScottK':      { s:'grayScottK',      parse:'float', badge:'grayScottK-v',      fmt:'fixed4',  render:true },
@@ -44981,7 +44983,7 @@ side:()=>{ _workerComputeCache.clear(); } },
 'fogStart':        { s:'fogStart',        parse:'float', badge:'fogStart-v',        fmt:'fixed2x', render:true },
 'fogDensity':      { s:'fogDensity',      parse:'float', badge:'fogDensity-v',      fmt:'fixed2x', render:true },
 
-'lyapunov-seq':    { handler:(_,v)=>{
+'lyapunov-seq':    { sync:()=>S.lyapunovSeq, badge:'lyapunov-seq-len', fmt:'len', handler:(_,v)=>{
 const cleaned=_sanitizeLyapunovSeq(v);
 S.lyapunovSeq=cleaned||'AB';
 
@@ -44996,14 +44998,14 @@ scheduleRender();
 
 
 
-'qj-a':            { handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[0]=n;_INP_setBadge('qj-a-v',_INP_FMT.fixed2(v));scheduleRender();} },
-'qj-b':            { handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[1]=n;_INP_setBadge('qj-b-v',_INP_FMT.fixed2(v));scheduleRender();} },
-'qj-c':            { handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[2]=n;_INP_setBadge('qj-c-v',_INP_FMT.fixed2(v));scheduleRender();} },
-'qj-d':            { handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[3]=n;_INP_setBadge('qj-d-v',_INP_FMT.fixed2(v));scheduleRender();} },
+'qj-a':            { sync:()=>Array.isArray(S.qjulia)?S.qjulia[0]:null, badge:'qj-a-v', fmt:'fixed2', handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[0]=n;_INP_setBadge('qj-a-v',_INP_FMT.fixed2(v));scheduleRender();} },
+'qj-b':            { sync:()=>Array.isArray(S.qjulia)?S.qjulia[1]:null, badge:'qj-b-v', fmt:'fixed2', handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[1]=n;_INP_setBadge('qj-b-v',_INP_FMT.fixed2(v));scheduleRender();} },
+'qj-c':            { sync:()=>Array.isArray(S.qjulia)?S.qjulia[2]:null, badge:'qj-c-v', fmt:'fixed2', handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[2]=n;_INP_setBadge('qj-c-v',_INP_FMT.fixed2(v));scheduleRender();} },
+'qj-d':            { sync:()=>Array.isArray(S.qjulia)?S.qjulia[3]:null, badge:'qj-d-v', fmt:'fixed2', handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;S.qjulia[3]=n;_INP_setBadge('qj-d-v',_INP_FMT.fixed2(v));scheduleRender();} },
 
 
-'cxTauRe':         { handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;if(!Array.isArray(S.cxTau))S.cxTau=[0.5,0.866025403784];S.cxTau[0]=n;_INP_setBadge('cxTauRe-v',_INP_FMT.fixed2(v));scheduleRender();} },
-'cxTauIm':         { handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;if(!Array.isArray(S.cxTau))S.cxTau=[0.5,0.866025403784];S.cxTau[1]=n;_INP_setBadge('cxTauIm-v',_INP_FMT.fixed2(v));scheduleRender();} },
+'cxTauRe':         { sync:()=>Array.isArray(S.cxTau)?S.cxTau[0]:null, badge:'cxTauRe-v', fmt:'fixed2', handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;if(!Array.isArray(S.cxTau))S.cxTau=[0.5,0.866025403784];S.cxTau[0]=n;_INP_setBadge('cxTauRe-v',_INP_FMT.fixed2(v));scheduleRender();} },
+'cxTauIm':         { sync:()=>Array.isArray(S.cxTau)?S.cxTau[1]:null, badge:'cxTauIm-v', fmt:'fixed2', handler:(_,v)=>{const n=_INP_PARSE.float(v);if(n===undefined)return;if(!Array.isArray(S.cxTau))S.cxTau=[0.5,0.866025403784];S.cxTau[1]=n;_INP_setBadge('cxTauIm-v',_INP_FMT.fixed2(v));scheduleRender();} },
 
 'fractalPower':    { ps:'fractalPower',   parse:'float' },
 'geoRotation':     { ps:'geoRotation',    parse:'float' },
@@ -45022,8 +45024,8 @@ scheduleRender();
 'colorCycle':      { ps:'colorCycle',     parse:'float' },
 'bgColor':         { ps:'bgColor',        parse:'str'   },
 
-'colorField':      { handler:(_,v)=>{S.colorField=v;if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
-'colorWarp':       { handler:(_,v)=>{S.colorWarp=v;if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
+'colorField':      { sync:()=>S.colorField, handler:(_,v)=>{S.colorField=v;if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
+'colorWarp':       { sync:()=>S.colorWarp, handler:(_,v)=>{S.colorWarp=v;if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
 'colorWarpAmt':    { s:'colorWarpAmt',    parse:'float', badge:'colorWarpAmt-v',    fmt:'fixed2',  render:true },
 'colorRepeat':     { s:'colorRepeat',     parse:'int',   badge:'colorRepeat-v',     fmt:'raw',     render:true },
 'colorPhase':      { s:'colorPhase',      parse:'float', badge:'colorPhase-v',      fmt:'fixed2',  render:true },
@@ -45033,16 +45035,16 @@ scheduleRender();
 
 
 
-'opacityFieldStroke':    { handler:(_,v)=>{S.opacityFieldStroke=v;if(typeof _syncOpacityFieldRelevance==='function')_syncOpacityFieldRelevance();if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
+'opacityFieldStroke':    { sync:()=>S.opacityFieldStroke, handler:(_,v)=>{S.opacityFieldStroke=v;if(typeof _syncOpacityFieldRelevance==='function')_syncOpacityFieldRelevance();if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
 'opacityRangeStrokeMin': { s:'opacityRangeStrokeMin', parse:'float', badge:'opacityRangeStrokeMin-v', fmt:'fixed2', render:true, side:()=>{ if(typeof _clampOpacRangeMin==='function')_clampOpacRangeMin('Stroke'); if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Stroke'); } },
 'opacityRangeStrokeMax': { s:'opacityRangeStrokeMax', parse:'float', badge:'opacityRangeStrokeMax-v', fmt:'fixed2', render:true, side:()=>{ if(typeof _clampOpacRangeMax==='function')_clampOpacRangeMax('Stroke'); if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Stroke'); } },
-'opacityWarpStroke':     { handler:(_,v)=>{S.opacityWarpStroke=v;scheduleRender();if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Stroke');} },
+'opacityWarpStroke':     { sync:()=>S.opacityWarpStroke, handler:(_,v)=>{S.opacityWarpStroke=v;scheduleRender();if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Stroke');} },
 'opacityPhaseStroke':    { s:'opacityPhaseStroke', parse:'float', badge:'opacityPhaseStroke-v', fmt:'fixed2', render:true, side:()=>{ if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Stroke'); } },
 
-'opacityFieldFill':      { handler:(_,v)=>{S.opacityFieldFill=v;if(typeof _syncOpacityFieldRelevance==='function')_syncOpacityFieldRelevance();if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
+'opacityFieldFill':      { sync:()=>S.opacityFieldFill, handler:(_,v)=>{S.opacityFieldFill=v;if(typeof _syncOpacityFieldRelevance==='function')_syncOpacityFieldRelevance();if(typeof _syncColorFieldRelevance==='function')_syncColorFieldRelevance();scheduleRender();} },
 'opacityRangeFillMin':   { s:'opacityRangeFillMin', parse:'float', badge:'opacityRangeFillMin-v', fmt:'fixed2', render:true, side:()=>{ if(typeof _clampOpacRangeMin==='function')_clampOpacRangeMin('Fill'); if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Fill'); } },
 'opacityRangeFillMax':   { s:'opacityRangeFillMax', parse:'float', badge:'opacityRangeFillMax-v', fmt:'fixed2', render:true, side:()=>{ if(typeof _clampOpacRangeMax==='function')_clampOpacRangeMax('Fill'); if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Fill'); } },
-'opacityWarpFill':       { handler:(_,v)=>{S.opacityWarpFill=v;scheduleRender();if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Fill');} },
+'opacityWarpFill':       { sync:()=>S.opacityWarpFill, handler:(_,v)=>{S.opacityWarpFill=v;scheduleRender();if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Fill');} },
 'opacityPhaseFill':      { s:'opacityPhaseFill', parse:'float', badge:'opacityPhaseFill-v', fmt:'fixed2', render:true, side:()=>{ if(typeof _drawAlphaPreview==='function')_drawAlphaPreview('Fill'); } },
 
 
@@ -45054,18 +45056,18 @@ side:()=>{ if(typeof _syncOpacityFieldRelevance==='function')_syncOpacityFieldRe
 
 
 
-'mandalaRingCount': { handler:(_,v)=>{ _mandalaSetRingCount(parseInt(v,10)); } },
-'mandalaRingMotif': { handler:(_,v)=>{ _mandalaSetRingField('motif',v); _syncMandalaRingsUI(); } },
+'mandalaRingCount': { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingCount(parseInt(v,10)); } },
+'mandalaRingMotif': { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('motif',v); _syncMandalaRingsUI(); } },
 
 
-'mandalaRingMotifB':{ handler:(_,v)=>{ _mandalaSetRingField('motifB', v||undefined); } },
-'mandalaRingW':     { handler:(_,v)=>{ _mandalaSetRingField('weight',parseFloat(v)); const b=document.getElementById('mandalaRingW-v'); if(b)b.textContent=parseFloat(v).toFixed(2)+'×'; } },
-'mandalaRingSp':    { handler:(_,v)=>{ _mandalaSetRingField('spokes',parseInt(v,10)); const b=document.getElementById('mandalaRingSp-v'); if(b)b.textContent=String(parseInt(v,10)); } },
+'mandalaRingMotifB':{ local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('motifB', v||undefined); } },
+'mandalaRingW':     { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('weight',parseFloat(v)); const b=document.getElementById('mandalaRingW-v'); if(b)b.textContent=parseFloat(v).toFixed(2)+'×'; } },
+'mandalaRingSp':    { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('spokes',parseInt(v,10)); const b=document.getElementById('mandalaRingSp-v'); if(b)b.textContent=String(parseInt(v,10)); } },
 'mandalaQuadrants': { s:'mandalaQuadrants', parse:'float', badge:'mandalaQuadrants-v', fmt:'fixed2', render:true },
-'mandalaRingN':     { handler:(_,v)=>{ _mandalaSetRingField('count',parseInt(v,10)); const b=document.getElementById('mandalaRingN-v'); if(b)b.textContent=String(parseInt(v,10)); } },
-'mandalaRingR':     { handler:(_,v)=>{ _mandalaSetRingField('radius',parseFloat(v)); const b=document.getElementById('mandalaRingR-v'); if(b)b.textContent=parseFloat(v).toFixed(2); } },
-'mandalaRingS':     { handler:(_,v)=>{ _mandalaSetRingField('scale',parseFloat(v)); const b=document.getElementById('mandalaRingS-v'); if(b)b.textContent=parseFloat(v).toFixed(2); } },
-'mandalaRingP':     { handler:(_,v)=>{ _mandalaSetRingField('phase',parseFloat(v)); const b=document.getElementById('mandalaRingP-v'); if(b)b.textContent=parseFloat(v).toFixed(2); } },
+'mandalaRingN':     { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('count',parseInt(v,10)); const b=document.getElementById('mandalaRingN-v'); if(b)b.textContent=String(parseInt(v,10)); } },
+'mandalaRingR':     { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('radius',parseFloat(v)); const b=document.getElementById('mandalaRingR-v'); if(b)b.textContent=parseFloat(v).toFixed(2); } },
+'mandalaRingS':     { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('scale',parseFloat(v)); const b=document.getElementById('mandalaRingS-v'); if(b)b.textContent=parseFloat(v).toFixed(2); } },
+'mandalaRingP':     { local:'_syncMandalaRingsUI', handler:(_,v)=>{ _mandalaSetRingField('phase',parseFloat(v)); const b=document.getElementById('mandalaRingP-v'); if(b)b.textContent=parseFloat(v).toFixed(2); } },
 
 
 
@@ -45080,7 +45082,7 @@ side:()=>{ if(typeof pfxDrawToneCurve==='function')pfxDrawToneCurve(); if(typeof
 'opacityNoiseScale':     { s:'opacityNoiseScale', parse:'float', badge:'opacityNoiseScale-v', fmt:'fixed2', render:true },
 'opacityAxisAngle':      { s:'opacityAxisAngle',  parse:'int',   badge:'opacityAxisAngle-v',  fmt:'deg',    render:true },
 
-'ifsIter':         { handler:(_,v)=>updIFSIter(v) },
+'ifsIter':         { sync:()=>S.ifsIter, badge:'ifsIter-v', fmt:'mk', handler:(_,v)=>updIFSIter(v) },
 
 
 
@@ -45105,7 +45107,7 @@ side:()=>{ if(typeof _syncCgRestrictOptions==='function')_syncCgRestrictOptions(
 
 
 
-'buddhaS':         { handler:(_,v)=>updBuddhaS(v) },
+'buddhaS':         { sync:()=>S.buddhabrotSamples, badge:'buddhaS-v', fmt:'mk', handler:(_,v)=>updBuddhaS(v) },
 'buddhaMinIter':   { s:'buddhabrotMinIter',parse:'int',  badge:'buddhaMinIter-v',   fmt:'raw',     render:true },
 'buddhaBBXMin':    { s:'buddhabrotBBXMin', parse:'float',badge:'buddhaBBXMin-v',    fmt:'fixed2',  render:true },
 'buddhaBBXMax':    { s:'buddhabrotBBXMax', parse:'float',badge:'buddhaBBXMax-v',    fmt:'fixed2',  render:true },
@@ -45121,29 +45123,29 @@ side:()=>{ if(typeof _syncCgRestrictOptions==='function')_syncCgRestrictOptions(
 'chaos-y0':        { s:'chaosY0',parse:'float',badge:'chaos-y0-v',fmt:'fixed2',render:true },
 'chaos-z0':        { s:'chaosZ0',parse:'float',badge:'chaos-z0-v',fmt:'fixed2',render:true },
 
-'flame-xcolor':    { handler:(_,v)=>flameSetXformColor(v) },
-'flame-xweight':   { handler:(_,v)=>flameSetXformWeight(v) },
-'flame-xopacity':  { handler:(_,v)=>flameSetXformOpacity(v) },
+'flame-xcolor':    { local:'flame xform editor', handler:(_,v)=>flameSetXformColor(v) },
+'flame-xweight':   { local:'flame xform editor', handler:(_,v)=>flameSetXformWeight(v) },
+'flame-xopacity':  { local:'flame xform editor', handler:(_,v)=>flameSetXformOpacity(v) },
 'flame-iter':      { s:'flameIter',      parse:'intLoose',badge:'flame-iter-v',fmt:'m1d',render:true },
 'flame-gamma':     { s:'flameGamma',     parse:'float',  badge:'flame-gamma-v',     fmt:'fixed1', render:true },
 'flame-brightness':{ s:'flameBrightness',parse:'float',  badge:'flame-brightness-v',fmt:'fixed1', render:true },
 'flame-vibrancy':  { s:'flameVibrancy',  parse:'float',  badge:'flame-vibrancy-v',  fmt:'fixed2', render:true },
 
-'fa-a':{handler:(_,v)=>flameSetCoef('a',v)}, 'fa-b':{handler:(_,v)=>flameSetCoef('b',v)},
-'fa-c':{handler:(_,v)=>flameSetCoef('c',v)}, 'fa-d':{handler:(_,v)=>flameSetCoef('d',v)},
-'fa-e':{handler:(_,v)=>flameSetCoef('e',v)}, 'fa-f':{handler:(_,v)=>flameSetCoef('f',v)},
-'fp-a':{handler:(_,v)=>flameSetPostCoef('a',v)}, 'fp-b':{handler:(_,v)=>flameSetPostCoef('b',v)},
-'fp-c':{handler:(_,v)=>flameSetPostCoef('c',v)}, 'fp-d':{handler:(_,v)=>flameSetPostCoef('d',v)},
-'fp-e':{handler:(_,v)=>flameSetPostCoef('e',v)}, 'fp-f':{handler:(_,v)=>flameSetPostCoef('f',v)},
+'fa-a':{local:'flame xform editor', handler:(_,v)=>flameSetCoef('a',v)}, 'fa-b':{local:'flame xform editor', handler:(_,v)=>flameSetCoef('b',v)},
+'fa-c':{local:'flame xform editor', handler:(_,v)=>flameSetCoef('c',v)}, 'fa-d':{local:'flame xform editor', handler:(_,v)=>flameSetCoef('d',v)},
+'fa-e':{local:'flame xform editor', handler:(_,v)=>flameSetCoef('e',v)}, 'fa-f':{local:'flame xform editor', handler:(_,v)=>flameSetCoef('f',v)},
+'fp-a':{local:'flame xform editor', handler:(_,v)=>flameSetPostCoef('a',v)}, 'fp-b':{local:'flame xform editor', handler:(_,v)=>flameSetPostCoef('b',v)},
+'fp-c':{local:'flame xform editor', handler:(_,v)=>flameSetPostCoef('c',v)}, 'fp-d':{local:'flame xform editor', handler:(_,v)=>flameSetPostCoef('d',v)},
+'fp-e':{local:'flame xform editor', handler:(_,v)=>flameSetPostCoef('e',v)}, 'fp-f':{local:'flame xform editor', handler:(_,v)=>flameSetPostCoef('f',v)},
 
-'maxIter':         { handler:(_,v)=>updFracParam('maxIter',v) },
-'escRad':          { handler:(_,v)=>updFracParam('escRad',v) },
-'interiorColor':   { handler:(_,v)=>{S.interiorColor=hexRgb(v);scheduleRender();} },
+'maxIter':         { sync:()=>S.maxIter, badge:'maxIter-v', handler:(_,v)=>updFracParam('maxIter',v) },
+'escRad':          { sync:()=>S.escRad, badge:'escRad-v', handler:(_,v)=>updFracParam('escRad',v) },
+'interiorColor':   { sync:()=>Array.isArray(S.interiorColor)?'#'+S.interiorColor.map(c=>(c|0).toString(16).padStart(2,'0')).join(''):null, handler:(_,v)=>{S.interiorColor=hexRgb(v);scheduleRender();} },
 'trapSize':        { s:'trapSize', parse:'float', badge:'trapSize-v', fmt:'fixed2', render:true },
 'trapMix':         { s:'trapMix',  parse:'float', badge:'trapMix-v',  fmt:'fixed2', render:true },
 
-'layers':          { handler:(_,v)=>updGeoParam('layers',v) },
-'symmetry':        { handler:(_,v)=>updGeoParam('symmetry',v) },
+'layers':          { sync:()=>S.layers, badge:'layers-v', handler:(_,v)=>updGeoParam('layers',v) },
+'symmetry':        { sync:()=>S.symmetry, badge:'symmetry-v', handler:(_,v)=>updGeoParam('symmetry',v) },
 'lissA':           { s:'lissajousA', parse:'intLoose', badge:'lissA-v', fmt:'raw',     render:true },
 'lissB':           { s:'lissajousB', parse:'intLoose', badge:'lissB-v', fmt:'intOrAuto',render:true },  
 'lissPhase':       { s:'lissajousPhase',parse:'float', badge:'lissPhase-v', fmt:'degRound', render:true },
@@ -45176,28 +45178,28 @@ side:()=>{ if(typeof _syncCgRestrictOptions==='function')_syncCgRestrictOptions(
 'cxBandFreq':      { s:'cxBandFreq',      parse:'float', badge:'cxBandFreq-v',      fmt:'fixed1',  render:true },
 'cxBandStrength':  { s:'cxBandStrength',  parse:'float', badge:'cxBandStrength-v',  fmt:'fixed2',  render:true },
 'cxAnimSpeed':     { s:'cxAnimSpeed',     parse:'float', badge:'cxAnimSpeed-v',     fmt:'fixed2',  render:true },
-'lineWeight':      { handler:(_,v)=>updGeoParam('lineWeight',v) },
+'lineWeight':      { sync:()=>S.lineWeight, badge:'lineWeight-v', fmt:'fixed1', handler:(_,v)=>updGeoParam('lineWeight',v) },
 'mirrorK':         { s:'mirrorK',    parse:'intLoose', badge:'mirrorK-v', fmt:'mirrorK', render:true },
 
 'animSpeed':       { s:'animSpeed',  parse:'float', badge:'animSpeed-v', fmt:'fixed1' },
-'recDuration':     { handler:(_,v)=>_INP_setBadge('recDuration-v',v+'s') },
-'kf-dur':          { handler:(_,v)=>setKfDur(parseFloat(v)) },
+'recDuration':     { local:'record preference', handler:(_,v)=>_INP_setBadge('recDuration-v',v+'s') },
+'kf-dur':          { local:'renderKfList', handler:(_,v)=>setKfDur(parseFloat(v)) },
 'anim-fps':        { s:'animFps',    parse:'intLoose', badge:'anim-fps-v', fmt:'raw' },
 
 'flowSpeed':       { s:'flowSpeed',  parse:'float' },
 
-'layer-opacity-sl':{ handler:(_,v)=>setLayerOpacity(parseFloat(v)) },
+'layer-opacity-sl':{ local:'renderCompLayerList', handler:(_,v)=>setLayerOpacity(parseFloat(v)) },
 
-'layer-tx-sl':     { handler:(_,v)=>setLayerTransform('x', v) },
-'layer-ty-sl':     { handler:(_,v)=>setLayerTransform('y', v) },
-'layer-scale-sl':  { handler:(_,v)=>setLayerTransform('scale', v) },
-'layer-rot-sl':    { handler:(_,v)=>setLayerTransform('rot', v) },
+'layer-tx-sl':     { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('x', v) },
+'layer-ty-sl':     { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('y', v) },
+'layer-scale-sl':  { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('scale', v) },
+'layer-rot-sl':    { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('rot', v) },
 
 
-'layer-tx-n':      { handler:(_,v)=>setLayerTransform('x', parseFloat(v)/100) },
-'layer-ty-n':      { handler:(_,v)=>setLayerTransform('y', parseFloat(v)/100) },
-'layer-scale-n':   { handler:(_,v)=>setLayerTransform('scale', v) },
-'layer-rot-n':     { handler:(_,v)=>setLayerTransform('rot', v) },
+'layer-tx-n':      { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('x', parseFloat(v)/100) },
+'layer-ty-n':      { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('y', parseFloat(v)/100) },
+'layer-scale-n':   { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('scale', v) },
+'layer-rot-n':     { local:'renderCompLayerList', handler:(_,v)=>setLayerTransform('rot', v) },
 
 'pfxBloomStr':     { s:'pfxBloomStr', regrade:true, parse:'float',badge:'pfxBloomStr-v',fmt:'raw',side:()=>{pfxPreviewUpdate();pfxReapplyLive();} },
 'pfxBloomR':       { s:'pfxBloomR', regrade:true,   parse:'intLoose',badge:'pfxBloomR-v',fmt:'raw',side:()=>{pfxPreviewUpdate();pfxReapplyLive();} },
@@ -45206,8 +45208,8 @@ side:()=>{ if(typeof _syncCgRestrictOptions==='function')_syncCgRestrictOptions(
 'pfxGrainStr':     { s:'pfxGrainStr', regrade:true, parse:'float',badge:'pfxGrainStr-v',fmt:'raw',side:()=>{pfxPreviewUpdate();pfxReapplyLive();} },
 'pfxCAOff':        { s:'pfxCAOff', regrade:true,    parse:'intLoose',badge:'pfxCAOff-v',fmt:'raw',side:()=>{pfxPreviewUpdate();pfxReapplyLive();} },
 
-'jpeg-quality':    { handler:(_,v)=>_INP_setBadge('jpeg-q-v',v) },
-'gallery-search':  { handler:()=>renderGalleryGridDebounced() },
+'jpeg-quality':    { local:'export preference', handler:(_,v)=>_INP_setBadge('jpeg-q-v',v) },
+'gallery-search':  { local:'gallery filter', handler:()=>renderGalleryGridDebounced() },
 };
 
 
@@ -45232,17 +45234,7 @@ if(_busy){
 
 
 
-
-
-const key=cfg.s||cfg.ps;
-if(_busy===true && key && (key in S) && S[key]!=null){
-const el=document.getElementById(id);
-if(el){ if(el.type==='checkbox') el.checked=!!S[key]; else el.value=S[key]; }
-if(cfg.badge){
-const b=document.getElementById(cfg.badge);
-if(b){ const fmt=_INP_FMT[cfg.fmt]||_INP_FMT.raw; b.textContent=_fmtMinus(fmt(String(S[key]))); }
-}
-}
+if(_busy===true) _INP_syncOne(id,cfg);
 return true;
 }
 if(cfg.handler){ cfg.handler(id,v); return true; }
@@ -45328,61 +45320,28 @@ if(typeof _syncExportPrintFromState==='function')_syncExportPrintFromState();
 { const _sf=document.getElementById('seed-field'); if(_sf && 'seed' in S)_sf.value=S.seed;
 const _sb=document.getElementById('sb-seed-input'); if(_sb && 'seed' in S)_sb.value=S.seed; }
 
-
-
-{ const _bs=document.getElementById('buddhaS'); if(_bs && S.buddhabrotSamples!=null){ _bs.value=S.buddhabrotSamples;
-const _bv=document.getElementById('buddhaS-v'); if(_bv){const _m=S.buddhabrotSamples/1e6; _bv.textContent=_m>=1?_m.toFixed(1)+'M':(S.buddhabrotSamples/1000).toFixed(0)+'K';} } }
-
-
-
-
-{ const _ii=document.getElementById('ifsIter'); if(_ii && S.ifsIter!=null){ _ii.value=S.ifsIter;
-const _iv=document.getElementById('ifsIter-v'); if(_iv){const _m=S.ifsIter/1e6; _iv.textContent=_m>=1?_m.toFixed(1)+'M':(S.ifsIter/1000).toFixed(0)+'K';} } }
-
-
-
-
-
-
-['colorField','colorWarp','opacityFieldStroke','opacityWarpStroke','opacityFieldFill','opacityWarpFill'].forEach(id=>{
-const el=document.getElementById(id); if(el && (id in S) && S[id]!=null) el.value=S[id];
-});
-
-
-
-
-
-
-
-
-
-
-
-
-[['layers','layers','layers-v',v=>String(v)],
-['symmetry','symmetry','symmetry-v',v=>String(v)],
-['lineWeight','lineWeight','lineWeight-v',v=>(+v).toFixed(1)],
-['geoScale','geoScale','geoScale-v',v=>(+v).toFixed(1)+'×'],
+[['geoScale','geoScale','geoScale-v',v=>(+v).toFixed(1)+'×'],
 ['lsysCustomAngle','lsysCustomAngle','lsysCustomAngle-v',v=>String(v)]].forEach(([id,key,badgeId,fmt])=>{
 const el=document.getElementById(id); if(!el || S[key]==null) return;
 el.value=S[key];
 const b=document.getElementById(badgeId); if(b) b.textContent=fmt(S[key]);
 });
 if(typeof INPUT_DISPATCH==='undefined')return;
-for(const id in INPUT_DISPATCH){
-const cfg=INPUT_DISPATCH[id];
-if(cfg.handler)continue;                 
-const key=cfg.s||cfg.ps;
-if(!key||!(key in S))continue;
-const val=S[key];
-if(val==null)continue;
+for(const id in INPUT_DISPATCH)_INP_syncOne(id,INPUT_DISPATCH[id]);
+}
+
+
+function _INP_syncOne(id,cfg){
+let val;
+if(cfg.handler){ if(typeof cfg.sync!=='function')return; val=cfg.sync(); }
+else { const key=cfg.s||cfg.ps; if(!key||!(key in S))return; val=S[key]; }
+if(val==null)return;
 const el=document.getElementById(id);
-if(!el)continue;
+if(!el)return;
 if(el.type==='checkbox')el.checked=!!val; else el.value=val;
 if(cfg.badge){
 const b=document.getElementById(cfg.badge);
 if(b){ const fmt=_INP_FMT[cfg.fmt]||_INP_FMT.raw; b.textContent=_fmtMinus(fmt(String(val))); }
-}
 }
 }
 function _bindGenericInputDispatch(){
@@ -50251,6 +50210,16 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.14.2',
+date:'2026-12-03',
+headline:'Opening a saved piece restores every control, and Indra\'s Pearls fills its frame.',
+items:[
+'<strong>Opening a saved piece or undoing now shows every control at its saved value.</strong> The Quaternion Julia c sliders, the complex tau sliders and the Lyapunov sequence kept the values from before the load; each now shows what the piece saved, badge included.',
+'<strong>Indra\'s Pearls fills its frame.</strong> The default view framed every orbit point, so a few far points set the scale and the chain read as a faint sliver across a mostly empty frame. It now frames the central 90% of the points, and the chain fills the view.',
+],
+},
+{
+
 version:'7.14.1',
 date:'2026-12-02',
 headline:'Video exports keep every frame, and an edited project file gives one clear error.',
@@ -50336,16 +50305,6 @@ date:'2026-11-19',
 headline:'What\'s New lists every release with a change you would notice, small fixes included.',
 items:[
 'It used to skip the small fix releases, so it had stopped at 7.11.2: it now also shows 7.11.8, 7.11.11, 7.11.12 and 7.11.14, and the Application menu is marked unread whenever a new entry arrives. A release with only behind-the-scenes work adds no entry and no unread mark.',
-],
-},
-{
-
-version:'7.11.14',
-date:'2026-11-18',
-headline:'A layer stays where its sliders say, however it got there.',
-items:[
-'7.11.12 said a hand-edited share link could no longer open a layer off the canvas, and that was not yet true: a link, a drag of the move handle or an opened .aeon file could still put a layer\'s position past the X and Y sliders\' ends or its size past the Scale slider\'s, while the sliders showed their ends. All of them now keep a layer within what the sliders show.',
-'<strong>A layer\'s Move, Scale and Rotate fields show the value the layer actually takes.</strong> Typing a number past a field\'s range, such as 400 in Rotate, and pressing Tab or Enter turned the layer only as far as the range allows (180) while the field went on reading 400. The field now changes to the value in use, and a field emptied and left goes back to it.',
 ],
 },
 ];
@@ -54558,11 +54517,7 @@ const m=Math.hypot(z.re,z.im);
 if(!isFinite(m)||m>1e6){z=cm(0,0);lastG=-1;dropped++;continue}
 pts.push([z.re,z.im]);
 }
-
-let mn=[Infinity,Infinity],mx=[-Infinity,-Infinity];
-for(const p of pts){if(p[0]<mn[0])mn[0]=p[0];if(p[1]<mn[1])mn[1]=p[1];if(p[0]>mx[0])mx[0]=p[0];if(p[1]>mx[1])mx[1]=p[1]}
-const cx=(mn[0]+mx[0])/2, cy=(mn[1]+mx[1])/2;
-const span=Math.max(mx[0]-mn[0],mx[1]-mn[1])||1;
+const {cx, cy, span}=_klFrame(pts.flat(), pts.length);
 const scale=R*1.6/span;
 const mark=_klMarkPx(bR);
 c.save();
@@ -54593,15 +54548,19 @@ return Math.round(base*mul);
 }
 
 
+
+function _klFrame(pts, count){
+const xs=new Float64Array(count), ys=new Float64Array(count);
+for(let i=0;i<count;i++){ xs[i]=pts[i*2]; ys[i]=pts[i*2+1]; }
+xs.sort(); ys.sort();
+const q=(a,p)=>a[Math.floor(p*(count-1))];
+const x0=q(xs,0.05), x1=q(xs,0.95), y0=q(ys,0.05), y1=q(ys,0.95);
+return {cx:(x0+x1)/2, cy:(y0+y1)/2, span:Math.max(x1-x0, y1-y0)||1};
+}
+
 function _renderKleinianFromPoints(c, bR, pts, count, R){
 if(!count)return;
-let mnx=Infinity, mny=Infinity, mxx=-Infinity, mxy=-Infinity;
-for(let i=0;i<count;i++){
-const x=pts[i*2], y=pts[i*2+1];
-if(x<mnx)mnx=x; if(y<mny)mny=y; if(x>mxx)mxx=x; if(y>mxy)mxy=y;
-}
-const cx=(mnx+mxx)/2, cy=(mny+mxy)/2;
-const span=Math.max(mxx-mnx, mxy-mny)||1;
+const {cx, cy, span}=_klFrame(pts, count);
 const scale=R*1.6/span;
 const mark=_klMarkPx(bR);
 c.save();
@@ -68276,11 +68235,11 @@ if (v == null) return;
 S['chaos'+U] = v;
 const k = 'abcd'[i];
 const sl = document.getElementById('chaos-'+k); if (sl) sl.value = v;
-const vl = document.getElementById('chaos-'+k+'-v'); if (vl) vl.textContent = (+v).toFixed(2);
+const vl = document.getElementById('chaos-'+k+'-v'); if (vl) vl.textContent = _fmtMinus((+v).toFixed(2));
 });
 }
 {
-const _vb = (id, val, bid, btxt) => { const el = document.getElementById(id); if (el && val != null) el.value = val; if (bid) { const b = document.getElementById(bid); if (b && btxt != null) b.textContent = btxt; } };
+const _vb = (id, val, bid, btxt) => { const el = document.getElementById(id); if (el && val != null) el.value = val; if (bid) { const b = document.getElementById(bid); if (b && btxt != null) b.textContent = _fmtMinus(String(btxt)); } };   
 if (S.mode === 'fractal') {
 _vb('maxIter', S.maxIter, 'maxIter-v', S.maxIter);
 _vb('escRad', S.escRad, 'escRad-v', S.escRad);
