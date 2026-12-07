@@ -91,6 +91,7 @@ function _renderIFS(oc){
   
   var _cgRD=(_isPoly&&typeof self._cgRestrictDist==='function')?self._cgRestrictDist(S.cgRestrict,nT):-1;
   var _lastTi=-1;
+  var copyT=[];for(var ck=0;ck<nT;ck++)copyT.push(self._ifsCopyT(ck,nT));
   for(var i=0;i<nIter;i++){
     var r=rng(),ti=0;
     while(ti<cumP.length-1&&r>cumP[ti])ti++;
@@ -102,7 +103,7 @@ function _renderIFS(oc){
     var px=Math.floor((x-S.centerX)/scale+(VCX||W/2))|0;   
     var py=Math.floor((py_ifs-S.centerY)/scale+H/2)|0;
     if(px>=0&&px<W&&py>=0&&py<H){
-      var idx=py*W+px;density[idx]++;colorAcc[idx]+=ti/nT;
+      var idx=py*W+px;density[idx]++;colorAcc[idx]+=copyT[ti];
       if(density[idx]>maxD)maxD=density[idx];
     }
   }

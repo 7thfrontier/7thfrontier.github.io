@@ -5,13 +5,13 @@
     120
   ],
   "canvas": "1440x900",
-  "totalBytes": 474067,
+  "totalBytes": 492864,
   "entries": [
     {
       "mode": "fractal",
       "type": "attractor_aizawa",
       "file": "fractal-attractor_aizawa.jpg",
-      "bytes": 2199
+      "bytes": 2220
     },
     {
       "mode": "fractal",
@@ -53,13 +53,13 @@
       "mode": "fractal",
       "type": "attractor_gumowski_mira",
       "file": "fractal-attractor_gumowski_mira.jpg",
-      "bytes": 2056
+      "bytes": 2011
     },
     {
       "mode": "fractal",
       "type": "attractor_halvorsen",
       "file": "fractal-attractor_halvorsen.jpg",
-      "bytes": 2707
+      "bytes": 2640
     },
     {
       "mode": "fractal",
@@ -71,7 +71,7 @@
       "mode": "fractal",
       "type": "attractor_hopalong",
       "file": "fractal-attractor_hopalong.jpg",
-      "bytes": 3586
+      "bytes": 3930
     },
     {
       "mode": "fractal",
@@ -95,7 +95,7 @@
       "mode": "fractal",
       "type": "attractor_rossler",
       "file": "fractal-attractor_rossler.jpg",
-      "bytes": 1930
+      "bytes": 1983
     },
     {
       "mode": "fractal",
@@ -107,7 +107,7 @@
       "mode": "fractal",
       "type": "attractor_thomas",
       "file": "fractal-attractor_thomas.jpg",
-      "bytes": 3227
+      "bytes": 3402
     },
     {
       "mode": "fractal",
@@ -191,43 +191,43 @@
       "mode": "fractal",
       "type": "ifs_cantor_dust",
       "file": "fractal-ifs_cantor_dust.jpg",
-      "bytes": 2060
+      "bytes": 3022
     },
     {
       "mode": "fractal",
       "type": "ifs_carpet",
       "file": "fractal-ifs_carpet.jpg",
-      "bytes": 4652
+      "bytes": 6497
     },
     {
       "mode": "fractal",
       "type": "ifs_dragon",
       "file": "fractal-ifs_dragon.jpg",
-      "bytes": 1677
+      "bytes": 2232
     },
     {
       "mode": "fractal",
       "type": "ifs_fern",
       "file": "fractal-ifs_fern.jpg",
-      "bytes": 2008
+      "bytes": 3297
     },
     {
       "mode": "fractal",
       "type": "ifs_levy",
       "file": "fractal-ifs_levy.jpg",
-      "bytes": 2752
+      "bytes": 4415
     },
     {
       "mode": "fractal",
       "type": "ifs_polygon",
       "file": "fractal-ifs_polygon.jpg",
-      "bytes": 2741
+      "bytes": 3639
     },
     {
       "mode": "fractal",
       "type": "ifs_sierpinski",
       "file": "fractal-ifs_sierpinski.jpg",
-      "bytes": 1597
+      "bytes": 2117
     },
     {
       "mode": "fractal",
@@ -305,7 +305,7 @@
       "mode": "fractal",
       "type": "newton_sin",
       "file": "fractal-newton_sin.jpg",
-      "bytes": 9196
+      "bytes": 3047
     },
     {
       "mode": "fractal",
@@ -377,19 +377,19 @@
       "mode": "geometry",
       "type": "butterfly-curve",
       "file": "geometry-butterfly-curve.jpg",
-      "bytes": 2681
+      "bytes": 3525
     },
     {
       "mode": "geometry",
       "type": "cassini-ovals",
       "file": "geometry-cassini-ovals.jpg",
-      "bytes": 1027
+      "bytes": 1637
     },
     {
       "mode": "geometry",
       "type": "celtic-knot",
       "file": "geometry-celtic-knot.jpg",
-      "bytes": 1220
+      "bytes": 2246
     },
     {
       "mode": "geometry",
@@ -407,7 +407,7 @@
       "mode": "geometry",
       "type": "cyclic-ca",
       "file": "geometry-cyclic-ca.jpg",
-      "bytes": 3782
+      "bytes": 7444
     },
     {
       "mode": "geometry",
@@ -437,13 +437,13 @@
       "mode": "geometry",
       "type": "enneper",
       "file": "geometry-enneper.jpg",
-      "bytes": 3124
+      "bytes": 1802
     },
     {
       "mode": "geometry",
       "type": "epicycloid",
       "file": "geometry-epicycloid.jpg",
-      "bytes": 1679
+      "bytes": 2136
     },
     {
       "mode": "geometry",
@@ -479,7 +479,7 @@
       "mode": "geometry",
       "type": "geodesic-polyhedron",
       "file": "geometry-geodesic-polyhedron.jpg",
-      "bytes": 2325
+      "bytes": 3665
     },
     {
       "mode": "geometry",
@@ -497,25 +497,19 @@
       "mode": "geometry",
       "type": "golden-spiral",
       "file": "geometry-golden-spiral.jpg",
-      "bytes": 1409
+      "bytes": 1779
     },
     {
       "mode": "geometry",
       "type": "gray-scott",
       "file": "geometry-gray-scott.jpg",
-      "bytes": 1558
+      "bytes": 3694
     },
     {
       "mode": "geometry",
       "type": "guilloche",
       "file": "geometry-guilloche.jpg",
       "bytes": 5926
-    },
-    {
-      "mode": "geometry",
-      "type": "gyroid",
-      "file": "geometry-gyroid.jpg",
-      "bytes": 2066
     },
     {
       "mode": "geometry",
@@ -533,7 +527,7 @@
       "mode": "geometry",
       "type": "hopf-fibration",
       "file": "geometry-hopf-fibration.jpg",
-      "bytes": 2015
+      "bytes": 1933
     },
     {
       "mode": "geometry",
@@ -545,7 +539,7 @@
       "mode": "geometry",
       "type": "hypocycloid",
       "file": "geometry-hypocycloid.jpg",
-      "bytes": 1201
+      "bytes": 1647
     },
     {
       "mode": "geometry",
@@ -563,7 +557,7 @@
       "mode": "geometry",
       "type": "kleinian",
       "file": "geometry-kleinian.jpg",
-      "bytes": 1667
+      "bytes": 2788
     },
     {
       "mode": "geometry",
@@ -593,13 +587,13 @@
       "mode": "geometry",
       "type": "lissajous-knot",
       "file": "geometry-lissajous-knot.jpg",
-      "bytes": 1711
+      "bytes": 2668
     },
     {
       "mode": "geometry",
       "type": "lissajous",
       "file": "geometry-lissajous.jpg",
-      "bytes": 1901
+      "bytes": 4239
     },
     {
       "mode": "geometry",
@@ -653,19 +647,19 @@
       "mode": "geometry",
       "type": "phyllotaxis",
       "file": "geometry-phyllotaxis.jpg",
-      "bytes": 1697
+      "bytes": 4082
     },
     {
       "mode": "geometry",
       "type": "pinwheel",
       "file": "geometry-pinwheel.jpg",
-      "bytes": 10238
+      "bytes": 9849
     },
     {
       "mode": "geometry",
       "type": "poincare-disk",
       "file": "geometry-poincare-disk.jpg",
-      "bytes": 1736
+      "bytes": 3867
     },
     {
       "mode": "geometry",
@@ -683,7 +677,7 @@
       "mode": "geometry",
       "type": "pythagoras-tree",
       "file": "geometry-pythagoras-tree.jpg",
-      "bytes": 1946
+      "bytes": 3233
     },
     {
       "mode": "geometry",
@@ -719,25 +713,13 @@
       "mode": "geometry",
       "type": "scherk",
       "file": "geometry-scherk.jpg",
-      "bytes": 1767
-    },
-    {
-      "mode": "geometry",
-      "type": "schwarz-d",
-      "file": "geometry-schwarz-d.jpg",
-      "bytes": 2174
-    },
-    {
-      "mode": "geometry",
-      "type": "schwarz-p",
-      "file": "geometry-schwarz-p.jpg",
-      "bytes": 1997
+      "bytes": 2535
     },
     {
       "mode": "geometry",
       "type": "spirograph",
       "file": "geometry-spirograph.jpg",
-      "bytes": 1152
+      "bytes": 1644
     },
     {
       "mode": "geometry",
@@ -755,7 +737,7 @@
       "mode": "geometry",
       "type": "star-of-david",
       "file": "geometry-star-of-david.jpg",
-      "bytes": 1363
+      "bytes": 2612
     },
     {
       "mode": "geometry",
@@ -785,7 +767,7 @@
       "mode": "geometry",
       "type": "torus-knot",
       "file": "geometry-torus-knot.jpg",
-      "bytes": 1719
+      "bytes": 2045
     },
     {
       "mode": "geometry",
@@ -809,7 +791,7 @@
       "mode": "geometry",
       "type": "voderberg",
       "file": "geometry-voderberg.jpg",
-      "bytes": 1455
+      "bytes": 2273
     },
     {
       "mode": "geometry",
