@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-dL7iPt0kvt222TF3AX4a/szruZSsr0OmuD6AiB7qexI=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-gU+VmjFDUGenDf51gahCNqj95q5PTb7XWEWQTExmZUA=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4428,12 +4428,12 @@
 
 
 
-<!-- build: fe25bdcfe548 -->
+<!-- build: ffba8c539a62 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.14.5
+ * AEON -- Universal Dynamics Reactor v7.14.6
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7602,7 +7602,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.14.5';
+const APP_VERSION='7.14.6';
 
 
 
@@ -7611,10 +7611,10 @@ const APP_VERSION='7.14.5';
 
 
 
-const MISSION_BUILD_HASH='fe25bdcfe548';
-const MISSION_GIT_SHA='cc126ef75e9eb7b1a144390c50cca536ceace321';
+const MISSION_BUILD_HASH='ffba8c539a62';
+const MISSION_GIT_SHA='0583891c098ced013ec98aee582844d48b2a9921';
 
-const MISSION_RENDER_HASH='55fb3a05c5e1';
+const MISSION_RENDER_HASH='055a897d4c47';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -50171,6 +50171,16 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.14.6',
+date:'2026-12-08',
+headline:'Kleinian opens with its whole chain in view, and the website\'s Quaternion Julia image matches the studio.',
+items:[
+'<strong>Kleinian opens with its whole chain in view.</strong> The default view cut about half a percent of the circle chain off the bottom edge; it now opens a little smaller, with room for the chain\'s lower tip.',
+'<strong>The website gallery\'s Quaternion Julia image matches the studio again.</strong> The tile had drifted brighter than the studio\'s own render and was never refreshed; it is now a fresh capture, and a check compares the tile with that capture.',
+],
+},
+{
+
 version:'7.14.4',
 date:'2026-12-07',
 headline:'Every IFS copy shows, and many figures open filling the frame.',
@@ -50273,17 +50283,6 @@ items:[
 '<strong>The geometry catalog keeps only figures you can shape and make into art: 50 are gone.</strong> Each one had no controls that change its form or was a diagram that needs a lesson, such as the Cayley graphs, wire globes, gluing polygons, lone textbook curves and number charts.',
 '<strong>Six were duplicates of figures that stay, and you can still draw them there.</strong> Seed of Life is Flower of Life at one ring, Deltoid and Astroid are Hypocycloid at 3 and 4 petals, Cardioid is Epicycloid at 1 petal, Lemniscate is Cassini Ovals at ratio 1 (searching "lemniscate" or "figure eight" now finds it), and Trefoil Knot is Torus Knot at (2,3).',
 '<strong>The Music Mathematics and Group Theory &amp; Topology sections are gone.</strong> Hopf Fibration, the one figure left from the second, moved to Topology &amp; Symmetry. A share link or bookmark that names a removed figure no longer opens it, and a message says so; an old bookmark of one used to switch nothing while reporting it loaded.',
-],
-},
-{
-
-version:'7.12.0',
-date:'2026-11-25',
-headline:'The render status names the renderer that really drew the picture, and an opened .aeon layer turns to the angle its Rotate slider shows.',
-items:[
-'<strong>An opened .aeon file turns a layer to the angle its Rotate slider shows.</strong> A layer saved at a rotation past the slider\'s range, such as 500 degrees, drew at 140 while the slider sat at its 180 end. It now opens at 140 with the slider reading 140. A layer saved at a size of 0 or less used to open at full size; it now opens at the smallest size the Scale slider allows.',
-'<strong>The render status no longer says "still refining" after the picture is finished.</strong> A frame drawn in a background thread or on the processor kept that label until the next change; it now settles to its finished reading on its own, and a long reading stays on one line instead of pushing the readout onto two.',
-'<strong>The render status at the foot of the canvas names the renderer that really drew the picture, and says why when the processor takes over.</strong> A graphics card that failed the startup accuracy check, or a browser without WebGL2, used to read as WebGL2 while the processor drew the picture; it now reads as the processor with the reason beside it. Types the processor always draws, such as Fractal Flame, now say so too, and a deep zoom the graphics card draws no longer reads as a background thread.',
 ],
 },
 ];
@@ -54486,7 +54485,8 @@ if(!count)return;
 let b=_klBounds.get(pts);
 if(!b||b.count!==count){ b=_klFrame(pts, count); b.count=count; b.sparse=_klSparse(pts, count, b); _klBounds.set(pts, b); }
 const {cx, cy, span}=b;
-const scale=R*1.6/span;
+
+const scale=R*1.44/span;
 const mark=_klMarkPx(bR);
 const step=limit>0&&limit<count?count/limit:1;
 c.save();
