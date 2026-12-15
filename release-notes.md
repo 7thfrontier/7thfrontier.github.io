@@ -1,4 +1,4 @@
-The no-op control audit stops counting an unreadable frame as a change, the affected-suites check reads a small history fixture, and render-stores compares only the stores asked for · 2026-12-13
+Six slow browser suites wait on the app's own state instead of fixed sleeps, version:sync keeps the page bootable, and affected-suites reaches the suites that read every test · 2026-12-14
 
 - A maintenance release with no change you can see in AEON.
 
