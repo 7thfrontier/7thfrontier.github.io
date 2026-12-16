@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-kEfVxbas1n/0dbwHyJ633rm5zu4/OKmKtvB87YH0u88=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-sK0B/vBCjUrUtIt7a2qamVW6pehKeHwpOhmBhArIwn0=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4428,12 +4428,12 @@
 
 
 
-<!-- build: 677901fa4de3 -->
+<!-- build: 742b1516e187 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.14.9
+ * AEON -- Universal Dynamics Reactor v7.14.10
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7602,7 +7602,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.14.9';
+const APP_VERSION='7.14.10';
 
 
 
@@ -7611,10 +7611,10 @@ const APP_VERSION='7.14.9';
 
 
 
-const MISSION_BUILD_HASH='677901fa4de3';
-const MISSION_GIT_SHA='8dd15b6f60482631ab4b7157d9457717e36983b3';
+const MISSION_BUILD_HASH='742b1516e187';
+const MISSION_GIT_SHA='8a499aa320b9aafbcaab317c82ec1def3c627fcb';
 
-const MISSION_RENDER_HASH='055a897d4c47';
+const MISSION_RENDER_HASH='4225d7997895';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -38240,6 +38240,23 @@ if(Math.abs(x0-x1)+Math.abs(y0-y1)<1e-6)continue;
 out.push({b:Math.floor((o*N+i)*B/TOT),d:Math.hypot((x0+x1)/2,(y0+y1)/2),p:[x0,y0,x1,y1]});
 }
 }
+if(!out.length){
+
+
+const radius=c.lineWidth/2;
+const buckets=Math.min(B,N);
+for(let b=0;b<buckets;b++){
+const path=new Path2D(),end=Math.ceil((b+1)*N/buckets);
+for(let i=Math.ceil(b*N/buckets);i<end;i++){
+const a=TAU*i/N-Math.PI/2,x=Rr*Math.cos(a),y=Rr*Math.sin(a);
+path.moveTo(x+radius,y);
+path.arc(x,y,radius,0,TAU);
+}
+c.strokeStyle=geoElemColor(b,buckets,Rr,Rr);
+c.stroke(path);
+}
+return;
+}
 _figStroke(c,out,B,Rr);
 }
 
@@ -47106,6 +47123,7 @@ if(typeof _pfxSyncUI==='function')_pfxSyncUI();
 
 
 _curFileHandle=null;_curFileName=null;
+_fileModelGen++; 
 if(typeof _setDocDirty==='function')_setDocDirty(false);
 if(typeof _updateDocTitle==='function')_updateDocTitle();
 
@@ -50171,6 +50189,21 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.14.10',
+date:'2026-12-16',
+headline:'Save keeps to the right file, Record recovers after a failed start, and exports keep the visible layer.',
+items:[
+'<strong>Save no longer writes over the wrong file.</strong> If you open another project or choose Reset All while Save As finishes, the next Save writes to the opened file or asks where to save the reset artwork.',
+'<strong>Open Recent opens the file you clicked,</strong> even if another tab has reordered the list.',
+'<strong>Record recovers after a failed start.</strong> Studio recording now reports capture and codec startup errors and lets you retry without reloading. A failed fractal recording restores the previous color-flow state, and completed recordings release their captured data after creating the download.',
+'<strong>A video export stops when a frame fails.</strong> Frame-Exact and Record Video now stop at the first rejected frame and show the encoder error without saving an incomplete video.',
+'<strong>Exports keep the visible layer.</strong> Video and PNG sequence exports keep the only visible artwork when the selected layer is hidden and the frame size changes.',
+'<strong>Imported color tables grade correctly.</strong> Imported .cube color tables now use their declared range for each channel and reject invalid bounds.',
+'<strong>Times-Table Circle no longer goes blank.</strong> It shows its points when every chord ends where it starts, including at multiplier 1.',
+],
+},
+{
+
 version:'7.14.6',
 date:'2026-12-08',
 headline:'Kleinian opens with its whole chain in view, and the website\'s Quaternion Julia image matches the studio.',
@@ -50255,34 +50288,6 @@ date:'2026-11-30',
 headline:'What\'s New cards no longer repeat their headline.',
 items:[
 '<strong>A What\'s New card no longer repeats its headline as the first line.</strong> The 7.11.12 and 7.11.14 cards opened with the headline again in slightly different words. The card generator now drops a first line that restates the headline, and both cards are regenerated.',
-],
-},
-{
-
-version:'7.13.0',
-date:'2026-11-27',
-headline:'The geometry catalog keeps only figures you can shape, and eight new ones join it.',
-items:[
-'<strong>Typing a command name in Cmd-K lists that command first.</strong> Typing "export" listed figures such as Quat. Julia above Export image, because the catalog was always shown before the commands and a figure\'s search words could hold the typed letters scattered through them. Results now come in the order of how well they match, so "export", "gallery", "reset" and "save" each put their command first, and Enter runs it.',
-'<strong>Fill Opacity on the polyhedra now shows with Fill faces.</strong> On Uniform Polyhedron, the four star polyhedra and Composite Polyhedron, the slider used to follow the Fill switch, which these solids do not use, so it showed when it changed nothing and hid when the faces were filled. It now appears while Fill faces is on.',
-'<strong>Eight new figures, each one shaped by its own controls.</strong> Guilloche Rosette, Moiré, Times-Table Circle, Pursuit Whirl, Doyle Spiral, Spirolateral, Frieze Band and Loxodrome Sphere join the catalog, each with its own sliders for its form.',
-'<strong>They sit where they belong in the Catalog.</strong> Times-Table and Spirolateral join Number Theory, Moiré, Pursuit Whirl and Doyle Spiral join Algorithmic, Guilloche joins Algebraic Curves, Frieze and Loxodrome join Topology &amp; Symmetry. Each has a preview, a page in the figure\'s info, and a Random params roll that stays inside shapes worth looking at.',
-'<strong>Cyclic CA has States and Threshold sliders, and Butterfly Curve has a Wings slider.</strong> Fewer states grow large spirals and more break them into turbulence; a higher threshold holds cells back longer. Wings folds the butterfly into 2 to 8 wings, with 4 drawing the classic curve.',
-'<strong>Composite Polyhedron has a Copies menu.</strong> It repeats the outer solid 2, 5 or 10 times, through the center and around a fivefold axis, so a tetrahedron makes the Stella Octangula, the compound of five tetrahedra and the compound of ten tetrahedra, and a cube the compound of five cubes. The ten tetrahedra are also a new preset.',
-'<strong>Exports carry their provenance in their own file metadata.</strong> JPEG, TIFF, EXR, GIF and SVG exports, and WebM video the app encodes itself, now record the app version, what was drawn, the pixel size, the renderers and the link that reopens the piece, as PNG exports already did. <code>reactor-render</code> writes the same fields into its PNG and JPEG files. Formats the browser writes as finished files, such as WebP and MP4, are unchanged.',
-'<strong><code>reactor-render --state</code> renders a saved piece at full size.</strong> It opens a .aeon project, a share link (or a file holding one) or a PNG the app exported, the way the app does, and saves it through the app\'s own export, so layers, blend, opacity, Transparent background, keyframes and the saved export settings all come along. <code>--size</code> sets the image size (3840x2160 by default), and the image is rendered at that size, never resized. If the export would come out at any other size, nothing is written.',
-'<strong>Egg of Life and Fruit of Life are now figures of Flower of Life.</strong> Pick them from the new Figure menu beside Flower of Life\'s 3D switch; each draws exactly as before, in 2D and in 3D, and its Info and Construction notes are its own.',
-'<strong>Sona is now a style of Kolam, and Kolam has an Extra columns slider.</strong> Kolam\'s Style menu holds the Tamil kolam and the Chokwe sona, and an Extra columns value that shares no factor with the rows draws one unbroken line. Kolam\'s rows now go up to 12.',
-'<strong>Spherical Icosahedron and Spherical Dodecahedron are now Geodesic Polyhedron at Frequency 1, and the dome has a Dual switch.</strong> Frequency 1 draws the spherical icosahedron, and with Dual on the spherical dodecahedron, exactly as the two figures did. At higher frequencies Dual turns the triangle dome into its Goldberg polyhedron: 12 pentagons and a growing number of hexagons, the pattern of a football or a fullerene molecule. Each one\'s Info is its own. The Spherical &amp; Elliptic section, left empty, is gone.',
-'<strong>Stella Octangula and the compounds of five tetrahedra and five cubes are now presets of Composite Polyhedron.</strong> Pick them from its Preset menu: each draws exactly as before, on its own, and its Info is its own.',
-'<strong>The 5 Platonic, 13 Archimedean and 13 Catalan solids are now one figure, Uniform Polyhedron.</strong> Its sliders reach each of the 31 solids and every shape between them, and Info names the solid when they land on one. The dodecahedron and four of its relatives now sit a quarter turn around.',
-'<strong>The Hat and the Spectre are now one figure, Aperiodic Monotile, with a Shape slider.</strong> Shape runs the tile through its whole family, Tile(a,b): 60° is the hat, 30° the turtle and 45° the Spectre, which keeps its Edge curvature. Every angle between is the same aperiodic tiling with the tile\'s two kinds of edge stretched to a new ratio, and the ends, 0° and 90°, are the comet and the chevron. The hat and the Spectre draw exactly as they did, and Info names whichever tile Shape is on.',
-'<strong>Penrose Tiling now holds all three Penrose tilings in its Tile set.</strong> Pick the pentagons, stars, boats and diamonds of P1, the kite and dart of P2 or the thick and thin rhombi of P3 from its new Tile set menu; each draws exactly as before, Depth subdivides it, and its Info is its own. The default stays the rhombus tiling colored around the center. A link opens a figure at one of its members with &amp;set=, as the landing page\'s kite-and-dart tile now does with ?pattern=penrose&amp;set=p2.',
-'<strong>The geometry catalog now holds 99 figures,</strong> after the merges above and the eight new figures.',
-'<strong>Hypocycloid no longer draws a small faint circle at its center.</strong> It was a construction guide, not part of the figure.',
-'<strong>The geometry catalog keeps only figures you can shape and make into art: 50 are gone.</strong> Each one had no controls that change its form or was a diagram that needs a lesson, such as the Cayley graphs, wire globes, gluing polygons, lone textbook curves and number charts.',
-'<strong>Six were duplicates of figures that stay, and you can still draw them there.</strong> Seed of Life is Flower of Life at one ring, Deltoid and Astroid are Hypocycloid at 3 and 4 petals, Cardioid is Epicycloid at 1 petal, Lemniscate is Cassini Ovals at ratio 1 (searching "lemniscate" or "figure eight" now finds it), and Trefoil Knot is Torus Knot at (2,3).',
-'<strong>The Music Mathematics and Group Theory &amp; Topology sections are gone.</strong> Hopf Fibration, the one figure left from the second, moved to Topology &amp; Symmetry. A share link or bookmark that names a removed figure no longer opens it, and a message says so; an old bookmark of one used to switch nothing while reporting it loaded.',
 ],
 },
 ];
@@ -52634,7 +52639,7 @@ menu.addEventListener('click', (e) => {
 const item = e.target.closest('[data-app-action]');
 if (!item) return;
 const id = item.dataset.appAction;
-if (id.startsWith('recent:')) { openRecent(Number(id.slice(7))); return; }
+if (id.startsWith('recent:')) { openRecent(item._recentEntry); return; }
 runAction(id);
 });
 }
@@ -52664,6 +52669,7 @@ b.setAttribute('role','menuitem');
 
 b.tabIndex = -1;
 b.dataset.appAction = 'recent:' + i;
+b._recentEntry = r;
 b.textContent = r.name;
 frag.appendChild(b);
 });
@@ -53251,6 +53257,9 @@ e.returnValue = '';
 
 let _fileSaveInFlight = false;
 let _fileModelGen = 0;   
+
+
+let _openedProjectSeq = 0;
 async function fileSave(){
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => fileSave())) return;
@@ -53278,7 +53287,7 @@ async function fileSaveAs(){
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => fileSaveAs())) return;
 if (_fileSaveInFlight) return;
-const seq = _docEditSeq;
+const seq = _docEditSeq, opened = _openedProjectSeq;
 const obj = _buildProjectObject();
 if (!obj) return;
 const json = JSON.stringify(obj, null, 2);
@@ -53300,7 +53309,7 @@ await w.write(json); await w.close();
 
 
 
-if (gen === _fileModelGen){ _curFileHandle = handle; _curFileName = handle.name; if (seq === _docEditSeq) _setDocDirty(false); _updateDocTitle(); }
+if (gen === _fileModelGen && opened === _openedProjectSeq){ _curFileHandle = handle; _curFileName = handle.name; if (seq === _docEditSeq) _setDocDirty(false); _updateDocTitle(); }
 
 
 if (typeof _pushRecentFile === 'function') _pushRecentFile(handle);   
@@ -53315,6 +53324,7 @@ _fileSaveInFlight = false;
 
 function _openProjectInto(project, gen, handle, remember){
 _loadProject(project);
+_openedProjectSeq++;
 _histRebase();
 
 
@@ -53436,10 +53446,9 @@ db.close();
 } catch (_e){  }
 }
 
-async function openRecent(index){
+async function openRecent(entryOrIndex){
 const gen = _fileModelGen;   
-const recents = await _getRecentFiles();
-const entry = recents[index];
+const entry = typeof entryOrIndex === 'number' ? (await _getRecentFiles())[entryOrIndex] : entryOrIndex;
 if (!entry || !entry.handle) return;
 try {
 if (entry.handle.queryPermission){
@@ -56128,7 +56137,6 @@ else if(writer){
 const fsrc=frame(_fpGlSnap||cv);
 let vf=null;
 try{ vf=new VideoFrame(fsrc,{timestamp:Math.round(f*usPerFrame),duration:Math.round(usPerFrame)}); await writer.write(vf); }
-catch(err){ console.warn('frame pump: VideoFrame write failed:', err&&err.message||err); }
 finally{ if(vf)vf.close(); }
 } else if(videoTrack&&videoTrack.requestFrame){
 
@@ -56174,7 +56182,7 @@ return {blob:new Blob(chunks,{type:mimeType.split(';')[0]}), mimeType, framesDon
 if(_fpTurn)_fpTurn();   
 _rdMotion();   
 if(typeof _restoreLayerCachesAfterMotionExport==='function')_restoreLayerCachesAfterMotionExport();   
-try{ if(writer) writer.close(); }catch(_){_swallowed('_runFramePump', _);}        
+try{ if(writer) writer.close().catch(()=>{}); }catch(_){_swallowed('_runFramePump', _);}        
 if(wc)wc.close();
 try{ if(recorder&&!stopped&&recorder.state!=='inactive') recorder.stop(); }catch(_){_swallowed('_runFramePump', _);}
 try{ if(stream) stream.getTracks().forEach(t=>t.stop()); }catch(_){_swallowed('_runFramePump', _);}   
@@ -56257,6 +56265,7 @@ onProgress:(f,tot)=>{ if(st)st.textContent=`Recording… ${f}/${tot}${_recordAbo
 }catch(err){
 console.error('recordAnimation failed:', err);
 if(st)st.textContent='Recording failed: '+(err&&err.message||err);
+return;
 }finally{
 if(origW!==null){cv.width=origW;cv.height=origH;}
 if(glcv&&origGlW!==null){glcv.width=origGlW;glcv.height=origGlH;}
@@ -57030,6 +57039,7 @@ onProgress:(f,tot)=>{ const pct=Math.round(f/tot*100); if(bar)bar.style.setPrope
 } catch(err) {
 console.error('exportAnimFrames failed:', err);
 if(st)st.textContent='Export failed: '+(err&&err.message||err);
+return;
 } finally {
 
 
@@ -57047,9 +57057,6 @@ S.flameMotionTime=0;
 
 try { scheduleRender(); } catch(_) {  }
 }
-
-
-
 
 
 if(!result||!result.blob||(result.framesDone|0)<1||result.blob.size<512){
@@ -57346,6 +57353,13 @@ const n=el?parseInt(el.value,10):NaN;
 return Number.isFinite(n)&&n>0?n:5;
 }
 
+
+function _recordStartFailed(stream, err){
+try{ stream?.getTracks().forEach(track=>track.stop()); }catch(e){_swallowed('_recordStartFailed', e);}
+_recStream=null;
+showGLError('Recording could not start: '+((err&&err.message)||'canvas capture or codec unavailable'));
+}
+
 async function toggleRecord(){
 if(isRecording){stopRecording();return}
 
@@ -57376,7 +57390,10 @@ stream=_recStream;
 
 
 mime=await _pickRecorderMime(8000000);
-} finally { _recStarting=false; }  
+} catch(err){
+_recordStartFailed(stream, err);
+return;
+} finally { _recStarting=false; }
 const vidExt=mime.startsWith('video/mp4')?'mp4':'webm';
 recordedChunks=[];
 try{
@@ -57400,6 +57417,7 @@ showGLError('Recording error: '+msg+'. The download may be incomplete.');
 };
 mediaRecorder.onstop=()=>{
 const blob=new Blob(recordedChunks,{type:mime.split(';')[0]});
+recordedChunks=[];
 const url=URL.createObjectURL(blob);
 
 
@@ -57512,11 +57530,16 @@ const src=glcv.classList.contains('is-shown')?glcv:cv;
 
 _recBoundIsGl=(src===glcv);
 _recStarting=true;
-_recStream=src.captureStream(30);
-const stream=_recStream;
-
-let mime;
-try{ mime=await _pickRecorderMime(8000000); } finally { _recStarting=false; }  
+let mime, stream;
+try{
+stream=src.captureStream(30);
+_recStream=stream;
+mime=await _pickRecorderMime(8000000);
+} catch(err){
+if(_flowStartedHere && colorFlowId)toggleColorFlow();
+_recordStartFailed(stream, err);
+return;
+} finally { _recStarting=false; }
 const vidExt2=mime.startsWith('video/mp4')?'mp4':'webm';
 recordedChunks=[];
 try{
@@ -57538,6 +57561,7 @@ showGLError('Recording error: '+msg+'. The download may be incomplete.');
 };
 mediaRecorder.onstop=()=>{
 const blob=new Blob(recordedChunks,{type:mime.split(';')[0]});
+recordedChunks=[];
 const url=URL.createObjectURL(blob);
 
 const _d=new Date();const _p=n=>String(n).padStart(2,'0');
@@ -59939,14 +59963,11 @@ if (typeof render === 'function') render();
 
 
 
-
 let _motionExportCacheSave = null;
 async function _prepLayerCachesForMotionExport(liveW, liveH) {
 _motionExportCacheSave = null;
-if (typeof COMP_LAYERS === 'undefined' || COMP_LAYERS.length < 2 || !S.liveComposite) return;
-const visible = COMP_LAYERS.filter(l => l.visible);
-if (visible.length < 2) return;
-const active = COMP_LAYERS[_activeCompLayerIdx];
+const staticLayers = _compositeLayerSet().filter(layer => layer !== COMP_LAYERS[_activeCompLayerIdx]);
+if (!staticLayers.length) return;
 _motionExportCacheSave = new Map();
 
 
@@ -59956,8 +59977,7 @@ _motionExportCacheSave = new Map();
 const _mdens = (cv.width * cv.height) / Math.max(1, _densityScreenArea(cv.width, cv.height, liveW || CANVAS_SIZE, liveH || CANVAS_SIZE));
 if (typeof _beginExportPaint === 'function') _beginExportPaint(_densityScreenArea(cv.width, cv.height, liveW || CANVAS_SIZE, liveH || CANVAS_SIZE));   
 try {
-for (const layer of visible) {
-if (layer === active) continue;                  
+for (const layer of staticLayers) {
 _motionExportCacheSave.set(layer, layer.cache || null);
 try { layer.cache = await _densityLayerToCanvas(layer, _mdens, true); }   
 catch (_e) {  }
@@ -61498,6 +61518,7 @@ if(typeof pushHist==='function')pushHist();
 const _LUT_MAX_SIZE=128;
 function _parseCube(text){
 let size=0;const lines=text.split('\n');const vals=[];
+let domainMin=null,domainMax=null;
 for(const line of lines){
 const t=line.trim();
 if(t.startsWith('#')||t==='')continue;
@@ -61510,7 +61531,16 @@ size=parseInt(t.split(/\s+/)[1], 10);
 if(!Number.isFinite(size)||size<2||size>_LUT_MAX_SIZE)return null;
 continue;
 }
-if(t.startsWith('TITLE')||t.startsWith('DOMAIN'))continue;
+if(t.startsWith('TITLE'))continue;
+if(t.startsWith('DOMAIN')){
+const [key,...fields]=t.split('#',1)[0].trim().split(/\s+/);
+const values=fields.map(Number);
+if(values.length!==3||!values.every(Number.isFinite))return null;
+if(key==='DOMAIN_MIN'&&!domainMin)domainMin=values;
+else if(key==='DOMAIN_MAX'&&!domainMax)domainMax=values;
+else return null;
+continue;
+}
 const p=t.split(/\s+/);
 if(p.length>=3){
 
@@ -61521,13 +61551,31 @@ if(Number.isFinite(cr)&&Number.isFinite(cg)&&Number.isFinite(cb)){vals.push(cr,c
 }
 }
 if(!size||vals.length!==size*size*size*3)return null;
-return{size,data:new Float32Array(vals)};
+const min=domainMin||[0,0,0],max=domainMax||[1,1,1];
+if(min.some((v,i)=>v>=max[i]))return null;
+const lut={size,data:new Float32Array(vals)};
+if(min.some((v,i)=>v!==0||max[i]!==1))lut.domain={min,max};
+return lut;
+}
+
+
+function _lutDomainCoord(v,lo,hi){
+if(v<=lo)return 0;
+if(v>=hi)return 1;
+const span=hi-lo;
+return Number.isFinite(span)?(v-lo)/span:(v/2-lo/2)/(hi/2-lo/2);
 }
 
 
 const _lutSampleBuf=[0,0,0];   
 function _lutSample(lut,r,g,b){
 const n=lut.size,d=lut.data;
+if(lut.domain){
+const {min,max}=lut.domain;
+r=_lutDomainCoord(r,min[0],max[0]);
+g=_lutDomainCoord(g,min[1],max[1]);
+b=_lutDomainCoord(b,min[2],max[2]);
+}
 const ri=Math.max(0,Math.min(n-1,r*(n-1)));
 const gi=Math.max(0,Math.min(n-1,g*(n-1)));
 const bi=Math.max(0,Math.min(n-1,b*(n-1)));

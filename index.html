@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.14.9</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.14.10</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.14.9</h2>
+    <h2>AEON · v7.14.10</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,18 +1162,24 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.14.9.</h2>
-    <p class="section-lede">Two slow test suites take less time, the no-op control audit compares only finished images, a release waits for a busy floor, and member checks name a misplaced changelog line · 2026-12-15</p>
+    <h2 class="section-title">What's new<br>in 7.14.10.</h2>
+    <p class="section-lede">Save keeps to the right file, Record recovers after a failed start, and exports keep the visible layer · 2026-12-16</p>
   </header>
   <ul class="prose changes">
-    <li>A maintenance release with no change you can see in AEON.</li>
+    <li><strong>Save no longer writes over the wrong file.</strong> If you open another project or choose Reset All while Save As finishes, the next Save writes to the opened file or asks where to save the reset artwork.</li>
+    <li><strong>Open Recent opens the file you clicked,</strong> even if another tab has reordered the list.</li>
+    <li><strong>Record recovers after a failed start.</strong> Studio recording now reports capture and codec startup errors and lets you retry without reloading. A failed fractal recording restores the previous color-flow state, and completed recordings release their captured data after creating the download.</li>
+    <li><strong>A video export stops when a frame fails.</strong> Frame-Exact and Record Video now stop at the first rejected frame and show the encoder error without saving an incomplete video.</li>
+    <li><strong>Exports keep the visible layer.</strong> Video and PNG sequence exports keep the only visible artwork when the selected layer is hidden and the frame size changes.</li>
+    <li><strong>Imported color tables grade correctly.</strong> Imported .cube color tables now use their declared range for each channel and reject invalid bounds.</li>
+    <li><strong>Times-Table Circle no longer goes blank.</strong> It shows its points when every chord ends where it starts, including at multiplier 1.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.14.9</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.14.10</p>
 </footer>
 
 <script>
