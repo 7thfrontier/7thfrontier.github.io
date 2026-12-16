@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-2Z0A1YoWzuXK3iFMyTMa63uvdQ8oS05v9u1DhJEqUC0='; font-src 'self'; script-src 'self' 'sha256-sK0B/vBCjUrUtIt7a2qamVW6pehKeHwpOhmBhArIwn0=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-NbtcUeKAT3rRmz2RuGQbl3D6CrqA7P3BFBUnSM4agJ8='; font-src 'self'; script-src 'self' 'sha256-tz00DncDO5PF9YrYwJK36eMDaUOdrNym3HkgRIhh02E=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -597,7 +597,7 @@
         @media (prefers-reduced-motion: no-preference){.guide-ring,.guide-nudge{animation:guidePulse var(--dur-slow) cubic-bezier(.22,1,.36,1) 1 both}}
         @keyframes guidePulse{from{box-shadow:0 0 0 0 var(--accent-glow)}}
         body.zen-mode .guide,body.zen-mode .guide-chip,body.zen-mode .guide-ring,body.zen-mode .guide-nudge{display:none}
-        @media(max-width:860px){.guide{left:10px;right:10px;width:auto;top:auto;bottom:var(--guide-bottom,200px);max-height:46vh;padding:var(--sp-6);gap:var(--sp-5)}.guide .g-sub,.guide .g-poster{display:none}.guide .g-title{font-size:20px}.guide-chip{top:calc(var(--sp-5) + 50px + var(--sp-3));left:var(--sp-5)}body.fs-up .nav-hints{display:none}}
+        @media(max-width:860px){.guide{left:10px;right:10px;width:auto;top:auto;bottom:var(--guide-bottom,200px);max-height:46vh;padding:var(--sp-6);gap:var(--sp-5)}.guide .g-sub,.guide .g-poster{display:none}.guide .g-title{font-size:20px}.guide-chip{top:calc(var(--sp-5) + 50px + var(--sp-3));left:var(--sp-5)}body.fs-up .nav-hints,body.mobile-sheet-open .guide,body.mobile-sheet-open .guide-chip,body.mobile-sheet-open .guide-ring,body.mobile-sheet-open .guide-nudge{display:none}}
         .tours-menu-group:first-child,.chrome-menu-group:first-child{margin-top:0;padding-top:0;border-top:0}
         .catalog-corner .cc-logo{gap:var(--sp-2);margin-right:var(--sp-2)}
         .catalog-corner .lp-logo{font-size:22px;line-height:1}
@@ -4428,12 +4428,12 @@
 
 
 
-<!-- build: 742b1516e187 -->
+<!-- build: 76c68ee8c88a -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.14.10
+ * AEON -- Universal Dynamics Reactor v7.14.11
  * Proprietary. See LICENSE for terms.
  */
 
@@ -6887,7 +6887,10 @@ for(const idx of cluster.pixels)mask[idx]=255;
 const _newMaskTex=!_glDeepMaskTex;
 if(_newMaskTex)_glDeepMaskTex=gl.createTexture();
 gl.bindTexture(gl.TEXTURE_2D, _glDeepMaskTex);
+
+gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
 gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, h, 0, gl.RED, gl.UNSIGNED_BYTE, mask);
+gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
 if(_newMaskTex){
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -7602,7 +7605,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.14.10';
+const APP_VERSION='7.14.11';
 
 
 
@@ -7611,10 +7614,10 @@ const APP_VERSION='7.14.10';
 
 
 
-const MISSION_BUILD_HASH='742b1516e187';
-const MISSION_GIT_SHA='8a499aa320b9aafbcaab317c82ec1def3c627fcb';
+const MISSION_BUILD_HASH='76c68ee8c88a';
+const MISSION_GIT_SHA='0d748988a3cde565893279837fd722ee5b2559b7';
 
-const MISSION_RENDER_HASH='4225d7997895';
+const MISSION_RENDER_HASH='1a5dda78637c';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -14819,6 +14822,7 @@ if(h)h.textContent=`Group ${idx+1}/17: ${wgs[idx]}`;
 }
 
 if(typeof _fitRangesToState==='function')_fitRangesToState();
+_initSliderFills();   
 }
 
 function _finalizePatternChange(){
@@ -14835,11 +14839,11 @@ if(_userInitiatedPatternChange){
 
 const gsEl=document.getElementById('geoScale');
 const gsV=document.getElementById('geoScale-v');
-if(gsEl)gsEl.value=1;
+if(gsEl){gsEl.value=1;_setRangeFill(gsEl);}
 if(gsV)gsV.textContent='1.0×';
 const grEl=document.getElementById('geoRotation');
 const grV=document.getElementById('rotation-v');
-if(grEl)grEl.value=0;
+if(grEl){grEl.value=0;_setRangeFill(grEl);}
 if(grV)grV.textContent='0.0°';
 }
 if(typeof updateRightPanelHeader==='function')updateRightPanelHeader();
@@ -20955,6 +20959,7 @@ if(mode==='geometry') _inspectorGeometryMode(show);
 else _inspectorFractalMode(ft, is3D, show);
 
 if(typeof _fitRangesToState==='function')_fitRangesToState();
+if(typeof _initSliderFills==='function')_initSliderFills();
 _updateMathNextRow();
 }
 
@@ -21642,6 +21647,15 @@ _syncMandalaRingsUI(); if(typeof scheduleRender==='function')scheduleRender();
 const FAVOURITES_KEY='reactor-favorites';
 const RECENTS_KEY='reactor-recents';
 const RECENTS_LIMIT=5;
+
+function _syncPhysBounds(){
+const unit=document.getElementById('phys-unit');
+const {min,max}=_physicalSizeBounds(unit && unit.value);
+for(const id of ['phys-w','phys-h']){
+const input=document.getElementById(id);
+if(input){ input.min=min; input.max=max; }
+}
+}
 
 function _readJSONList(key){
 
@@ -23615,12 +23629,6 @@ setPrintProjection(el);
 
 
 
-const _PHYS_BOUNDS={in:[0.5,200],cm:[1.27,508],mm:[12.7,5080]};
-const _syncPhysBounds=()=>{
-const u=(document.getElementById('phys-unit')||{}).value||'in';
-const [lo,hi]=_PHYS_BOUNDS[u]||_PHYS_BOUNDS.in;
-for(const id of ['phys-w','phys-h']){ const el=document.getElementById(id); if(el){ el.min=lo; el.max=hi; } }
-};
 _syncPhysBounds();
 ['phys-w','phys-h','phys-unit'].forEach(id=>{
 const el=document.getElementById(id);
@@ -26045,7 +26053,7 @@ configurable: true,
 }
 
 
-const _I18N_TOAST_KINDS = {"tour.ui.complete": "success", "gpu.webgpu-failed": "warning", "gpu.selfcheck-gl": "warning", "gpu.selfcheck-wgpu": "warning", "gpu.custom-render-fail": "error", "state.share-copied": "success", "state.share-copy-failed": "warning", "report.copied": "success", "report.copy-failed": "warning", "state.png-restored": "success", "state.png-no-state": "warning", "state.png-bad-fragment": "warning", "state.png-read-failed": "warning", "state.drop-unsupported": "warning", "state.share-unknown-ft": "warning", "state.share-unknown-pat": "warning", "state.load-unknown-ft": "warning", "seed.invalid": "warning", "shader.unbounded-loop": "warning", "shader.huge-loop": "warning", "shader.3d-rejected": "warning", "shader.webgl2-unavailable": "warning", "shader.formula-empty": "warning", "shader.formula-applied": "success", "shader.formula-blank": "warning", "shader.basin-colouring-off": "warning", "export.svg-failed": "warning", "export.image-copied": "success", "state.load-failed": "warning", "state.save-success": "success", "autosave.restore-failed": "warning", "state.load-success": "success", "bookmark.not-found": "warning", "bookmark.save.failed": "warning", "bookmark.delete.failed": "warning", "bookmark.loaded": "success", "gallery.saved": "success", "postfx.lut-applied": "success", "gallery.not-found": "warning", "gallery.delete-failed": "warning", "gallery.save-failed": "warning", "flame.too-large": "warning", "flame.invalid-xml": "warning", "flame.no-flame-element": "warning", "flame.no-transforms": "warning", "flame.too-many-xforms": "warning", "flame.no-render-transforms": "warning", "flame.read-failed": "warning", "flame.drop-read-failed": "warning", "flame.parse-error": "warning", "flame.type-required": "warning", "flame.invalid-coef": "warning", "postfx.cube-read-failed": "warning", "palette.save-not-persisted": "warning", "palette.delete-not-persisted": "warning", "palette.export-ugr-alpha-lost": "warning", "palette.export-map-alpha-lost": "warning", "palette.export-hex-alpha-lost": "warning", "layer.max-reached": "warning", "layer.project-too-large": "warning", "layer.project-stamp-mismatch": "warning", "layer.keyframes-capped": "warning", "motion.kf-max-reached": "warning", "layer.layers-capped": "warning", "file.recents-unavailable": "warning", "postfx.cube-too-large": "warning", "postfx.cube-invalid": "warning", "postfx.lut-loaded-detail": "success", "postfx.drop-cube": "warning", "app.warning-prefixed": "warning", "state.save-file-too-large": "warning", "state.png-file-too-large": "warning", "state.read-file-failed": "warning", "deepzoom.orbit-truncated-simple": "warning", "app.uncaught-error": "warning", "worker.background-failed": "warning", "deepzoom.orbit-truncated-detailed": "warning", "share.url-too-long": "warning", "state.share-link-too-large": "warning", "state.share-link-rejected": "warning", "state.share-decode-failed": "warning", "state.share-apply-rolled-back": "warning", "state.share-apply-mixed-state": "warning", "motion.frame-skipped-timeout": "warning", "motion.frame-skipped-blank": "warning", "motion.frame-stale": "warning", "export.phys-size-capped": "warning", "export.size-capped": "warning", "export.memory-warning": "warning", "export.generic-failed": "warning", "export.svg-geometry-required": "warning", "export.svg-layers-omitted": "warning", "export.repeated-interruption": "warning", "export.svg-raster-pattern": "warning", "export.svg-dense-pattern": "warning"};
+const _I18N_TOAST_KINDS = {"tour.ui.complete": "success", "gpu.webgpu-failed": "warning", "gpu.selfcheck-gl": "warning", "gpu.selfcheck-wgpu": "warning", "gpu.custom-render-fail": "error", "state.share-copied": "success", "state.share-copy-failed": "warning", "report.copied": "success", "report.copy-failed": "warning", "state.png-restored": "success", "state.png-no-state": "warning", "state.png-bad-fragment": "warning", "state.png-read-failed": "warning", "state.drop-unsupported": "warning", "state.share-unknown-ft": "warning", "state.share-unknown-pat": "warning", "state.load-unknown-ft": "warning", "seed.invalid": "warning", "shader.unbounded-loop": "warning", "shader.huge-loop": "warning", "shader.3d-rejected": "warning", "shader.webgl2-unavailable": "warning", "shader.formula-empty": "warning", "shader.formula-applied": "success", "shader.formula-blank": "warning", "shader.basin-colouring-off": "warning", "export.svg-failed": "warning", "export.image-copied": "success", "state.load-failed": "warning", "state.save-success": "success", "autosave.restore-failed": "warning", "state.load-success": "success", "bookmark.not-found": "warning", "bookmark.save.failed": "warning", "bookmark.delete.failed": "warning", "bookmark.loaded": "success", "gallery.saved": "success", "postfx.lut-applied": "success", "gallery.not-found": "warning", "gallery.delete-failed": "warning", "gallery.save-failed": "warning", "flame.too-large": "warning", "flame.invalid-xml": "warning", "flame.no-flame-element": "warning", "flame.no-transforms": "warning", "flame.too-many-xforms": "warning", "flame.no-render-transforms": "warning", "flame.read-failed": "warning", "flame.drop-read-failed": "warning", "flame.parse-error": "warning", "flame.type-required": "warning", "flame.invalid-coef": "warning", "postfx.cube-read-failed": "warning", "palette.save-not-persisted": "warning", "palette.delete-not-persisted": "warning", "palette.export-ugr-alpha-lost": "warning", "palette.export-map-alpha-lost": "warning", "palette.export-hex-alpha-lost": "warning", "layer.max-reached": "warning", "file.save-too-large": "warning", "layer.project-too-large": "warning", "layer.project-stamp-mismatch": "warning", "layer.keyframes-capped": "warning", "motion.kf-max-reached": "warning", "layer.layers-capped": "warning", "file.recents-unavailable": "warning", "postfx.cube-too-large": "warning", "postfx.cube-invalid": "warning", "postfx.lut-loaded-detail": "success", "postfx.drop-cube": "warning", "app.warning-prefixed": "warning", "state.save-file-too-large": "warning", "state.png-file-too-large": "warning", "state.read-file-failed": "warning", "deepzoom.orbit-truncated-simple": "warning", "app.uncaught-error": "warning", "worker.background-failed": "warning", "deepzoom.orbit-truncated-detailed": "warning", "share.url-too-long": "warning", "state.share-link-too-large": "warning", "state.share-link-rejected": "warning", "state.share-decode-failed": "warning", "state.share-apply-rolled-back": "warning", "state.share-apply-mixed-state": "warning", "motion.frame-skipped-timeout": "warning", "motion.frame-skipped-blank": "warning", "motion.frame-stale": "warning", "export.phys-size-capped": "warning", "export.size-capped": "warning", "export.memory-warning": "warning", "export.generic-failed": "warning", "export.svg-geometry-required": "warning", "export.svg-layers-omitted": "warning", "export.repeated-interruption": "warning", "export.svg-raster-pattern": "warning", "export.svg-dense-pattern": "warning"};
 const _i18nToastMessages = new Map();
 
 
@@ -26284,6 +26292,7 @@ en: {
 'palette.export-map-alpha-lost': 'Fractint MAP files do not support transparency; this export will be fully opaque.',
 'palette.export-hex-alpha-lost': 'Hex lists do not support transparency; this export will be fully opaque.',
 'layer.max-reached':          'Maximum {max} layers reached',
+'file.save-too-large':        'Project is {size} MB. The file limit is {cap} MB. Shorten pasted seed text or remove layers before saving.',
 'layer.project-too-large':    'Project file exceeds {cap} MB cap',
 'layer.project-stamp-mismatch': 'This file was modified outside the app and can’t be opened. Try the original, unedited copy.',
 'layer.keyframes-capped':     'Capped at {cap} keyframes (had {had})',
@@ -34926,7 +34935,7 @@ S.layers=Math.min(p.maxDepth,4);
 const lEl=document.getElementById('layers');
 if(lEl){
 lEl.max=p.maxDepth;
-lEl.value=S.layers;
+lEl.value=S.layers;if(typeof _setRangeFill==='function')_setRangeFill(lEl);
 lEl.title='Max depth '+p.maxDepth+' (preset '+preset+' performance ceiling)';
 }
 const lv=document.getElementById('layers-v');
@@ -35228,6 +35237,7 @@ if((+S.layers||1)>em){
 S.layers=em; lEl.value=em;
 const lv=document.getElementById('layers-v'); if(lv)lv.textContent=String(em);
 }
+if(typeof _setRangeFill==='function')_setRangeFill(lEl);
 }
 function drawHyperbolicTiling(c,bR){
 const p=Math.max(3,Math.min(12,S.hyperP||7));
@@ -37340,11 +37350,12 @@ c.restore();
 
 function _drawGeomWithMirrors(c,bR){
 const configs=_mirrorConfigs();
+let copy=0;
 for(const{r,sx,sy}of configs){
 c.save();
 if(r)c.rotate(r);
 if(sx!==1||sy!==1)c.scale(sx,sy);
-dispatchGeometryDraw(c,bR);
+dispatchGeometryDraw(c,bR,copy++,configs.length);
 c.restore();
 }
 }
@@ -37585,6 +37596,34 @@ c.imageSmoothingEnabled = false;
 c.drawImage(_glowLayer, 0, 0);
 c.restore();
 }
+
+
+
+
+const GLOW_STROKE_LIMIT=6000;
+let _glowCountCv=null, _glowShared=false;
+
+function _glowStrokesOverLimit(c, drawPattern, copies){
+if(!(c.shadowBlur>0) || !c.canvas) return false;
+if(!_glowCountCv) _glowCountCv=document.createElement('canvas');
+
+_glowCountCv.width=_glowCountCv.height=1;
+const g=_glowCountCv.getContext('2d');
+if(!g) return false;
+let glows=0, rects=0;
+
+
+g.stroke=g.fill=g.strokeRect=g.strokeText=g.fillText=g.arc=function(){ if(this.shadowBlur>0 && ++glows*copies>GLOW_STROKE_LIMIT) throw g; };
+g.fillRect=function(){ if(++rects*copies>GLOW_STROKE_LIMIT) throw g; };
+g._geoFillWrapped=false;
+if(c._geoFillWrapped) wrapGeoFill(g);
+
+Object.defineProperty(g,'canvas',{value:null,configurable:true});
+g.setTransform(c.getTransform());
+g.globalAlpha=c.globalAlpha; g.lineWidth=c.lineWidth; g.shadowBlur=c.shadowBlur;
+try { drawPattern(g); } catch(_e){}
+return glows*copies>GLOW_STROKE_LIMIT;
+}
 const PATTERN_DRAWERS=new Map([
 ['vesica-piscis',drawVesicaPiscis],
 ['flower-of-life',drawFlowerOfLife],
@@ -37638,7 +37677,7 @@ const PATTERN_3D_DRAWERS=new Map([
 ['fibonacci-lattice',['fibonacci3D',drawFibonacciLattice3D]],
 ['phyllotaxis',['phyllotaxis3D',drawPhyllotaxis3D]],
 ]);
-function dispatchGeometryDraw(c,bR){
+function dispatchGeometryDraw(c,bR,copy=0,copies=1){
 const p=S.pattern;
 const tog=PATTERN_3D_DRAWERS.get(p);
 
@@ -37668,7 +37707,11 @@ if(TIMED_PATTERNS.has(p))_drawStart=Date.now();
 
 
 
-if(TIMED_PATTERNS.has(p) || composite) _withCompositedGlow(c, (target)=>fn(target,bR));
+const draw=(target)=>fn(target,bR);
+if(TIMED_PATTERNS.has(p) || composite){_withCompositedGlow(c, draw);return;}
+
+if(copy===0)_glowShared=_glowStrokesOverLimit(c, draw, copies);
+if(_glowShared)_withCompositedGlow(c, draw);
 else fn(c,bR);
 return;
 }
@@ -37691,42 +37734,40 @@ c.save();
 c.lineWidth=Math.max(2, S.lineWeight*_lwK());
 c.strokeStyle=geoElemColor(0, 1, bR, bR);
 const N=800;
-const xRange=bR*1.0;
 
-
+if(ratio>1){
 c.beginPath();
-let started=false;
-for(let i=0;i<=N;i++){
-const theta=i/N*TAU;
-const ct2=Math.cos(2*theta), st2=Math.sin(2*theta);
-const inside=a2*a2 - c2*c2*st2*st2;
-if(inside<0){started=false; continue}
-const r2plus=c2*ct2 + Math.sqrt(inside);
-if(r2plus<0){started=false; continue}
-const r=Math.sqrt(r2plus);
+for(let i=0;i<N;i++){
+const theta=i/N*TAU, sin2=Math.sin(2*theta);
+const r=Math.sqrt(c2*Math.cos(2*theta)+Math.sqrt(a2*a2-c2*c2*sin2*sin2));
 const x=r*Math.cos(theta), y=r*Math.sin(theta);
-if(!started){c.moveTo(x, y); started=true}
-else c.lineTo(x, y);
+if(i===0)c.moveTo(x,y); else c.lineTo(x,y);
+}
+c.closePath();
+c.stroke();
+}else{
+const limit=Math.asin(ratio*ratio)/2;
+const tangent=ratio===1?0:cFoci*Math.sqrt(Math.cos(2*limit));
+const tipX=tangent*Math.cos(limit), tipY=tangent*Math.sin(limit);
+
+const intervals=2*Math.ceil(limit*N/TAU);
+for(const branch of ratio===1?[1]:[1,-1]){
+if(branch<0)c.strokeStyle=geoElemColor(1,2,bR,bR);
+c.beginPath();
+for(const side of [1,-1]){
+c.moveTo(side*tipX,-tipY);
+for(let i=1;i<intervals;i++){
+const theta=limit*(2*i/intervals-1), cos2=Math.cos(2*theta);
+const sin2=Math.sin(2*theta);
+const r2=ratio===1?2*c2*cos2:c2*cos2+branch*Math.sqrt(Math.max(0,a2*a2-c2*c2*sin2*sin2));
+const r=Math.sqrt(r2);
+c.lineTo(side*r*Math.cos(theta),r*Math.sin(theta));
+}
+c.lineTo(side*tipX,tipY);
+if(ratio===1)c.closePath();
 }
 c.stroke();
-
-if(ratio<1){
-c.strokeStyle=geoElemColor(1, 2, bR, bR);
-c.beginPath();
-started=false;
-for(let i=0;i<=N;i++){
-const theta=i/N*TAU;
-const ct2=Math.cos(2*theta), st2=Math.sin(2*theta);
-const inside=a2*a2 - c2*c2*st2*st2;
-if(inside<0){started=false; continue}
-const r2minus=c2*ct2 - Math.sqrt(inside);
-if(r2minus<0){started=false; continue}
-const r=Math.sqrt(r2minus);
-const x=r*Math.cos(theta), y=r*Math.sin(theta);
-if(!started){c.moveTo(x, y); started=true}
-else c.lineTo(x, y);
 }
-c.stroke();
 }
 
 c.fillStyle=geoFillColor(0, 1, bR, bR);
@@ -37971,12 +38012,18 @@ return {pents, gaps};
 
 
 function drawPenroseP1(c, bR){
-const depth=Math.min(6, Math.max(2, S.layers||5));
+const depth=Math.min(6, Math.max(2, S.layers||5)), E=_geoFrameExt(bR), key=depth+','+bR+','+E;
+
+
+const kept=drawPenroseP1;
+if(key!==kept.key){
 const R=bR*1.6*(1+Math.sqrt(5))/2;   
 let tris=_penroseRhombSeed(R, 0);
 for(let i=0;i<depth;i++) tris=_penroseRhombDeflate(tris);
 tris=tris.concat(_geoGrowSun(R, depth, 2, _penroseRhombSeed, _penroseRhombDeflate, bR, tris));
-const {pents, gaps}=_penroseP1Tiles(tris), E=_geoFrameExt(bR);
+kept.tiles=_penroseP1Tiles(tris); kept.key=key;
+}
+const {pents, gaps}=kept.tiles;
 c.save();
 c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 const draw=(P, ci)=>{
@@ -40500,7 +40547,7 @@ if (bound && bound.type !== 'array' && v !== null && typeof v === 'object') cont
 
 if (bound && v === null && !_nullIsDefault) continue;
 if (bound && v !== null && (typeof v !== 'object' || isBoundedArray)) {
-const result = _validateField(bound, v);
+const result = _validateField(bound, v, raw.exportPhysicalUnit);
 if (!result.ok) {
 
 
@@ -41213,6 +41260,12 @@ const _HASH_MAX_BYTES = 64 * 1024;
 
 
 const _HASH_CURRENT_V = 5;   
+
+function _physicalSizeBounds(unit){
+if(unit==='mm') return {min:12.7,max:5080};
+if(unit==='cm') return {min:1.27,max:508};
+return _HASH_SCHEMA.epw; 
+}
 const _HASH_SCHEMA = {
 v:    { type:'int',    min:1, max:9 },
 mode: { type:'enum',   values:['fractal','geometry'] },
@@ -41568,14 +41621,15 @@ opf:  { type:'number', min:0,    max:1 },
 
 edp:  { type:'int',    min:72,   max:2400 },      
 epu:  { type:'enum',   values:['in','mm','cm','px'] }, 
-epw:  { type:'number', min:0.5,  max:200 },       
-eph:  { type:'number', min:0.5,  max:200 },       
+epw:  { type:'number', min:0.5, max:200, physicalSize:true }, 
+eph:  { type:'number', min:0.5, max:200, physicalSize:true }, 
 ess:  { type:'int',    min:1,    max:3 },         
 efc:  { type:'enum',   values:['letterbox','extend'] }, 
 };
 
 
-function _validateField(def, v) {
+function _validateField(def, v, unit) {
+if(def.physicalSize) def={...def,..._physicalSizeBounds(unit)};
 switch (def.type) {
 case 'int':
 if (!Number.isInteger(v)) return { ok: false };
@@ -41624,7 +41678,7 @@ return { ok: false };
 function _validateStateAssignment(key, val) {
 const def = _S_BOUNDS[key];
 if (!def) return { ok: true, value: val };   
-const r = _validateField(def, val);
+const r = _validateField(def, val, typeof S!=='undefined' ? S.exportPhysicalUnit : undefined);
 if (r.ok) return { ok: true, value: r.value };
 
 
@@ -41914,7 +41968,7 @@ for(const k of Object.keys(snap)){
 
 const def=Object.prototype.hasOwnProperty.call(_HASH_SCHEMA,k)?_HASH_SCHEMA[k]:undefined;
 if(!def) continue;                    
-const result=_validateField(def, snap[k]);
+const result=_validateField(def, snap[k], snap.epu);
 if(!result.ok) return {ok:false,err:`bad ${k}`};
 out[k]=result.value;
 }
@@ -45306,6 +45360,7 @@ const b=document.getElementById(badgeId); if(b) b.textContent=fmt(S[key]);
 });
 if(typeof INPUT_DISPATCH==='undefined')return;
 for(const id in INPUT_DISPATCH)_INP_syncOne(id,INPUT_DISPATCH[id]);
+if(typeof _initSliderFills==='function')_initSliderFills();
 }
 
 
@@ -50189,6 +50244,27 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.14.11',
+date:'2026-12-16',
+headline:'Ammann-Beenker no longer turns black, Lenia draws faster, and print exports keep their size.',
+items:[
+'<strong>Ammann-Beenker no longer turns black.</strong> In a large or high-resolution window its glow could overload the graphics card, freeze the page for a second and leave an empty canvas. The whole tiling now shares one glow.',
+'<strong>Pinwheel, Hyperbolic Tiling and Penrose P1, P2 and P3 draw at every Detail.</strong> At the highest Detail they could freeze a large or high-resolution window, Pinwheel for over half a minute, and leave it black. When a picture would need thousands of separate glows, the whole figure now shares one. The default pictures are unchanged while Fill is off.',
+'<strong>Lenia draws a new field faster</strong> when you change its grid, seed or kernel radius. The simulation keeps the same steps and cell values.',
+'<strong>Cassini Ovals have no gaps.</strong> The curves now meet at the center of the figure eight and at both ends of each smaller oval.',
+'<strong>Oversized projects keep the previous save.</strong> Save, Save As and download show the project size and what to shorten when a file would exceed the 10 MB opening limit.',
+'<strong>Every Inspector tab works on a phone during the first visit.</strong> The Getting started guide and its small progress button no longer cover the open Inspector, and both return when you close it.',
+'<strong>Slider bars match their knobs.</strong> After you pick a figure or a fractal, or load a saved state, the colored part of every slider ends at its knob instead of at the previous value.',
+'<strong>PNG exports keep the selected print size.</strong> Export replaces any density supplied by the encoder with the selected DPI.',
+'<strong>Metric print sizes survive reopening.</strong> Projects and share links keep physical dimensions in the selected unit, including A4 in millimetres.',
+'<strong>Small prints keep their shape.</strong> When a side needs the 64-pixel minimum, export raises the density on both axes to preserve the requested print size.',
+'<strong>Screen Colors warns when SVG drops Glow.</strong> The Vector pane shows the notice before export.',
+'<strong>The 7.13.0 notes said too much about WebM.</strong> They said WebM video that Reactor encodes itself records everything needed to reopen the piece. It carries a short summary only, so save the .aeon project to reopen an animation.',
+'<strong>Deep zoom repairs itself on the graphics card at every window width.</strong> At most widths the repair of badly computed areas failed, and Reactor drew the picture again more slowly on the processor.',
+],
+},
+{
+
 version:'7.14.10',
 date:'2026-12-16',
 headline:'Save keeps to the right file, Record recovers after a failed start, and exports keep the visible layer.',
@@ -50279,15 +50355,6 @@ items:[
 '<strong>The sixteen 4D polytopes are now one figure, 4D Polytope, with a Polytope menu and a Perspective slider.</strong> The menu holds the six convex regular 4-polytopes (5-cell, tesseract, 16-cell, 24-cell, 120-cell and 600-cell) and the ten star polytopes, each drawn as before and opening in the projection it always had. Perspective is new: at 1 the view is the classic one, and lowering it moves the eye away until the picture is the orthographic shadow, with no perspective at all.',
 '<strong>The geometry catalog now holds 79 figures,</strong> now that the four star polyhedra, the three life-like rules and the sixteen 4D polytopes are one figure each.',
 '<strong>Newton Cayley\'s fourth basin now stands out on every palette.</strong> The orbits caught on the 0 and 1 cycle now take the palette color farthest from the three root basins and the interior. On the default palette it was a dark plum beside root 0\'s near-black; it is now a light lavender.',
-],
-},
-{
-
-version:'7.13.1',
-date:'2026-11-30',
-headline:'What\'s New cards no longer repeat their headline.',
-items:[
-'<strong>A What\'s New card no longer repeats its headline as the first line.</strong> The 7.11.12 and 7.11.14 cards opened with the headline again in slightly different words. The card generator now drops a first line that restates the headline, and both cards are regenerated.',
 ],
 },
 ];
@@ -53017,6 +53084,19 @@ return JSON.parse(await file.text());
 }
 
 
+function _projectFileJSON(project){
+const json = JSON.stringify(project, null, 2);
+
+if (json.length <= MAX_AEON_BYTES / 3) return json;
+const bytes = new Blob([json]).size;
+if (bytes > MAX_AEON_BYTES){
+showToast(t('file.save-too-large', { size: (Math.ceil(bytes * 10 / (1024 * 1024)) / 10).toFixed(1), cap: MAX_AEON_BYTES / (1024 * 1024) }), 'warning');
+return null;
+}
+return json;
+}
+
+
 
 
 
@@ -53270,7 +53350,8 @@ const gen = _fileModelGen, seq = _docEditSeq, savedHandle = _curFileHandle, save
 try {
 const obj = _buildProjectObject();
 if (!obj) return;
-const json = JSON.stringify(obj, null, 2);
+const json = _projectFileJSON(obj);
+if (json === null) return;
 const w = await savedHandle.createWritable();
 await w.write(json); await w.close();
 if (gen === _fileModelGen && seq === _docEditSeq) _setDocDirty(false);
@@ -53287,15 +53368,16 @@ async function fileSaveAs(){
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => fileSaveAs())) return;
 if (_fileSaveInFlight) return;
-const seq = _docEditSeq, opened = _openedProjectSeq;
-const obj = _buildProjectObject();
-if (!obj) return;
-const json = JSON.stringify(obj, null, 2);
 if (!_fsaSupported()){
 
 if (typeof exportProject === 'function') exportProject();
 return;
 }
+const seq = _docEditSeq, opened = _openedProjectSeq;
+const obj = _buildProjectObject();
+if (!obj) return;
+const json = _projectFileJSON(obj);
+if (json === null) return;
 _fileSaveInFlight = true;
 const gen = _fileModelGen;   
 try {
@@ -54686,18 +54768,49 @@ for(let i=0;i<field.length;i++)field[i]=Math.min(1, field[i]);
 
 const A0=field.slice();
 
-const A2=new Float32Array(N*N);
+
+const stride=N+2*R;
+const padded=new Float32Array(stride*stride);
+
+
+const rows=[];
+for(let dy=-R;dy<=R;dy++){
+const half=Math.floor(Math.sqrt(R*R-dy*dy)), row=(dy+R)*ks;
+const weights=new Float32Array(2*half+1);
+for(let dx=-half;dx<=half;dx++)weights[half-dx]=kernel[row+R+dx];
+rows.push(weights);
+}
+const A2=new Float32Array(N*N), sums=new Float64Array(N*N);
 for(let t=0;t<_stepsEff;t++){
 for(let y=0;y<N;y++){
+const row=(y+R)*stride, start=y*N;
+padded.set(field.subarray(start+N-R,start+N),row);
+padded.set(field.subarray(start,start+N),row+R);
+padded.set(field.subarray(start,start+R),row+R+N);
+}
+padded.copyWithin(0,N*stride,(N+R)*stride);
+padded.copyWithin((N+R)*stride,R*stride,2*R*stride);
+sums.fill(0);
+
+
+for(let py=0;py<stride;py++){
+const sourceY=py-R;
+const top=Math.max(0,sourceY-R), bottom=Math.min(N-1,sourceY+R);
+for(let px=0;px<stride;px++){
+const value=padded[py*stride+px];
+if(value===0)continue;
+const sourceX=px-R;
+for(let y=top;y<=bottom;y++){
+const weights=rows[sourceY-y+R], half=(weights.length-1)/2;
+const left=Math.max(0,sourceX-half), right=Math.min(N-1,sourceX+half);
+const weightStart=half-sourceX, out=y*N;
+for(let x=left;x<=right;x++)sums[out+x]+=value*weights[weightStart+x];
+}
+}
+}
+for(let y=0;y<N;y++){
 for(let x=0;x<N;x++){
-let U=0;
-for(let dy=-R;dy<=R;dy++){
-const yy=(y+dy+N)%N;
-for(let dx=-R;dx<=R;dx++){
-const xx=(x+dx+N)%N;
-U+=kernel[(dy+R)*ks+(dx+R)]*field[yy*N+xx];
-}
-}
+const U=sums[y*N+x];
 
 const g=2*Math.exp(-(((U-mu)/sigma)**2) / 2) - 1;
 A2[y*N+x]=Math.max(0, Math.min(1, field[y*N+x]+dt*g));
@@ -60282,7 +60395,8 @@ if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => e
 const project = _buildProjectObject();
 if (!project) return;
 
-const json = JSON.stringify(project, null, 2);
+const json = _projectFileJSON(project);
+if (json === null) return;
 const blob = new Blob([json], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 triggerDownload(url, 'aeon-project-' + new Date().toISOString().slice(0, 10) + '.aeon');   
@@ -62456,6 +62570,34 @@ dv.setUint32(0,data.length);
 chunk.set(typeBytes,4);
 chunk.set(data,8);
 dv.setUint32(8+data.length,crc);
+const view=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+if(view.getUint32(4)!==0x0d0a1a0a || view.getUint32(8)!==13 ||
+view.getUint32(12)!==0x49484452) return u8; 
+let densityOffset=0, seenData=false, seenEnd=false;
+for(let pos=8;pos<u8.length;){
+if(u8.length-pos<12) return u8;
+const size=view.getUint32(pos);
+if(size>u8.length-pos-12) return u8;
+const type=view.getUint32(pos+4);
+const crcAt=pos+8+size;
+if(type!==0x49444154 && _crc32(u8.subarray(pos+4,crcAt))!==view.getUint32(crcAt)) return u8;
+if(type===0x70485973){ 
+if(size!==9 || seenData || densityOffset || u8[pos+16]>1) return u8;
+densityOffset=pos;
+}
+if(type===0x49444154) seenData=true; 
+if(type===0x49454e44){ 
+if(size!==0 || crcAt+4!==u8.length) return u8;
+seenEnd=true;
+}
+pos=crcAt+4;
+}
+if(!seenEnd || !seenData) return u8;
+if(densityOffset){
+const out=new Uint8Array(u8);
+out.set(chunk,densityOffset);
+return out;
+}
 const insertAt=33; 
 const out=new Uint8Array(u8.length+chunk.length);
 out.set(u8.subarray(0,insertAt));
@@ -62822,6 +62964,7 @@ const ss=Math.max(1,Math.min(3,(S&&S.exportSupersample)||1));
 if(_printMode==='physical'){
 const dpi=Math.max(72,Math.min(2400,(S&&S.exportDPI)||300));
 let W2,H2;
+let effDpi=dpi;
 
 
 const _pxNative=PHYS_PX_PRESETS[_physPreset];
@@ -62834,8 +62977,10 @@ const w=Math.max(0.5,(S&&S.exportPhysicalW)||16);
 const h=Math.max(0.5,(S&&S.exportPhysicalH)||20);
 const inW=unit==='mm'?w/25.4:unit==='cm'?w/2.54:w;
 const inH=unit==='mm'?h/25.4:unit==='cm'?h/2.54:h;
-W2=Math.round(inW*dpi);
-H2=Math.round(inH*dpi);
+
+if(Math.round(Math.min(inW,inH)*dpi)<64) effDpi=Math.ceil(64/Math.min(inW,inH));
+W2=Math.round(inW*effDpi);
+H2=Math.round(inH*effDpi);
 }
 
 
@@ -62845,8 +62990,7 @@ H2=Math.round(inH*dpi);
 
 
 const _capK=Math.min(1, 32768/Math.max(1,W2), 32768/Math.max(1,H2));
-let effDpi=dpi;
-if(_capK<1){ W2=Math.round(W2*_capK); H2=Math.round(H2*_capK); effDpi=Math.max(1,Math.round(dpi*_capK)); _physPixelCapApplied=true; }
+if(_capK<1){ W2=Math.round(W2*_capK); H2=Math.round(H2*_capK); effDpi=Math.max(1,Math.round(effDpi*_capK)); _physPixelCapApplied=true; }
 W2=Math.max(64,W2); H2=Math.max(64,H2);
 
 
@@ -62947,6 +63091,7 @@ const put=(id,v)=>{ const el=document.getElementById(id); if(el&&v!=null&&el!==d
 put('phys-w',S.exportPhysicalW!=null?(+S.exportPhysicalW).toFixed(2):null);
 put('phys-h',S.exportPhysicalH!=null?(+S.exportPhysicalH).toFixed(2):null);
 put('phys-unit',S.exportPhysicalUnit||null);
+_syncPhysBounds();
 
 const fits=(id)=>{ const p=PHYS_PRESETS[id]; return !!p&&(S.exportPhysicalUnit||'in')==='in'&&Math.abs(p[0]-S.exportPhysicalW)<0.01&&Math.abs(p[1]-S.exportPhysicalH)<0.01; };
 if(_physPreset!=='custom'&&!fits(_physPreset))_physPreset=Object.keys(PHYS_PRESETS).find(fits)||'custom';
@@ -63031,6 +63176,7 @@ c.setAttribute('tabindex','-1');
 }
 
 
+if(_printMode==='physical' && _exportResolvedDPI>S.exportDPI) tag.textContent += ` · ${_exportResolvedDPI} DPI at print size`;
 if(_physPixelCapApplied) tag.textContent += ` · capped to 32K px (DPI→${_exportResolvedDPI})`;
 }
 
@@ -63105,6 +63251,7 @@ info.textContent=p==='plotter'
 ?'Single-stroke paths · hairline 0.25 mm · AxiDraw-ready'
 :p==='mono'?'Monochrome strokes · filled shapes removed'
 :'Full color strokes and fills';
+if(p==='screen' && S.glow && S.glowIntensity>0) info.textContent+=' · Glow is omitted from SVG. Use PNG to keep it.';
 }
 
 

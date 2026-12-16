@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.14.10</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.14.11</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.14.10</h2>
+    <h2>AEON · v7.14.11</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,24 +1162,25 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.14.10.</h2>
-    <p class="section-lede">Save keeps to the right file, Record recovers after a failed start, and exports keep the visible layer · 2026-12-16</p>
+    <h2 class="section-title">What's new<br>in 7.14.11.</h2>
+    <p class="section-lede">Ammann-Beenker no longer turns black, Lenia draws faster, and print exports keep their size · 2026-12-16</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Save no longer writes over the wrong file.</strong> If you open another project or choose Reset All while Save As finishes, the next Save writes to the opened file or asks where to save the reset artwork.</li>
-    <li><strong>Open Recent opens the file you clicked,</strong> even if another tab has reordered the list.</li>
-    <li><strong>Record recovers after a failed start.</strong> Studio recording now reports capture and codec startup errors and lets you retry without reloading. A failed fractal recording restores the previous color-flow state, and completed recordings release their captured data after creating the download.</li>
-    <li><strong>A video export stops when a frame fails.</strong> Frame-Exact and Record Video now stop at the first rejected frame and show the encoder error without saving an incomplete video.</li>
-    <li><strong>Exports keep the visible layer.</strong> Video and PNG sequence exports keep the only visible artwork when the selected layer is hidden and the frame size changes.</li>
-    <li><strong>Imported color tables grade correctly.</strong> Imported .cube color tables now use their declared range for each channel and reject invalid bounds.</li>
-    <li><strong>Times-Table Circle no longer goes blank.</strong> It shows its points when every chord ends where it starts, including at multiplier 1.</li>
+    <li><strong>Ammann-Beenker no longer turns black.</strong> In a large or high-resolution window its glow could overload the graphics card, freeze the page for a second and leave an empty canvas. The whole tiling now shares one glow.</li>
+    <li><strong>Pinwheel, Hyperbolic Tiling and Penrose P1, P2 and P3 draw at every Detail.</strong> At the highest Detail they could freeze a large or high-resolution window, Pinwheel for over half a minute, and leave it black. When a picture would need thousands of separate glows, the whole figure now shares one. The default pictures are unchanged while Fill is off.</li>
+    <li><strong>Lenia draws a new field faster</strong> when you change its grid, seed or kernel radius. The simulation keeps the same steps and cell values.</li>
+    <li><strong>Cassini Ovals have no gaps.</strong> The curves now meet at the center of the figure eight and at both ends of each smaller oval.</li>
+    <li><strong>Oversized projects keep the previous save.</strong> Save, Save As and download show the project size and what to shorten when a file would exceed the 10 MB opening limit.</li>
+    <li><strong>Every Inspector tab works on a phone during the first visit.</strong> The Getting started guide and its small progress button no longer cover the open Inspector, and both return when you close it.</li>
+    <li><strong>Slider bars match their knobs.</strong> After you pick a figure or a fractal, or load a saved state, the colored part of every slider ends at its knob instead of at the previous value.</li>
+    <li><strong>PNG exports keep the selected print size.</strong> Export replaces any density supplied by the encoder with the selected DPI.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.14.10</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.14.11</p>
 </footer>
 
 <script>

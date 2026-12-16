@@ -5,7 +5,7 @@
     120
   ],
   "canvas": "1440x900",
-  "totalBytes": 492782,
+  "totalBytes": 493028,
   "entries": [
     {
       "mode": "fractal",
@@ -359,7 +359,7 @@
       "mode": "geometry",
       "type": "ammann-beenker",
       "file": "geometry-ammann-beenker.jpg",
-      "bytes": 10578
+      "bytes": 10818
     },
     {
       "mode": "geometry",
@@ -383,7 +383,7 @@
       "mode": "geometry",
       "type": "cassini-ovals",
       "file": "geometry-cassini-ovals.jpg",
-      "bytes": 1637
+      "bytes": 1643
     },
     {
       "mode": "geometry",
