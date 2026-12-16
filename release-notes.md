@@ -1,4 +1,4 @@
-Six slow browser suites wait on the app's own state instead of fixed sleeps, version:sync keeps the page bootable, and affected-suites reaches the suites that read every test · 2026-12-14
+Two slow test suites take less time, the no-op control audit compares only finished images, a release waits for a busy floor, and member checks name a misplaced changelog line · 2026-12-15
 
 - A maintenance release with no change you can see in AEON.
 
