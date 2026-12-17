@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.14.11</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.15.0</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.14.11</h2>
+    <h2>AEON · v7.15.0</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,25 +1162,25 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.14.11.</h2>
-    <p class="section-lede">Ammann-Beenker no longer turns black, Lenia draws faster, and print exports keep their size · 2026-12-16</p>
+    <h2 class="section-title">What's new<br>in 7.15.0.</h2>
+    <p class="section-lede">Preview transparent exports, see the file name until a save is done, and keep imported palettes and color grades with the project · 2026-12-16</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Ammann-Beenker no longer turns black.</strong> In a large or high-resolution window its glow could overload the graphics card, freeze the page for a second and leave an empty canvas. The whole tiling now shares one glow.</li>
-    <li><strong>Pinwheel, Hyperbolic Tiling and Penrose P1, P2 and P3 draw at every Detail.</strong> At the highest Detail they could freeze a large or high-resolution window, Pinwheel for over half a minute, and leave it black. When a picture would need thousands of separate glows, the whole figure now shares one. The default pictures are unchanged while Fill is off.</li>
-    <li><strong>Lenia draws a new field faster</strong> when you change its grid, seed or kernel radius. The simulation keeps the same steps and cell values.</li>
-    <li><strong>Cassini Ovals have no gaps.</strong> The curves now meet at the center of the figure eight and at both ends of each smaller oval.</li>
-    <li><strong>Oversized projects keep the previous save.</strong> Save, Save As and download show the project size and what to shorten when a file would exceed the 10 MB opening limit.</li>
-    <li><strong>Every Inspector tab works on a phone during the first visit.</strong> The Getting started guide and its small progress button no longer cover the open Inspector, and both return when you close it.</li>
-    <li><strong>Slider bars match their knobs.</strong> After you pick a figure or a fractal, or load a saved state, the colored part of every slider ends at its knob instead of at the previous value.</li>
-    <li><strong>PNG exports keep the selected print size.</strong> Export replaces any density supplied by the encoder with the selected DPI.</li>
+    <li><strong>Preview transparent exports.</strong> Switch on Transparent background to see the picture over a checkerboard. Choose Update preview after changing the picture or export settings.</li>
+    <li><strong>Saving shows the file name until it is done.</strong> Closing the tab during a write asks for confirmation.</li>
+    <li><strong>Imported palettes survive opening a project in a fresh session.</strong> The artwork and its layers use the colors embedded in the file.</li>
+    <li><strong>Opening an older project keeps its palette even when a newer gradient has the same name.</strong> Its layers and keyframes use the embedded colors, and the newer palette stays available.</li>
+    <li><strong>Imported color grades survive saving and recovery.</strong> Projects keep the table and its channel ranges. If browser storage fills, recovery keeps the rest of the latest artwork and identifies the missing grade.</li>
+    <li><strong>Gallery explains a missing imported color grade.</strong> Opening a saved work tells you how to reimport its .cube file in Post-FX.</li>
+    <li><strong>Project files store pasted text once.</strong> A long Data Seeds paste now counts once toward the file size limit for the active layer.</li>
+    <li><strong>Data Seeds keeps edits from other tabs.</strong> Changing a binding now updates only the field you edited.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.14.11</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.15.0</p>
 </footer>
 
 <script>

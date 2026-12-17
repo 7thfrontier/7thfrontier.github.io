@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-NbtcUeKAT3rRmz2RuGQbl3D6CrqA7P3BFBUnSM4agJ8='; font-src 'self'; script-src 'self' 'sha256-tz00DncDO5PF9YrYwJK36eMDaUOdrNym3HkgRIhh02E=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-HkxbhQsRxAPoUSw1NHDgcQHRC0zV4uVWLx4NLKBIOxE='; font-src 'self'; script-src 'self' 'sha256-Lx3/kD2jHgLFxlBIjysv4oOHvxBPfD9qGADQZ17LN4s=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -654,6 +654,8 @@
         #glcv{position:absolute;top:0;left:0;width:100%;height:100%;display:none;pointer-events:none;transform:translate(var(--cv-dx,0),var(--cv-dy,0))}
         #glcv.is-shown{display:block}
         .render-pill{position:absolute;bottom:calc(10px + var(--uc-b,0px));left:50%;transform:translateX(-50%);background:var(--hud-bg);color:rgba(255,255,255,.88);font-family:var(--font-ui);font-size:12px;font-weight:500;padding:4px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.1);display:none;letter-spacing:.06em;white-space:nowrap;align-items:center;gap:var(--sp-3);z-index:8}
+        #project-write-status{display:inline-flex;bottom:calc(70px + var(--uc-b,0px));pointer-events:none;max-width:90%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+        #project-write-status:empty{opacity:0}
         .render-pill.show{display:inline-flex}
         
         .heavy-hint{position:absolute;bottom:calc(36px + var(--uc-b,0px));left:50%;transform:translateX(-50%);background:var(--hud-bg);color:rgba(255,255,255,.82);font-family:var(--font-ui);font-size:12px;font-weight:500;padding:3px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.1);letter-spacing:.05em;white-space:nowrap;z-index:8;opacity:0;pointer-events:none;transition:opacity var(--dur-langorous) ease}
@@ -2351,6 +2353,9 @@
           
           .rp-sec-head{min-height:44px}
         }
+        #alpha-preview-picture{max-width:100%;height:auto;background:repeating-conic-gradient(#aaa 0 25%,#eee 0 50%) 0 0/16px 16px}
+        #alpha-preview [hidden]{display:none}
+        #alpha-preview-picture.outdated{opacity:.45}
     </style>
 </head>
 <body data-app-mode="fractal" class="vp-tile">
@@ -2434,6 +2439,7 @@
   <span class="compare-label" id="compare-label-a">A</span>
   <span class="compare-label" id="compare-label-b">B</span>
 </div>
+<div class="render-pill" id="project-write-status" role="status" aria-atomic="true"></div>
 <div class="render-pill" id="pill" role="status" aria-live="polite" aria-atomic="false"><span id="pill-label">RENDERING</span><span id="pill-progress" class="inline-45" aria-hidden="true"></span><button id="pill-cancel" type="button" data-action="cancelLongRender" title="Cancel render (Esc)" aria-label="Cancel render"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-close"/></svg></button></div>
 <div class="heavy-hint" id="heavy-hint" aria-hidden="true"></div>
 <div class="exp-card" id="exp-card" role="region" aria-label="Guided expedition">
@@ -4234,7 +4240,12 @@
           <div class="custom-size" id="custom-aspect-row"><div class="export-lbl">Custom aspect (1–100 each)</div><input type="number" id="custom-ar-w" value="16" min="1" max="100" step="any" aria-label="Custom aspect width"><span>: </span><input type="number" id="custom-ar-h" value="9" min="1" max="100" step="any" aria-label="Custom aspect height"></div>
           <div id="export-caveat-quick" class="ctrl-inactive-hint is-hidden" role="status" aria-live="polite"></div>
           <div id="jpeg-quality-row" class="is-hidden"><div class="ctrl"><label class="inline-25" for="jpeg-quality">JPEG Quality <span class="badge" id="jpeg-q-v">92</span></label><div class="slider-row"><input type="range" id="jpeg-quality" min="60" max="100" step="1" value="92" aria-label="JPEG quality, percent (60–100)" aria-describedby="slider-keys-hint"></div></div></div>
-          <div id="export-transparent-row" class="is-hidden"><label class="row-meta-clickable" title="Export with a transparent background instead of the background color. PNG, WebP, and GIF only; JPEG, TIFF and EXR stay opaque."><input type="checkbox" id="exportTransparent"> Transparent background</label></div>
+          <div id="export-transparent-row" class="is-hidden"><label class="row-meta-clickable" title="Export with a transparent background instead of the background color. PNG, WebP, and GIF only; JPEG, TIFF and EXR stay opaque."><input type="checkbox" id="exportTransparent"> Transparent background</label>
+            <div id="alpha-preview" hidden>
+              <canvas id="alpha-preview-picture" hidden role="img" aria-label="Transparency preview"></canvas>
+              <button id="alpha-preview-update" type="button" class="btn ghost">Update preview</button>
+              <span id="alpha-preview-error" role="status"></span>
+            </div></div>
 
           <details class="rp-more" id="print-options">
             <summary>Print options<span id="print-options-active"></span></summary>
@@ -4428,12 +4439,12 @@
 
 
 
-<!-- build: 76c68ee8c88a -->
+<!-- build: f2f79adbb69d -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.14.11
+ * AEON -- Universal Dynamics Reactor v7.15.0
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7605,7 +7616,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.14.11';
+const APP_VERSION='7.15.0';
 
 
 
@@ -7614,10 +7625,10 @@ const APP_VERSION='7.14.11';
 
 
 
-const MISSION_BUILD_HASH='76c68ee8c88a';
-const MISSION_GIT_SHA='0d748988a3cde565893279837fd722ee5b2559b7';
+const MISSION_BUILD_HASH='f2f79adbb69d';
+const MISSION_GIT_SHA='22e2992b78800c1b015247c8118eb6df4a3e32b3';
 
-const MISSION_RENDER_HASH='1a5dda78637c';
+const MISSION_RENDER_HASH='c9350e7a8987';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -12255,6 +12266,7 @@ function scheduleRender(){
 
 
 if(typeof _updateCanvasA11y==='function') _updateCanvasA11y();
+if(typeof _alphaPreviewKey==='string' && !_exportInFlight())_syncAlphaPreview();
 
 
 
@@ -16127,6 +16139,7 @@ _abortCurrentExport();
 if(typeof _proofPanel==='function'){ _exportProofOk=false; _proofPanel(false); }
 const m=document.getElementById('export-modal');
 m.classList.remove('open');
+_syncAlphaPreview();
 
 
 releaseFocus(m);
@@ -16302,6 +16315,7 @@ return msgs.join(' ');
 }
 
 function _updateExportCaveat(){
+if(typeof _syncAlphaPreview==='function')_syncAlphaPreview();
 const row=document.getElementById('export-caveat-quick');
 if(!row)return;
 let w,h;
@@ -16312,8 +16326,60 @@ row.textContent=msg;
 row.classList.toggle('is-hidden',!msg);
 }
 
+var _alphaPreviewKey=null, _alphaPreviewGeneration=0;
+function _alphaPreviewPixels(){
+if(_printMode==='physical'){const {W2,H2}=_resolvePrintExportPixels();return [W2,H2];}
+return _quickExportPixels();
+}
+function _alphaPreviewAvailable(){
+return _exportTab==='quick' && exportTransparent && ['png','webp','gif'].includes(exportFormat)
+&& document.getElementById('export-modal').classList.contains('open');
+}
+function _alphaPreviewState(){
+const layers=COMP_LAYERS.map((layer,i)=>[layer.visible,layer.opacity,layer.blend,layer.transform,layer.transparentBg,
+i===_activeCompLayerIdx?null:layer.params]);
+return JSON.stringify([exportFormat,_alphaPreviewPixels(),_docEditSeq,_exportStateKey(),_activeCompLayerIdx,layers]);
+}
+function _syncAlphaPreview(){
+const panel=document.getElementById('alpha-preview');
+if(!panel)return;
+panel.hidden=!_alphaPreviewAvailable();
+const picture=document.getElementById('alpha-preview-picture');
+if(panel.hidden){_alphaPreviewGeneration++;_alphaPreviewKey=null;picture.hidden=true;document.getElementById('alpha-preview-error').textContent='';}
+if(_alphaPreviewKey!==null && !_exportInFlight() && _alphaPreviewKey!==_alphaPreviewState())_alphaPreviewKey=null;
+picture.classList.toggle('outdated',_alphaPreviewKey===null);
+}
+async function _requestAlphaPreview(){
+if(!_alphaPreviewAvailable())return;
+const error=document.getElementById('alpha-preview-error');
+if(_exportInFlight() || _recStarting || _layerSwapInProgress()){
+error.textContent='The canvas is busy. Choose Update preview when it is free.';
+return;
+}
+const key=_alphaPreviewState(), generation=_alphaPreviewGeneration;
+error.textContent='';
+const drawn=await doExport(canvas=>{
+if(!_alphaPreviewAvailable())return;
+if(generation!==_alphaPreviewGeneration || key!==_alphaPreviewState()){
+if(generation===_alphaPreviewGeneration)_alphaPreviewKey=null;
+if(_alphaPreviewKey===null && !error.textContent)error.textContent='The preview is out of date. Choose Update preview.';
+return;
+}
+error.textContent='';
+const picture=document.getElementById('alpha-preview-picture');
+picture.width=canvas.width;picture.height=canvas.height;
+picture.getContext('2d').drawImage(canvas,0,0);
+picture.hidden=false;_alphaPreviewKey=key;
+});
+if(drawn===false && generation===_alphaPreviewGeneration && _alphaPreviewAvailable()){
+_alphaPreviewKey=null;
+error.textContent='The preview could not be drawn.';
+}
+_syncAlphaPreview();
+}
 function _syncExportTransparentUI(){
 const q=document.getElementById('exportTransparent');if(q)q.checked=exportTransparent;
+_syncAlphaPreview();
 }
 function selectSize(sz,el){
 exportSize=sz;
@@ -16849,7 +16915,13 @@ const vb=CANVAS_SIZE,bR=vb*.15,sc=S.geoScale;
 
 
 const configs=useMirror?_mirrorConfigs():[{r:0,sx:1,sy:1}];
-let groups, rasterUsed=false; try{ groups=_withSVGRecPath(()=>configs.map(({r,sx,sy},_ci)=>{
+
+
+const liveW=W, liveH=H, short=Math.min(W,H);
+let groups, rasterUsed=false;
+try{
+if(short>0){ W=liveW*vb/short; H=liveH*vb/short; }
+groups=_withSVGRecPath(()=>configs.map(({r,sx,sy},_ci)=>{
 const c=ctxFactory();
 applyStrokeStyle(c,S.lineWeight);c.globalAlpha=S.strokeOpacity;
 if(_ci===0 && typeof _drawGeoGuides==='function'){
@@ -16868,7 +16940,9 @@ if(r) parts.push(`rotate(${(r*180/Math.PI).toFixed(3)})`);
 if(sx!==1||sy!==1) parts.push(`scale(${sx},${sy})`);
 const xf=parts.length?` transform="${parts.join(' ')}"`:' ';
 return `<g${xf}>\n${c._paths.join('\n')}\n</g>`;
-})); }catch(_e){ return {ok:false,reason:'raster'}; }
+}));
+}catch(_e){ return {ok:false,reason:'raster'}; }
+finally{ W=liveW; H=liveH; }
 
 
 
@@ -16933,9 +17007,8 @@ if(v.ok){
 
 
 
-
 const bgr=(opts.bgRect===false||_wantTransp)?'':`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="${v.bg}"/>\n`;
-parts.push(`<g opacity="${op.toFixed(2)}"${style}${xf}>\n${bgr}${v.inner}\n</g>`);
+parts.push(`<g opacity="${op.toFixed(2)}"${style}${xf}>\n${layer.transparentBg?'':bgr}${v.inner}\n</g>`);
 placed=true;
 }
 }
@@ -21024,9 +21097,9 @@ switchRpTab('edit');
 const target=row.dataset.target && document.querySelector(row.dataset.target);
 if(!target || target.disabled || target.getAttribute('aria-disabled')==='true')return;
 const section=target.closest('.rp-sec');
-if(section && section.classList.contains('collapsed'))section.classList.remove('collapsed');
+if(section && section.classList.contains('collapsed'))section.querySelector(':scope>.rp-sec-head')?.click();
 target.focus({preventScroll:true});
-target.scrollIntoView({block:'center',behavior:'smooth'});
+target.scrollIntoView({block:'center',behavior:_prefersReducedMotion()?'instant':'smooth'});
 }
 function _mathNextOnAdjust(event){
 const row=document.getElementById('math-next-row');
@@ -23502,7 +23575,10 @@ document.addEventListener('change',e=>{
 if(e.target.id!=='exportTransparent')return;
 exportTransparent=!!e.target.checked;
 _syncExportTransparentUI();
+
+if(exportTransparent)setTimeout(_requestAlphaPreview,0);
 });
+document.getElementById('alpha-preview-update')?.addEventListener('click',_requestAlphaPreview);
 
 
 document.addEventListener('change',e=>{
@@ -23849,11 +23925,11 @@ if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
 const t=e.target;
 if(!t||!t.matches)return;
 const dir=e.key==='ArrowUp'?-1:+1;
-let idx=null,kind=null,fn=null,len=null;
+let idx=null,kind=null,fn=null,items=null;
 if(t.matches('.kf-item')){
 idx=parseInt(t.dataset.kfIdx,10);kind='Keyframe';
 fn=(typeof swapKeyframes==='function')?swapKeyframes:null;
-len=(typeof KEYFRAMES!=='undefined')?KEYFRAMES.length:null;
+items=(typeof KEYFRAMES!=='undefined')?KEYFRAMES:null;
 } else if(t.matches('.layer-item')){
 idx=parseInt(t.dataset.layerIdx,10);kind='Layer';
 fn=(typeof swapCompLayers==='function')?swapCompLayers:null;
@@ -23862,9 +23938,10 @@ fn=(typeof swapCompLayers==='function')?swapCompLayers:null;
 
 
 
-len=(typeof COMP_LAYERS!=='undefined')?COMP_LAYERS.length:null;
+items=(typeof COMP_LAYERS!=='undefined')?COMP_LAYERS:null;
 } else return;
-if(!fn || !Number.isFinite(idx) || !Number.isFinite(len))return;
+if(!fn || !items || !Number.isInteger(idx) || idx<0 || idx>=items.length)return;
+const len=items.length;
 
 
 const target=idx+(kind==='Layer'?-dir:dir);
@@ -23892,7 +23969,13 @@ return;
 
 
 const isLayerItem = t.matches('.layer-item');
+const item=items[idx];
 fn(idx,target);
+if(items[target]!==item){
+const currentPos=isLayerItem?len-idx:idx+1;
+live.textContent=`${kind} stayed in position ${currentPos} of ${len}`;
+return;
+}
 
 
 
@@ -26248,10 +26331,15 @@ en: {
 
 
 
+'file.grade-too-large':       'This color grade is too large for the 10 MB project file limit. Choose a smaller color table to save the project.',
+'file.grade-unreadable':      'The color grade in this file could not be read. Everything else opened.',
+'autosave.grade-too-large':   'This color grade is too large for automatic recovery. Save the project to keep it.',
+'autosave.grade-missing':     'Your work was recovered without its color grade. Import the color table to restore the grade.',
 'autosave.restore-failed':    'That autosave could not be restored. Your current work is untouched.',
 
 
 'state.load-success':         'State loaded · {name}',
+'bookmark.saved-no-paste':    'Bookmark saved · {name}. Its pasted text is too long for a bookmark. Save a project to keep it.',
 'bookmark.saved':             '★ Bookmark saved · {name}',
 
 
@@ -26298,6 +26386,7 @@ en: {
 'layer.keyframes-capped':     'Capped at {cap} keyframes (had {had})',
 'motion.kf-max-reached':      'Maximum {max} keyframes reached',
 'layer.layers-capped':        'Capped at {cap} layers (had {had})',
+'file.saving':                'Saving {name}…',
 'file.saved':                 'Saved {name}',
 'file.save-failed':           'Could not save the project.',
 'varsheet.close':             'Close sheet',
@@ -26363,6 +26452,7 @@ en: {
 'state.share-link-too-large': 'Shared link is too large to decode safely',
 'state.share-link-rejected':  'Shared link rejected: {err}',
 'state.share-retired-pattern': "Pattern '{from}' is no longer available · loading '{to}' instead",
+'gallery.lut-reimport-hint':  'This work used an imported color grade. Reimport your .cube file via Post-FX.',
 'share.lut-reimport-hint':    'LUT was active in shared link · reimport your .cube file via Post-FX',
 'state.share-decode-failed':  'Shared link could not be decoded · using defaults',
 'state.share-apply-rolled-back': 'That shared view could not be applied; your previous view was restored. (Technical detail: {msg})',
@@ -31082,6 +31172,13 @@ rerender: ()=>scheduleRender(),
 highContrast: ()=>toggleHighContrast(),
 };
 
+const _timelineSeekKeys = new Set([
+'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown',
+]);
+function _isTimelineSeekKey(e){
+return e.target.id === 'anim-progress-wrap' && _timelineSeekKeys.has(e.key);
+}
+
 function _kbResolveKey(action){
 const override=S.keybindings && S.keybindings[action];
 return override || KEYBINDINGS_DEFAULTS[action]?.key;
@@ -31138,6 +31235,7 @@ document.addEventListener('keydown',e=>{
 const tag=e.target.tagName;
 if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
 if(e.target&&e.target.isContentEditable)return;
+if(_isTimelineSeekKey(e))return;
 
 
 if(e.key!=='Escape' && typeof _exportInFlight==='function' && _exportInFlight())return;
@@ -31644,6 +31742,7 @@ document.addEventListener('keydown',e=>{
 const tag=e.target.tagName;
 if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
 if(e.target&&e.target.isContentEditable)return;
+if(_isTimelineSeekKey(e))return;
 
 
 
@@ -35244,7 +35343,9 @@ const p=Math.max(3,Math.min(12,S.hyperP||7));
 const q=Math.max(3,Math.min(12,S.hyperQ||3));
 if(1/p+1/q>=0.5-1e-6){
 
-c.beginPath();c.arc(0,0,bR*3,0,TAU);c.stroke();return;
+const R=bR*3;
+c.save();c.strokeStyle=geoElemColor(0,4,R,R);
+c.beginPath();c.arc(0,0,R,0,TAU);c.stroke();c.restore();return;
 }
 
 
@@ -40053,7 +40154,7 @@ const specificKey = S.mode === 'fractal' ? S.fractalType : S.pattern;
 const defaultRows = DS_DEFAULT_BINDINGS[defaultKey] || [];
 const specificRows = (specificKey !== defaultKey && DS_DEFAULT_BINDINGS[specificKey]) ? DS_DEFAULT_BINDINGS[specificKey] : [];
 const overrides = _ds_loadBindingOverrides();
-const patternOverrides = overrides[specificKey] || (overrides[specificKey] = {});
+const patternOverrides = overrides[specificKey] || {};
 
 const h = document.createElement('strong');
 h.textContent = `Bindings for "${specificKey}":`;
@@ -40113,12 +40214,16 @@ const cb = document.createElement('input');
 cb.type = 'checkbox';
 cb.checked = ov.enabled !== false;
 cb.title = 'Enable / disable this binding';
-cb.addEventListener('change', () => {
-patternOverrides[overrideKey] = patternOverrides[overrideKey] || {};
-patternOverrides[overrideKey].enabled = cb.checked;
-overrides[specificKey] = patternOverrides;
-_ds_saveBindingOverrides(overrides);
-});
+
+function saveField(field, value) {
+const current = _ds_loadBindingOverrides();
+const pattern = current[specificKey] || (current[specificKey] = {});
+const row = pattern[overrideKey] || (pattern[overrideKey] = {});
+if (value === undefined) delete row[field];
+else row[field] = value;
+_ds_saveBindingOverrides(current);
+}
+cb.addEventListener('change', () => saveField('enabled', cb.checked));
 const lab = document.createElement('span');
 lab.className = 'ds-binding-label';
 lab.textContent = ` ${r.from} → S.${r.to} `;
@@ -40136,15 +40241,8 @@ offsetIn.step = '0.1';
 offsetIn.placeholder = '+offset';
 offsetIn.title = 'Add to mapped value (default 0)';
 offsetIn.value = Number.isFinite(+ov.offset) ? ov.offset : '';
-const persist = () => {
-patternOverrides[overrideKey] = patternOverrides[overrideKey] || {};
-patternOverrides[overrideKey].scale = scaleIn.value === '' ? undefined : +scaleIn.value;
-patternOverrides[overrideKey].offset = offsetIn.value === '' ? undefined : +offsetIn.value;
-overrides[specificKey] = patternOverrides;
-_ds_saveBindingOverrides(overrides);
-};
-scaleIn.addEventListener('input', persist);
-offsetIn.addEventListener('input', persist);
+scaleIn.addEventListener('input', () => saveField('scale', scaleIn.value === '' ? undefined : +scaleIn.value));
+offsetIn.addEventListener('input', () => saveField('offset', offsetIn.value === '' ? undefined : +offsetIn.value));
 line.appendChild(cb);
 line.appendChild(lab);
 line.appendChild(scaleIn);
@@ -43448,9 +43546,11 @@ return true;
 
 
 
+const quota = e && (e.name === 'QuotaExceededError' || e.code === 22);
+if (quota && opts && opts.onQuota) { opts.onQuota(); return false; }
 const quiet = !!(opts && opts.periodic) && warned.has(key);
 warned.add(key);
-if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+if (quota) {
 if (!quiet && typeof showToast === 'function') showToast('Storage full · delete older works to free space','warning');
 } else {
 
@@ -43909,8 +44009,7 @@ _v:_STATE_V_ROT_CCW,
 
 
 const _full=(typeof _buildShareSnap==='function')?_buildShareSnap():undefined;
-
-
+const omittedPaste=S.dataSeeds?.sourceId==='text-paste' && !!S.dataSeeds.args?.text && !_full?.dsa;
 
 const _pals=(typeof _collectCustomPalettes==='function')?_collectCustomPalettes([snap.palette]):undefined;
 
@@ -43952,7 +44051,7 @@ return;
 renderBookmarks();
 
 
-if (typeof showToast === 'function') showToast(t('bookmark.saved',{name:name}), 'success');
+if (typeof showToast === 'function') showToast(t(omittedPaste?'bookmark.saved-no-paste':'bookmark.saved',{name:name}), 'success');
 
 
 document.querySelectorAll('[data-action="saveBookmark"]').forEach(b=>{
@@ -49020,7 +49119,7 @@ el.classList.add('is-hidden');
 function initGradCanvas(){
 const canvas=document.getElementById('grad-canvas');if(!canvas||canvas._wired)return;
 canvas._wired=true;
-let dragging=false,dragIdx=null;
+let activePointer=null,dragIdx=null;
 const px=(e)=>e.touches?e.touches[0].clientX:e.clientX;
 function posFromX(ex){const r=canvas.getBoundingClientRect();return Math.max(0,Math.min(1,(ex-r.left)/r.width));}
 function hitTest(ex,tol){
@@ -49031,7 +49130,9 @@ return best;
 }
 let _gradEndpointToasted=false;   
 canvas.addEventListener('pointerdown',e=>{
+if(activePointer!==null)return;
 canvas.setPointerCapture(e.pointerId);
+activePointer=e.pointerId;
 _gradEndpointToasted=false;
 const r=canvas.getBoundingClientRect(),ey=e.clientY-r.top;
 
@@ -49042,7 +49143,7 @@ const _isTouch=e.pointerType==='touch';
 const _tol=_isTouch?24:10;
 const _touchHit=_isTouch?hitTest(e.clientX,_tol):-1;
 if(_touchHit!==-1){
-dragIdx=_touchHit;gradSelIdx=_touchHit;dragging=true;refreshPalPreview();
+dragIdx=_touchHit;gradSelIdx=_touchHit;refreshPalPreview();
 }else if(ey<36){
 
 const pos=posFromX(e.clientX);
@@ -49054,11 +49155,11 @@ refreshPalPreview();
 }else{
 
 dragIdx=hitTest(e.clientX,_tol);
-if(dragIdx!==-1){gradSelIdx=dragIdx;dragging=true;refreshPalPreview();}
+if(dragIdx!==-1){gradSelIdx=dragIdx;refreshPalPreview();}
 }
 });
 canvas.addEventListener('pointermove',e=>{
-if(!dragging||dragIdx===null)return;
+if(e.pointerId!==activePointer||dragIdx===null||dragIdx<0)return;
 
 
 
@@ -49083,7 +49184,14 @@ _normStops();dragIdx=gradSelIdx=customStops.indexOf(_dragged);drawGradCanvas();
 if(dragIdx!==_prevIdx && typeof buildStopsRow==='function') buildStopsRow();
 _syncDetailRow();
 });
-canvas.addEventListener('pointerup',()=>{dragging=false;dragIdx=null;});
+function endDrag(e){
+if(e.pointerId!==activePointer)return;
+activePointer=null;
+dragIdx=null;
+}
+canvas.addEventListener('pointerup',endDrag);
+canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('lostpointercapture',endDrag);
 
 const colorIn=document.getElementById('grad-stop-color');
 if(colorIn){colorIn.oninput=colorIn.onchange=e=>{if(gradSelIdx!==null)customStops[gradSelIdx].color=e.target.value;refreshPalPreview()};}
@@ -50023,12 +50131,14 @@ return Object.keys(out).length?out:undefined;
 }
 
 
-function _rehydrateCustomPalettes(pals){
+function _rehydrateCustomPalettes(pals, resolveConflicts){
 if(!pals || typeof pals!=='object')return;
 const sel=document.getElementById('paletteSelect');
 let _addedNamed=false;
-for(const key in pals){
-const p=pals[key];
+const aliases=new Map();
+for(const [original,p] of Object.entries(pals)){
+if(original in Object.prototype)continue;
+let key=original;
 if(!p)continue;
 
 
@@ -50045,23 +50155,25 @@ if(!p)continue;
 
 const _colors=_validatePalColors(p.colors);
 if(!_colors || _colors.length<2)continue;
+const hex=/^#?[0-9a-fA-F]{3,8}$/;
+const stops=Array.isArray(p.stops)?p.stops
+.filter(s=>s&&typeof s==='object'&&typeof s.color==='string'&&hex.test(s.color)&&typeof s.pos==='number'&&Number.isFinite(s.pos))
+.map(s=>({color:s.color,pos:Math.max(0,Math.min(1,s.pos)),alpha:(typeof s.alpha==='number'&&Number.isFinite(s.alpha))?Math.max(0,Math.min(1,s.alpha)):1}))
+.slice(0,64):[];
+if(resolveConflicts && PALS[key]){
+const sameVersion=k=>JSON.stringify(PALS[k])===JSON.stringify(_colors)
+&& JSON.stringify((typeof savedPalStops!=='undefined'&&savedPalStops[k])||[])===JSON.stringify(stops.length>=2?stops:[]);
+if(!sameVersion(key)){
+let n=1;
+do {
+key = original + '_project_' + n++;
+} while (Object.prototype.hasOwnProperty.call(pals,key) || (PALS[key] && !sameVersion(key)));
+aliases.set(original,key);
+}
+}
 if(typeof PALS!=='undefined' && !PALS[key])PALS[key]=_colors;
 if(p.name && typeof savedPalettes!=='undefined' && !savedPalettes[key]){savedPalettes[key]=p.name;_addedNamed=true;}
-
-
-
-
-if(typeof savedPalStops!=='undefined' && !savedPalStops[key] && Array.isArray(p.stops)){
-const _hexRe=/^#?[0-9a-fA-F]{3,8}$/;
-const _stops=p.stops
-.filter(s=>s&&typeof s==='object'&&typeof s.color==='string'&&_hexRe.test(s.color)&&typeof s.pos==='number'&&Number.isFinite(s.pos))
-.map(s=>({color:s.color,pos:Math.max(0,Math.min(1,s.pos)),alpha:(typeof s.alpha==='number'&&Number.isFinite(s.alpha))?Math.max(0,Math.min(1,s.alpha)):1}))
-.slice(0,64);
-if(_stops.length>=2)savedPalStops[key]=_stops;
-}
-
-
-
+if(typeof savedPalStops!=='undefined' && !savedPalStops[key] && stops.length>=2)savedPalStops[key]=stops;
 const _keySel=(typeof CSS!=='undefined'&&CSS.escape)?CSS.escape(key):String(key).replace(/["\\\]]/g,'\\$&');
 if(sel && !sel.querySelector(`option[value="${_keySel}"]`)){   
 const opt=document.createElement('option');
@@ -50074,6 +50186,7 @@ sel.appendChild(opt);
 
 
 if(_addedNamed && typeof renderSavedPals==='function')renderSavedPals();
+return aliases;
 }
 
 
@@ -50244,6 +50357,36 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.15.0',
+date:'2026-12-16',
+headline:'Preview transparent exports, see the file name until a save is done, and keep imported palettes and color grades with the project.',
+items:[
+'<strong>Preview transparent exports.</strong> Switch on Transparent background to see the picture over a checkerboard. Choose Update preview after changing the picture or export settings.',
+'<strong>Saving shows the file name until it is done.</strong> Closing the tab during a write asks for confirmation.',
+'<strong>Imported palettes survive opening a project in a fresh session.</strong> The artwork and its layers use the colors embedded in the file.',
+'<strong>Opening an older project keeps its palette even when a newer gradient has the same name.</strong> Its layers and keyframes use the embedded colors, and the newer palette stays available.',
+'<strong>Imported color grades survive saving and recovery.</strong> Projects keep the table and its channel ranges. If browser storage fills, recovery keeps the rest of the latest artwork and identifies the missing grade.',
+'<strong>Gallery explains a missing imported color grade.</strong> Opening a saved work tells you how to reimport its .cube file in Post-FX.',
+'<strong>Project files store pasted text once.</strong> A long Data Seeds paste now counts once toward the file size limit for the active layer.',
+'<strong>Data Seeds keeps edits from other tabs.</strong> Changing a binding now updates only the field you edited.',
+'<strong>Bookmarks report omitted text.</strong> Saving a view tells you if a long Data Seeds paste was left out.',
+'<strong>Undo and Redo keep each 3D camera angle.</strong> Orbiting a fractal and immediately pressing Undo could skip the preceding angle and lose the final angle on Redo.',
+'<strong>Undo and Redo restore the gradient editor’s original stops.</strong> Re-saving a named gradient after Undo keeps its restored colors, positions and opacity.',
+'<strong>Transparent Quick PNG exports preserve palette opacity.</strong> On devices without WebGL2, translucent palette stops and opacity fields now match Print exports.',
+'<strong>Screen Colors SVG keeps opaque layers opaque.</strong> Covered artwork stays covered, and moved layers keep their position on portrait paper.',
+'<strong>SVG line weights stay the same across displays.</strong> Exporting Golden Spiral and other figures on a high-density screen no longer thickens their strokes.',
+'<strong>Hyperbolic Tiling keeps its boundary color in SVG.</strong> When the chosen polygon settings leave only a circle, the screen and export now use the same palette color.',
+'<strong>Monochrome SVG describes its black strokes and fills.</strong> The Vector pane no longer says that filled shapes are removed.',
+'<strong>Resolve color tables use their declared input range.</strong> Imported .cube files with a custom range now map shadows and highlights as intended.',
+'<strong>A second touch leaves the dragged gradient stop under your finger.</strong> Moving or lifting the second finger preserves the first drag.',
+'<strong>The timeline’s arrow keys no longer turn the camera.</strong> Seeking with the arrow keys or Home keeps playback running.',
+'<strong>The timeline slider reads the current duration.</strong> Screen readers get precise times while paused and updates at whole-percent intervals during playback.',
+'<strong>A refused keyframe move keeps focus on the same row.</strong> The screen reader reports the actual position when a keyboard reorder cannot move the row.',
+'<strong>Show control brings the suggested input into focus.</strong> The first-visit guide opens folded sections for keyboard and touch input and respects reduced motion.',
+],
+},
+{
+
 version:'7.14.11',
 date:'2026-12-16',
 headline:'Ammann-Beenker no longer turns black, Lenia draws faster, and print exports keep their size.',
@@ -50342,19 +50485,6 @@ headline:'Video exports keep every frame, and an edited project file gives one c
 items:[
 '<strong>An edited project file gives one clear error when opened.</strong> If a saved .aeon project was changed outside the app, Reactor shows the specific "modified outside the app" message without adding a second generic "Could not open that project file" message.',
 '<strong>A video export no longer drops a frame where the browser cannot encode WebM frames directly.</strong> In that fallback, a frame that reached the recorder just after its time slot was lost; the recorder now waits for each frame to be written before it moves on.',
-],
-},
-{
-
-version:'7.14.0',
-date:'2026-12-01',
-headline:'The star polyhedra, life-like automata and 4D polytopes each become one figure you can shape, and Newton Cayley\'s fourth basin stands out on every palette.',
-items:[
-'<strong>The four Kepler–Poinsot star polyhedra are now one figure, Star Polyhedron, with a Stellation slider.</strong> Stellation 1 to 3 grow the dodecahedron\'s faces out step by step into the small stellated dodecahedron, the great dodecahedron and the great stellated dodecahedron. Stellation 4 is the great icosahedron. Each draws the same edges as before, and Fill faces now fills each solid\'s true faces, pentagrams included. It turns on when you pick the figure, because the small stellated dodecahedron and the great icosahedron share all 30 edges and only their faces tell them apart.',
-'<strong>Game of Life, Day &amp; Night and Brian\'s Brain are now one figure, Life-like Automaton, with a Rule.</strong> The Rule menu has the three as presets, and the Rule field takes any rule in B/S notation: B lists the neighbor counts that bring a dead cell to life and S the counts that keep a live one. Add /C and a number above 2 for dying states, as in Brian\'s Brain, B2/S/C3. Each preset draws exactly what its old figure drew, and Show guides now outlines the grid for every rule, as it did for Game of Life.',
-'<strong>The sixteen 4D polytopes are now one figure, 4D Polytope, with a Polytope menu and a Perspective slider.</strong> The menu holds the six convex regular 4-polytopes (5-cell, tesseract, 16-cell, 24-cell, 120-cell and 600-cell) and the ten star polytopes, each drawn as before and opening in the projection it always had. Perspective is new: at 1 the view is the classic one, and lowering it moves the eye away until the picture is the orthographic shadow, with no perspective at all.',
-'<strong>The geometry catalog now holds 79 figures,</strong> now that the four star polyhedra, the three life-like rules and the sixteen 4D polytopes are one figure each.',
-'<strong>Newton Cayley\'s fourth basin now stands out on every palette.</strong> The orbits caught on the 0 and 1 cycle now take the palette color farthest from the three root basins and the interior. On the default palette it was a dark plum beside root 0\'s near-black; it is now a light lavender.',
 ],
 },
 ];
@@ -53084,7 +53214,27 @@ return JSON.parse(await file.text());
 }
 
 
+function _expandProjectPaste(project){
+if(project.activePasteFromState!==1)return project;
+const index=project.activeLayerIdx, layer=project.layers?.[index];
+const text=project.state?.dataSeeds?.args?.text;
+if(!Number.isInteger(index)||typeof text!=='string'||!layer?.params?.dataSeeds?.args)return project;
+const layers=project.layers.slice(), params=layer.params, ds=params.dataSeeds;
+layers[index]={...layer,params:{...params,dataSeeds:{...ds,args:{...ds.args,text}}}};
+return {...project,layers};
+}
+
+
 function _projectFileJSON(project){
+const index=project.activeLayerIdx, active=project.layers?.[index], ds=active?.params?.dataSeeds;
+const text=project.state?.dataSeeds?.args?.text;
+if(typeof text==='string' && text.length && ds?.args?.text===text){
+const args={...ds.args}, layers=project.layers.slice();
+delete args.text;
+layers[index]={...active,params:{...active.params,dataSeeds:{...ds,args}}};
+project={...project,layers,activePasteFromState:1};
+project._stamp=_stampChecksum(project);
+}
 const json = JSON.stringify(project, null, 2);
 
 if (json.length <= MAX_AEON_BYTES / 3) return json;
@@ -53155,6 +53305,49 @@ for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
 return h.toString(36);
 }
 
+function _restoreProjectLut(project) {
+let gradeNotice;
+if (Object.prototype.hasOwnProperty.call(project, 'customLut')) {
+_lutData = _unpackProjectLut(project.customLut);
+_builtinLUTName = null;
+S.pfxLUT = !!_lutData;
+if (!_lutData) gradeNotice = 'file.grade-unreadable';
+} else if (project.lut && typeof LUT_PRESETS !== 'undefined' && LUT_PRESETS[project.lut]) {
+_lutData = LUT_PRESETS[project.lut]; _builtinLUTName = project.lut; S.pfxLUT = true;
+} else {
+_lutData = null; _builtinLUTName = null; S.pfxLUT = false;
+if (project.customLutOmitted === true) gradeNotice = 'autosave.grade-missing';
+}
+if (typeof _restoreLutState === 'function') _restoreLutState(_builtinLUTName, _lutData);
+return gradeNotice;
+}
+
+const _recoveryGradeWarnings = new WeakSet();
+function _writeRecoverySlot(snap) {
+const table = S.pfxLUT && !snap.lut && typeof _lutData !== 'undefined' && _lutData;
+function writeSlot(options) {
+if (typeof _stampChecksum === 'function') snap._stamp = _stampChecksum(snap);
+return _safeSetItem('aeon-autosave-v4', JSON.stringify(snap), options);
+}
+const periodic = { periodic: true };
+if (!table) return writeSlot(periodic) === true;
+snap.customLut = _packProjectLut(table);
+if (snap.customLut) {
+let quota = false;
+const saved = writeSlot({ periodic: true, onQuota() { quota = true; } }) === true;
+if (saved || !quota) return saved;
+}
+
+
+delete snap.customLut;
+snap.customLutOmitted = true;
+if (writeSlot(periodic) && !_recoveryGradeWarnings.has(table)) {
+_recoveryGradeWarnings.add(table);
+if (typeof showToast === 'function') showToast(t('autosave.grade-too-large'), 'warning');
+}
+return false;
+}
+
 
 function _buildProjectObject(){
 
@@ -53196,7 +53389,10 @@ pals: (typeof _collectCustomPalettes === 'function')
 ? _collectCustomPalettes([S.palette, ...COMP_LAYERS.map(l => l.params && l.params.palette), ...KEYFRAMES.map(k => k.pal)])   
 : undefined,
 };
-
+if (S.pfxLUT && !project.lut && typeof _lutData !== 'undefined' && _lutData) {
+project.customLut = _packProjectLut(_lutData);
+if (!project.customLut) { showToast(t('file.grade-too-large'), 'warning'); return null; }
+}
 
 project._stamp = _stampChecksum(project);
 return project;
@@ -53324,6 +53520,7 @@ function _setDocDirty(v){ if (v) _docEditSeq++; if (_docDirty === v) return; _do
 
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
 window.addEventListener('beforeunload', (e) => {
+if (_projectWritePending) { e.preventDefault(); e.returnValue = ''; return; }
 if (!_docDirty) return;
 
 if (typeof _autoSaveSession === 'function') { _autoSaveSession(); if (_autoSaveLanded) return; }
@@ -53336,6 +53533,22 @@ e.returnValue = '';
 
 
 let _fileSaveInFlight = false;
+let _projectWritePending = false;
+async function _writeProjectFile(handle, json) {
+_projectWritePending = true;
+const status = document.getElementById?.('project-write-status');
+const timer = status && setTimeout(() => {
+status.textContent = t('file.saving', { name: handle.name });
+}, 300);
+try {
+const writer = await handle.createWritable();
+await writer.write(json);
+await writer.close();
+} finally {
+_projectWritePending = false;
+if (status) { clearTimeout(timer); status.textContent = ''; }
+}
+}
 let _fileModelGen = 0;   
 
 
@@ -53352,8 +53565,7 @@ const obj = _buildProjectObject();
 if (!obj) return;
 const json = _projectFileJSON(obj);
 if (json === null) return;
-const w = await savedHandle.createWritable();
-await w.write(json); await w.close();
+await _writeProjectFile(savedHandle, json);
 if (gen === _fileModelGen && seq === _docEditSeq) _setDocDirty(false);
 showToast(t('file.saved', { name:savedName }), 'success');
 } catch (err){
@@ -53385,8 +53597,7 @@ const handle = await window.showSaveFilePicker({
 suggestedName: (_curFileName || 'aeon-project.aeon'),
 types:[{ description:'AEON project', accept:{ 'application/json':['.aeon'] } }],
 });
-const w = await handle.createWritable();
-await w.write(json); await w.close();
+await _writeProjectFile(handle, json);
 
 
 
@@ -54095,6 +54306,7 @@ const w=arr.find(a=>String(a.id)===String(id));
 if(!w){showToast(t('gallery.not-found'));return;}
 closeGallery();
 _galleryRestore(w.state, w.pals, w.flameSystem, w.lut);
+if(w.state.pfxLUT && !w.lut && !S.pfxLUT)showToast(t('gallery.lut-reimport-hint'),'info');
 }
 
 
@@ -55723,6 +55935,7 @@ if(typeof showToast==='function') showToast(t('motion.playback-halted',{error:(e
 }
 
 function stopAnimPlayback(){
+const wasPlaying=_animPlaying;
 _animPlaying=false;
 
 
@@ -55747,6 +55960,7 @@ _animMirrorSyncElapsed=-Infinity;
 
 if(typeof _syncInputsFromState==='function') _syncInputsFromState();
 if(typeof _syncGeometryControlsFromState==='function') _syncGeometryControlsFromState();
+if(wasPlaying)_updateAnimProgress(_animScrubT);
 }
 
 function seekAnimStart(){
@@ -55845,10 +56059,18 @@ _animScrubT=elapsed;
 const wrap=document.getElementById('anim-progress-wrap');
 if(wrap){
 const pct=total>0?Math.min(100,Math.round(elapsed/total*100)):0;
-if(wrap._lastPct!==pct){
+const percentChanged=wrap._lastPct!==pct;
+if(percentChanged){
 wrap._lastPct=pct;
 wrap.setAttribute('aria-valuenow',String(pct));
-wrap.setAttribute('aria-valuetext',elapsed.toFixed(1)+' s of '+total.toFixed(1)+' s');
+}
+
+if(_animPlaying && !percentChanged && wrap._lastTotal===total)return;
+wrap._lastTotal=total;
+const timeText=elapsed.toFixed(1)+' s of '+total.toFixed(1)+' s';
+if(wrap._lastTimeText!==timeText){
+wrap._lastTimeText=timeText;
+wrap.setAttribute('aria-valuetext',timeText);
 }
 }
 }
@@ -60498,6 +60720,7 @@ const error = new Error('Invalid .aeon project file: content does not match its 
 error.toastShown = true;
 throw error;
 }
+if(project.activePasteFromState===1)project=_expandProjectPaste(project);
 
 
 
@@ -60573,6 +60796,7 @@ _histPause = true;
 
 
 try {
+let gradeNotice;
 applySnapshot(function applyFields(){
 
 
@@ -60584,6 +60808,15 @@ applySnapshot(function applyFields(){
 
 
 const _ftDrops = []; project = _projectRotCcw(project);   
+
+
+const aliases = typeof _rehydrateCustomPalettes === 'function' && _rehydrateCustomPalettes(project.pals, true);
+if (aliases && aliases.size) {
+const remap = (obj, key) => obj && aliases.has(obj[key]) ? { ...obj, [key]: aliases.get(obj[key]) } : obj;
+project = { ...project, state: remap(project.state, 'palette'),
+layers: Array.isArray(project.layers) ? project.layers.map(l => ({ ...l, params: remap(l.params, 'palette') })) : project.layers,
+keyframes: Array.isArray(project.keyframes) ? project.keyframes.map(k => remap(k, 'pal')) : project.keyframes };
+}
 const _pState = _migrateState(project.state, _ftDrops);
 Object.assign(S, _pState);
 
@@ -60657,18 +60890,7 @@ if (typeof document !== 'undefined' && typeof S.zenMode !== 'undefined') S.zenMo
 
 if (!Array.isArray(_pState.ifsCustomTf)) S.ifsCustomTf = null;
 if (!Array.isArray(_pState.ifsWeights)) S.ifsWeights = null;
-
-
-
-if (typeof _lutData !== 'undefined') {
-if (project.lut && typeof LUT_PRESETS !== 'undefined' && LUT_PRESETS[project.lut]) {
-_lutData = LUT_PRESETS[project.lut]; _builtinLUTName = project.lut; S.pfxLUT = true;
-} else { _lutData = null; _builtinLUTName = null; S.pfxLUT = false; }
-}
-
-
-
-if (typeof _rehydrateCustomPalettes === 'function') _rehydrateCustomPalettes(project.pals);
+if (typeof _lutData !== 'undefined') gradeNotice = _restoreProjectLut(project);
 
 if (!PALS[S.palette]) S.palette = Object.keys(PALS)[0];
 
@@ -60968,6 +61190,7 @@ if (_img) _img.src = l.thumb;
 }, 300);
 }
 _layerStatus('Project loaded · ' + COMP_LAYERS.length + (COMP_LAYERS.length === 1 ? ' layer' : ' layers'));
+if (gradeNotice && typeof showToast === 'function') showToast(t(gradeNotice), 'warning');
 }, {
 stopLoops: false,   
 snapshotExtra: function(){
@@ -61149,13 +61372,7 @@ pals: (typeof _collectCustomPalettes === 'function')
 
 
 
-if (typeof _stampChecksum === 'function') snap._stamp = _stampChecksum(snap);
-
-
-
-
-
-_autoSaveLanded = _safeSetItem('aeon-autosave-v4', JSON.stringify(snap), { periodic: true }) === true;
+_autoSaveLanded = _writeRecoverySlot(snap);
 } catch (e) { console.warn('Aeon autosave skipped:', e.name); }
 }
 
@@ -61630,9 +61847,50 @@ if(typeof pushHist==='function')pushHist();
 
 
 const _LUT_MAX_SIZE=128;
+
+
+function _packProjectLut(table) {
+const bytes = table.data.length * 4;
+if (4 * Math.ceil(bytes / 3) > MAX_AEON_BYTES) return null;
+const buffer = new Uint8Array(bytes), view = new DataView(buffer.buffer);
+for (let i = 0; i < table.data.length; i++) view.setFloat32(i * 4, table.data[i], true);
+let binary = '';
+for (let i = 0; i < bytes; i += 8192) binary += String.fromCharCode(...buffer.subarray(i, i + 8192));
+const packed = { size: table.size, rgb: btoa(binary) };
+if (table.domain) packed.domain = structuredClone(table.domain);
+return packed;
+}
+
+function _unpackProjectLut(packed) {
+if (!packed || !Number.isInteger(packed.size) || packed.size < 2 || packed.size > _LUT_MAX_SIZE) return null;
+const samples = 3 * packed.size ** 3, bytes = samples * 4;
+if (typeof packed.rgb !== 'string' || packed.rgb.length !== 4 * Math.ceil(bytes / 3) || packed.rgb.length > MAX_AEON_BYTES) return null;
+let domain;
+if (packed.domain !== undefined) {
+if (!packed.domain || typeof packed.domain !== 'object') return null;
+const { min, max } = packed.domain;
+const triple = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+if (!triple(min) || !triple(max) || min.some((v, i) => v >= max[i])) return null;
+domain = { min: min.slice(), max: max.slice() };
+}
+let binary;
+try { binary = atob(packed.rgb); } catch (_) { return null; }
+if (binary.length !== bytes) return null;
+const buffer = new Uint8Array(bytes);
+for (let i = 0; i < bytes; i++) buffer[i] = binary.charCodeAt(i);
+const view = new DataView(buffer.buffer), data = new Float32Array(samples);
+for (let i = 0; i < samples; i++) {
+const value = view.getFloat32(i * 4, true);
+if (!_finiteLutSample(value)) return null;
+data[i] = value;
+}
+return domain ? { size: packed.size, data, domain } : { size: packed.size, data };
+}
+
+function _finiteLutSample(value){ return Number.isFinite(Math.fround(value)); }
 function _parseCube(text){
 let size=0;const lines=text.split('\n');const vals=[];
-let domainMin=null,domainMax=null;
+let domainMin=null,domainMax=null,resolveRange=null;
 for(const line of lines){
 const t=line.trim();
 if(t.startsWith('#')||t==='')continue;
@@ -61646,6 +61904,12 @@ if(!Number.isFinite(size)||size<2||size>_LUT_MAX_SIZE)return null;
 continue;
 }
 if(t.startsWith('TITLE'))continue;
+if(/^LUT_3D_INPUT_RANGE(?:\s|$)/.test(t)){
+const range=t.split('#',1)[0].trim().split(/\s+/).slice(1).map(Number);
+if(resolveRange||range.length!==2||!range.every(Number.isFinite))return null;
+resolveRange=range;
+continue;
+}
 if(t.startsWith('DOMAIN')){
 const [key,...fields]=t.split('#',1)[0].trim().split(/\s+/);
 const values=fields.map(Number);
@@ -61658,13 +61922,18 @@ continue;
 const p=t.split(/\s+/);
 if(p.length>=3){
 
-
-
 const cr=parseFloat(p[0]),cg=parseFloat(p[1]),cb=parseFloat(p[2]);
-if(Number.isFinite(cr)&&Number.isFinite(cg)&&Number.isFinite(cb)){vals.push(cr,cg,cb);}
+if(!Number.isFinite(cr)||!Number.isFinite(cg)||!Number.isFinite(cb))continue;
+if(!_finiteLutSample(cr)||!_finiteLutSample(cg)||!_finiteLutSample(cb))return null;
+vals.push(cr,cg,cb);
 }
 }
 if(!size||vals.length!==size*size*size*3)return null;
+if(resolveRange){
+const [lo,hi]=resolveRange;
+if(domainMin?.some(v=>v!==lo)||domainMax?.some(v=>v!==hi))return null;
+domainMin=Array(3).fill(lo);domainMax=Array(3).fill(hi);
+}
 const min=domainMin||[0,0,0],max=domainMax||[1,1,1];
 if(min.some((v,i)=>v>=max[i]))return null;
 const lut={size,data:new Float32Array(vals)};
@@ -63183,6 +63452,7 @@ if(_physPixelCapApplied) tag.textContent += ` · capped to 32K px (DPI→${_expo
 
 function switchExportTab(tab){
 _exportTab=tab;
+if(typeof _syncAlphaPreview==='function')_syncAlphaPreview();
 
 
 
@@ -63249,7 +63519,7 @@ const info=document.getElementById('plotter-info');
 if(!info)return;
 info.textContent=p==='plotter'
 ?'Single-stroke paths · hairline 0.25 mm · AxiDraw-ready'
-:p==='mono'?'Monochrome strokes · filled shapes removed'
+:p==='mono'?'Black strokes and fills'
 :'Full color strokes and fills';
 if(p==='screen' && S.glow && S.glowIntensity>0) info.textContent+=' · Glow is omitted from SVG. Use PNG to keep it.';
 }
@@ -63309,7 +63579,7 @@ if(status)status.textContent=label+': '+((done/1e6).toFixed(2))+'M / '+((total/1
 }
 
 
-async function _renderFractalTile(tileCtx,x0,y0,tw,th,W2,H2,bar,status,tileNum,totalTiles){
+async function _renderFractalTile(tileCtx,x0,y0,tw,th,W2,H2,bar,status,tileNum,totalTiles,signal){
 const sc=_pxScale(W2,H2,S.zoom),mi=S.maxIter,er2=S.escRad*S.escRad;
 const isNewton=S.fractalType.startsWith('newton');
 const aa=S.aa;
@@ -63324,6 +63594,7 @@ const _opacField=S.opacityFieldStroke&&S.opacityFieldStroke!=='constant';
 const _itFn = (typeof IT_DISPATCH!=='undefined' && IT_DISPATCH.get(S.fractalType)) || itMandelbrot;
 const CHUNK=8;
 for(let row=0;row<th;row+=CHUNK){
+if(signal&&signal.aborted)throw new DOMException('Aborted','AbortError');
 for(let r=row;r<Math.min(row+CHUNK,th);r++){
 for(let px=0;px<tw;px++){
 let rA=0,gA=0,bA=0,lastT=0,nIn=0,wA=0;
@@ -63812,7 +64083,7 @@ const tw=Math.min(TILE,cx0+cW-x0),th=Math.min(TILE,cy0+cH-y0);
 const tc=document.createElement('canvas');tc.width=tw;tc.height=th;
 const tctx=tc.getContext('2d');
 tctx.fillStyle=S.bgColor;tctx.fillRect(0,0,tw,th);
-await _renderFractalTile(tctx,x0,y0,tw,th,W2,H2,bar,status,++done,total);
+await _renderFractalTile(tctx,x0,y0,tw,th,W2,H2,bar,status,++done,total,signal);
 octx.drawImage(tc,x0-cx0,y0-cy0);
 }
 }
@@ -64152,7 +64423,11 @@ await _writeImageBlob(c, fname, fmt, q, signal);
 return {w:_outW,h:_outH,fname};
 }
 
-async function doExport(){
+async function doExport(preview){
+
+preview=typeof preview==='function'?preview:null;
+if(preview && (_exportInFlight() || _recStarting || _layerSwapInProgress()))return;
+
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => doExport())) return;
 
@@ -64162,7 +64437,7 @@ if(typeof _exportBusyBail==='function' && _exportBusyBail())return;
 
 
 if((typeof isRecording!=='undefined' && isRecording) || (typeof _recStarting!=='undefined' && _recStarting)){
-if(typeof showToast==='function')showToast(t('export.recording-in-progress'),'error',6000);
+if(!preview && typeof showToast==='function')showToast(t('export.recording-in-progress'),'error',6000);
 return;
 }
 
@@ -64179,26 +64454,13 @@ if(typeof _animPlaying!=='undefined' && _animPlaying && typeof stopAnimPlayback=
 
 const _dxLoopSnapshot=(typeof _snapshotAndStopBackgroundLoops==='function')?_snapshotAndStopBackgroundLoops():[];
 
-
-
-
-
-
-
-
-const _fmt=exportFormat;
+const _fmt=preview?'png':exportFormat;
 
 
 
 
 
 if(typeof _exportResolvedDPI!=='undefined') _exportResolvedDPI=null;
-
-
-
-
-
-
 
 if(_fmt==='svg'){
 if(S.mode==='geometry'){await doSVGExport();return;}
@@ -64214,7 +64476,7 @@ _exportEngines = new Set(); const signal = _exportAbortController.signal;
 let _pfxOnArt=false;
 
 
-let [W2,H2]=_quickExportPixels();
+let [W2,H2]=preview?_alphaPreviewPixels():_quickExportPixels();
 
 
 if(_equirectExportActive()){
@@ -64222,16 +64484,20 @@ const _preW=W2,_preH=H2;
 H2=Math.min(H2,16384); W2=2*H2;
 
 
-if((W2!==_preW||H2!==_preH) && typeof showToast==='function')
+if((W2!==_preW||H2!==_preH) && !preview && typeof showToast==='function')
 showToast(t('export.equirect-aspect-forced',{w:W2,h:H2}),'info',5000);
+}
+if(preview){
+const scale=Math.min(1,320/Math.max(W2,H2));
+W2=Math.max(1,Math.round(W2*scale)); H2=Math.max(1,Math.round(H2*scale));
 }
 if(_fmt==='webp' && Math.max(W2,H2)>_WEBP_MAX_DIM){
 [W2,H2]=_webpFit(W2,H2,_equirectExportActive());
-if(typeof showToast==='function') showToast(t('export.webp-clamped',{m:_WEBP_MAX_DIM,w:W2,h:H2}),'info',6000);
+if(!preview && typeof showToast==='function') showToast(t('export.webp-clamped',{m:_WEBP_MAX_DIM,w:W2,h:H2}),'info',6000);
 }
 
 const _peakMB=Math.round((W2*H2*4*3)/(1024*1024));
-if(_peakMB>1500 && typeof showToast==='function') showToast(t('export.memory-warning',{peak:(_peakMB/1024).toFixed(1),min:(_peakMB*1.5/1024).toFixed(0)}),'warning',5000);
+if(_peakMB>1500 && !preview && typeof showToast==='function') showToast(t('export.memory-warning',{peak:(_peakMB/1024).toFixed(1),min:(_peakMB*1.5/1024).toFixed(0)}),'warning',5000);
 const btn=document.getElementById('export-btn'),prog=document.getElementById('export-progress');
 const bar=document.getElementById('export-bar'),status=document.getElementById('export-status');
 btn.disabled=true;btn.textContent='Rendering…';prog.classList.add('show');status.classList.add('show');bar.style.setProperty('--progress','0%');
@@ -64242,7 +64508,7 @@ if(!_probeCanvasSizeSupported(W2,H2)){
 btn.disabled=false;btn.textContent='Export Image';prog.classList.remove('show');status.classList.remove('show');
 _hideExportCancel();
 const msg=`Browser cannot allocate a ${W2}×${H2} canvas. Try a smaller export size.`;
-if(typeof showToast==='function')showToast(t('app.warning-prefixed',{msg}),'error',8000);
+if(!preview && typeof showToast==='function')showToast(t('app.warning-prefixed',{msg}),'error',8000);
 console.warn('doExport: canvas probe failed at '+W2+'×'+H2);
 
 
@@ -64252,7 +64518,7 @@ _exportAbortController=null;
 
 
 if(typeof _restoreBackgroundLoops==='function') _restoreBackgroundLoops(_dxLoopSnapshot);
-return;
+return preview?false:undefined;
 }
 let _turnRelease=null; try { _turnRelease=await _layerRenderAcquire(); const _stateAtStart=_exportStateKey();   
 const oc=_trackCanvas(document.createElement('canvas'));oc.width=W2;oc.height=H2;let octx=oc.getContext('2d');
@@ -64294,7 +64560,7 @@ try {
 _exportBgFill(octx,W2,H2,_fmt==='png'||_fmt==='webp'||_fmt==='gif');
 
 _exportTransparentAlpha=exportTransparent&&(_fmt==='png'||_fmt==='webp'||_fmt==='gif');
-const aa=S.aa,isNewton=S.fractalType.startsWith('newton'),isIFS=S.fractalType.startsWith('ifs_');
+const isIFS=S.fractalType.startsWith('ifs_');
 if(_dzNeedsCpu(W2)&&await _renderDeepZoomForExport(octx,W2,H2,bar,status,signal)){   
 
 
@@ -64399,12 +64665,12 @@ if(S.fractalType==='buddhabrot'||S.fractalType==='buddhabrot_anti'){
 
 
 const _bxG=_buddhaExportSamples(S.buddhabrotSamples, W2 * H2, _densityScreenArea(W2,H2,oW,oH), 20);
-if(_bxG.capped && typeof showToast==='function')
+if(_bxG.capped && !preview && typeof showToast==='function')
 showToast(t('export.density-capped',{m:(_bxG.samples/1e6).toFixed(0)}),'info',6000);
 _wgpuExportOpts={ totalSamples: _bxG.samples, densityComp: _bxG.comp, forExport: true };
 }
 if(_dispatch===renderBuddhabrotWebGPU)_bbLim=_wgpuBbLimit(W2,H2,_wgpu.device.limits);
-if(_bbLim&&typeof showToast==='function')showToast(t('export.wgpu-limit',{w:W2,h:H2,need:_bbLim.need,name:_bbLim.name,max:_bbLim.max}),'info',8000);
+if(_bbLim&&!preview && typeof showToast==='function')showToast(t('export.wgpu-limit',{w:W2,h:H2,need:_bbLim.need,name:_bbLim.name,max:_bbLim.max}),'info',8000);
 _wgpuExportOk = !_bbLim && await _dispatch(_wgpuExportOpts);
 if(_wgpuExportOk){ octx.drawImage(cv,0,0); _noteExportEngine('WebGPU'); }
 } catch(e){
@@ -64469,7 +64735,7 @@ try { _cvSnap = ctx.getImageData(0,0,oW,oH); } catch(_e) {  }
 const _origSamples = S.buddhabrotSamples;
 const _bxNoGpu=_buddhaExportSamples(_origSamples,W2*H2,_densityScreenArea(W2,H2,oW,oH));   
 S.buddhabrotSamples = _bxNoGpu.samples;
-if(_bxNoGpu.capped && typeof showToast==='function')
+if(_bxNoGpu.capped && !preview && typeof showToast==='function')
 showToast(t('export.density-capped',{m:(_bxNoGpu.samples/1e6).toFixed(0)}),'info',6000);
 cv.width=W2;cv.height=H2;W=W2;H=H2;
 _beginExportPaint(_densityScreenArea(W2,H2,oW,oH));
@@ -64502,13 +64768,9 @@ bar.style.setProperty('--progress','20%');status.textContent='GPU rendering…';
 await _tileRenderFractalGL(octx,W2,H2,bar,status,S.fractalType==='formula'?renderFractalCustom:undefined,signal);
 } else {
 
-
-
-_noteExportEngine('CPU'); const CHUNK=16,sc=_pxScale(W2,H2,S.zoom),mi=S.maxIter,er2=S.escRad*S.escRad,img=octx.createImageData(W2,H2),d=img.data;
-const _bgFR=hexRgb(S.bgColor); 
-const _opacField=S.opacityFieldStroke&&S.opacityFieldStroke!=='constant';
-const _itFnQ=(typeof IT_DISPATCH!=='undefined'&&IT_DISPATCH.get(S.fractalType))||itMandelbrot;   
-for(let py=0;py<H2;py+=CHUNK){if(signal&&signal.aborted)throw new DOMException('Aborted','AbortError');for(let row=py;row<Math.min(py+CHUNK,H2);row++){for(let px=0;px<W2;px++){let rA=0,gA=0,bA=0,lastT=0,nIn=0;for(let sy=0;sy<aa;sy++)for(let sx=0;sx<aa;sx++){const spx=px+(sx+.5)/aa-.5,spy=row+(sy+.5)/aa-.5,_o=_rotV((spx+.5-W2/2)*sc,(spy+.5-H2/2)*sc),cx=S.centerX+_o[0],cy=S.centerY+_o[1];const res=_itFnQ(cx,cy,mi,er2);const[iter,zx,zy]=res;if(_exportTransparentAlpha&&iter>=S.maxIter){nIn++;continue;}let r,g,b;if(isNewton){[r,g,b]=newtonRGB(iter,zx,zy);if(typeof _newtonOpacT==='function')lastT=_newtonOpacT(zx,zy,iter);}else if(iter>=S.maxIter){[r,g,b]=interiorRGB(zx,zy,iter);if(typeof _interiorOpacT==='function')lastT=_interiorOpacT(zx,zy);}else{const tc=colorT(iter,zx,zy);lastT=tc;const rgba=palRGBA(tc);r=rgba[0];g=rgba[1];b=rgba[2];const a=rgba[3];if(a<0.999){r=_bgFR[0]*(1-a)+r*a|0;g=_bgFR[1]*(1-a)+g*a|0;b=_bgFR[2]*(1-a)+b*a|0;}}rA+=r;gA+=g;bA+=b;}const n=aa*aa,nOut=(n-nIn)||1,i4=(row*W2+px)*4;let mr=rA/nOut|0,mg=gA/nOut|0,mb=bA/nOut|0;if(_opacField){const fa=_pixelAlphaField(px,H2-1-row,W2,H2,lastT);if(fa<0.999){mr=_bgFR[0]*(1-fa)+mr*fa|0;mg=_bgFR[1]*(1-fa)+mg*fa|0;mb=_bgFR[2]*(1-fa)+mb*fa|0;}}d[i4]=mr;d[i4+1]=mg;d[i4+2]=mb;d[i4+3]=255*(n-nIn)/n|0;}}octx.putImageData(img,0,0);bar.style.setProperty('--progress',Math.min(99,((py+CHUNK)/H2*100)).toFixed(0)+'%');status.textContent=`Rendering… ${Math.min(99,((py+CHUNK)/H2*100)).toFixed(0)}%`;await new Promise(r=>setTimeout(r,0));}}
+_noteExportEngine('CPU');
+await _renderFractalTile(octx,0,0,W2,H2,W2,H2,bar,status,1,1,signal);
+}
 } finally { _exportTransparentAlpha=false; if(_upSub){ octx=_upOut; W2=_upW; H2=_upH; _densityBlit(octx,_upSub,W2,H2); _upSub.width=_upSub.height=0; } if(_lbFit){ octx=_lbOut; W2=_lbW; H2=_lbH; } }
 if(_lbFit){
 
@@ -64517,10 +64779,12 @@ _exportBgFill(octx,W2,H2,_lbAlpha); octx.drawImage(_lbSub,Math.round((W2-_lbSub.
 }
 }
 if(_pfxAnyActive()&&!_pfxOnArt){status.textContent='Post-FX…';bar.style.setProperty('--progress','92%');await new Promise(r=>setTimeout(r,10));await applyPostFXAsync(octx,W2,H2,bar,status,signal);}
-_exportStateTripwire(_stateAtStart);bar.style.setProperty('--progress','100%');status.textContent='Encoding…';await new Promise(r=>setTimeout(r,30));
+_exportStateTripwire(_stateAtStart);
+if(preview){if(!signal.aborted)preview(oc);return;}
+bar.style.setProperty('--progress','100%');status.textContent='Encoding…';await new Promise(r=>setTimeout(r,30));
 const _out=await _encodeStillExport(oc,W2,H2,_fmt,bar,status,signal);
 status.textContent='Done!';btn.disabled=false;btn.textContent='Export Again';
-if(typeof showToast==='function')showToast(t('export.completed',{w:_out.w,h:_out.h,fname:_out.fname}),undefined,undefined,_exportToastThumb(oc));   
+if(!preview && typeof showToast==='function')showToast(t('export.completed',{w:_out.w,h:_out.h,fname:_out.fname}),undefined,undefined,_exportToastThumb(oc));   
 _pendingCloseModalTimer=setTimeout(closeExportModal,1200);
 } catch (err) {
 if (err && err.name === 'AbortError') {
@@ -64529,12 +64793,16 @@ status.textContent = 'Export canceled';
 btn.disabled = false;
 btn.textContent = 'Export Again';
 } else {
+if(preview)return false;
 console.error('doExport failed:', err);
 _setIconText(status,'warn',' Export failed');
 btn.disabled=false;btn.textContent='Retry Export';
-if (typeof showToast === 'function') showToast(t('export.generic-failed',{error:(err && err.message || err)}));
+if (!preview && typeof showToast === 'function') showToast(t('export.generic-failed',{error:(err && err.message || err)}));
 }
 } finally {
+if(preview){
+btn.disabled=false;btn.textContent='Export Image';prog.classList.remove('show');status.classList.remove('show');
+}
 if(_turnRelease)_turnRelease();_hideExportCancel();
 
 
@@ -64544,7 +64812,9 @@ try { if (typeof scheduleRender === 'function') scheduleRender(); } catch (_) { 
 
 _freeExportScratch();
 _exportAbortController = null;
-_exportEngines = null; }
+_exportEngines = null;
+if(preview)_restoreBackgroundLoops(_dxLoopSnapshot);
+}
 }
 
 
@@ -64693,9 +64963,13 @@ const _x=(-vb/2).toFixed(0);
 
 
 
+
 if(_visible.length>=2||_compositeLayerSet().length){   
 const _cset=_compositeLayerSet();
-const {body,omitted}=await _svgCompositeBody(_cset, {x:-vb/2, y:-vb/2, w:vb, h:vb}, {buildVector:()=>_svgGeoGroupsForState(()=>_makeSVGCtxPrint(isPlotter,isMono,_vw/pw),true), allowRaster:false, bgRect:false});
+const {body,omitted}=await _svgCompositeBody(_cset, _frame, {
+buildVector:()=>_svgGeoGroupsForState(()=>_makeSVGCtxPrint(isPlotter,isMono,_vw/pw),true),
+allowRaster:false, bgRect:!isPlotter&&!isMono
+});
 if(typeof scheduleRender==='function') scheduleRender();
 if(!body){showToast(_svgRasterMsg());return;}
 if(omitted>0&&typeof showToast==='function') showToast(t('export.svg-layers-omitted',{n:omitted,layerWord:(omitted===1?'layer':'layers')}));
@@ -67968,6 +68242,11 @@ cam:    (typeof _userHasInteractedWithCamera !== 'undefined') ? _userHasInteract
 
 if (entry.S) { delete entry.S.geoAnimate; delete entry.S.cePlay; delete entry.S.zenMode; delete entry.S.keybindings; delete entry.S.juliaExplorer; delete entry.S.orbitViz; }
 
+
+if (typeof savedPalStops !== 'undefined' && typeof S.palette === 'string' && S.palette.startsWith('custom_')) {
+entry._palEditorStops = Array.isArray(savedPalStops[S.palette]) ? structuredClone(savedPalStops[S.palette]) : null;
+}
+
 try {
 entry._bytes = JSON.stringify(entry).length * 2; 
 } catch (_) { entry._bytes = 0; }
@@ -68142,7 +68421,10 @@ _histTimer = setTimeout(_fire, 800);
 }
 
 
-function _histSigReplacer(k, v) { return (k === 'thumb' || k === 'cache' || k[0] === '_') ? undefined : v; }
+function _histSigReplacer(k, v) {
+if (k === '_3dRotX' || k === '_3dRotY') return v;
+return (k === 'thumb' || k === 'cache' || k[0] === '_') ? undefined : v;
+}
 function _histKey(e) { return { sig: JSON.stringify([e.S, e.kf, e.layers, e.ali, e._lutName, e._palKey], _histSigReplacer), lut: e._lutData, pal: e._palStops }; }
 function _histKeyEq(a, e) { const b = _histKey(e); return a.sig === b.sig && a.lut === b.lut && a.pal === b.pal; }
 
@@ -68298,6 +68580,10 @@ if (typeof _syncInputsFromState === 'function') _syncInputsFromState();
 
 if (e._palKey && e._palStops && typeof PALS !== 'undefined') {
 PALS[e._palKey] = e._palStops;
+if (typeof savedPalStops !== 'undefined' && '_palEditorStops' in e) {
+if (e._palEditorStops) savedPalStops[e._palKey] = structuredClone(e._palEditorStops);
+else delete savedPalStops[e._palKey];
+}
 if (typeof _invalidatePaletteCache === 'function') _invalidatePaletteCache(e._palKey);
 }
 if (typeof syncBuilderToPalette === 'function') syncBuilderToPalette();

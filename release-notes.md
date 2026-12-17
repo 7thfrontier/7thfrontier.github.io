@@ -1,17 +1,26 @@
-Ammann-Beenker no longer turns black, Lenia draws faster, and print exports keep their size · 2026-12-16
+Preview transparent exports, see the file name until a save is done, and keep imported palettes and color grades with the project · 2026-12-16
 
-- **Ammann-Beenker no longer turns black.** In a large or high-resolution window its glow could overload the graphics card, freeze the page for a second and leave an empty canvas. The whole tiling now shares one glow.
-- **Pinwheel, Hyperbolic Tiling and Penrose P1, P2 and P3 draw at every Detail.** At the highest Detail they could freeze a large or high-resolution window, Pinwheel for over half a minute, and leave it black. When a picture would need thousands of separate glows, the whole figure now shares one. The default pictures are unchanged while Fill is off.
-- **Lenia draws a new field faster** when you change its grid, seed or kernel radius. The simulation keeps the same steps and cell values.
-- **Cassini Ovals have no gaps.** The curves now meet at the center of the figure eight and at both ends of each smaller oval.
-- **Oversized projects keep the previous save.** Save, Save As and download show the project size and what to shorten when a file would exceed the 10 MB opening limit.
-- **Every Inspector tab works on a phone during the first visit.** The Getting started guide and its small progress button no longer cover the open Inspector, and both return when you close it.
-- **Slider bars match their knobs.** After you pick a figure or a fractal, or load a saved state, the colored part of every slider ends at its knob instead of at the previous value.
-- **PNG exports keep the selected print size.** Export replaces any density supplied by the encoder with the selected DPI.
-- **Metric print sizes survive reopening.** Projects and share links keep physical dimensions in the selected unit, including A4 in millimetres.
-- **Small prints keep their shape.** When a side needs the 64-pixel minimum, export raises the density on both axes to preserve the requested print size.
-- **Screen Colors warns when SVG drops Glow.** The Vector pane shows the notice before export.
-- **The 7.13.0 notes said too much about WebM.** They said WebM video that Reactor encodes itself records everything needed to reopen the piece. It carries a short summary only, so save the .aeon project to reopen an animation.
-- **Deep zoom repairs itself on the graphics card at every window width.** At most widths the repair of badly computed areas failed, and Reactor drew the picture again more slowly on the processor.
+- **Preview transparent exports.** Switch on Transparent background to see the picture over a checkerboard. Choose Update preview after changing the picture or export settings.
+- **Saving shows the file name until it is done.** Closing the tab during a write asks for confirmation.
+- **Imported palettes survive opening a project in a fresh session.** The artwork and its layers use the colors embedded in the file.
+- **Opening an older project keeps its palette even when a newer gradient has the same name.** Its layers and keyframes use the embedded colors, and the newer palette stays available.
+- **Imported color grades survive saving and recovery.** Projects keep the table and its channel ranges. If browser storage fills, recovery keeps the rest of the latest artwork and identifies the missing grade.
+- **Gallery explains a missing imported color grade.** Opening a saved work tells you how to reimport its .cube file in Post-FX.
+- **Project files store pasted text once.** A long Data Seeds paste now counts once toward the file size limit for the active layer.
+- **Data Seeds keeps edits from other tabs.** Changing a binding now updates only the field you edited.
+- **Bookmarks report omitted text.** Saving a view tells you if a long Data Seeds paste was left out.
+- **Undo and Redo keep each 3D camera angle.** Orbiting a fractal and immediately pressing Undo could skip the preceding angle and lose the final angle on Redo.
+- **Undo and Redo restore the gradient editor’s original stops.** Re-saving a named gradient after Undo keeps its restored colors, positions and opacity.
+- **Transparent Quick PNG exports preserve palette opacity.** On devices without WebGL2, translucent palette stops and opacity fields now match Print exports.
+- **Screen Colors SVG keeps opaque layers opaque.** Covered artwork stays covered, and moved layers keep their position on portrait paper.
+- **SVG line weights stay the same across displays.** Exporting Golden Spiral and other figures on a high-density screen no longer thickens their strokes.
+- **Hyperbolic Tiling keeps its boundary color in SVG.** When the chosen polygon settings leave only a circle, the screen and export now use the same palette color.
+- **Monochrome SVG describes its black strokes and fills.** The Vector pane no longer says that filled shapes are removed.
+- **Resolve color tables use their declared input range.** Imported .cube files with a custom range now map shadows and highlights as intended.
+- **A second touch leaves the dragged gradient stop under your finger.** Moving or lifting the second finger preserves the first drag.
+- **The timeline’s arrow keys no longer turn the camera.** Seeking with the arrow keys or Home keeps playback running.
+- **The timeline slider reads the current duration.** Screen readers get precise times while paused and updates at whole-percent intervals during playback.
+- **A refused keyframe move keeps focus on the same row.** The screen reader reports the actual position when a keyboard reorder cannot move the row.
+- **Show control brings the suggested input into focus.** The first-visit guide opens folded sections for keyboard and touch input and respects reduced motion.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.
