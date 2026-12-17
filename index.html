@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.15.1</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.15.2</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.15.1</h2>
+    <h2>AEON · v7.15.2</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,25 +1162,25 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.15.1.</h2>
-    <p class="section-lede">Flame files keep their colors and framing, Undo brings back the seed, and variation sheets close one at a time · 2026-12-17</p>
+    <h2 class="section-title">What's new<br>in 7.15.2.</h2>
+    <p class="section-lede">Open and Save protect unsaved work, layers keep their own colors, and deep zoom colors stay steady · 2026-12-17</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Slider values.</strong> Incomplete numbers now warn and leave the slider alone. Whole-number sliders and Iters read 1,000 as one thousand.</li>
-    <li><strong>Fractal Info.</strong> Mandelbrot and Julia now show the selected Fractal Power in the formula. The descriptions identify the default quadratic case.</li>
-    <li><strong>Layered exports.</strong> Print SVG names and counts only the patterns it draws. Export metadata now distinguishes a composite from the active layer its link opens.</li>
-    <li><strong>Flame import.</strong> When a .flame file asks for rotation, the import message now tells you which angle was left out.</li>
-    <li><strong>Zoom and Iters warn about incomplete numbers and stray text</strong> without changing the picture or stopping playback.</li>
-    <li><strong>Undo restores the previous seed number</strong> along with the picture, view and palette.</li>
-    <li><strong>Previous and Next view remember each toolbar zoom.</strong> Zooming at the limit keeps the next view available.</li>
-    <li><strong>A keyframe preview keeps the edits you made after applying a Data Seed,</strong> just as playback and export do.</li>
+    <li><strong>Dialog buttons.</strong> Warnings let clicks reach the open dialog. Update controls wait until it closes.</li>
+    <li><strong>Flame Studio.</strong> Undo and Redo now restore transform edits in both new and imported flames.</li>
+    <li><strong>Imported flames.</strong> External .flame files now use flam3 variation formulas and keep their colors at zero vibrancy. The import notice lists unknown numeric attributes. Existing projects keep their original look.</li>
+    <li><strong>Layer Undo.</strong> Undoing an edit on another layer keeps your custom Fractal Flame transforms in the picture and the saved project.</li>
+    <li><strong>Opening projects.</strong> Open, Open Recent and Load Project now ask before discarding unsaved changes and clearing Undo.</li>
+    <li><strong>Saving during playback.</strong> Recovery keeps the view from before playback. Pause the timeline to save the current frame as a project.</li>
+    <li><strong>Save.</strong> If another tab or program has changed the project file, Save now warns you to use Save As instead of overwriting those changes.</li>
+    <li><strong>Undo.</strong> A data seed that finishes loading after Undo can no longer replace the restored seed in saved projects and keyframes.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.15.1</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.15.2</p>
 </footer>
 
 <script>
