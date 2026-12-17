@@ -1,26 +1,26 @@
-Preview transparent exports, see the file name until a save is done, and keep imported palettes and color grades with the project · 2026-12-16
+Flame files keep their colors and framing, Undo brings back the seed, and variation sheets close one at a time · 2026-12-17
 
-- **Preview transparent exports.** Switch on Transparent background to see the picture over a checkerboard. Choose Update preview after changing the picture or export settings.
-- **Saving shows the file name until it is done.** Closing the tab during a write asks for confirmation.
-- **Imported palettes survive opening a project in a fresh session.** The artwork and its layers use the colors embedded in the file.
-- **Opening an older project keeps its palette even when a newer gradient has the same name.** Its layers and keyframes use the embedded colors, and the newer palette stays available.
-- **Imported color grades survive saving and recovery.** Projects keep the table and its channel ranges. If browser storage fills, recovery keeps the rest of the latest artwork and identifies the missing grade.
-- **Gallery explains a missing imported color grade.** Opening a saved work tells you how to reimport its .cube file in Post-FX.
-- **Project files store pasted text once.** A long Data Seeds paste now counts once toward the file size limit for the active layer.
-- **Data Seeds keeps edits from other tabs.** Changing a binding now updates only the field you edited.
-- **Bookmarks report omitted text.** Saving a view tells you if a long Data Seeds paste was left out.
-- **Undo and Redo keep each 3D camera angle.** Orbiting a fractal and immediately pressing Undo could skip the preceding angle and lose the final angle on Redo.
-- **Undo and Redo restore the gradient editor’s original stops.** Re-saving a named gradient after Undo keeps its restored colors, positions and opacity.
-- **Transparent Quick PNG exports preserve palette opacity.** On devices without WebGL2, translucent palette stops and opacity fields now match Print exports.
-- **Screen Colors SVG keeps opaque layers opaque.** Covered artwork stays covered, and moved layers keep their position on portrait paper.
-- **SVG line weights stay the same across displays.** Exporting Golden Spiral and other figures on a high-density screen no longer thickens their strokes.
-- **Hyperbolic Tiling keeps its boundary color in SVG.** When the chosen polygon settings leave only a circle, the screen and export now use the same palette color.
-- **Monochrome SVG describes its black strokes and fills.** The Vector pane no longer says that filled shapes are removed.
-- **Resolve color tables use their declared input range.** Imported .cube files with a custom range now map shadows and highlights as intended.
-- **A second touch leaves the dragged gradient stop under your finger.** Moving or lifting the second finger preserves the first drag.
-- **The timeline’s arrow keys no longer turn the camera.** Seeking with the arrow keys or Home keeps playback running.
-- **The timeline slider reads the current duration.** Screen readers get precise times while paused and updates at whole-percent intervals during playback.
-- **A refused keyframe move keeps focus on the same row.** The screen reader reports the actual position when a keyboard reorder cannot move the row.
-- **Show control brings the suggested input into focus.** The first-visit guide opens folded sections for keyboard and touch input and respects reduced motion.
+- **Slider values.** Incomplete numbers now warn and leave the slider alone. Whole-number sliders and Iters read 1,000 as one thousand.
+- **Fractal Info.** Mandelbrot and Julia now show the selected Fractal Power in the formula. The descriptions identify the default quadratic case.
+- **Layered exports.** Print SVG names and counts only the patterns it draws. Export metadata now distinguishes a composite from the active layer its link opens.
+- **Flame import.** When a .flame file asks for rotation, the import message now tells you which angle was left out.
+- **Zoom and Iters warn about incomplete numbers and stray text** without changing the picture or stopping playback.
+- **Undo restores the previous seed number** along with the picture, view and palette.
+- **Previous and Next view remember each toolbar zoom.** Zooming at the limit keeps the next view available.
+- **A keyframe preview keeps the edits you made after applying a Data Seed,** just as playback and export do.
+- **Motion playback and exports keep Palette Repeats at 0.05 and Max Iterations at 32** when you choose those minimums. The readouts distinguish 0.05 from 0.1.
+- **Zoom In, Zoom Out and Deep Dive use the available zoom range.** At the limit, a message explains why the timeline stayed unchanged.
+- **Escape restores your original picture when you leave a guided tour.** Tab and modifier keys no longer end the tour.
+- **Transparency preview.** Drawing a tile no longer adds a temporary view to Undo or marks a new preview out of date.
+- **Close or press Escape to return one variation sheet at a time,** even after Undo or Redo.
+- **Variation sheets.** Close sheet stays within reach below the toolbar and inside the open phone inspector.
+- **Typing a malformed position such as 0.8.5 now warns** and leaves the gradient stop where it was.
+- **Deleting a flame transform keeps the remaining Xaos weights on the right targets.** Applying symmetry clears weights for the transforms it replaces.
+- **Flame files use their picture size and zoom for framing in other programs.** Earlier AEON files keep their original framing.
+- **Reopening a flame keeps disabled Post-Affine transforms off.** Zero Vibrancy stays gray in AEON and Reactor files and keeps the colors in other files.
+- **Gallery entries, bookmarks and saved states recover their own colors** even when another palette has the same name.
+- **Reopening a saved palette keeps all 256 flame colors**.
+- **Importing another flame keeps the earlier colors** available to layers, keyframes and Undo.
+- **Replacing or deleting a saved palette in either tab updates the other layers on screen** to match their exported colors.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.

@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-HkxbhQsRxAPoUSw1NHDgcQHRC0zV4uVWLx4NLKBIOxE='; font-src 'self'; script-src 'self' 'sha256-Lx3/kD2jHgLFxlBIjysv4oOHvxBPfD9qGADQZ17LN4s=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-S1ozIKDrD/7gEiTAgGQ14MYJg/VVzZ06/DwLBWwF9LY='; font-src 'self'; script-src 'self' 'sha256-uLl9qqlZy95DkratZwzzoXWruoLC2LlCY4phCF0f+HY=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -678,7 +678,11 @@
         .exp-navbtn,.exp-exit{font-size:12px;padding:4px 10px;border:1px solid var(--border-mid);border-radius:var(--r-2);background:var(--surface2);color:var(--text);cursor:pointer;font-family:inherit}
         .exp-navbtn:disabled{opacity:.4;cursor:default}
         .exp-exit{border:none;background:none;color:var(--text-dim);padding:4px 6px}
-        #varsheet-close{position:absolute;top:12px;left:12px;z-index:5;font-size:12px;padding:6px 12px;border:1px solid var(--border-mid);border-radius:var(--r-2);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit}
+        #varsheet-close{position:fixed;top:calc(var(--sheet-edge,0px) + var(--sp-3));right:calc(var(--rp-cur) + var(--sp-6));z-index:5;font-size:12px;padding:6px 12px;border:1px solid var(--border-mid);border-radius:var(--r-2);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit}
+        @media(max-width:860px){
+          #varsheet-close{min-height:44px}
+          #right-panel.mopen>#varsheet-close{position:sticky;top:0;right:auto;align-self:center;flex:none;margin:var(--sp-3)}
+        }
         #varsheet-close[hidden]{display:none}
         .tours-menu-group,.chrome-menu-group{margin-top:4px;padding-top:4px;border-top:1px solid var(--border)}
         .tours-menu-label,.chrome-menu-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);padding:4px 10px 2px}
@@ -4439,12 +4443,12 @@
 
 
 
-<!-- build: f2f79adbb69d -->
+<!-- build: 5e64169f0c25 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.15.0
+ * AEON -- Universal Dynamics Reactor v7.15.1
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7616,7 +7620,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.15.0';
+const APP_VERSION='7.15.1';
 
 
 
@@ -7625,10 +7629,10 @@ const APP_VERSION='7.15.0';
 
 
 
-const MISSION_BUILD_HASH='f2f79adbb69d';
-const MISSION_GIT_SHA='22e2992b78800c1b015247c8118eb6df4a3e32b3';
+const MISSION_BUILD_HASH='5e64169f0c25';
+const MISSION_GIT_SHA='564ee954b2c78d9efea3b1d1c5f07240d3e20e33';
 
-const MISSION_RENDER_HASH='c9350e7a8987';
+const MISSION_RENDER_HASH='680992ee484b';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -15327,8 +15331,6 @@ const inp=document.createElement('input');
 
 
 
-
-
 inp.type='text';
 inp.className='badge-editor';
 
@@ -15351,17 +15353,18 @@ badge.appendChild(inp);
 
 
 requestAnimationFrame(()=>{ inp.focus(); inp.select(); });
-let committed=false;
+
+
+let committed=false,edited=false;
+inp.addEventListener('input',()=>{edited=true;});
 const commit=(apply)=>{
 if(committed)return; committed=true;
-if(apply){
-
-
-
-
-
-const v=parseFloat(String(inp.value).replace(',','.'));   
-if(Number.isFinite(v)){
+if(apply&&edited){
+if(isIntStep)inp.value=_ungroupInteger(inp.value);
+const v=parseFloat(String(inp.value).replace(',','.'));
+if(!_completeDecimal(inp.value)||!Number.isFinite(v)){
+if(typeof showToast==='function')showToast(t('slider.invalid-number'),'warning');
+}else{
 const mn=parseFloat(rng.min), mx=parseFloat(rng.max);
 let next=v;
 if(Number.isFinite(mn))next=Math.max(mn,next);
@@ -15424,11 +15427,28 @@ m=s.match(new RegExp('^('+N+')\\s+('+N+')$'));
 if(m)return pair(m[1],m[2]);
 return null;
 }
+
+function _ungroupInteger(text){
+const s=text.trim();
+const pattern=/^[+-]?\d{1,3}(?:,\d{3})+$/;
+return pattern.test(s)?s.replace(/,/g,''):s;
+}
+function _completeDecimal(text){
+const pattern=/^[+-]?(?:\d+[.,]?\d*|[.,]\d+)(?:[eE][+-]?\d+)?$/;
+return pattern.test(text.trim());
+}
 function _parseZoom(text){
 if(!text)return null;
 const s=String(text).replace(/[×x]\s*$/i,'').trim().replace(',','.');   
+if(!_completeDecimal(s))return null;
 const v=parseFloat(s);
 return Number.isFinite(v)&&v>0?v:null;
+}
+function _parseCoordIterations(text){
+const t=_ungroupInteger(text).replace(',','.');
+if(!_completeDecimal(t))return null;
+const n=Math.round(parseFloat(t));
+return Number.isFinite(n)&&n>0?n:null;
 }
 function _openCoordEditor(cell){
 if(cell.querySelector('input.coord-editor'))return;
@@ -15449,6 +15469,7 @@ inp.value=(_deep?_hx:(+S.centerX).toFixed(8))+', '+(_deep?_hy:(+S.centerY).toFix
 }
 else if(kind==='zoom')inp.value=(+S.zoom).toString();
 else if(kind==='iter')inp.value=String(S.maxIter|0);
+const initial=inp.value;
 v.textContent='';
 v.appendChild(inp);
 
@@ -15459,18 +15480,19 @@ inp.select();
 let committed=false;
 const commit=(apply)=>{
 if(committed)return; committed=true;
+if(inp.value===initial)apply=false;
 let restored=false;
 if(apply){
 const t=inp.value;
 
-
-
-
+const checkpoint=()=>{
 if(typeof _cancelViewAnims==='function')_cancelViewAnims();
+pushHist();
+};
 if(kind==='center'){
 const c=_parseCoordCenter(t);
 if(c&&Number.isFinite(c.x)&&Number.isFinite(c.y)){   
-pushHist();
+checkpoint();
 S.centerX=c.x; S.centerY=c.y;
 
 
@@ -15482,7 +15504,7 @@ restored=true;
 }else if(kind==='zoom'){
 const z=_parseZoom(t);
 if(z!=null){
-pushHist();
+checkpoint();
 S.zoom=_clampZoom(z);   
 
 
@@ -15495,12 +15517,9 @@ restored=true;
 }
 }else if(kind==='iter'){
 
-
-
-
-const n=Math.round(parseFloat(t));
-if(Number.isFinite(n)&&n>0){
-pushHist();
+const n=_parseCoordIterations(t);
+if(n!=null){
+checkpoint();
 S.maxIter=Math.max(50,Math.min(_maxIterCap(S.fractalType),n));
 const mi=document.getElementById('maxIter');
 if(mi){ mi.value=String(S.maxIter); _setRangeFill(mi); }
@@ -17280,7 +17299,8 @@ if(typeof stopTour==='function' && typeof _currentTour!=='undefined' && _current
 
 if(typeof dsClear==='function') dsClear();
 const _ftDrops=[];
-Object.assign(S,_migrateState(state,_ftDrops));
+const incoming=typeof _restorePaletteSnapshot==='function' ? _restorePaletteSnapshot(state,state.pals) : state;
+Object.assign(S,_migrateState(incoming,_ftDrops));
 if(typeof _noteDroppedFractalTypes==='function')_noteDroppedFractalTypes(_ftDrops);
 
 
@@ -17308,10 +17328,6 @@ if(state._lutName && typeof LUT_PRESETS!=='undefined' && LUT_PRESETS[state._lutN
 _lutData=LUT_PRESETS[state._lutName]; _builtinLUTName=state._lutName; S.pfxLUT=true;
 } else { _lutData=null; _builtinLUTName=null; S.pfxLUT=false; }
 }
-
-
-
-if(typeof _rehydrateCustomPalettes==='function') _rehydrateCustomPalettes(state.pals);
 
 switchMode(S.mode,document.getElementById('lp-tab-'+(S.mode==='fractal'?'fractal':'geo')));
 document.getElementById('paletteSelect').value=S.palette;
@@ -20909,18 +20925,6 @@ if(_preTourState){ _restoreTourState(_preTourState); _preTourState=null; }
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 function _abandonTourForInteraction(){
 if(_tourTimer){clearTimeout(_tourTimer);_tourTimer=null}
 _clearTourResume();
@@ -20950,6 +20954,9 @@ _abandonTourForInteraction();
 },{capture:true});
 document.addEventListener('keydown', e=>{
 if(!_currentTour) return;
+
+
+if(['Escape','Tab','Shift','Meta','Control','Alt'].includes(e.key)) return;
 if(e.target && e.target.closest && e.target.closest(_TOUR_ABANDON_EXEMPT)) return;
 _abandonTourForInteraction();
 },{capture:true});
@@ -21925,6 +21932,8 @@ rp.setAttribute('inert','');
 } else {
 rp.removeAttribute('inert');
 }
+const closeSheet = document.getElementById('varsheet-close');
+if(closeSheet && typeof _placeSheetClose==='function') _placeSheetClose(closeSheet);
 
 
 
@@ -26461,6 +26470,7 @@ en: {
 'inspire.applied':            'Inspire · {what} · {palName}{note}',
 'showcase.applied':           '{title}',
 'gallery.item-deleted':       'Deleted "{name}"',
+'slider.invalid-number':     'Enter a complete number. The slider value has not changed.',
 'gradient.position-invalid':  'Position must be a number 0–1',
 'palette.deleted-confirm':    'Palette deleted: {name}',
 'motion.playback-halted':     'Animation playback halted: {error}',
@@ -26489,6 +26499,7 @@ en: {
 'export.svg-layers-omitted':  '{n} non-vector {layerWord} omitted · a plotter SVG holds vector layers only.',
 'export.repeated-interruption': 'Export kept getting interrupted by a new render. Try again once the view settles.',
 'flame.needs-transform':      'A flame needs at least one transform.',
+'flame.loaded-unrotated':    'Loaded {n} flame transform{s}. Rotation of {angle}° was not applied.',
 'flame.loaded-transforms':    'Loaded {n} flame transform{s}.',
 'layer.move-needs-composite': 'Move needs Live Composite on and a visible layer',
 'explore.julia-set-at':       'Julia set for c = {re} {sign} {im}i',
@@ -44155,7 +44166,7 @@ try {
 applySnapshot(function applyFields(){
 
 
-if(bm.pals && typeof _rehydrateCustomPalettes==='function')_rehydrateCustomPalettes(bm.pals);
+if(bm.pals && typeof _restorePaletteSnapshot==='function')bm=_restorePaletteSnapshot(bm,bm.pals);
 
 
 if(bm.flameSystem && typeof flameSystem!=='undefined'){
@@ -45687,14 +45698,22 @@ zoomAnimId=requestAnimationFrame(frame)}
 
 function zoomIn(){if(typeof _cancelViewAnims==='function')_cancelViewAnims();
 if(typeof _deferDuringLayerSwap==='function'&&_deferDuringLayerSwap(zoomIn))return;   
-if(S.mode==='fractal'){pushHist();pushView();S.zoom=_clampZoom(S.zoom*2);updateZoomUI();}
+if(S.mode==='fractal'){
+if(_clampZoom(S.zoom*2)===S.zoom)return;  
+pushHist();pushView();
+S.zoom=_clampZoom(S.zoom*2);updateZoomUI();pushView();
+}
 else{S.geoScale=Math.min(5,S.geoScale*2);if(typeof _syncGeoScaleUI==='function')_syncGeoScaleUI();}
 scheduleRender();
 }
 
 function zoomOut(){if(typeof _cancelViewAnims==='function')_cancelViewAnims();
 if(typeof _deferDuringLayerSwap==='function'&&_deferDuringLayerSwap(zoomOut))return;   
-if(S.mode==='fractal'){pushHist();pushView();S.zoom=_clampZoom(S.zoom/2);updateZoomUI();}
+if(S.mode==='fractal'){
+if(_clampZoom(S.zoom/2)===S.zoom)return;  
+pushHist();pushView();
+S.zoom=_clampZoom(S.zoom/2);updateZoomUI();pushView();
+}
 else{S.geoScale=Math.max(.2,S.geoScale/2);if(typeof _syncGeoScaleUI==='function')_syncGeoScaleUI();}
 scheduleRender();
 }
@@ -47003,11 +47022,10 @@ const v=parseInt(el.value, 10);
 
 
 if(v>0 && v<=9999999999){
-S.seed=v;
 
 
 
-_seedChangeWithZoomPolicy(); 
+_seedChangeWithZoomPolicy(v); 
 
 
 
@@ -47023,11 +47041,11 @@ if(typeof showToast==='function') showToast(t('seed.invalid'),'warning');
 
 
 
-function prevSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>prevSeed()))return;S.seed=Math.max(1,S.seed-1);_seedChangeWithZoomPolicy()}
+function prevSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>prevSeed()))return;_seedChangeWithZoomPolicy(Math.max(1,S.seed-1))}
 
-function nextSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>nextSeed()))return;S.seed=Math.min(9999999999,S.seed+1);_seedChangeWithZoomPolicy()}
+function nextSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>nextSeed()))return;_seedChangeWithZoomPolicy(Math.min(9999999999,S.seed+1))}
 
-function randSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>randSeed()))return;S.seed=Math.floor(Math.random()*9999999999)+1;_seedChangeWithZoomPolicy()}
+function randSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>randSeed()))return;_seedChangeWithZoomPolicy(Math.floor(Math.random()*9999999999)+1)}
 
 
 
@@ -47044,11 +47062,12 @@ function randSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>
 
 const _SEED_HINT_ZOOM_FLOOR = 100;
 let _seedZoomHintShown = false;
-function _seedChangeWithZoomPolicy() {
+function _seedChangeWithZoomPolicy(value) {
 
 
 
 if(typeof pushHist==='function')pushHist();
+S.seed=value;
 const preserve = !!(S && S.preserveZoomOnSeed === true);
 const savedZoom = (preserve && typeof S.zoom === 'number') ? S.zoom : null;
 applySeed();
@@ -48768,6 +48787,7 @@ let savedPalettes={};
 
 let savedPalStops={};
 
+const _PALETTE_COLOR_LIMIT = 256; 
 function _validatePalColors(raw){
 const _hexRe=/^#?[0-9a-fA-F]{3,8}$/;
 return Array.isArray(raw)
@@ -48775,7 +48795,7 @@ return Array.isArray(raw)
 .filter(c=>(typeof c==='string'&&_hexRe.test(c))
 ||(Array.isArray(c)&&typeof c[0]==='string'&&_hexRe.test(c[0])&&typeof c[1]==='number'))
 .map(c=>Array.isArray(c)?[c[0],Math.max(0,Math.min(1,c[1]))]:c)
-.slice(0,64)
+.slice(0,_PALETTE_COLOR_LIMIT)
 : null;
 }
 
@@ -48860,7 +48880,14 @@ savedPalettes = {};
 savedPalStops = {};
 for (const key in parsed) {
 savedPalettes[key] = parsed[key].name;
-if (typeof PALS !== 'undefined') PALS[key] = parsed[key].colors;
+if (typeof PALS !== 'undefined') {
+const changed = JSON.stringify(PALS[key]) !== JSON.stringify(parsed[key].colors);
+PALS[key] = parsed[key].colors;
+if (changed) {
+_refreshPaletteLayers(key);
+if (S.palette === key && typeof scheduleRender === 'function') scheduleRender();
+}
+}
 if (parsed[key].stops) savedPalStops[key] = parsed[key].stops;
 }
 if (typeof _invalidatePaletteCache === 'function') _invalidatePaletteCache();
@@ -49199,9 +49226,11 @@ const posIn=document.getElementById('grad-stop-pos');
 
 
 if(posIn){posIn.onchange=e=>{if(gradSelIdx===null)return;const _sel=customStops[gradSelIdx];
-const _p=parseFloat(String(e.target.value).replace(',','.'));
+
+const text=String(e.target.value).trim().replace(',','.');
+const _p=/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text)?Number(text):NaN;
 if(!Number.isFinite(_p)){   
-e.target.value=(+_sel.pos).toFixed(2);
+e.target.value=(+_sel.pos).toFixed(3);
 if(typeof showToast==='function')showToast(t('gradient.position-invalid'),'warning');
 return;
 }
@@ -49573,6 +49602,7 @@ do{ cand=key+'_'+n; n++; }while(savedPalettes[cand]!==undefined && savedPalettes
 key=cand;
 }
 PALS[key]=_stopsToHexArray(16);
+_refreshPaletteLayers(key);
 
 
 if(typeof _invalidatePaletteCache==='function')_invalidatePaletteCache(key);
@@ -49612,11 +49642,45 @@ if(typeof pushHist==='function')pushHist();
 function _reassignDeletedPaletteRefs(key){
 const fallback='ultraviolet';
 if(S.palette===key){S.palette=fallback;const sel=document.getElementById('paletteSelect');if(sel)sel.value=fallback;if(typeof drawSwatches==='function')drawSwatches();if(typeof syncBuilderToPalette==='function')syncBuilderToPalette();if(typeof scheduleRender==='function')scheduleRender();}
-if(typeof COMP_LAYERS!=='undefined'){
+_refreshPaletteLayers(key, fallback);
+}
+
+
+
+const _pendingPaletteLayers=new Set();
+let _paletteLayerTimer=null;
+function _refreshPaletteLayers(key, fallback){
+if(typeof COMP_LAYERS==='undefined')return;
 for(const layer of COMP_LAYERS){
-if(layer && layer.params && layer.params.palette===key)layer.params.palette=fallback;
+if(!layer || !layer.params || layer.params.palette!==key)continue;
+if(fallback)layer.params.palette=fallback;
+if(typeof _activeCompLayerIdx!=='undefined' && layer===COMP_LAYERS[_activeCompLayerIdx])continue;
+_pendingPaletteLayers.add(layer);
 }
+if(_pendingPaletteLayers.size && _paletteLayerTimer===null)_flushPaletteLayers();
 }
+function _flushPaletteLayers(){
+
+if((typeof _exportOwnsCanvas==='function' && _exportOwnsCanvas()) ||
+(typeof _layerSwapInProgress==='function' && _layerSwapInProgress())){
+_paletteLayerTimer=setTimeout(_flushPaletteLayers,250);
+return;
+}
+_paletteLayerTimer=null;
+let changed=false;
+for(const layer of _pendingPaletteLayers){
+if(!COMP_LAYERS.includes(layer))continue;
+if(typeof _freeLayerCanvases==='function')_freeLayerCanvases(layer);
+layer.thumb=null;
+changed=true;
+}
+_pendingPaletteLayers.clear();
+if(!changed)return;
+
+if(typeof _populateLayerCaches==='function')_populateLayerCaches().catch(e=>_swallowed('palette layers',e));
+if(typeof _refreshMissingLayerThumbs==='function')_refreshMissingLayerThumbs()
+.then(()=>renderCompLayerList()).catch(e=>_swallowed('palette thumbs',e))
+.finally(()=>{if(typeof scheduleRender==='function')scheduleRender();});
 }
 
 
@@ -50192,6 +50256,18 @@ return aliases;
 
 
 
+function _restorePaletteSnapshot(snap, pals){
+const aliases=_rehydrateCustomPalettes(pals,true);
+if(!aliases?.size || !snap)return snap;
+const restored={...snap};
+if(aliases.has(snap.palette))restored.palette=aliases.get(snap.palette);
+if(aliases.has(snap._full?.pal))restored._full={...snap._full,pal:aliases.get(snap._full.pal)};
+return restored;
+}
+
+
+
+
 
 
 
@@ -50357,6 +50433,36 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.15.1',
+date:'2026-12-17',
+headline:'Flame files keep their colors and framing, Undo brings back the seed, and variation sheets close one at a time.',
+items:[
+'<strong>Slider values.</strong> Incomplete numbers now warn and leave the slider alone. Whole-number sliders and Iters read 1,000 as one thousand.',
+'<strong>Fractal Info.</strong> Mandelbrot and Julia now show the selected Fractal Power in the formula. The descriptions identify the default quadratic case.',
+'<strong>Layered exports.</strong> Print SVG names and counts only the patterns it draws. Export metadata now distinguishes a composite from the active layer its link opens.',
+'<strong>Flame import.</strong> When a .flame file asks for rotation, the import message now tells you which angle was left out.',
+'<strong>Zoom and Iters warn about incomplete numbers and stray text</strong> without changing the picture or stopping playback.',
+'<strong>Undo restores the previous seed number</strong> along with the picture, view and palette.',
+'<strong>Previous and Next view remember each toolbar zoom.</strong> Zooming at the limit keeps the next view available.',
+'<strong>A keyframe preview keeps the edits you made after applying a Data Seed,</strong> just as playback and export do.',
+'<strong>Motion playback and exports keep Palette Repeats at 0.05 and Max Iterations at 32</strong> when you choose those minimums. The readouts distinguish 0.05 from 0.1.',
+'<strong>Zoom In, Zoom Out and Deep Dive use the available zoom range.</strong> At the limit, a message explains why the timeline stayed unchanged.',
+'<strong>Escape restores your original picture when you leave a guided tour.</strong> Tab and modifier keys no longer end the tour.',
+'<strong>Transparency preview.</strong> Drawing a tile no longer adds a temporary view to Undo or marks a new preview out of date.',
+'<strong>Close or press Escape to return one variation sheet at a time,</strong> even after Undo or Redo.',
+'<strong>Variation sheets.</strong> Close sheet stays within reach below the toolbar and inside the open phone inspector.',
+'<strong>Typing a malformed position such as 0.8.5 now warns</strong> and leaves the gradient stop where it was.',
+'<strong>Deleting a flame transform keeps the remaining Xaos weights on the right targets.</strong> Applying symmetry clears weights for the transforms it replaces.',
+'<strong>Flame files use their picture size and zoom for framing in other programs.</strong> Earlier AEON files keep their original framing.',
+'<strong>Reopening a flame keeps disabled Post-Affine transforms off.</strong> Zero Vibrancy stays gray in AEON and Reactor files and keeps the colors in other files.',
+'<strong>Gallery entries, bookmarks and saved states recover their own colors</strong> even when another palette has the same name.',
+'<strong>Reopening a saved palette keeps all 256 flame colors</strong>.',
+'<strong>Importing another flame keeps the earlier colors</strong> available to layers, keyframes and Undo.',
+'<strong>Replacing or deleting a saved palette in either tab updates the other layers on screen</strong> to match their exported colors.',
+],
+},
+{
+
 version:'7.15.0',
 date:'2026-12-16',
 headline:'Preview transparent exports, see the file name until a save is done, and keep imported palettes and color grades with the project.',
@@ -50475,16 +50581,6 @@ headline:'Opening a saved piece restores every control, and Indra\'s Pearls fill
 items:[
 '<strong>Opening a saved piece or undoing now shows every control at its saved value.</strong> The Quaternion Julia c sliders, the complex tau sliders and the Lyapunov sequence kept the values from before the load; each now shows what the piece saved, badge included.',
 '<strong>Indra\'s Pearls fills its frame.</strong> The default view framed every orbit point, so a few far points set the scale and the chain read as a faint sliver across a mostly empty frame. It now frames the central 90% of the points, and the chain fills the view.',
-],
-},
-{
-
-version:'7.14.1',
-date:'2026-12-02',
-headline:'Video exports keep every frame, and an edited project file gives one clear error.',
-items:[
-'<strong>An edited project file gives one clear error when opened.</strong> If a saved .aeon project was changed outside the app, Reactor shows the specific "modified outside the app" message without adding a second generic "Could not open that project file" message.',
-'<strong>A video export no longer drops a frame where the browser cannot encode WebM frames directly.</strong> In that fallback, a frame that reached the recorder just after its time slot was lost; the recorder now waits for each frame to be written before it moves on.',
 ],
 },
 ];
@@ -51256,8 +51352,8 @@ const PATTERN_INFO={
 
 
 
-'mandelbrot':{title:'Mandelbrot Set',body:'The set of complex numbers c for which the iteration zₙ₊₁ = zₙ² + c does not diverge to infinity, starting from z₀ = 0. Discovered numerically by Robert Brooks and Peter Matelski (1978) and famously visualized by Benoit Mandelbrot at IBM (1979–1980). The boundary ∂M is a fractal of Hausdorff dimension exactly 2 (Mitsuhiro Shishikura, 1991), surprising because the set itself has positive area while its boundary fills 2-dimensional area. The set is *quasi-self-similar* (not strictly self-similar): each "minibrot" satellite carries a near-copy of the whole, distorted by a non-trivial conformal map (Tan Lei, 1990). The MLC conjecture, that M is locally connected, remains open; it would imply the full parameter-space Julia-set classification (Yoccoz, Lyubich).'},
-'julia':{title:'Julia Set',body:'For a fixed complex parameter c, the Julia set Jc is the boundary between orbits that escape to infinity and those that remain bounded under iteration of f(z) = z² + c. Pierre Fatou and Gaston Julia developed the theory (1917–1919) decades before computers could render the figures. Each c in the Mandelbrot set defines a connected Julia set; each c outside M defines a Cantor-dust totally-disconnected set (Fatou–Julia dichotomy). The dynamics on Jc are conjugate to the angle-doubling map on a circle for c near 0, and become combinatorially richer as c approaches ∂M. Animation across the c-plane traces a continuous deformation of Julia topology.'},
+'mandelbrot':{title:'Mandelbrot Set',body:'At the default power of 2, the set contains each c for which zₙ₊₁ = zₙ² + c stays bounded from z₀ = 0. Discovered numerically by Robert Brooks and Peter Matelski (1978) and famously visualized by Benoit Mandelbrot at IBM (1979–1980). The boundary ∂M is a fractal of Hausdorff dimension exactly 2 (Mitsuhiro Shishikura, 1991), surprising because the set itself has positive area while its boundary fills 2-dimensional area. The set is *quasi-self-similar* (not strictly self-similar): each "minibrot" satellite carries a near-copy of the whole, distorted by a non-trivial conformal map (Tan Lei, 1990). The MLC conjecture, that M is locally connected, remains open; it would imply the full parameter-space Julia-set classification (Yoccoz, Lyubich).'},
+'julia':{title:'Julia Set',body:'At the default power of 2 and for a fixed complex parameter c, the Julia set Jc is the boundary between orbits that escape to infinity and those that remain bounded under iteration of f(z) = z² + c. Pierre Fatou and Gaston Julia developed the theory (1917–1919) decades before computers could render the figures. Each c in the Mandelbrot set defines a connected Julia set; each c outside M defines a Cantor-dust totally-disconnected set (Fatou–Julia dichotomy). The dynamics on Jc are conjugate to the angle-doubling map on a circle for c near 0, and become combinatorially richer as c approaches ∂M. Animation across the c-plane traces a continuous deformation of Julia topology.'},
 'burningship':{title:'Burning Ship',body:'Iterates f(z) = (|Re(z)| + i|Im(z)|)² + c. The absolute-value folding breaks complex-analytic structure (the map is not holomorphic), producing sharp non-self-similar features unlike the smooth Mandelbrot boundary. Discovered and named by Michael Michelitsch and Otto Rössler (1992) for the silhouette of a flaming galleon visible at the canonical view. Antennae, fractal masts, and "armada" satellites at deeper zooms reveal finer non-conformal structure. The non-holomorphic map admits no straightforward perturbation theory, so deep zooms here cost more compute than Mandelbrot at equivalent magnification.'},
 'tricorn':{title:'Tricorn (Mandelbar)',body:'Iterates f(z) = z̄² + c, where z̄ is complex conjugation. The conjugation makes the map anti-holomorphic; the resulting set has 3-fold symmetry and pointed cusps where the Mandelbrot set has rounded cardioids. First named by W. D. Crowe et al. ("On the structure of the Mandelbar set", Nonlinearity 2, 1989); the term "Mandelbar" comes from Milnor (1992). The boundary contains "tricorn-like" satellites at every cusp, mirroring the Mandelbrot satellite structure but in an anti-holomorphic regime. Non-holomorphic dynamics rule out conformal perturbation; deep-zoom costs scale similarly to Burning Ship.'},
 'multibrot3':{title:'Multibrot',body:'Generalization of the Mandelbrot iteration to higher powers: f(z) = zⁿ + c. The Power slider sets n. For integer power d the Multibrot set has (d − 1)-fold rotational symmetry: d = 3 gives 2 bulbs, d = 4 a three-lobed star, higher d more lobes, and fractional n morphs continuously between them. The single critical point z = 0 has multiplicity (d − 1), so one critical orbit suffices to determine boundedness for these unicritical polynomials. The family was studied systematically by Mandelbrot in the 1980s; the integer-degree boundaries have Hausdorff dimension 2 (Shishikura 1991).'},
@@ -51606,9 +51702,6 @@ e.preventDefault(); openHelpOverlay();
 
 
 
-
-
-
 function _figureMember(id){ const v=typeof FIGURE_VARIANTS!=='undefined'&&FIGURE_VARIANTS[id], m=v&&(typeof v.member==='function'?v.member(S):S[v.key]); return v&&v.info[m]?{v,m}:null; }
 function showPatternInfo(key){
 const fm=S.mode==='geometry'&&key===S.pattern&&_figureMember(key);
@@ -51635,6 +51728,13 @@ formula=ti.formula||'';
 } else {
 return;
 }
+}
+
+
+if(S.mode==='fractal' && key===S.fractalType && (key==='mandelbrot'||key==='julia')){
+const power=S.fractalPower??2;
+const term=Math.abs(power-2)<0.001?'z²':'z^'+Number(Number(power).toFixed(2));
+formula='f(z) = '+term+' + c'+(key==='julia'?', c fixed':'');
 }
 let m=document.getElementById('pattern-info-modal');
 if(!m){
@@ -53461,7 +53561,7 @@ project._stamp = _stampChecksum(project);
 const pre = _histEntry();
 if (typeof pushHist === 'function') pushHist();
 _loadProject(project);
-_varSheet = { pre, ids: COMP_LAYERS.map((l) => l.id).join() };
+COMP_LAYERS[0][_sheetReturn] = { pre, ids: COMP_LAYERS.map(l => l.id) };
 _varSheetSync();
 _setDocDirty(true);
 if (typeof showToast === 'function') showToast(t('varsheet.made', { n: project.layers.length }), 'success');
@@ -53469,14 +53569,18 @@ if (typeof showToast === 'function') showToast(t('varsheet.made', { n: project.l
 
 
 
-let _varSheet = null;
-function _varSheetActive() {
-return !!_varSheet && COMP_LAYERS.map((l) => l.id).join() === _varSheet.ids;
+
+const _sheetReturn = Symbol('variation sheet return');
+function _varSheetReturn() {
+const saved = COMP_LAYERS[0]?.[_sheetReturn];
+return saved && saved.ids.length === COMP_LAYERS.length &&
+saved.ids.every((id, i) => COMP_LAYERS[i].id === id) ? saved.pre : null;
 }
 
 
 function exitVariationSheet() {
-if (!_varSheetActive()) return false;
+const pre = _varSheetReturn();
+if (!pre) return false;
 if (typeof _densityRefineAbort === 'function') _densityRefineAbort();
 if (typeof _taRefreshAbort === 'function') _taRefreshAbort();   
 
@@ -53485,23 +53589,48 @@ if (typeof _stopBackgroundRenderLoops === 'function') _stopBackgroundRenderLoops
 
 if (typeof _histRecordLive === 'function') _histRecordLive();
 _histPause = true;
-try { _applyHist(_varSheet.pre); } finally { _histPause = false; }
+try { _applyHist(pre); } finally { _histPause = false; }
 pushHist();
 _varSheetSync();
 return true;
+}
+
+
+function _placeSheetClose(btn) {
+const panel = document.getElementById('right-panel');
+const drawer = panel?.classList.contains('mopen') && matchMedia('(max-width:860px)').matches;
+const host = drawer ? panel : document.getElementById('cv-wrap');
+if (!btn._sheetObserver && typeof ResizeObserver==='function') {
+
+const corner=document.getElementById('catalog-corner'), hints=document.getElementById('nav-hints');
+const measure=()=>{
+if (btn.hidden || btn.parentElement===panel) return;
+const folded=panel?.classList.contains('rp-collapsed') && !matchMedia('(max-width:860px)').matches;
+const bottom=el=>el?.getBoundingClientRect().bottom || 0;
+btn.style.setProperty('--sheet-edge',Math.max(bottom(corner),bottom(hints),folded?bottom(panel):0)+'px');
+};
+btn._sheetObserver=new ResizeObserver(measure);
+for(const el of [btn,corner,hints,panel]) if(el)btn._sheetObserver.observe(el);
+}
+if (host && btn.parentElement !== host) {
+if (drawer) host.prepend(btn);
+else host.appendChild(btn);
+
+if (btn._sheetObserver) { btn._sheetObserver.unobserve(btn); btn._sheetObserver.observe(btn); }
+}
 }
 
 function _varSheetSync() {
 const wrap = document.getElementById('cv-wrap');
 if (!wrap) return;
 let btn = document.getElementById('varsheet-close');
-if (!_varSheetActive()) { if (btn) btn.hidden = true; return; }
+if (!_varSheetReturn()) { if (btn) btn.hidden = true; return; }
 if (!btn) {
 btn = document.createElement('button');
 btn.type = 'button'; btn.id = 'varsheet-close';
 btn.addEventListener('click', () => exitVariationSheet());
-wrap.appendChild(btn);
 }
+_placeSheetClose(btn);
 btn.textContent = t('varsheet.close');
 btn.setAttribute('aria-label', t('varsheet.close.label'));
 btn.title = t('varsheet.close.label');
@@ -53866,15 +53995,13 @@ try {
 
 
 const _ftDrops = [];
+if(typeof _restorePaletteSnapshot==='function')snap=_restorePaletteSnapshot(snap,pals);
 snap = (typeof _migrateState === 'function') ? _migrateState(snap, _ftDrops) : snap;
 if (typeof _noteDroppedFractalTypes === 'function') _noteDroppedFractalTypes(_ftDrops);
 
 
 
 delete snap.keybindings;
-
-
-if(typeof _rehydrateCustomPalettes==='function')_rehydrateCustomPalettes(pals);
 
 
 
@@ -55432,6 +55559,10 @@ if(typeof _stopBackgroundRenderLoops==='function')_stopBackgroundRenderLoops();
 
 
 if(typeof stopTour==='function' && typeof _currentTour!=='undefined' && _currentTour) stopTour();
+
+if(kf.dsSnapshot&&typeof applySeedPayload==='function'){
+applySeedPayload(kf.dsSnapshot);
+}
 S.centerX=kf.cx;S.centerY=kf.cy;
 
 
@@ -55472,11 +55603,6 @@ if(kf.mirrorH!==undefined)S.mirrorH=kf.mirrorH;
 if(kf.mirrorV!==undefined)S.mirrorV=kf.mirrorV;
 if(kf.mirrorK!==undefined)S.mirrorK=kf.mirrorK;
 if(kf.pal)_animSetPalette(kf.pal);
-
-
-if(kf.dsSnapshot&&typeof applySeedPayload==='function'){
-applySeedPayload(kf.dsSnapshot);
-}
 
 
 
@@ -55521,7 +55647,7 @@ progressBar:g('anim-progress-bar'), timeDisplay:g('anim-time-display'),
 function _syncKfParamsUI(){
 const u=_animUI();
 if(u.colorCycle)u.colorCycle.value=S.colorCycle;
-_setTextDedup(u.colorCycleV, S.colorCycle.toFixed(1));
+_setTextDedup(u.colorCycleV, S.colorCycle.toFixed(2));
 if(u.maxIter)u.maxIter.value=S.maxIter;
 _setTextDedup(u.maxIterV, String(parseInt(S.maxIter, 10)));
 
@@ -55543,7 +55669,7 @@ if(u.juliaImag)u.juliaImag.value=S.juliaImag;
 
 const _KF_DELTA_FIELDS=[
 ['pal',         'pal', v=>String(v)],
-['colorCycle',  'cyc', v=>(+v).toFixed(1).replace(/\.0$/,'')],
+['colorCycle',  'cyc', v=>String(+(+v).toFixed(2))],
 ['colorOffset', 'off', v=>(+v).toFixed(2)],
 ['maxIter',     'it',  v=>String(v|0)],
 ['fractalPower','pow', v=>String(+v)],
@@ -55774,10 +55900,11 @@ S.colorOffset=((aC+dC*e)%1+1)%1;
 
 
 
-S.colorCycle=Math.max(0.1,Math.min(20,lerp(a.colorCycle,b.colorCycle)));
+const cc=_S_BOUNDS.colorCycle, mi=_S_BOUNDS.maxIter;
+S.colorCycle=Math.max(cc.min,Math.min(cc.max,lerp(a.colorCycle,b.colorCycle)));
 S.juliaReal=Math.max(-2,Math.min(2,lerp(a.juliaReal,b.juliaReal)));
 S.juliaImag=Math.max(-2,Math.min(2,lerp(a.juliaImag,b.juliaImag)));
-S.maxIter=Math.max(50,Math.min(10000,Math.round(lerp(a.maxIter,b.maxIter))));
+S.maxIter=Math.max(mi.min,Math.min(mi.max,Math.round(lerp(a.maxIter,b.maxIter))));
 
 
 
@@ -57108,46 +57235,50 @@ if(typeof changeFractalType==='function')changeFractalType();
 switchMode('geometry',document.getElementById('lp-tab-geo'));
 }
 const base=_kfSnapshot();
-KEYFRAMES.length=0;
 
+
+let zooms, _ddStart;
+if(name==='deep-dive'||name==='zoom-in'||name==='zoom-out'){
+const inward=name==='zoom-in';
+if(name==='deep-dive'){
+_ddStart=Math.min(0.5,Math.max(base.zoom,1e-9)/8);
+_ddStart=_clampZoom(_ddStart);
+}else{
+zooms=[4,16,64].map(f=>inward?base.zoom*f:base.zoom/f);
+const end=_clampZoom(zooms[2]);
+if(end!==zooms[2]){
+const ratio=end/base.zoom;
+zooms=[base.zoom*Math.cbrt(ratio),base.zoom*Math.pow(ratio,2/3),end];
+}
+}
+const target=zooms?zooms[2]:_ddStart;
+if(inward?target<=base.zoom:target>=base.zoom){
+const msg=inward?'Already at maximum zoom. Zoom out first.':'Already at minimum zoom. Zoom in first.';
+const st=document.getElementById('anim-rec-status');
+if(st)st.textContent=msg;
+if(typeof toastWarning==='function')toastWarning(msg);
+return;
+}
+}
+KEYFRAMES.length=0;
 KEYFRAMES.push({...base,dur:0,ease:'ease',label:'KF 1'});
 
 switch(name){
-case 'zoom-in':{
-
-const zooms=[base.zoom*4,base.zoom*16,base.zoom*64];
-const labels=['KF 2','KF 3','KF 4'];
-zooms.forEach((z,i)=>{
-KEYFRAMES.push({...base,zoom:z,dur:3,ease:'ease-in-out',label:labels[i]});
+case 'zoom-in':
+case 'zoom-out':{
+zooms.forEach((zoom,i)=>{
+KEYFRAMES.push({...base,zoom,dur:3,ease:'ease-in-out',label:'KF '+(i+2)});
 });
 break;
 }
 case 'deep-dive':{
 
 
-
-
-
-
-
-
-
-
-
-const _ddStart=Math.min(0.5,Math.max(base.zoom,1e-9)/8);
-const decades=Math.max(1,Math.log10(Math.max(base.zoom,1e-9))-Math.log10(_ddStart));
+const decades=Math.max(1,Math.log10(base.zoom)-Math.log10(_ddStart));
 const dur=Math.max(6,Math.min(90,Math.round(decades*1.5)));
 KEYFRAMES.length=0;
 KEYFRAMES.push({...base,zoom:_ddStart,dur:0,ease:'linear',label:'KF 1'});
 KEYFRAMES.push({...base,dur,ease:'linear',label:'KF 2'});
-break;
-}
-case 'zoom-out':{
-const zooms=[base.zoom/4,base.zoom/16,base.zoom/64];
-const labels=['KF 2','KF 3','KF 4'];
-zooms.forEach((z,i)=>{
-KEYFRAMES.push({...base,zoom:Math.max(z,0.001),dur:3,ease:'ease-in-out',label:labels[i]});
-});
 break;
 }
 case 'color-wave':{
@@ -62904,10 +63035,17 @@ return blob;
 function _exportProvenance(size){
 let what='';
 try{ what=S.mode==='geometry'?'pattern '+S.pattern:'fractal '+S.fractalType; }catch(_){  }
+
+
+const layered=typeof _compositeLayerSet==='function' && _compositeLayerSet().length>1;
+if(layered)what='layer composite';
 const eng=(typeof _exportEngines!=='undefined'&&_exportEngines&&_exportEngines.size)?[..._exportEngines].join(', '):'';
-return { summary:['AEON '+APP_VERSION,what,size,eng].filter(Boolean).join(' | ').replace(/[^\x20-\x7E]/g,'?'), state:_buildStateUrl() };
+return { summary:['AEON '+APP_VERSION,what,size,eng].filter(Boolean).join(' | ').replace(/[^\x20-\x7E]/g,'?'), state:_buildStateUrl(), layered };
 }
-function _exportProvenanceText(size){ const p=_exportProvenance(size); return p.summary+'\n'+p.state; }
+function _exportProvenanceText(size){
+const p=_exportProvenance(size);
+return p.summary+(p.layered?' | Link opens active layer only':'')+'\n'+p.state;
+}
 
 
 function injectJPEGComment(u8,text){
@@ -64162,11 +64300,6 @@ glcv.height=Math.min(cH,maxDims[1]);
 const TILE=Math.min(gl.drawingBufferWidth,gl.drawingBufferHeight,_glTileCostCap(S.maxIter));
 
 
-
-
-
-
-
 const savedCX=S.centerX,savedCY=S.centerY,savedZoom=S.zoom;
 _tileViewZoom=savedZoom;
 const sc=_pxScale(W2,H2,savedZoom); 
@@ -64193,6 +64326,7 @@ renderFn(tw,th);
 _tileHealthCheck(gl,done+1,total,tx,ty,tw,th);
 
 octx.drawImage(glcv,0,0,tw,th,x0-cx0,y0-cy0,tw,th);
+S.centerX=savedCX;S.centerY=savedCY;S.zoom=savedZoom;
 done++;
 const pct=(20+done/total*55).toFixed(0);
 if(bar)bar.style.setProperty('--progress',pct+'%');
@@ -64966,8 +65100,13 @@ const _x=(-vb/2).toFixed(0);
 
 if(_visible.length>=2||_compositeLayerSet().length){   
 const _cset=_compositeLayerSet();
+const patterns=[];
 const {body,omitted}=await _svgCompositeBody(_cset, _frame, {
-buildVector:()=>_svgGeoGroupsForState(()=>_makeSVGCtxPrint(isPlotter,isMono,_vw/pw),true),
+buildVector:()=>{
+const vector=_svgGeoGroupsForState(()=>_makeSVGCtxPrint(isPlotter,isMono,_vw/pw),true);
+if(vector.ok)patterns.push(S.pattern);
+return vector;
+},
 allowRaster:false, bgRect:!isPlotter&&!isMono
 });
 if(typeof scheduleRender==='function') scheduleRender();
@@ -64978,15 +65117,17 @@ if(omitted>0&&typeof showToast==='function') showToast(t('export.svg-layers-omit
 const _transp=!isPlotter && exportTransparent;
 const bgFill=isPlotter?'white':S.bgColor;
 const _bgRect=_transp?'':`<rect x="${_vx}" y="${_vy}" width="${_vw.toFixed(1)}" height="${_vh.toFixed(1)}" fill="${bgFill}"/>\n`;
+const title=patterns.join(' + ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const svg=`<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated by Reactor ${new Date().toISOString().slice(0,10)} · ${_cset.length}-layer composite · Preset: ${_plotterPreset} -->
+<!-- Generated by Reactor ${new Date().toISOString().slice(0,10)} · ${patterns.length}-layer composite · Preset: ${_plotterPreset} -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${_vbAttr}"
   width="${pw}mm" height="${ph}mm">
+<title>${title}</title>
 ${_bgRect}${_svgFrameClip(_frame)}<g clip-path="url(#aeon-frame)">
 ${body}
 </g>
 </svg>`;
-_downloadSVG(svg,`aeon-composite-${_cset.length}layers-${_plotterSize}.svg`);
+_downloadSVG(svg,`aeon-composite-${patterns.length}layer${patterns.length===1?'':'s'}-${_plotterSize}.svg`);
 closeExportModal();
 return;
 }
@@ -66775,8 +66916,9 @@ if(!flameSystem||flameSystem.length<=1){ if(typeof showToast==='function')showTo
 if (typeof _flameInvalidateVarKeys === 'function') _flameInvalidateVarKeys(flameSystem[_flameActiveXform]);
 
 
-if(flameSystem.some(t=>Array.isArray(t.xaos))){
-flameSystem.forEach(t=>{ if(Array.isArray(t.xaos)&&_flameActiveXform<t.xaos.length)t.xaos.splice(_flameActiveXform,1); });
+if(!flameSystem[_flameActiveXform].isFinal && flameSystem.some(t=>Array.isArray(t.xaos))){
+const column=flameSystem.slice(0,_flameActiveXform).filter(t=>!t.isFinal).length;
+flameSystem.forEach(t=>{ if(Array.isArray(t.xaos)&&column<t.xaos.length)t.xaos.splice(column,1); });
 }
 flameSystem.splice(_flameActiveXform,1);
 _flameActiveXform=Math.min(_flameActiveXform,flameSystem.length-1);
@@ -66789,6 +66931,8 @@ renderFlameXformList();updateFlameEditor();scheduleRender();
 function flameApplySymmetry(n){
 if(!flameSystem||!flameSystem.length)flameSystem=buildRandomFlame(S.seed);   
 if(!n){renderFlameXformList();updateFlameEditor();scheduleRender();return}
+
+flameSystem[0].xaos=null;
 const base=structuredClone(flameSystem[0]);
 
 while(flameSystem.length>1)flameSystem.pop();
@@ -67067,6 +67211,7 @@ showToast(t('flame.too-large'));return;
 
 
 
+let rotation=0;
 let system;   
 applySnapshot(function applyFields(){
 const doc=new DOMParser().parseFromString(xml,'text/xml');
@@ -67092,11 +67237,28 @@ xforms=xforms.slice(0,_FLAME_MAX_XFORMS);
 
 
 const _fin0=v=>Number.isFinite(v)?v:0;
+
+
+rotation=_fin0(Number(flame.getAttribute('rotate')));
 S.flameGamma=_fin0(parseFloat(flame.getAttribute('gamma')))||2.2;
 S.flameBrightness=_fin0(parseFloat(flame.getAttribute('brightness')))||4;
-S.flameVibrancy=_fin0(parseFloat(flame.getAttribute('vibrancy')))||1;
+const vibrancy=flame.getAttribute('vibrancy')?.trim();
+
+const ownFlame=/^(?:AEON|Reactor)/.test(flame.getAttribute('version')||'');
+const v=Number(vibrancy);
+S.flameVibrancy=vibrancy && Number.isFinite(v) && (v!==0 || ownFlame) ? v : 1;
 const scale=_fin0(parseFloat(flame.getAttribute('scale')))||240;
-S.zoom=Math.max(0.01,scale/240);
+
+
+const legacy=/^AEON(?:\s|$)/i.test(flame.getAttribute('version')||'');
+const size=(flame.getAttribute('size')||'').trim().split(/\s+/).map(Number);
+let viewZoom=scale/240;
+if(!legacy && size.length===2 && size.every(n=>Number.isSafeInteger(n) && n>0)){
+const stops=_fin0(Number(flame.getAttribute('zoom')));
+const z=scale * 2**stops * FRACTAL_VIEW_WIDTH / Math.min(...size);
+if(Number.isFinite(z) && z>0)viewZoom=z;
+}
+S.zoom=Math.max(0.01,viewZoom);
 const ctr=(flame.getAttribute('center')||'0 0').trim().split(/\s+/);
 S.centerX=_fin0(parseFloat(ctr[0]));S.centerY=_fin0(parseFloat(ctr[1]));
 if(typeof _syncCenterStrFromNumeric==='function')_syncCenterStrFromNumeric();   
@@ -67205,27 +67367,34 @@ const arr=[];
 if(fmt==='HSV'){
 
 const nums=paletteEl.textContent.trim().split(/\s+/).map(Number);
-for(let i=0;i<nums.length-2 && arr.length<256;i+=3){
+for(let i=0;i<nums.length-2 && arr.length<_PALETTE_COLOR_LIMIT;i+=3){
 const h=(nums[i]||0)/255, s=(nums[i+1]||0)/255, v=(nums[i+2]||0)/255;
 arr.push('#'+_hsvToRgb(h,s,v).map(c=>((c|0)&255).toString(16).padStart(2,'0')).join(''));
 }
 } else {
 
-for(let i=0;i+6<=txt.length && arr.length<256;i+=6){
+for(let i=0;i+6<=txt.length && arr.length<_PALETTE_COLOR_LIMIT;i+=6){
 arr.push('#'+txt.substr(i,6));
 }
 }
 if(arr.length){
 
 if(typeof PALS!=='undefined'){
-PALS['flame_imported']=arr; S.palette='flame_imported';
 
 
-
+let n=1, key='imported_flame_1';
+while(PALS[key] && !(PALS[key].length===arr.length && arr.every((v,i)=>PALS[key][i]===v))){
+key='imported_flame_'+(++n);
+}
+if(!PALS[key])PALS[key]=arr;
+S.palette=key;
 const _sel=document.getElementById('paletteSelect');
 if(_sel){
-if(!_sel.querySelector('option[value="flame_imported"]')){const _o=document.createElement('option');_o.value='flame_imported';_o.textContent='⬇ Flame palette';_sel.appendChild(_o);}
-_sel.value='flame_imported';
+if(!_sel.querySelector(`option[value="${key}"]`)){
+const opt=document.createElement('option');
+opt.value=key;opt.textContent='⬇ Flame palette '+n;_sel.appendChild(opt);
+}
+_sel.value=key;
 }
 if(typeof drawSwatches==='function')drawSwatches();
 if(typeof _syncPaletteDisplay==='function')_syncPaletteDisplay();   
@@ -67255,9 +67424,14 @@ if(S.fractalType!=='fractal_flame')selectType('fractal_flame',{suppressDefaultVi
 else{if(typeof _cancelViewAnims==='function')_cancelViewAnims();_syncFlameGlobalUI();if(typeof updateZoomUI==='function')updateZoomUI();renderFlameXformList();updateFlameEditor();render()}
 _setIconText(document.getElementById('flame-dropzone'),'check',` Loaded ${system.length} transforms`);
 
+if(typeof _histRecordLive==='function')_histRecordLive();
 
 
-if(typeof showToast==='function')showToast(t('flame.loaded-transforms',{n:system.length,s:(system.length===1?'':'s')}));
+
+if(typeof showToast==='function'){
+if(rotation)showToast(t('flame.loaded-unrotated',{n:system.length,s:system.length===1?'':'s',angle:rotation}),'warning');
+else showToast(t('flame.loaded-transforms',{n:system.length,s:(system.length===1?'':'s')}));
+}
 }, {
 stopLoops: false,   
 
@@ -67274,9 +67448,10 @@ function exportFlame(){
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => exportFlame())) return;
 if(!flameSystem||!flameSystem.length){showToast(t('flame.type-required'));return}
-const scale=Math.round(240*S.zoom);
+const size=_screenShape(CANVAS_SIZE);
+const scale=Math.min(...size)*S.zoom/FRACTAL_VIEW_WIDTH;
 let xml=`<flames name="AEON Flame">\n`;
-xml+=`  <flame name="AEON Export" version="AEON ${APP_VERSION}" size="${_screenShape(CANVAS_SIZE).join(' ')}" center="${S.centerX.toFixed(6)} ${S.centerY.toFixed(6)}" scale="${scale}" oversample="1" filter="0.2" quality="100" background="0 0 0" brightness="${(S.flameBrightness||4).toFixed(1)}" gamma="${(S.flameGamma||2.2).toFixed(2)}" vibrancy="${(S.flameVibrancy||1).toFixed(2)}" gamma_threshold="0.04">\n`;
+xml+=`  <flame name="AEON Export" version="Reactor ${APP_VERSION}" size="${size.join(' ')}" center="${S.centerX.toFixed(6)} ${S.centerY.toFixed(6)}" scale="${scale}" oversample="1" filter="0.2" quality="100" background="0 0 0" brightness="${(S.flameBrightness||4).toFixed(1)}" gamma="${(S.flameGamma||2.2).toFixed(2)}" vibrancy="${(Number.isFinite(S.flameVibrancy)?S.flameVibrancy:1).toFixed(2)}" gamma_threshold="0.04">\n`;
 
 
 
@@ -67287,7 +67462,8 @@ const emitXform=(tf,tagName)=>{
 
 
 const coefs=`${tf.a.toFixed(6)} ${tf.c.toFixed(6)} ${tf.b.toFixed(6)} ${tf.d.toFixed(6)} ${tf.e.toFixed(6)} ${tf.f.toFixed(6)}`;
-const pa=tf.pa||_paIdentity();
+
+const pa=tf.paActive && tf.pa ? tf.pa : _paIdentity();
 const post=`${pa.a.toFixed(6)} ${pa.c.toFixed(6)} ${pa.b.toFixed(6)} ${pa.d.toFixed(6)} ${pa.e.toFixed(6)} ${pa.f.toFixed(6)}`;
 const cs=(tf.colorSpeed??0.5).toFixed(3);
 const sym=((tf.colorSpeed??0.5)*2-1).toFixed(3);
