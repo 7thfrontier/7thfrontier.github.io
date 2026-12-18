@@ -95,7 +95,19 @@ function _renderIFS(oc){
   for(var i=0;i<nIter;i++){
     var r=rng(),ti=0;
     while(ti<cumP.length-1&&r>cumP[ti])ti++;
-    if(_cgRD>=0){if(_lastTi>=0){var _g=0;while(_g++<12){var _o=((ti-_lastTi)%nT+nT)%nT;if(Math.min(_o,nT-_o)!==_cgRD)break;var _r2=rng();ti=0;while(ti<cumP.length-1&&_r2>cumP[ti])ti++;}}_lastTi=ti;}
+    if(_cgRD>=0){
+      if(_lastTi>=0){
+        for(let retry=0; ;retry++){
+          const offset=Math.abs(ti-_lastTi);
+          if(Math.min(offset,nT-offset)!==_cgRD)break;
+          
+          if(retry===12){ti=_cgRD===0?(_lastTi+1)%nT:_lastTi;break;}
+          const next=rng();ti=0;
+          while(ti<cumP.length-1&&next>cumP[ti])ti++;
+        }
+      }
+      _lastTi=ti;
+    }
     var tf=_rawTf[ti],a=tf[0],b=tf[1],c=tf[2],d=tf[3],e=tf[4],f=tf[5];
     var nx=a*x+b*y+e,ny=c*x+d*y+f;x=nx;y=ny;
     if(i<20)continue;
@@ -390,16 +402,22 @@ function _cpuOrbitTrapMin(px,py){
   var dx=(px+.5-(VCX||W/2))*sc, dy=(py+.5-H/2)*sc, _cs=_viewRotCS();   
   if(_cs){ var t=_cs[0]*dx-_cs[1]*dy; dy=_cs[1]*dx+_cs[0]*dy; dx=t; }   
   var px0=S.centerX+dx, py0=S.centerY+dy;
-  if(ft==='mandelbrot' && Math.abs(pw-2)<0.001){ zx=0;zy=0;cx=px0;cy=py0;kind=0; }
-  else if(ft==='julia' && Math.abs(pw-2)<0.001){ zx=px0;zy=py0;cx=S.juliaReal;cy=S.juliaImag;kind=0; }
+  if(ft==='mandelbrot'){ zx=0;zy=0;cx=px0;cy=py0;kind=0; }
+  else if(ft==='julia'){ zx=px0;zy=py0;cx=S.juliaReal;cy=S.juliaImag;kind=0; }
   else if(ft==='burningship'){ zx=0;zy=0;cx=px0;cy=py0;kind=1; }
   else if(ft==='tricorn'){ zx=0;zy=0;cx=px0;cy=py0;kind=2; }
   else return 1e10;
   var mi=S.maxIter, er2=S.escRad*S.escRad, sz=S.trapSize, tm=1e10;
+  const usePower=kind===0 && Math.abs(pw-2)>=0.001;
   for(var i=0;i<mi;i++){
-    var nx=zx*zx-zy*zy+cx;
-    zy = kind===1 ? Math.abs(2*zx*zy)+cy : (kind===2 ? -2*zx*zy+cy : 2*zx*zy+cy);
-    zx=nx;
+    if(usePower){
+      const [x,y]=cpow(zx,zy,pw);
+      zx=x+cx;zy=y+cy;
+    }else{
+      var nx=zx*zx-zy*zy+cx;
+      zy = kind===1 ? Math.abs(2*zx*zy)+cy : (kind===2 ? -2*zx*zy+cy : 2*zx*zy+cy);
+      zx=nx;
+    }
     var d;
     if(mode===1||mode===4) d=Math.min(Math.abs(zx),Math.abs(zy));
     else if(mode===2) d=Math.abs(Math.sqrt(zx*zx+zy*zy)-sz);
@@ -455,6 +473,7 @@ function _renderEscapeTime(oc, seq){
           } else if (iter >= mi) {
             var irgb = interiorRGB(zx, zy, iter); r = irgb[0]; g = irgb[1]; b = irgb[2];
             lastT = _interiorOpacT(zx, zy);   
+            if (S.trapMode > 0 && S.trapMix > 0) { var _ttc = _cpuTrapMixRGB(r, g, b, _cpuOrbitTrapMin(spx, spy)); r = _ttc[0]; g = _ttc[1]; b = _ttc[2]; }
           } else {
             var tc = colorT(iter, zx, zy);
             lastT = tc;

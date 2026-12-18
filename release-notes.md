@@ -1,29 +1,47 @@
-Open and Save protect unsaved work, layers keep their own colors, and deep zoom colors stay steady · 2026-12-17
+See the file size before you record, large windows stay smooth with Bloom, and edits survive closing and opening · 2026-12-18
 
-- **Dialog buttons.** Warnings let clicks reach the open dialog. Update controls wait until it closes.
-- **Flame Studio.** Undo and Redo now restore transform edits in both new and imported flames.
-- **Imported flames.** External .flame files now use flam3 variation formulas and keep their colors at zero vibrancy. The import notice lists unknown numeric attributes. Existing projects keep their original look.
-- **Layer Undo.** Undoing an edit on another layer keeps your custom Fractal Flame transforms in the picture and the saved project.
-- **Opening projects.** Open, Open Recent and Load Project now ask before discarding unsaved changes and clearing Undo.
-- **Saving during playback.** Recovery keeps the view from before playback. Pause the timeline to save the current frame as a project.
-- **Save.** If another tab or program has changed the project file, Save now warns you to use Save As instead of overwriting those changes.
-- **Undo.** A data seed that finishes loading after Undo can no longer replace the restored seed in saved projects and keyframes.
-- **Project gradients.** Saving another gradient in a second tab no longer removes a project’s own colors from layers and keyframes.
-- **Layer colors.** Saving a project and recovering a session now keep a layer’s color table even when the selected layer has it turned off.
-- **Open.** Starting a new document cancels pending file opens so a late read cannot overwrite another project on the next Save.
-- **Deep zoom.** Colors no longer jump by one step when you zoom in.
-- **Phoenix.** Angle and Trap keep their interior colors past 10¹³× zoom.
-- **Multibrot.** Distance Estimate follows the selected power on both WebGL and WebGPU.
-- **Normal Map.** Orbit traps keep their interior tint in deep zoom.
-- **Flame variations.** Saved and random flames that use Tangent or Arch will look different because previously dropped points now appear.
-- **Flame import.** Möbius, Perspective and complex power now keep explicit zero coefficients.
-- **Normal Map.** Fine details keep their relief as you zoom in.
-- **Bookmarks.** Saving or deleting a view keeps changes already saved in another tab.
-- **Bookmarks.** If the browser cannot delete a bookmark, the screen reader now announces the failure.
-- **Updates.** Reload and What’s New open the latest release even if two updates arrive while the tab stays open.
-- **Palettes.** Edits keep palettes saved in another tab. Confirming a deletion leaves a newer replacement intact.
-- **Catalog.** The star matches the saved Favorites count when the browser refuses a change.
-- **Seed links** update both seed fields, Layer Studio shows the selected pattern immediately, and the flame import count and fractal descriptions display correctly.
-- **Touch screens.** The canvas hides mouse instructions when touch is the primary input.
+- **Estimate size** samples your picture for up to ten seconds before recording. A completed video gives a tighter estimate for the same settings.
+- On supported graphics cards, large opaque WebGL views preview Bloom at full canvas size when it is the only effect. The final picture and exports keep the same processing.
+- **Record Video** keeps a slow Open or Open Recent from replacing the picture while the recorder checks video support.
+- Loading an older state file no longer carries over formulas, L-system rules or custom transforms from your previous view.
+- Older projects no longer pick up formulas and L-system rules from the file you had open before.
+- Opening a damaged project no longer replaces your current color table or clears the timeline selection when it fails.
+- **Save Project and Save State** keep your image or audio seed without including the local filename. Older layers now ask you to pick a file again before applying it.
+- **Share links, copied reports and picture metadata** leave out formulas and L-system text from other pictures.
+- **Custom L-systems** warn when an edit exceeds the saved length limit and keep the previous drawing so your project and share link match.
+- **Custom Domain Coloring** keeps the last applied formula if your draft exceeds 2000 characters. You can shorten the draft and try again.
+- Print SVG no longer includes a link with pasted text from a layer left out of the drawing.
+- Selecting a hidden layer no longer replaces the only visible layer in the canvas, exports or embedded links.
+- Opening a project now keeps the last file you chose as the Save destination even when an earlier file finishes loading later.
+- Confirming Reset All during a layer preview now keeps the last edit available to Undo.
+- Save State keeps the selected view even if another layer renders while you confirm the download.
+- Closing the tab during animation now warns when your latest slider edit cannot be recovered.
+- Starting playback or a motion export now keeps your last edit in history even when you press Play immediately.
+- Closing a tab during a layer preview now warns if your latest edit cannot be recovered.
+- Closing a tab while previewing a palette now protects your latest edits and keeps the selected colors.
+- **Undo** restores the opening picture even if you move a slider as soon as the app opens.
+- Undo now restores the opened picture even if you edit it immediately after opening a project.
+- Shared links and PNGs no longer include pasted text, coordinates or dates you typed into Data Seeds without pressing Fetch & Apply.
+- Closing a tab just after a slider change now asks before discarding the edit if the browser cannot save a recovery copy.
+- PNG files and shared links now leave out unrelated text and locations when you return to an earlier keyframe.
+- After you switch data sources, shared links and new keyframes no longer include statistics from the previous source.
+- Selecting, hiding or deleting a layer now keeps Live Composite as you set it, so the next export uses the intended layers.
+- Exported pictures no longer embed the settings or pasted text of a selected layer that the composite hides or draws at zero opacity.
+- Opening or recovering a project during startup now keeps your edits when the Data Seed panel finishes loading.
+- Shared snapshots and PNGs now keep color edits made after applying a Data Seed.
+- Share links and PNGs now keep the result of an image or audio Data Seed without including its local filename.
+- Opening a Gallery picture or loading a saved view now keeps hand-edited Fractal Flames on other layers.
+- Opening an ungraded Gallery picture keeps the colors of other layers in your project.
+- Loading a view without a color grade now keeps the color table used by other layers.
+- **PNG drop.** A slow PNG no longer replaces a project you opened, edited or reset while the file was loading.
+- **Open Recent.** Opening a project immediately after moving a slider now asks before discarding the edit.
+- **File imports.** A slow state or color import no longer changes another project opened during the read, even a copy with the same layers.
+- **Session recovery.** An expired restore message no longer leaves an invisible button below Compare. Saving a recovered session asks for a destination instead of overwriting the previous file.
+- **Opening older projects.** Saving a project from before data seeds existed no longer copies pasted text from the previous project into the file.
+- Save State now keeps imported .cube colors and their input range when you reopen the view.
+- **Large windows stay responsive with Bloom and other Post-FX.** Zooming, dragging and effect sliders no longer freeze the page. The moving picture is a little softer, more so with several effects at once, and turns sharp when you stop. Recording with Post-FX in a large window can still be slow.
+- **Orbit traps without WebGL.** The CPU now colors solid interiors and follows the chosen Mandelbrot or Julia power. Transparent interiors stay clear.
+- **Chaos Game.** Vertex restrictions now hold even when all twelve retries pick forbidden vertices.
+- **Slider tracks.** The colored bar follows the knob when a gesture, animation or editor changes a slider.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.
