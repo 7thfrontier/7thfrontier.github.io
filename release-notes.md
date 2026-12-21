@@ -1,47 +1,64 @@
-See the file size before you record, large windows stay smooth with Bloom, and edits survive closing and opening · 2026-12-18
+Shared links and saved projects keep the exact picture, prints keep the size you set, and Undo keeps your edits · 2026-12-20
 
-- **Estimate size** samples your picture for up to ten seconds before recording. A completed video gives a tighter estimate for the same settings.
-- On supported graphics cards, large opaque WebGL views preview Bloom at full canvas size when it is the only effect. The final picture and exports keep the same processing.
-- **Record Video** keeps a slow Open or Open Recent from replacing the picture while the recorder checks video support.
-- Loading an older state file no longer carries over formulas, L-system rules or custom transforms from your previous view.
-- Older projects no longer pick up formulas and L-system rules from the file you had open before.
-- Opening a damaged project no longer replaces your current color table or clears the timeline selection when it fails.
-- **Save Project and Save State** keep your image or audio seed without including the local filename. Older layers now ask you to pick a file again before applying it.
-- **Share links, copied reports and picture metadata** leave out formulas and L-system text from other pictures.
-- **Custom L-systems** warn when an edit exceeds the saved length limit and keep the previous drawing so your project and share link match.
-- **Custom Domain Coloring** keeps the last applied formula if your draft exceeds 2000 characters. You can shorten the draft and try again.
-- Print SVG no longer includes a link with pasted text from a layer left out of the drawing.
-- Selecting a hidden layer no longer replaces the only visible layer in the canvas, exports or embedded links.
-- Opening a project now keeps the last file you chose as the Save destination even when an earlier file finishes loading later.
-- Confirming Reset All during a layer preview now keeps the last edit available to Undo.
-- Save State keeps the selected view even if another layer renders while you confirm the download.
-- Closing the tab during animation now warns when your latest slider edit cannot be recovered.
-- Starting playback or a motion export now keeps your last edit in history even when you press Play immediately.
-- Closing a tab during a layer preview now warns if your latest edit cannot be recovered.
-- Closing a tab while previewing a palette now protects your latest edits and keeps the selected colors.
-- **Undo** restores the opening picture even if you move a slider as soon as the app opens.
-- Undo now restores the opened picture even if you edit it immediately after opening a project.
-- Shared links and PNGs no longer include pasted text, coordinates or dates you typed into Data Seeds without pressing Fetch & Apply.
-- Closing a tab just after a slider change now asks before discarding the edit if the browser cannot save a recovery copy.
-- PNG files and shared links now leave out unrelated text and locations when you return to an earlier keyframe.
-- After you switch data sources, shared links and new keyframes no longer include statistics from the previous source.
-- Selecting, hiding or deleting a layer now keeps Live Composite as you set it, so the next export uses the intended layers.
-- Exported pictures no longer embed the settings or pasted text of a selected layer that the composite hides or draws at zero opacity.
-- Opening or recovering a project during startup now keeps your edits when the Data Seed panel finishes loading.
-- Shared snapshots and PNGs now keep color edits made after applying a Data Seed.
-- Share links and PNGs now keep the result of an image or audio Data Seed without including its local filename.
-- Opening a Gallery picture or loading a saved view now keeps hand-edited Fractal Flames on other layers.
-- Opening an ungraded Gallery picture keeps the colors of other layers in your project.
-- Loading a view without a color grade now keeps the color table used by other layers.
-- **PNG drop.** A slow PNG no longer replaces a project you opened, edited or reset while the file was loading.
-- **Open Recent.** Opening a project immediately after moving a slider now asks before discarding the edit.
-- **File imports.** A slow state or color import no longer changes another project opened during the read, even a copy with the same layers.
-- **Session recovery.** An expired restore message no longer leaves an invisible button below Compare. Saving a recovered session asks for a destination instead of overwriting the previous file.
-- **Opening older projects.** Saving a project from before data seeds existed no longer copies pasted text from the previous project into the file.
-- Save State now keeps imported .cube colors and their input range when you reopen the view.
-- **Large windows stay responsive with Bloom and other Post-FX.** Zooming, dragging and effect sliders no longer freeze the page. The moving picture is a little softer, more so with several effects at once, and turns sharp when you stop. Recording with Post-FX in a large window can still be slow.
-- **Orbit traps without WebGL.** The CPU now colors solid interiors and follows the chosen Mandelbrot or Julia power. Transparent interiors stay clear.
-- **Chaos Game.** Vertex restrictions now hold even when all twelve retries pick forbidden vertices.
-- **Slider tracks.** The colored bar follows the knob when a gesture, animation or editor changes a slider.
+- **Record Video** reports a failed download request and lets you record again.
+- **Video recordings** use the visible layer names and seed when the selected layer contributes no pixels.
+- **Export filenames** use the visible artwork’s type and seed when the selected layer is hidden or fully transparent.
+- **Export proof** shows a fresh sample when you change the size or format before confirming a large export.
+- **Export proof** stays open when you start a large export right after another one finished. The dialog used to close by itself and the large export never started.
+- **Large print proofs** use the same pixel grid as the print when supersampling reaches the canvas limit.
+- **Image export** keeps transparency and JPEG quality fixed while the file is being made.
+- **Transparent GIF previews** now show which parts disappear and which become opaque when the picture is saved.
+- **TIFF export** keeps the software name on a word boundary for any length of embedded picture link.
+- **Browser Print** asks you to retry when a layer or export is rendering or the picture cannot be captured. This keeps temporary layers and earlier pictures out of print preview.
+- **Copy Image** asks you to try again if a layer refresh would copy a blank picture.
+- Shared links and bookmarks preserve the exact settings of chaotic attractors, so a time-based Lorenz picture follows the same path when reopened.
+- After many turns of a 3D fractal, reopening a project or Gallery item restores the saved viewing angle.
+- Reopening a fractal from the Gallery keeps the angle you saved.
+- Motion Studio keeps the angle of a 3D fractal at each new keyframe when you preview or export the animation.
+- Zooming deeper into a shared fractal and sharing it again keeps the same center for the next viewer.
+- A pan moves the picture only once when the pointer leaves the canvas and comes back before you release the mouse button.
+- A long press or pinch started before switching layers or opening another project no longer changes the new picture.
+- At deep zoom, Back returns to the original point after a right-click or long press. Saving during the zoom keeps the current position.
+- Switching layers during a right-click zoom no longer moves the picture you switch to.
+- Back and Forward no longer move a new project or layer to a view from the previous one.
+- Editing one fractal weight and sharing the picture no longer rounds the other weights and changes the pattern.
+- Shared views preserve the exact center and zoom so fine details stay in the same place when reopened.
+- Shared links and bookmarks preserve the exact point you picked on the Julia pad, keeping zoomed details in place.
+- Bookmarks and shared links keep fine adjustments to fractal transforms so branches stay distinct at high zoom.
+- Shared links, PNG files and copied reports now leave out custom transforms and weights that the picture does not use.
+- Opening a project without a timeline now clears the previous project’s keyframes before you save.
+- **Custom Domain Coloring** keeps your formula in the flat view when you switch from a lifted surface. If WebGL2 is missing, the editor identifies the substitute picture.
+- **Domain Coloring** now removes bands at zero strength and keeps the lifted surface steady as you drag through zero rotation.
+- When you load two state files in quick succession, a slow first read can no longer replace the second picture.
+- Undo returns to the bookmarked picture when you edit it immediately after opening it.
+- Undo and Redo preserve the first edit on a variation sheet or a recovered autosave.
+- Undo and Redo keep edits made just before or after restoring a Gallery picture or loading a state file.
+- Motion Studio keyframes and templates keep your selected palette even when the pointer rests on another swatch.
+- Switching or copying layers during a palette preview now keeps each layer’s selected colors.
+- Saving a project while pointing at a palette now keeps the colors you selected.
+- Motion Studio now keeps each Custom 3D keyframe’s formula in previews and exported animations.
+- Selecting another layer no longer brings back old keyboard shortcuts when you save the project.
+- Changing the selected layer now keeps the print dimensions, DPI, supersampling and framing you chose for the composition.
+- **Recording.** If capture stops before any video arrives, Geometry and Fractal now explain what happened and skip the empty download.
+- **PNG Sequence.** A moving fractal no longer leaves old pixels in transparent areas of a PNG sequence.
+- **PNG Sequence.** Geometry patterns such as Flower of Life now keep the background transparent in PNG sequences when requested.
+- **Timeline.** After selecting a keyframe with Enter or Space, you can keep moving through the list with the arrow keys.
+- **Motion Studio.** Move handles remain visible in the editor and stay out of recorded, frame-exact and PNG motion output.
+- **Motion Studio.** Transparent PNG sequences preserve layer opacity and clear areas across frames, including static layers.
+- **2D formulas.** Error lines now count blank lines at the top of the editor. A comment after the last statement no longer breaks a valid formula.
+- **Undo.** Importing a large .cube color table no longer wipes out earlier edits or prevents Undo on later changes.
+- **Data Seeds.** Switching layers now clears the previous layer’s file field and restores the selected layer’s sharing options.
+- **Data Seeds.** Restoring a Live bookmark after sharing a local image now makes Live available and selects it again.
+- **Redo.** Saving a project or letting autosave run after Undo no longer discards the next Redo step.
+- **Small prints.** TIFF and EXR files now keep the displayed print density when the minimum pixel size raises it above 2400 DPI.
+- **360° prints.** Panoramas now use the requested height to calculate pixel limits and print density, even on very wide or tall paper.
+- **Image export.** If the browser returns PNG instead of WebP or JPEG, Reactor now explains how to save as PNG and skips the mislabeled download.
+- **Keyframes.** Adding a keyframe with Line Weight set to zero now keeps outlines off.
+- **Seeded animations.** A keyframe that changes patterns now applies the new pattern’s data settings whether you play through or jump straight to it.
+- **Voronoi.** Fill opacity now works independently of stroke opacity, and cells follow the fill opacity field. Cells and edges respect transparent palette colors, and zero Line Weight removes the edges.
+- **Geometry fills.** Turning down Stroke Opacity no longer fades filled shapes on the canvas or in exports.
+- **Shared pictures.** Opening a link or bookmark that needs a custom color table clears the previous picture’s grade while you find the file.
+- **Older geometry projects.** Opening an earlier drawing now restores its original figure even if you just used a different one, such as Egg or Fruit of Life.
+- **Sharing older projects.** A deep zoom opened from a file that stores only numeric coordinates now shares its own center instead of the previous picture’s.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.

@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-Yy6BqRGiJc3mKnkOALl2oVy7Jg045tEqbvVOQCAU7/s='; font-src 'self'; script-src 'self' 'sha256-ojpqTpfay653NP7o0quWpYAnYMlTYRJPaqqVKlIdUMI=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-44miFXHqdB4HBq3ZvHUw9poVzfOrDQzF5O7fgq3ILDA=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -1190,7 +1190,7 @@
           body>*:not(#print-art){display:none!important}
           body::before{display:none!important}
           html,body{background:#fff!important}
-          #print-art{display:block;width:100%;height:auto;max-height:calc(100vh - 24mm);object-fit:contain;margin:0 auto}
+          #print-art{color:#000;display:block;width:100%;height:auto;max-height:calc(100vh - 24mm);object-fit:contain;margin:0 auto}
         }
         .modal-overlay{display:none;position:fixed;inset:0;z-index:var(--z-overlay-low);background:var(--modal-overlay-bg);align-items:center;justify-content:center}
         .modal-overlay.open{display:flex}
@@ -4448,12 +4448,12 @@
 
 
 
-<!-- build: d45460222bb9 -->
+<!-- build: bcf334e7f902 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.16.0
+ * AEON -- Universal Dynamics Reactor v7.16.1
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7634,7 +7634,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.16.0';
+const APP_VERSION='7.16.1';
 
 
 
@@ -7643,10 +7643,10 @@ const APP_VERSION='7.16.0';
 
 
 
-const MISSION_BUILD_HASH='d45460222bb9';
-const MISSION_GIT_SHA='05501404760a2b3bba195bac355735b47f06b327';
+const MISSION_BUILD_HASH='bcf334e7f902';
+const MISSION_GIT_SHA='304391a941f5d46d0646fc54f8902172e23661a4';
 
-const MISSION_RENDER_HASH='3b0da11ad174';
+const MISSION_RENDER_HASH='9a12f56c5a15';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -10375,10 +10375,10 @@ return null;
 
 
 function _buildCustomFragSrc(formulaBody){
-const body = formulaBody.trim();
+
 return GL_FRAG.replace(
 /vec2 customIter\(vec2 z,vec2 c\)\{[^}]*\}/,
-`vec2 _userF(vec2 z,vec2 c){${body}}vec2 customIter(vec2 z,vec2 c){return _userF(z,c);}`
+() => `vec2 _userF(vec2 z,vec2 c){${formulaBody}\n}vec2 customIter(vec2 z,vec2 c){return _userF(z,c);}`
 );
 }
 
@@ -10514,7 +10514,7 @@ if(Number.isFinite(n)&&n>_LOOP_ITER_WARN) showToast(t('shader.huge-loop',{n:m[1]
 function applyCustomFormula(){
 const ta=document.getElementById('formula-editor');
 if(!ta)return;
-const code=ta.value.trim();
+const code=ta.value.trim() ? ta.value : '';   
 
 
 if(!code){ if(typeof showToast==='function')showToast(t('shader.formula-empty'),'warning'); return; }
@@ -11882,6 +11882,14 @@ const[r,g,b,pa]=palRGBA(t);
 return`rgba(${r},${g},${b},${(fo*ff*pa).toFixed(4)})`;
 }
 
+
+function _geoFillPath(c,path,alpha=1){
+const prior=c.globalAlpha;
+if(prior!==alpha)c.globalAlpha=alpha;
+try{ if(path===undefined)c.fill();else c.fill(path); }
+finally{ if(prior!==alpha)c.globalAlpha=prior; }
+}
+
 function hexPoints(rings){const pts=[];for(let q=-rings;q<=rings;q++)for(let r=Math.max(-rings,-q-rings);r<=Math.min(rings,-q+rings);r++)pts.push([(q+r*.5)*Math.sqrt(3),r*1.5]);return pts}
 
 
@@ -12858,6 +12866,8 @@ const WORKER_SAFE_PATTERNS=new Set([
 
 
 function _isWorkerSafePattern(){
+
+if(typeof _exportTransparentAlpha!=='undefined'&&_exportTransparentAlpha)return false;
 
 
 
@@ -13970,7 +13980,12 @@ histIdx=viewHistory.length-1;updateHistBtns();
 
 
 
-function clearViewHistory(){viewHistory=[];histIdx=-1;if(typeof updateHistBtns==='function')updateHistBtns();}
+function clearViewHistory(){
+if(typeof _cancelViewTouches==='function')_cancelViewTouches();
+
+if(zoomAnimId!==null){cancelAnimationFrame(zoomAnimId);zoomAnimId=null;}
+viewHistory=[];histIdx=-1;if(typeof updateHistBtns==='function')updateHistBtns();
+}
 
 
 
@@ -14827,8 +14842,7 @@ const cxAR=document.getElementById('cxAnimRot');
 if(cxAR)cxAR.checked=!!S.cxAnimRot;
 _syncSlider('cxAnimSpeed', S.cxAnimSpeed??0.4, v=>(+v).toFixed(2));
 _syncCxAnimSpeedRow();
-const cxL3=document.getElementById('cxLift3D');
-if(cxL3)cxL3.checked=!!S.cxLift3D;
+_syncCxLift();
 }
 }
 
@@ -15012,6 +15026,13 @@ function _mirrorControlsDead(){ return _rasterDrawerIgnores('mirror'); }
 function _syncCxAnimSpeedRow(){
 const row=document.getElementById('cx-anim-speed-row');
 if(row)row.classList.toggle('is-hidden',!(typeof S!=='undefined'&&S&&S.cxAnimRot));
+}
+
+function _syncCxLift(){
+const box=document.getElementById('cxLift3D');
+if(!box)return;
+box.disabled=S.cxFn==='custom';
+box.checked=!box.disabled && !!S.cxLift3D;
 }
 function syncMirrorUI(){
 const k=S.mirrorK||1,mH=!!S.mirrorH,mV=!!S.mirrorV;
@@ -16264,13 +16285,17 @@ el.textContent='';
 setTimeout(()=>{ el.textContent='Render complete'; }, 50);
 }
 
-function _showExportCancel(){
-const m=document.getElementById('export-modal');
+function _showExportCancel(preview){
+for(const id of ['exportTransparent','jpeg-quality']){
+const field=document.getElementById(id);if(field)field.disabled=!preview;
+}
 const cb=document.getElementById('export-cancel-btn');
 if(cb) cb.classList.remove('is-hidden');
 }
 function _hideExportCancel(){
-const m=document.getElementById('export-modal');
+for(const id of ['exportTransparent','jpeg-quality']){
+const field=document.getElementById(id);if(field)field.disabled=false;
+}
 const cb=document.getElementById('export-cancel-btn');
 if(cb) cb.classList.add('is-hidden');
 }
@@ -16438,7 +16463,14 @@ return;
 error.textContent='';
 const picture=document.getElementById('alpha-preview-picture');
 picture.width=canvas.width;picture.height=canvas.height;
-picture.getContext('2d').drawImage(canvas,0,0);
+const ctx=picture.getContext('2d');
+ctx.drawImage(canvas,0,0);
+
+if(exportFormat==='gif'){
+const pixels=ctx.getImageData(0,0,picture.width,picture.height);
+for(let i=3;i<pixels.data.length;i+=4)pixels.data[i]=pixels.data[i]<128?0:255;
+ctx.putImageData(pixels,0,0);
+}
 picture.hidden=false;_alphaPreviewKey=key;
 });
 if(drawn===false && generation===_alphaPreviewGeneration && _alphaPreviewAvailable()){
@@ -16573,6 +16605,8 @@ b ? res(b) : rej(new Error('toBlob returned null'));
 });
 _checkAbort(signal);
 
+if (format !== 'png' && blob.type !== mime) throw new Error('This browser could not encode ' + (format === 'webp' ? 'WebP' : 'JPEG') + '. Choose PNG instead.');
+
 
 let finalBlob=blob;
 if(format==='jpeg'){
@@ -16595,7 +16629,7 @@ const ratX=sbc+ST*4;
 const ratY=ratX+8;     
 
 const _tDesc=new TextEncoder().encode(_exportProvenanceText(W2+'x'+H2)+'\0'), _tSoft=new TextEncoder().encode('AEON '+APP_VERSION+'\0');
-const descO=ratY+8, softO=descO+_tDesc.length;
+const descO=ratY+8, softO=(descO+_tDesc.length+1)&~1;   
 const ido=(softO+_tSoft.length+1)&~1;      
 
 
@@ -16620,7 +16654,7 @@ new Uint8Array(buf,descO,_tDesc.length).set(_tDesc);new Uint8Array(buf,softO,_tS
 v.setUint16(bpso,16,true);v.setUint16(bpso+2,16,true);v.setUint16(bpso+4,16,true); 
 for(let r=0;r<ST;r++){v.setUint32(so+r*4,ido+r*rb,true);v.setUint32(sbc+r*4,rb,true)}
 
-const _tDPI=Math.max(72,Math.min(2400,(typeof _exportResolvedDPI!=='undefined' && _exportResolvedDPI) || (S&&S.exportDPI) || 300))|0;   
+const _tDPI = (typeof _exportResolvedDPI!=='undefined' && _exportResolvedDPI) || Math.max(72,Math.min(2400,(S && S.exportDPI) || 300)) | 0;
 v.setUint32(ratX,_tDPI,true);v.setUint32(ratX+4,1,true);
 v.setUint32(ratY,_tDPI,true);v.setUint32(ratY+4,1,true);
 
@@ -16745,10 +16779,9 @@ _checkAbort(signal);
 
 
 
-
 if (status) status.textContent = 'EXR: encoding…';
 if (bar) bar.style.setProperty('--progress', '95%');
-const _exrDPI = Math.max(72, Math.min(2400, (((typeof _exportResolvedDPI!=='undefined' && _exportResolvedDPI) || (S && S.exportDPI) || 300)) | 0));   
+const _exrDPI = (typeof _exportResolvedDPI!=='undefined' && _exportResolvedDPI) || Math.max(72,Math.min(2400,(S && S.exportDPI) || 300)) | 0;
 let bytes;
 if (typeof _encodeEXRHalfRGBA_zip === 'function' && typeof CompressionStream !== 'undefined') {
 bytes = await _encodeEXRHalfRGBA_zip(f32, W2, H2, { dpi: _exrDPI, comments: _exportProvenanceText(W2+'x'+H2) }, signal);
@@ -17318,9 +17351,12 @@ const f=inp.files[0];if(!f)return;
 
 
 if(f.size>10*1024*1024){showToast(t('state.save-file-too-large',{mb:(f.size/1024/1024).toFixed(1)}),'warning');return}
+
+const request=loadState.latest={};
 const target=typeof _dsActiveLayerId==='function'?_dsActiveLayerId():null;
 const reader=new FileReader();
 reader.onload=()=>{
+if(request!==loadState.latest)return;
 if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>reader.onload()))return;
 if(target!=null && target!==_dsActiveLayerId())return;
 
@@ -17361,6 +17397,8 @@ if(typeof _stopBackgroundRenderLoops==='function') _stopBackgroundRenderLoops();
 
 
 if(typeof stopTour==='function' && typeof _currentTour!=='undefined' && _currentTour) stopTour();
+
+if(typeof _histRecordLive==='function')_histRecordLive();
 
 
 
@@ -17546,10 +17584,7 @@ scheduleRender();
 S.juliaExplorer=false;S.orbitViz=false;
 if(typeof _exploreToolsSync==='function')_exploreToolsSync();
 
-
-
-
-if(typeof _histCheckpoint==='function')setTimeout(_histCheckpoint(false),100);
+if(typeof _histCheckpoint==='function')_histCheckpoint(false)();
 
 
 
@@ -17576,6 +17611,7 @@ showToast(t('state.load-failed',{error:e.message}),'warning');
 
 
 reader.onerror=()=>{
+if(request!==loadState.latest)return;
 const m=reader.error?reader.error.message:'unknown read error';
 if(typeof showToast==='function')showToast(t('state.read-file-failed',{m}),'warning');
 console.error('FileReader error for state import:',reader.error);
@@ -18761,20 +18797,36 @@ return snap;
 
 
 function _printSnapshot(){
+
+document.getElementById('print-art')?.remove();
+if(!(typeof _layerSwapInProgress==='function' && _layerSwapInProgress()) &&
+!(typeof _exportOwnsCanvas==='function' && _exportOwnsCanvas())){
 try{
 _pfxFinishNow();
 const src = glcv.classList.contains('is-shown') ? _glcvSnapshot() : cv;
-let art = document.getElementById('print-art');
-if(!art){ art = document.createElement('canvas'); art.id = 'print-art'; art.setAttribute('aria-hidden', 'true'); document.body.appendChild(art); }
+const art = document.createElement('canvas');
+art.id = 'print-art'; art.setAttribute('aria-hidden', 'true');
 art.width = src.width; art.height = src.height;
 art.getContext('2d').drawImage(src, 0, 0);
+document.body.appendChild(art);
+return;
 }catch(e){ console.warn('[print] snapshot failed', e); }
+}
+const note=document.createElement('p');
+note.id='print-art';
+note.textContent='Close print preview and try again when the picture is ready.';
+document.body.appendChild(note);
 }
 if(typeof window !== 'undefined' && window.addEventListener){
 window.addEventListener('beforeprint', _printSnapshot);
 }
 
 async function copyCanvasToClipboard(){
+
+if(typeof _swapReplayDepth!=='undefined' && _swapReplayDepth){
+showToast('Layers are updating. Try again when the picture is ready.','warning');
+return;
+}
 try{
 _pfxFinishNow();
 const isGL=glcv.classList.contains('is-shown');
@@ -22431,7 +22483,7 @@ _warpT,_fieldNoise01,_fieldT,_resolveColorT,_strokeAlphaField,_fillAlphaField,_p
 
 
 _opacGenParams,
-geoFillColor,
+geoFillColor,_geoFillPath,
 
 
 
@@ -23975,7 +24027,12 @@ else if(el.dataset.galleryAction==='delete')_confirmDestructive(el,{confirmLabel
 document.addEventListener('click',e=>{
 const el=e.target.closest('[data-kf-action]');if(!el)return;
 const idx=parseInt(el.dataset.kfIdx, 10);
-if(el.dataset.kfAction==='select')selectKf(idx);
+if(el.dataset.kfAction==='select'){
+
+const focused=document.activeElement===el;
+selectKf(idx);
+_restoreFocusAfterListRender(focused,[`#kf-list .kf-item[data-kf-idx="${idx}"]`]);
+}
 else if(el.dataset.kfAction==='preview')previewKeyframe(idx);
 else if(el.dataset.kfAction==='delete')removeKeyframe(idx);
 else if(el.dataset.kfAction==='move-up')swapKeyframes(idx, idx-1);
@@ -26348,6 +26405,7 @@ en: {
 'gpu.webgpu-failed':          'The fast renderer hit an error, so this view switched to the standard one.',
 'gpu.selfcheck-gl':           'Your graphics card failed a startup accuracy check, so fractals now render on the CPU for this session. Slower, but correct.',
 'gpu.selfcheck-wgpu':         'WebGPU failed a startup accuracy check, so it is off for this session and WebGL2 renders instead.',
+'gpu.custom-unavailable':     'Custom formulas need WebGL2. Showing z² instead.',
 'gpu.no-webgl2':              'Domain Coloring is rendering in slower compatibility mode in this browser.',
 'gpu.custom-shader-fail':     'Your custom formula did not compile, so z² is shown until you Apply a valid body.',
 'gpu.shader-fail':            '{fn} could not run on the graphics card, so it renders more slowly.',
@@ -32928,7 +32986,7 @@ const cx=(i===0?-R/2:R/2),cy=0,dist=Math.abs(cx);
 c.strokeStyle=geoElemColor(i,total,dist,R);
 if(S.fill)c.fillStyle=geoFillColor(i,total,dist,R);
 c.beginPath();c.arc(cx,cy,R,0,TAU);
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 }
 if(S.showGuides){
@@ -32951,12 +33009,12 @@ const cx=dx*side,cy=dy*side,dist=Math.sqrt(cx*cx+cy*cy);
 c.strokeStyle=geoElemColor(idx,total,dist,R);
 if(S.fill)c.fillStyle=geoFillColor(idx,total,dist,R);
 c.beginPath();c.arc(cx,cy,R,0,TAU);
-if(S.fill)c.fill();c.stroke();idx++;
+if(S.fill)_geoFillPath(c);c.stroke();idx++;
 }
 }
 }
 
-function drawEggOfLife(c,bR){const R=bR*2,total=6;for(let i=0;i<6;i++){const a=i*TAU/6,cx=R*Math.cos(a),cy=R*Math.sin(a);c.strokeStyle=geoElemColor(i,total,R,R);if(S.fill)c.fillStyle=geoFillColor(i,total,R,R);c.beginPath();c.arc(cx,cy,R,0,TAU);if(S.fill)c.fill();c.stroke()}}
+function drawEggOfLife(c,bR){const R=bR*2,total=6;for(let i=0;i<6;i++){const a=i*TAU/6,cx=R*Math.cos(a),cy=R*Math.sin(a);c.strokeStyle=geoElemColor(i,total,R,R);if(S.fill)c.fillStyle=geoFillColor(i,total,R,R);c.beginPath();c.arc(cx,cy,R,0,TAU);if(S.fill)_geoFillPath(c);c.stroke()}}
 
 
 
@@ -32990,7 +33048,7 @@ const e=cs[i];
 path.moveTo(e.cx+R,e.cy);
 path.arc(e.cx,e.cy,R,0,TAU);
 }
-if(S.fill)c.fill(path);
+if(S.fill)_geoFillPath(c,path);
 c.stroke(path);
 }
 }
@@ -33005,7 +33063,7 @@ const cx=pts[i][0]*R, cy=pts[i][1]*R, dist=Math.sqrt(cx*cx+cy*cy);
 c.strokeStyle=geoElemColor(i,total,dist,maxDist);
 if(S.fill)c.fillStyle=geoFillColor(i,total,dist,maxDist);
 c.beginPath();c.arc(cx,cy,R/2,0,TAU);
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 }
 }
@@ -33055,7 +33113,7 @@ const cx=pts[i][0], cy=pts[i][1], dist=Math.sqrt(cx*cx+cy*cy);
 c.strokeStyle=geoElemColor(i,total,dist,maxDist);
 if(S.fill)c.fillStyle=geoFillColor(i,total,dist,maxDist);
 c.beginPath();c.arc(cx,cy,R/2,0,TAU);
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 }
 }
@@ -33304,7 +33362,7 @@ for(let i=0;i<n;i++){
 const a1=(i/n)*TAU-TAU/n/2,a2=(i/n)*TAU+TAU/n/2,amid=(i/n)*TAU;
 c.beginPath();c.moveTo(petalInR*Math.cos(a1),petalInR*Math.sin(a1));
 c.quadraticCurveTo(petalR*1.08*Math.cos(amid),petalR*1.08*Math.sin(amid),petalInR*Math.cos(a2),petalInR*Math.sin(a2));
-if(S.fill){c.fillStyle=geoFillColor(idx,total*2,petalR,R);c.fill()}
+if(S.fill){c.fillStyle=geoFillColor(idx,total*2,petalR,R);_geoFillPath(c)}
 c.stroke();
 }
 }
@@ -33325,7 +33383,7 @@ c.moveTo(0,t.ay*iR);
 c.lineTo(-t.w*iR,t.by*iR);
 c.lineTo(t.w*iR,t.by*iR);
 c.closePath();
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 }
 
@@ -33405,7 +33463,7 @@ c.stroke();
 function _mandalaPalace(c,rad,doFill){
 const h=rad*0.72, d=h*0.30, w=h*0.34, t=d*0.50;
 c.beginPath();c.rect(-h,-h,h*2,h*2);
-if(doFill)c.fill();
+if(doFill)_geoFillPath(c);
 c.stroke();
 
 c.beginPath();c.rect(-h*0.82,-h*0.82,h*1.64,h*1.64);c.stroke();
@@ -33475,14 +33533,14 @@ const a=i*step, a0=a-step*0.5, a1=a+step*0.5;
 c.beginPath();
 c.moveTo(rad*Math.cos(a0),rad*Math.sin(a0));
 c.quadraticCurveTo(out*Math.cos(a),out*Math.sin(a),rad*Math.cos(a1),rad*Math.sin(a1));
-if(doFill)c.fill();
+if(doFill)_geoFillPath(c);
 c.stroke();
 }
 }
 
 
 function _mandalaMotif(c,kind,sz,doFill){
-const F=()=>{if(doFill)c.fill();c.stroke();};
+const F=()=>{if(doFill)_geoFillPath(c);c.stroke();};
 switch(kind){
 case'dot':{c.beginPath();c.arc(0,0,sz*0.42,0,TAU);const s0=c.fillStyle;c.fillStyle=c.strokeStyle;c.fill();c.fillStyle=s0;c.stroke();break;}
 case'circle':{c.beginPath();c.arc(0,0,sz,0,TAU);F();break;}
@@ -33590,7 +33648,7 @@ const R=bR*3,N=S.symmetry,depth=S.layers,rng=mulberry32(S.seed),totalE=depth*N+d
 
 let et;const _meEl=S.mandalaElement|0;
 if(_meEl>=1&&_meEl<=5)et=_meEl-1;else et=Math.floor(rng()*5);
-const hs=rng()>.4,alt=rng()>.5;for(let i=0;i<N;i++){const a=i*TAU/N;c.strokeStyle=geoElemColor(idx,totalE,midR,R);if(S.fill)c.fillStyle=geoFillColor(idx,totalE,midR,R);if(et===0){const cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.beginPath();c.arc(cx,cy,sz*.42,0,TAU);c.save();c.fillStyle=c.strokeStyle;c.fill();c.restore();c.stroke()}else if(et===1){const s2=alt&&i%2===0?sz*.6:sz,cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.beginPath();c.arc(cx,cy,s2,0,TAU);if(S.fill)c.fill();c.stroke()}else if(et===2){c.save();c.rotate(a);c.translate(midR,0);c.beginPath();c.ellipse(0,0,sz*1.3,sz*.5,0,0,TAU);if(S.fill)c.fill();c.stroke();c.restore()}else if(et===3){const cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.save();c.translate(cx,cy);c.rotate(a);c.beginPath();c.moveTo(0,-sz);c.lineTo(sz*.5,0);c.lineTo(0,sz);c.lineTo(-sz*.5,0);c.closePath();if(S.fill)c.fill();c.stroke();c.restore()}else{const cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.save();c.translate(cx,cy);c.rotate(a);c.beginPath();c.moveTo(sz*1.2,0);c.lineTo(-sz*.3,-sz*.5);c.lineTo(-sz*.3,sz*.5);c.closePath();if(S.fill)c.fill();c.stroke();c.restore()}if(hs){c.save();c.shadowBlur=0;c.strokeStyle=_bgIsDark()?'rgba(128,144,160,0.14)':'rgba(0,0,0,0.10)';c.lineWidth=S.lineWeight*.3*_lwK();c.beginPath();c.moveTo(innerR*Math.cos(a),innerR*Math.sin(a));c.lineTo(outerR*Math.cos(a),outerR*Math.sin(a));c.stroke();c.restore();c.lineWidth=S.lineWeight*_lwK();if(S.glow&&gi>0){c.shadowBlur=S.lineWeight*6*gi*_lwK();c.shadowColor=accentColor()}}idx++}}c.fillStyle=accentColor();c.beginPath();c.arc(0,0,R*.02,0,TAU);c.fill()}
+const hs=rng()>.4,alt=rng()>.5;for(let i=0;i<N;i++){const a=i*TAU/N;c.strokeStyle=geoElemColor(idx,totalE,midR,R);if(S.fill)c.fillStyle=geoFillColor(idx,totalE,midR,R);if(et===0){const cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.beginPath();c.arc(cx,cy,sz*.42,0,TAU);c.save();c.fillStyle=c.strokeStyle;c.fill();c.restore();c.stroke()}else if(et===1){const s2=alt&&i%2===0?sz*.6:sz,cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.beginPath();c.arc(cx,cy,s2,0,TAU);if(S.fill)_geoFillPath(c);c.stroke()}else if(et===2){c.save();c.rotate(a);c.translate(midR,0);c.beginPath();c.ellipse(0,0,sz*1.3,sz*.5,0,0,TAU);if(S.fill)_geoFillPath(c);c.stroke();c.restore()}else if(et===3){const cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.save();c.translate(cx,cy);c.rotate(a);c.beginPath();c.moveTo(0,-sz);c.lineTo(sz*.5,0);c.lineTo(0,sz);c.lineTo(-sz*.5,0);c.closePath();if(S.fill)_geoFillPath(c);c.stroke();c.restore()}else{const cx=midR*Math.cos(a),cy=midR*Math.sin(a);c.save();c.translate(cx,cy);c.rotate(a);c.beginPath();c.moveTo(sz*1.2,0);c.lineTo(-sz*.3,-sz*.5);c.lineTo(-sz*.3,sz*.5);c.closePath();if(S.fill)_geoFillPath(c);c.stroke();c.restore()}if(hs){c.save();c.shadowBlur=0;c.strokeStyle=_bgIsDark()?'rgba(128,144,160,0.14)':'rgba(0,0,0,0.10)';c.lineWidth=S.lineWeight*.3*_lwK();c.beginPath();c.moveTo(innerR*Math.cos(a),innerR*Math.sin(a));c.lineTo(outerR*Math.cos(a),outerR*Math.sin(a));c.stroke();c.restore();c.lineWidth=S.lineWeight*_lwK();if(S.glow&&gi>0){c.shadowBlur=S.lineWeight*6*gi*_lwK();c.shadowColor=accentColor()}}idx++}}c.fillStyle=accentColor();c.beginPath();c.arc(0,0,R*.02,0,TAU);c.fill()}
 
 function drawGoldenSpiral(c,bR){
 const R=bR*3,n=Math.max(3,S.layers+5),b=Math.log(PHI)/(Math.PI/2),
@@ -33809,7 +33867,7 @@ const col=geoElemColor(l*2+ti,S.layers*2,r,R);
 c.strokeStyle=col;c.beginPath();
 for(let i=0;i<4;i++){const a=i*TAU/3+off;if(i===0)c.moveTo(r*Math.cos(a),r*Math.sin(a));else c.lineTo(r*Math.cos(a),r*Math.sin(a))}
 c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(l*2+ti,S.layers*2,r,R);c.fill()}
+if(S.fill){c.fillStyle=geoFillColor(l*2+ti,S.layers*2,r,R);_geoFillPath(c)}
 c.stroke();
 });
 }
@@ -34200,7 +34258,7 @@ i===0?c.moveTo(t[0],t[1]):c.lineTo(t[0],t[1]);
 c.lineTo(v[0],v[1]);
 }
 c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(0,4,starR,outerR*1.06);c.fill()}
+if(S.fill){c.fillStyle=geoFillColor(0,4,starR,outerR*1.06);_geoFillPath(c)}
 c.stroke();
 
 c.strokeStyle=geoElemColor(1,4,(starR+outerR)/2,outerR*1.06);
@@ -34212,7 +34270,7 @@ c.beginPath();
 c.moveTo(inner[(i-1+n)%n][0],inner[(i-1+n)%n][1]);
 c.lineTo(m1[0],m1[1]);c.lineTo(tips[i][0],tips[i][1]);c.lineTo(m2[0],m2[1]);
 c.lineTo(inner[i][0],inner[i][1]);
-if(S.fill){c.fillStyle=geoFillColor(1,4,outerR*0.8,outerR*1.06);c.fill()}
+if(S.fill){c.fillStyle=geoFillColor(1,4,outerR*0.8,outerR*1.06);_geoFillPath(c)}
 c.stroke();
 }
 [outerR,outerR*1.06].forEach((r,ri)=>{
@@ -34234,7 +34292,7 @@ for(let i=0;i<n;i++){
 const a=i*TAU/n+off;
 const x=rho*Math.cos(a),y=rho*Math.sin(a);
 c.beginPath();c.arc(x,y,pr,0,TAU);
-if(S.fill){c.fillStyle=geoFillColor(2,5,rho,outerR);c.fill()}
+if(S.fill){c.fillStyle=geoFillColor(2,5,rho,outerR);_geoFillPath(c)}
 c.stroke();
 }
 
@@ -34255,7 +34313,7 @@ c.lineTo((rho-pr)*Math.cos(a),(rho-pr)*Math.sin(a));
 c.stroke();
 }
 c.beginPath();c.arc(0,0,ocR,0,TAU);
-if(S.fill){c.fillStyle=geoFillColor(4,5,0,outerR);c.fill()}
+if(S.fill){c.fillStyle=geoFillColor(4,5,0,outerR);_geoFillPath(c)}
 c.stroke();
 }
 
@@ -34348,7 +34406,7 @@ if(q>1&&_gcd2(p,q)!==1)continue;
 const r=S2(1/(2*q*q));
 c.strokeStyle=geoElemColor(q-1,qMax,r,span/2);
 c.beginPath();c.arc(X(p/q),base-r,r,0,TAU);   
-if(S.fill&&q>2){c.fillStyle=geoFillColor(q-1,qMax,r,span/2);c.fill()}
+if(S.fill&&q>2){c.fillStyle=geoFillColor(q-1,qMax,r,span/2);_geoFillPath(c)}
 c.stroke();
 }
 }
@@ -34372,7 +34430,7 @@ const drawC=(cir,idx,total,fill)=>{
 if(!cir)return;
 c.strokeStyle=geoElemColor(idx,total,Math.hypot(cir[0],cir[1])+cir[2],Ro*1.6);
 c.beginPath();c.arc(cir[0],cir[1],cir[2],0,TAU);
-if(fill&&S.fill){c.fillStyle=geoFillColor(idx,total,cir[2],Ro*1.6);c.fill()}
+if(fill&&S.fill){c.fillStyle=geoFillColor(idx,total,cir[2],Ro*1.6);_geoFillPath(c)}
 c.stroke();
 };
 
@@ -34418,7 +34476,7 @@ for(let s=0;s<_comps2;s++){
 let cur=s;for(let i=0;i<_per2;i++){const[x,y]=pts[cur];i===0?c.moveTo(x,y):c.lineTo(x,y);cur=(cur+skip2)%n;}
 c.closePath();
 }
-if(S.fill){c.fillStyle=geoFillColor(3,total,outerR,outerR);c.fill();}c.stroke();
+if(S.fill){c.fillStyle=geoFillColor(3,total,outerR,outerR);_geoFillPath(c);}c.stroke();
 
 
 if(n>=6){
@@ -34443,7 +34501,7 @@ for(let s=0;s<_comps3;s++){
 let cur=s;for(let i=0;i<_per3;i++){const[x,y]=pts2[cur];i===0?c.moveTo(x,y):c.lineTo(x,y);cur=(cur+skip3)%n;}
 c.closePath();
 }
-if(S.fill){c.fillStyle=geoFillColor(5,total,r2,outerR);c.fill();}c.stroke();
+if(S.fill){c.fillStyle=geoFillColor(5,total,r2,outerR);_geoFillPath(c,undefined,0.8);}c.stroke();
 c.globalAlpha=S.strokeOpacity;
 }
 
@@ -34508,7 +34566,7 @@ let sx=0, sy=0; for(const v of q){ sx+=v[0]; sy+=v[1]; }
 const u=((Math.atan2(sy,sx)+TAU/20)/TAU%1+1)%1, old=p.ix.filter((k)=>k<nT);
 const i=old.length ? (old.find((k)=>Math.floor(k*10/nT)===Math.floor(u*10)) ?? old[0]) : Math.min(nT-1,Math.floor(u*nT));
 c.strokeStyle=geoElemColor(type===0?i:nT-1-i,nT,dist,scale);
-if(S.fill){c.fillStyle=geoFillColor(type===0?i*2:i*2+1,nT*2,dist,scale);_penrosePath(c,p,true);c.fill();}
+if(S.fill){c.fillStyle=geoFillColor(type===0?i*2:i*2+1,nT*2,dist,scale);_penrosePath(c,p,true);_geoFillPath(c);}
 _penrosePath(c,p,false);c.stroke();
 }
 }
@@ -34665,7 +34723,7 @@ const ang=a1+d*s/ST,px=ctr[0]+rad*Math.cos(ang),py=ctr[1]+rad*Math.sin(ang);
 }
 }
 c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(L,layers,rr,maxR);c.fill();}
+if(S.fill){c.fillStyle=geoFillColor(L,layers,rr,maxR);_geoFillPath(c);}
 c.stroke();
 }
 }
@@ -34730,7 +34788,7 @@ const X=(j)=>(q[j]-mx)*f,Y=(j)=>(q[j+1]-my)*f;
 c.strokeStyle=geoElemColor(idx,total,q[8]/depth*R,R);
 if(S.fill)c.fillStyle=geoFillColor(idx,total,q[8]/depth*R,R);
 c.beginPath();c.moveTo(X(0),Y(0));c.lineTo(X(2),Y(2));c.lineTo(X(4),Y(4));c.lineTo(X(6),Y(6));c.closePath();
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 idx++;
 }
@@ -34940,7 +34998,7 @@ const cc=circles[i];
 path.moveTo(cc.x+cc.r,cc.y);
 path.arc(cc.x,cc.y,cc.r,0,TAU);
 }
-if(S.fill)c.fill(path);
+if(S.fill)_geoFillPath(c,path);
 c.stroke(path);
 }
 c.globalAlpha=baseAlpha;
@@ -35043,7 +35101,20 @@ const _voronoiHueJitter=(i)=>{
 
 return ((i*0.61803398875)%1+1)%1;
 };
-const siteColors=sites.map((_,i)=>{const[r,g,b]=palRGB((((_voronoiHueJitter(i)+i/n*0.15)*S.colorCycle+S.colorOffset)%1+1)%1);return[r,g,b]});
+
+
+const channels=css=>{
+if(css.startsWith('#'))return [...hexRgb(css),1];
+const [r,g,b,a=1]=css.slice(css.indexOf('(')+1,-1).split(',').map(Number);
+return [r,g,b,a];
+};
+
+const fillByte=S.fillOpacity>0?200*S.fillOpacity+55:0;
+const siteColors=sites.map(([x,y],i)=>{
+
+const [r,g,b,a]=palRGBA((((_voronoiHueJitter(i)+i/n*0.15)*S.colorCycle+S.colorOffset)%1+1)%1);
+return [r,g,b,Math.round(fillByte*a*_fillAlphaField(i,n,Math.hypot(x,y),L))];
+});
 for(let py=0;py<sz;py++){
 for(let px=0;px<sz;px++){
 const wx=(px/sz-0.5)*L*2,wy=(py/sz-0.5)*L*2;
@@ -35057,19 +35128,20 @@ else d=dx*dx+dy*dy;
 if(d<minD){minD=d;minI=i}
 });
 idx[py*sz+px]=minI;
-const ii=(py*sz+px)*4;const[r,g,b]=siteColors[minI];
-pd[ii]=r;pd[ii+1]=g;pd[ii+2]=b;pd[ii+3]=Math.round(S.fillOpacity*200+55);
+const ii=(py*sz+px)*4;const[r,g,b,a]=siteColors[minI];
+pd[ii]=r;pd[ii+1]=g;pd[ii+2]=b;pd[ii+3]=a;
 }
 }
 offCtx.putImageData(imgData,0,0);
 c.save();c.translate(-dispSz/2,-dispSz/2);
+c.globalAlpha=1;
 if(S.fill!==false)c.drawImage(offCanvas,0,0,dispSz,dispSz);
 
 
 
 
 
-if(S.strokeOpacity>0){
+if(S.strokeOpacity>0 && S.lineWeight!==0){
 const edgeCanvas=document.createElement('canvas');
 edgeCanvas.width=sz;edgeCanvas.height=sz;
 const edgeCtx=edgeCanvas.getContext('2d');
@@ -35078,18 +35150,8 @@ const ed=edgeImg.data;
 
 
 
-const sc=geoElemColor(0,1,0,1);
-let er=255,eg=255,eb=255;
-if(typeof sc==='string'){
-if(sc.startsWith('#')){
-const hex=sc.length===4?sc[1]+sc[1]+sc[2]+sc[2]+sc[3]+sc[3]:sc.slice(1,7);
-er=parseInt(hex.slice(0,2),16)||255;
-eg=parseInt(hex.slice(2,4),16)||255;
-eb=parseInt(hex.slice(4,6),16)||255;
-} else if(sc.startsWith('rgb')){
-const m=sc.match(/\d+/g);if(m&&m.length>=3){er=+m[0];eg=+m[1];eb=+m[2];}
-}
-}
+const [er,eg,eb,alpha]=channels(geoElemColor(0,1,0,1));
+const edgeAlpha=Math.round(alpha*255);
 const lw=Math.max(1,Math.round(S.lineWeight||1));
 for(let py=0;py<sz;py++){
 for(let px=0;px<sz;px++){
@@ -35105,7 +35167,7 @@ for(let dx=0;dx<lw;dx++){
 const tx=px+dx,ty=py+dy;
 if(tx<sz&&ty<sz){
 const ti=(ty*sz+tx)*4;
-ed[ti]=er;ed[ti+1]=eg;ed[ti+2]=eb;ed[ti+3]=255;
+ed[ti]=er;ed[ti+1]=eg;ed[ti+2]=eb;ed[ti+3]=edgeAlpha;
 }
 }
 }
@@ -35289,7 +35351,7 @@ for(let i=lo;i<hi;i++){
 path.moveTo(xs[i]+dotR,ys[i]);
 path.arc(xs[i],ys[i],dotR,0,TAU);
 }
-if(S.fill)c.fill(path);
+if(S.fill)_geoFillPath(c,path);
 c.stroke(path);
 }
 }
@@ -35365,7 +35427,7 @@ const cy=verts.reduce((a,v)=>a+v[1],0)/verts.length;
 const dist=Math.hypot(cx,cy);
 c.strokeStyle=geoElemColor(ci,total,dist,r10*3.5);
 c.beginPath();verts.forEach(([x,y],i)=>i===0?c.moveTo(x,y):c.lineTo(x,y));c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(ci,total,dist,r10*3.5);c.fill();}
+if(S.fill){c.fillStyle=geoFillColor(ci,total,dist,r10*3.5);_geoFillPath(c);}
 c.stroke();
 }
 
@@ -35578,7 +35640,7 @@ c.strokeStyle=geoElemColor(pi,total,dist,1);
 if(S.fill){c.fillStyle=geoFillColor(pi,total,dist,1);c.beginPath();
 
 poly.forEach((v,i)=>{const x=v[0]*R,y=v[1]*R;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});
-c.closePath();c.fill();
+c.closePath();_geoFillPath(c);
 }
 for(let i=0;i<poly.length;i++){
 const A=poly[i], B=poly[(i+1)%poly.length];
@@ -35607,7 +35669,7 @@ for(let i=start;i<end;i++){
 const x=vertsBuf[i*2]*R, y=vertsBuf[i*2+1]*R;
 if(i===start)c.moveTo(x,y); else c.lineTo(x,y);
 }
-c.closePath();c.fill();
+c.closePath();_geoFillPath(c);
 }
 for(let i=start;i<end;i++){
 const A=[vertsBuf[i*2], vertsBuf[i*2+1]];
@@ -35751,7 +35813,7 @@ c.strokeStyle=geoElemColor(i,5,dist,R);
 c.beginPath();
 v.forEach((p,k)=>{if(k===0)c.moveTo(p[0],p[1]);else c.lineTo(p[0],p[1]);});
 c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(i,5,dist,R);c.fill();}
+if(S.fill){c.fillStyle=geoFillColor(i,5,dist,R);_geoFillPath(c);}
 c.stroke();
 }
 }
@@ -35803,7 +35865,7 @@ c.strokeStyle=geoElemColor(i,5,dist,R);
 c.beginPath();
 v.forEach((p,k)=>{if(k===0)c.moveTo(p[0],p[1]);else c.lineTo(p[0],p[1]);});
 c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(i,5,dist,R);c.fill();}
+if(S.fill){c.fillStyle=geoFillColor(i,5,dist,R);_geoFillPath(c);}
 c.stroke();
 }
 }
@@ -36001,7 +36063,7 @@ if(n)c.lineTo(X,Y); else c.moveTo(X,Y);
 c.closePath();
 c.strokeStyle=geoElemColor(k, ops.length, unit, bR);
 c.stroke();
-if(S.fill){c.fillStyle=geoFillColor(k, ops.length, unit, bR); c.fill();}
+if(S.fill){c.fillStyle=geoFillColor(k, ops.length, unit, bR); _geoFillPath(c);}
 }
 }
 c.restore();
@@ -36436,7 +36498,7 @@ c.quadraticCurveTo(a[0]+ex/4+nx,a[1]+ey/4+ny,mx,my);
 c.quadraticCurveTo(a[0]+ex*.75-nx,a[1]+ey*.75-ny,b[0],b[1]);
 }
 c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(i,12,dist,R);c.fill();}
+if(S.fill){c.fillStyle=geoFillColor(i,12,dist,R);_geoFillPath(c);}
 c.stroke();
 }
 }
@@ -36799,6 +36861,16 @@ if (_dcFallbackToasted.has(key)) return;
 _dcFallbackToasted.add(key);
 if (typeof showToast === 'function') showToast(t('app.warning-prefixed', {msg}), 'warning');
 }
+function _dcCustomUnavailable(recovered=false){
+const msg = typeof t === 'function' ? t('gpu.custom-unavailable') : 'Custom formulas need WebGL2. Showing z² instead.';
+const status = typeof document !== 'undefined' && document.getElementById('cxCustomStatus');
+if (recovered) {
+if (status && status.textContent === msg) { status.textContent = ''; delete status.dataset.state; }
+return;
+}
+if (status && status.textContent !== msg) { status.textContent = msg; status.dataset.state = 'err'; }
+_dcWarnFallback('custom-unavailable', msg);
+}
 function _dcRenderGPU(c, fnId, p){
 
 if (!(fnId in _DC_FS_BODIES)) return false;     
@@ -36807,7 +36879,8 @@ if (!(fnId in _DC_FS_BODIES)) return false;
 if (p.halfRe < _DC_GPU_ZOOM_FLOOR) return false;
 const gl = _dcGetGL();
 if (!gl) {
-_dcWarnFallback('no-webgl2',
+if (fnId === 'custom') _dcCustomUnavailable();
+else _dcWarnFallback('no-webgl2',
 typeof t === 'function' ? t('gpu.no-webgl2') : 'Domain Coloring is rendering in slower compatibility mode in this browser.');
 return false;
 }
@@ -36877,7 +36950,8 @@ const ss = p.ss|0 || 1;
 const cw = p.canvasWi|0, ch = p.canvasHi|0;
 const px = new Uint8Array(p.Wi * p.Hi * 4);
 gl.readPixels(0, 0, p.Wi, p.Hi, gl.RGBA, gl.UNSIGNED_BYTE, px);
-if (gl.isContextLost()) { _dcDropGL(); return false; }   
+if (gl.isContextLost()) { _dcDropGL(); if(fnId==='custom')_dcCustomUnavailable(); return false; }
+if(fnId==='custom')_dcCustomUnavailable(true);
 const img = c.createImageData(cw, ch);
 if (ss === 1) {
 const rowBytes = p.Wi * 4;
@@ -36978,7 +37052,7 @@ const rot = +S.cxRot || 0;
 const tauR = (Array.isArray(S.cxTau) && isFinite(+S.cxTau[0])) ? +S.cxTau[0] : 0.5;
 const tauI = (Array.isArray(S.cxTau) && isFinite(+S.cxTau[1])) ? +S.cxTau[1] : 0.866025403784;
 const bandFreq = Math.min(20, Math.max(0.1, +S.cxBandFreq || 1));
-const bandStr = Math.max(0, Math.min(1, +S.cxBandStrength || 0.5));
+const bandStr = Math.max(0, Math.min(1, Number.isFinite(S.cxBandStrength) ? S.cxBandStrength : 0.5));
 const layers = Math.max(1, Math.min(20, S.layers | 0));   
 const bandsPerOctave = layers * bandFreq;
 
@@ -37156,8 +37230,8 @@ verts[j*(G+1) + i] = { u, v, h, arg, mag, isOK };
 
 
 
-const rotX = +S.rotX || 0.6;
-const rotY = +S.rotY || -0.4;
+const rotX = Number.isFinite(S.rotX) ? S.rotX : 0.6;
+const rotY = Number.isFinite(S.rotY) ? S.rotY : -0.4;
 const XS = 1.0, YS = 1.0, HS = 0.55;
 const TAU = Math.PI * 2;
 const tris = [];
@@ -37227,7 +37301,7 @@ c.restore();
 function drawDomainColoring(c,bR){
 
 
-if (S.cxLift3D) { _drawDCSurface3D(c, bR); return; }
+if (S.cxLift3D && S.cxFn !== 'custom') { _drawDCSurface3D(c, bR); return; }
 const Wi=c.canvas.width|0, Hi=c.canvas.height|0;
 
 
@@ -37248,7 +37322,7 @@ const rot=+S.cxRot||0;
 const tauR=(Array.isArray(S.cxTau)&&isFinite(+S.cxTau[0]))?+S.cxTau[0]:0.5;
 const tauI=(Array.isArray(S.cxTau)&&isFinite(+S.cxTau[1]))?+S.cxTau[1]:0.866025403784;
 const bandFreq=Math.min(20, Math.max(0.1, +S.cxBandFreq||1));
-const bandStr=Math.max(0, Math.min(1, +S.cxBandStrength||0.5));
+const bandStr=Math.max(0, Math.min(1, Number.isFinite(S.cxBandStrength)?S.cxBandStrength:0.5));
 
 
 
@@ -38004,6 +38078,7 @@ c.stroke();
 }
 }
 
+c.globalAlpha=1;
 c.fillStyle=geoFillColor(0, 1, bR, bR);
 c.beginPath(); c.arc(cFoci, 0, Math.max(2, S.lineWeight*0.5), 0, TAU); c.fill();
 c.beginPath(); c.arc(-cFoci, 0, Math.max(2, S.lineWeight*0.5), 0, TAU); c.fill();
@@ -38145,7 +38220,7 @@ c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 for(const p of _penroseJoin(tris, 'AB')){
 const ci=p.type==='kite'?0:1;
 c.strokeStyle=geoElemColor(ci, 2, bR, bR);
-if(S.fill){ c.fillStyle=geoFillColor(ci, 2, bR, bR); _penrosePath(c, p, true); c.fill(); }
+if(S.fill){ c.fillStyle=geoFillColor(ci, 2, bR, bR); _penrosePath(c, p, true); _geoFillPath(c); }
 _penrosePath(c, p, false); c.stroke();
 }
 c.restore();
@@ -38197,7 +38272,7 @@ c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 for(const p of _penroseJoin(tris, 'BC')){
 const ci=p.type==='red'?0:1;
 c.strokeStyle=geoElemColor(ci, 2, bR, bR);
-if(S.fill){ c.fillStyle=geoFillColor(ci, 2, bR, bR); _penrosePath(c, p, true); c.fill(); }
+if(S.fill){ c.fillStyle=geoFillColor(ci, 2, bR, bR); _penrosePath(c, p, true); _geoFillPath(c); }
 _penrosePath(c, p, false); c.stroke();
 }
 c.restore();
@@ -38263,7 +38338,7 @@ c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 const draw=(P, ci)=>{
 if(Math.hypot(P[0][0], P[0][1])>E+bR) return;
 c.beginPath(); c.moveTo(P[0][0], P[0][1]); for(let i=1;i<P.length;i++) c.lineTo(P[i][0], P[i][1]); c.closePath();
-if(S.fill){ c.fillStyle=geoFillColor(ci, 4, bR, bR); c.fill(); }
+if(S.fill){ c.fillStyle=geoFillColor(ci, 4, bR, bR); _geoFillPath(c); }
 c.strokeStyle=geoElemColor(ci, 4, bR, bR); c.stroke();
 };
 for(const P of pents) draw(P, 0);
@@ -38296,7 +38371,7 @@ c.lineTo(r2*Math.cos(a1), r2*Math.sin(a1));
 c.lineTo(r2*Math.cos(a2), r2*Math.sin(a2));
 c.lineTo(r1*Math.cos(a2), r1*Math.sin(a2));
 c.closePath();
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 }
 c.restore();
@@ -38357,7 +38432,7 @@ if(S.fill)c.fillStyle=geoFillColor(t.kind, 2, bR, bR);
 c.beginPath();
 for(let i=0;i<4;i++){ const x=(t.quad[i][0]-cx)*scale, y=(t.quad[i][1]-cy)*scale; if(i===0)c.moveTo(x,y); else c.lineTo(x,y); }
 c.closePath();
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 }
 c.restore();
@@ -38403,7 +38478,7 @@ const t=tris[i];
 c.strokeStyle=geoElemColor(i%2, 2, bR, bR);
 if(S.fill)c.fillStyle=geoFillColor(i%2, 2, bR, bR);
 c.beginPath(); c.moveTo(t[0][0],t[0][1]); c.lineTo(t[1][0],t[1][1]); c.lineTo(t[2][0],t[2][1]); c.closePath();
-if(S.fill)c.fill();
+if(S.fill)_geoFillPath(c);
 c.stroke();
 }
 c.restore();
@@ -38645,7 +38720,7 @@ ds[b]+=mod*scale;dn[b]++;
 for(let b=0;b<B;b++){
 if(!dn[b])continue;
 const d=ds[b]/dn[b];
-if(S.fill){c.fillStyle=geoFillColor(b,B,d,scale);c.fill(paths[b]);}
+if(S.fill){c.fillStyle=geoFillColor(b,B,d,scale);_geoFillPath(c,paths[b]);}
 c.strokeStyle=geoElemColor(b,B,d,scale);
 c.stroke(paths[b]);
 }
@@ -40925,6 +41000,21 @@ delete cleaned[key];
 _dropInvalidEnumKey('pattern', typeof GTYPE_LABELS !== 'undefined' ? GTYPE_LABELS : undefined, 'pattern');
 _dropInvalidEnumKey('fractalType', typeof FRACTAL_REGISTRY !== 'undefined' ? FRACTAL_REGISTRY : undefined, 'fractalType');
 
+
+if ((cleaned.mode === 'geometry' || cleaned.mode === 'fractal') && cleaned.pattern && typeof DS !== 'undefined') {
+for (const k of ['flowerFigure','kolamStyle','kolamExtra','geodesicDual','lifeRule',
+'cyclicStates','cyclicThreshold','butterflyWings','compoundCopies','penroseSet','starStellation','monotileShape']) {
+if (!(k in raw) && k in DS) cleaned[k] = DS[k];
+}
+}
+
+
+for (const axis of ['centerX','centerY']) {
+const key = axis + 'Str';
+if (Number.isFinite(cleaned[axis]) && typeof cleaned[key] !== 'string' && _allowedStateKeys.has(key))
+cleaned[key] = String(cleaned[axis]);
+}
+
 const fileArgs=cleaned.dataSeeds?.args;
 if(fileArgs?._file && typeof fileArgs._file.arrayBuffer!=='function'){
 const args={...fileArgs};
@@ -40941,14 +41031,6 @@ return cleaned;
 
 
 function _omitDef(v,d){return v===d?undefined:v;}
-
-
-
-
-
-
-
-
 
 
 
@@ -41001,6 +41083,10 @@ const publicLink=scope==='public';
 
 
 const fractal=S.mode==='fractal', geometry=S.mode==='geometry';
+
+const maps=fractal && S.fractalType!=='ifs_polygon' && typeof IFS_DEFS!=='undefined'
+? IFS_DEFS[S.fractalType]?.tf?.length : 0;
+const includeMaps=value=>!publicLink || (maps>0 && value.length===maps);
 const grammar=!publicLink || (geometry && S.pattern==='l-system' && S.lsysPreset==='custom');
 const domain=!publicLink || (geometry && S.pattern==='domain-coloring' && S.cxFn==='custom');
 
@@ -41013,12 +41099,10 @@ const sourceMismatch=(payloadSource && payloadSource!==S.dataSeeds.sourceId) ||
 
 
 const _isAttr=(S.fractalType||'').startsWith('attractor_');
-return {v:_HASH_CURRENT_V,mode:S.mode,ft:S.fractalType,cx:+S.centerX.toFixed(12),cy:+S.centerY.toFixed(12),
-
-
+return {v:_HASH_CURRENT_V,mode:S.mode,ft:S.fractalType,cx:+S.centerX,cy:+S.centerY,
 
 ...((S.zoom||1)>1e9 && typeof S.centerXStr==='string' ? {cxs:S.centerXStr,cys:S.centerYStr} : {}),
-z:+S.zoom.toFixed(6),jr:+S.juliaReal.toFixed(6),ji:+S.juliaImag.toFixed(6),
+z:+S.zoom,jr:+S.juliaReal,ji:+S.juliaImag,
 ...((+S.viewRot||0)?{vrot:+(+S.viewRot).toFixed(2)}:{}),   
 ..._shareLoneLayerLook(),
 
@@ -41176,8 +41260,9 @@ lsca:+(S.lsysCustomAngle??60).toFixed(2),
 
 cpj:S.chaosProj||'xz',
 xcm:S.chaosColor==='density'?'density':undefined,
-ifw:Array.isArray(S.ifsWeights)?S.ifsWeights.slice(0,64).map(n=>+(+n||0).toFixed(5)):undefined,
-ift:Array.isArray(S.ifsCustomTf)?S.ifsCustomTf.slice(0,64).map(row=>Array.isArray(row)?row.slice(0,6).map(n=>+(+n||0).toFixed(6)):[0,0,0,0,0,0]):undefined,   
+ifw:Array.isArray(S.ifsWeights) && includeMaps(S.ifsWeights)?S.ifsWeights.slice(0,64).map(n=>+n||0):undefined,
+
+ift:Array.isArray(S.ifsCustomTf) && includeMaps(S.ifsCustomTf)?S.ifsCustomTf.slice(0,64).map(row=>Array.isArray(row)?row.slice(0,6).map(n=>+n||0):[0,0,0,0,0,0]):undefined,   
 lxa:grammar&&typeof S.lsysCustomAxiom==='string'?S.lsysCustomAxiom.slice(0,256):undefined,
 lxr:grammar&&typeof S.lsysCustomRules==='string'?S.lsysCustomRules.slice(0,512):undefined,
 lpr:typeof S.lsysPreset==='string'?S.lsysPreset.slice(0,48):undefined,
@@ -41320,13 +41405,13 @@ lfr:(typeof S.lifeRule==='string'&&S.lifeRule!=='B3/S23')?S.lifeRule:undefined,
 sts:(Number.isFinite(+S.starStellation)&&Math.round(S.starStellation)!==1)?Math.round(S.starStellation):undefined,
 p4w:(S.polytope4dWRate!=null&&Math.abs(S.polytope4dWRate-1)>1e-3)?+S.polytope4dWRate.toFixed(2):undefined,
 
-xa:(S.chaosA!=null&&(_isAttr||Math.abs(S.chaosA-10)>1e-4))?+S.chaosA.toFixed(4):undefined,
-xb:(S.chaosB!=null&&(_isAttr||Math.abs(S.chaosB-28)>1e-4))?+S.chaosB.toFixed(4):undefined,
-xc:(S.chaosC!=null&&(_isAttr||Math.abs(S.chaosC-2.667)>1e-4))?+S.chaosC.toFixed(4):undefined,
-xd:(S.chaosD!=null&&(_isAttr||Math.abs(S.chaosD-0.7)>1e-4))?+S.chaosD.toFixed(4):undefined,
-cx0:(S.chaosX0!=null&&(_isAttr||Math.abs(S.chaosX0-0.1)>1e-4))?+S.chaosX0.toFixed(4):undefined,
-cy0:(S.chaosY0!=null&&(_isAttr||Math.abs(S.chaosY0)>1e-4))?+S.chaosY0.toFixed(4):undefined,
-cz0:(S.chaosZ0!=null&&(_isAttr||Math.abs(S.chaosZ0)>1e-4))?+S.chaosZ0.toFixed(4):undefined,
+xa:(S.chaosA!=null&&(_isAttr||Math.abs(S.chaosA-10)>1e-4))?+S.chaosA:undefined,
+xb:(S.chaosB!=null&&(_isAttr||Math.abs(S.chaosB-28)>1e-4))?+S.chaosB:undefined,
+xc:(S.chaosC!=null&&(_isAttr||Math.abs(S.chaosC-2.667)>1e-4))?+S.chaosC:undefined,
+xd:(S.chaosD!=null&&(_isAttr||Math.abs(S.chaosD-0.7)>1e-4))?+S.chaosD:undefined,
+cx0:(S.chaosX0!=null&&(_isAttr||Math.abs(S.chaosX0-0.1)>1e-4))?+S.chaosX0:undefined,
+cy0:(S.chaosY0!=null&&(_isAttr||Math.abs(S.chaosY0)>1e-4))?+S.chaosY0:undefined,
+cz0:(S.chaosZ0!=null&&(_isAttr||Math.abs(S.chaosZ0)>1e-4))?+S.chaosZ0:undefined,
 xit:((S.chaosIter|0)!==500000)?(S.chaosIter|0):undefined,
 
 cgv:((S.cgVertices|0)!==5)?(S.cgVertices|0):undefined,
@@ -41724,8 +41809,8 @@ fp:   { type:'number', min:0.5,  max:8 },
 
 
 
-r3x:  { type:'number', min:-1e4, max:1e4 },       
-r3y:  { type:'number', min:-1e4, max:1e4 },       
+r3x:  { type:'number', min:-1e4, max:1e4, orbit:true },       
+r3y:  { type:'number', min:-1e4, max:1e4, orbit:true },       
 qj:   { type:'array',  length:4, item:{ type:'number', min:-2, max:2 } }, 
 
 cpj:  { type:'enum',   values:['xy','yz','xz'] },                         
@@ -41910,6 +41995,8 @@ if (!Number.isInteger(v)) return { ok: false };
 return { ok: true, value: Math.min(def.max, Math.max(def.min, v)) };
 case 'number':
 if (typeof v !== 'number' || !Number.isFinite(v)) return { ok: false };
+
+if(def.orbit && (v<def.min||v>def.max))return {ok:true,value:_normalize3dRotAccum(v)};
 return { ok: true, value: Math.min(def.max, Math.max(def.min, v)) };
 case 'bool':
 return { ok: true, value: !!v };
@@ -42767,23 +42854,16 @@ if(snap.pfxt!=null)S.pfxTonemap=snap.pfxt;
 if(snap.pfxv!=null){S.pfxVignette=!!snap.pfxv;S.pfxVigStr=snap.pfxvs??S.pfxVigStr;S.pfxVigR=snap.pfxvr??S.pfxVigR;}
 if(snap.pfxg!=null){S.pfxGrain=!!snap.pfxg;S.pfxGrainStr=snap.pfxgs??S.pfxGrainStr;}
 if(snap.pfxc!=null){S.pfxCA=!!snap.pfxc;S.pfxCAOff=snap.pfxco??S.pfxCAOff;}
-if(snap.pfxl){
-if(snap.pfxln&&LUT_PRESETS&&LUT_PRESETS[snap.pfxln]){
+if(snap.pfxl && snap.pfxln && _isRegistryMember(snap.pfxln,LUT_PRESETS)){
 
 _lutData=LUT_PRESETS[snap.pfxln];_builtinLUTName=snap.pfxln;S.pfxLUT=true;
 const label=snap.pfxln.charAt(0).toUpperCase()+snap.pfxln.slice(1)+' (built-in)';
 const nameEl=document.getElementById('lut-name');if(nameEl)_setIconText(nameEl,'check',' '+label);
 const dz=document.getElementById('lut-dropzone');if(dz)_setIconText(dz,'check',' '+label);
-}else if(snap.pfxl){
-
-showToast(t('share.lut-reimport-hint'),'info');
-}
 }else{
 
 
-
-
-
+if(snap.pfxl)showToast(t('share.lut-reimport-hint'),'info');
 S.pfxLUT=false; _lutData=null; _builtinLUTName=null;
 const _ln=document.getElementById('lut-name');if(_ln)_ln.textContent='None';
 const _dz=document.getElementById('lut-dropzone');if(_dz){if(typeof t==='function')_dz.textContent=t('postfx.lut-dropzone-prompt');}
@@ -43021,6 +43101,7 @@ if(snap.fmt!=null)S.flameMotionTime=snap.fmt;
 if(typeof snap.dsid==='string'&&snap.dsid&&typeof DATA_SOURCES==='object'&&DATA_SOURCES[snap.dsid]){
 S.dataSeeds=S.dataSeeds||{sourceId:null,args:{},lastPayload:null};
 S.dataSeeds.sourceId=snap.dsid;
+S.dataSeedsShareMode=snap.dssnap===1?'snapshot':'live';
 if(typeof snap.dsa==='string'){
 try{
 const obj=JSON.parse(_b64uDec(snap.dsa));
@@ -43047,7 +43128,6 @@ payload.vector=Array.isArray(payload.vector)?payload.vector:[];
 payload.categorical=payload.categorical||{};
 payload.meta=payload.meta||{sourceId:snap.dsid,fetchedAt:Date.now()};
 S.dataSeeds.lastPayload=payload;
-S.dataSeedsShareMode='snapshot';
 }
 }catch(_e){}
 }
@@ -43066,6 +43146,7 @@ S.dataSeedsShareMode='live';
 const _dsSel=document.getElementById('ds-source'); if(_dsSel)_dsSel.value='';
 if(typeof _ds_renderArgsPanel==='function') _ds_renderArgsPanel(null);
 }
+if(typeof _ds_syncShareModeForSource==='function')_ds_syncShareModeForSource();
 if(typeof _pfxSyncUI==='function')_pfxSyncUI();
 if(typeof _syncColorOpacityFieldUI==='function')_syncColorOpacityFieldUI();
 
@@ -43099,8 +43180,9 @@ if(_tx)_setRangeValue(_tx,S.trapMix);if(_txv)_txv.textContent=(+S.trapMix).toFix
 
 
 if(typeof selectType==='function')selectType(S.fractalType);
-if(snap.cx!=null)S.centerX=snap.cx;
-if(snap.cy!=null)S.centerY=snap.cy;
+
+if(snap.cx!=null){S.centerX=snap.cx;S.centerXStr=String(snap.cx);}
+if(snap.cy!=null){S.centerY=snap.cy;S.centerYStr=String(snap.cy);}
 
 
 
@@ -44741,6 +44823,8 @@ throw e;
 }
 });
 } finally { _histPause = _hp; }
+
+if (!_hp && typeof _histRecordLive==='function') _histRecordLive();
 }
 
 
@@ -45775,7 +45859,7 @@ case 'cgRestrict':       S.cgRestrict=v||'none'; if(typeof scheduleRender==='fun
 
 
 case 'formula-preset':   loadFormulaPreset(parseInt(v, 10)); break;
-case 'cxFn':             {S.cxFn=String(v||'z2');
+case 'cxFn':             {S.cxFn=String(v||'z2'); _syncCxLift();
 const row=document.getElementById('cx-custom-row');
 if(row)row.classList.toggle('is-hidden',S.cxFn!=='custom');
 
@@ -45855,7 +45939,7 @@ if(from!=null&&to!=null)flameSetXaos(parseInt(from, 10),parseInt(to, 10),el.valu
 
 
 
-function animZoomTo(tx,ty,factor,dur){
+function animZoomTo(tx,ty,factor,dur,txStr=String(tx),tyStr=String(ty)){
 
 
 
@@ -45869,14 +45953,22 @@ const sx=S.centerX,sy=S.centerY,sz=S.zoom,tz=sz*factor,t0=performance.now();
 
 
 
+
+const ax=typeof _hiCenterStr==='function'?_hiCenterStr('x'):String(sx);
+const ay=typeof _hiCenterStr==='function'?_hiCenterStr('y'):String(sy);
+function syncCenter(e){
+const blend=e<1 && typeof _hiLerpStr==='function';
+S.centerXStr=blend?_hiLerpStr(ax,txStr,e):e===1?txStr:String(S.centerX);
+S.centerYStr=blend?_hiLerpStr(ay,tyStr,e):e===1?tyStr:String(S.centerY);
+}
 function frame(now){if(typeof _swapHoldsUserWrites==='function'&&_swapHoldsUserWrites()){zoomAnimId=requestAnimationFrame(frame);return;}   
-const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:-1+(4-2*t)*t;S.centerX=sx+(tx-sx)*e;S.centerY=sy+(ty-sy)*e;S.zoom=_clampZoom(sz*Math.pow(factor,e));updateZoomUI();if(typeof _wgpuRenderInFlight==='undefined'||!_wgpuRenderInFlight)render();if(t<1)zoomAnimId=requestAnimationFrame(frame);else{zoomAnimId=null;scheduleRender();pushView()}}
+const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:-1+(4-2*t)*t;S.centerX=sx+(tx-sx)*e;S.centerY=sy+(ty-sy)*e;syncCenter(e);S.zoom=_clampZoom(sz*Math.pow(factor,e));updateZoomUI();if(typeof _wgpuRenderInFlight==='undefined'||!_wgpuRenderInFlight)render();if(t<1)zoomAnimId=requestAnimationFrame(frame);else{zoomAnimId=null;scheduleRender();pushView()}}
 if(zoomAnimId)cancelAnimationFrame(zoomAnimId);pushView();
 
 
 
 if(typeof _prefersReducedMotion==='function' && _prefersReducedMotion()){
-S.centerX=tx;S.centerY=ty;S.zoom=_clampZoom(tz);updateZoomUI();
+S.centerX=tx;S.centerY=ty;syncCenter(1);S.zoom=_clampZoom(tz);updateZoomUI();
 zoomAnimId=null;scheduleRender();pushView();return;
 }
 zoomAnimId=requestAnimationFrame(frame)}
@@ -46214,7 +46306,7 @@ const _GEO_3D_PROJECTION_PATTERNS=new Set([
 
 'enneper','scherk','geodesic-polyhedron',
 ]);
-const _isGeo3DOr4D=()=>(typeof isGeo3D==='function'&&isGeo3D())||(typeof _4D_PATTERN_SET!=='undefined'&&_4D_PATTERN_SET.has(S.pattern))||_has3DVariantActive()||_GEO_3D_PROJECTION_PATTERNS.has(S.pattern)||(S.pattern==='domain-coloring'&&!!S.cxLift3D);
+const _isGeo3DOr4D=()=>(typeof isGeo3D==='function'&&isGeo3D())||(typeof _4D_PATTERN_SET!=='undefined'&&_4D_PATTERN_SET.has(S.pattern))||_has3DVariantActive()||_GEO_3D_PROJECTION_PATTERNS.has(S.pattern)||(S.pattern==='domain-coloring'&&!!S.cxLift3D&&S.cxFn!=='custom');
 cv.addEventListener('mousedown',e=>{
 if(e.button!==0)return;
 
@@ -46359,6 +46451,7 @@ if(e.button!==0)return;
 
 
 if(typeof _layerMoveActive!=='undefined' && _layerMoveActive)return;
+if(!drag.active)return; 
 
 if(drag.active&&_swapHoldsUserWrites()){const d={...drag};drag.active=false;_deferDuringLayerSwap(()=>{Object.assign(drag,d);cv.dispatchEvent(new MouseEvent('mouseup',e));});return;}
 
@@ -46477,13 +46570,8 @@ if(S.mode==='fractal'){
 if(_isFractal3D(S.fractalType)){
 S.zoom=Math.max(_zoom3DFloor(S.fractalType),Math.min(50,S.zoom*0.5));updateZoomUI();scheduleRender();if(typeof pushView==='function')pushView();
 }else{
-const rect=cv.getBoundingClientRect(),
-sc=FRACTAL_VIEW_WIDTH/(Math.min(W,H)*S.zoom),
-_do=_rotV((e.clientX-rect.left)/rect.width*W*sc-_viewCenterPx()*sc,(e.clientY-rect.top)/rect.height*H*sc-H/2*sc),   
-_dox=_do[0],_doy=_do[1],
-tx=S.centerX+_dox,ty=S.centerY+_doy;
-if(typeof _hiNavAddDelta==='function')_hiNavAddDelta(_dox,_doy);   
-animZoomTo(tx,ty,0.5,500);   
+const {wx,wy,wxStr,wyStr}=_screenToFractal(e.clientX,e.clientY);
+animZoomTo(wx,wy,0.5,500,wxStr,wyStr);
 }
 }else{ 
 S.geoScale=Math.max(.2,Math.min(5,S.geoScale*0.5));if(typeof _syncGeoScaleUI==='function')_syncGeoScaleUI();scheduleRender();if(typeof pushView==='function')pushView();
@@ -46513,11 +46601,6 @@ return true;
 cv.addEventListener('wheel',e=>{
 
 if(typeof _layerMoveActive!=='undefined' && _layerMoveActive)return;
-
-
-
-
-
 
 clearTimeout(_clickZoomTimer);
 
@@ -46612,6 +46695,14 @@ function _touchDistance(p1, p2) {
 const dx = p1.x - p2.x, dy = p1.y - p2.y;
 return Math.hypot(dx, dy);
 }
+
+function _cancelViewTouches() {
+_cancelLongPress();
+_touchPointers.clear();
+_multiTouchActive=false;
+_pinchInitialDist=0;
+_pinchAnchor=_twoFingerLastMid=null;
+}
 function _cancelLongPress() {
 if (_longPressTimer) { clearTimeout(_longPressTimer); _longPressTimer = null; }
 _longPressStart = null;
@@ -46654,8 +46745,7 @@ if (_swapHoldsUserWrites() && _deferDuringLayerSwap(_longPressFire)) return;
 if (!_longPressStart || _touchPointers.size !== 1) return;
 if (S.mode === 'fractal' && !_isFractal3D(S.fractalType)) {
 const { wx, wy, wxStr, wyStr } = _screenToFractal(_longPressStart.x, _longPressStart.y);
-if(typeof wxStr === 'string'){ S.centerXStr = wxStr; S.centerYStr = wyStr; }   
-animZoomTo(wx, wy, 0.5, 500);   
+animZoomTo(wx,wy,0.5,500,wxStr,wyStr);
 
 
 
@@ -46804,7 +46894,7 @@ if (e.pointerType !== 'touch') return;
 
 
 if (typeof _coordBarEndMotion==='function') _coordBarEndMotion();
-_touchPointers.delete(e.pointerId);
+if (!_touchPointers.delete(e.pointerId)) return;
 _cancelLongPress();
 if (_touchPointers.size < 2) {
 if (_multiTouchActive) {
@@ -50643,6 +50733,74 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.16.1',
+date:'2026-12-20',
+headline:'Shared links and saved projects keep the exact picture, prints keep the size you set, and Undo keeps your edits.',
+items:[
+'<strong>Record Video</strong> reports a failed download request and lets you record again.',
+'<strong>Video recordings</strong> use the visible layer names and seed when the selected layer contributes no pixels.',
+'<strong>Export filenames</strong> use the visible artwork’s type and seed when the selected layer is hidden or fully transparent.',
+'<strong>Export proof</strong> shows a fresh sample when you change the size or format before confirming a large export.',
+'<strong>Export proof</strong> stays open when you start a large export right after another one finished. The dialog used to close by itself and the large export never started.',
+'<strong>Large print proofs</strong> use the same pixel grid as the print when supersampling reaches the canvas limit.',
+'<strong>Image export</strong> keeps transparency and JPEG quality fixed while the file is being made.',
+'<strong>Transparent GIF previews</strong> now show which parts disappear and which become opaque when the picture is saved.',
+'<strong>TIFF export</strong> keeps the software name on a word boundary for any length of embedded picture link.',
+'<strong>Browser Print</strong> asks you to retry when a layer or export is rendering or the picture cannot be captured. This keeps temporary layers and earlier pictures out of print preview.',
+'<strong>Copy Image</strong> asks you to try again if a layer refresh would copy a blank picture.',
+'Shared links and bookmarks preserve the exact settings of chaotic attractors, so a time-based Lorenz picture follows the same path when reopened.',
+'After many turns of a 3D fractal, reopening a project or Gallery item restores the saved viewing angle.',
+'Reopening a fractal from the Gallery keeps the angle you saved.',
+'Motion Studio keeps the angle of a 3D fractal at each new keyframe when you preview or export the animation.',
+'Zooming deeper into a shared fractal and sharing it again keeps the same center for the next viewer.',
+'A pan moves the picture only once when the pointer leaves the canvas and comes back before you release the mouse button.',
+'A long press or pinch started before switching layers or opening another project no longer changes the new picture.',
+'At deep zoom, Back returns to the original point after a right-click or long press. Saving during the zoom keeps the current position.',
+'Switching layers during a right-click zoom no longer moves the picture you switch to.',
+'Back and Forward no longer move a new project or layer to a view from the previous one.',
+'Editing one fractal weight and sharing the picture no longer rounds the other weights and changes the pattern.',
+'Shared views preserve the exact center and zoom so fine details stay in the same place when reopened.',
+'Shared links and bookmarks preserve the exact point you picked on the Julia pad, keeping zoomed details in place.',
+'Bookmarks and shared links keep fine adjustments to fractal transforms so branches stay distinct at high zoom.',
+'Shared links, PNG files and copied reports now leave out custom transforms and weights that the picture does not use.',
+'Opening a project without a timeline now clears the previous project’s keyframes before you save.',
+'<strong>Custom Domain Coloring</strong> keeps your formula in the flat view when you switch from a lifted surface. If WebGL2 is missing, the editor identifies the substitute picture.',
+'<strong>Domain Coloring</strong> now removes bands at zero strength and keeps the lifted surface steady as you drag through zero rotation.',
+'When you load two state files in quick succession, a slow first read can no longer replace the second picture.',
+'Undo returns to the bookmarked picture when you edit it immediately after opening it.',
+'Undo and Redo preserve the first edit on a variation sheet or a recovered autosave.',
+'Undo and Redo keep edits made just before or after restoring a Gallery picture or loading a state file.',
+'Motion Studio keyframes and templates keep your selected palette even when the pointer rests on another swatch.',
+'Switching or copying layers during a palette preview now keeps each layer’s selected colors.',
+'Saving a project while pointing at a palette now keeps the colors you selected.',
+'Motion Studio now keeps each Custom 3D keyframe’s formula in previews and exported animations.',
+'Selecting another layer no longer brings back old keyboard shortcuts when you save the project.',
+'Changing the selected layer now keeps the print dimensions, DPI, supersampling and framing you chose for the composition.',
+'<strong>Recording.</strong> If capture stops before any video arrives, Geometry and Fractal now explain what happened and skip the empty download.',
+'<strong>PNG Sequence.</strong> A moving fractal no longer leaves old pixels in transparent areas of a PNG sequence.',
+'<strong>PNG Sequence.</strong> Geometry patterns such as Flower of Life now keep the background transparent in PNG sequences when requested.',
+'<strong>Timeline.</strong> After selecting a keyframe with Enter or Space, you can keep moving through the list with the arrow keys.',
+'<strong>Motion Studio.</strong> Move handles remain visible in the editor and stay out of recorded, frame-exact and PNG motion output.',
+'<strong>Motion Studio.</strong> Transparent PNG sequences preserve layer opacity and clear areas across frames, including static layers.',
+'<strong>2D formulas.</strong> Error lines now count blank lines at the top of the editor. A comment after the last statement no longer breaks a valid formula.',
+'<strong>Undo.</strong> Importing a large .cube color table no longer wipes out earlier edits or prevents Undo on later changes.',
+'<strong>Data Seeds.</strong> Switching layers now clears the previous layer’s file field and restores the selected layer’s sharing options.',
+'<strong>Data Seeds.</strong> Restoring a Live bookmark after sharing a local image now makes Live available and selects it again.',
+'<strong>Redo.</strong> Saving a project or letting autosave run after Undo no longer discards the next Redo step.',
+'<strong>Small prints.</strong> TIFF and EXR files now keep the displayed print density when the minimum pixel size raises it above 2400 DPI.',
+'<strong>360° prints.</strong> Panoramas now use the requested height to calculate pixel limits and print density, even on very wide or tall paper.',
+'<strong>Image export.</strong> If the browser returns PNG instead of WebP or JPEG, Reactor now explains how to save as PNG and skips the mislabeled download.',
+'<strong>Keyframes.</strong> Adding a keyframe with Line Weight set to zero now keeps outlines off.',
+'<strong>Seeded animations.</strong> A keyframe that changes patterns now applies the new pattern’s data settings whether you play through or jump straight to it.',
+'<strong>Voronoi.</strong> Fill opacity now works independently of stroke opacity, and cells follow the fill opacity field. Cells and edges respect transparent palette colors, and zero Line Weight removes the edges.',
+'<strong>Geometry fills.</strong> Turning down Stroke Opacity no longer fades filled shapes on the canvas or in exports.',
+'<strong>Shared pictures.</strong> Opening a link or bookmark that needs a custom color table clears the previous picture’s grade while you find the file.',
+'<strong>Older geometry projects.</strong> Opening an earlier drawing now restores its original figure even if you just used a different one, such as Egg or Fruit of Life.',
+'<strong>Sharing older projects.</strong> A deep zoom opened from a file that stores only numeric coordinates now shares its own center instead of the previous picture’s.',
+],
+},
+{
+
 version:'7.16.0',
 date:'2026-12-18',
 headline:'See the file size before you record, large windows stay smooth with Bloom, and edits survive closing and opening.',
@@ -50829,28 +50987,6 @@ headline:'Kleinian opens with its whole chain in view, and the website\'s Quater
 items:[
 '<strong>Kleinian opens with its whole chain in view.</strong> The default view cut about half a percent of the circle chain off the bottom edge; it now opens a little smaller, with room for the chain\'s lower tip.',
 '<strong>The website gallery\'s Quaternion Julia image matches the studio again.</strong> The tile had drifted brighter than the studio\'s own render and was never refreshed; it is now a fresh capture, and a check compares the tile with that capture.',
-],
-},
-{
-
-version:'7.14.4',
-date:'2026-12-07',
-headline:'Every IFS copy shows, and many figures open filling the frame.',
-items:[
-'<strong>Gyroid, Schwarz P Surface and Schwarz D Surface are gone, and the geometry catalog now holds 76 figures.</strong> They drew a scatter of points near each surface rather than the surface, and the studio has no way to draw an implicit surface as one. Enneper and Scherk, which are drawn as true surfaces, stay in Topology &amp; Symmetry. A share link or bookmark that names one of the three says it is no longer in the catalog.',
-'<strong>Catalog descriptions match the figures available in the studio.</strong> The README, foreword, landing page and coverage guide now distinguish catalog entries from their settings, and Composite Polyhedron uses its family name in the catalog.',
-'<strong>Every copy of an IFS fractal now shows.</strong> Each copy of a Sierpiński gasket, carpet, Cantor dust, fern, Lévy curve, dragon or chaos-game polygon takes its own palette color, and the first copy took the palette\'s first stop, which sits within a few shades of the canvas on almost every palette, so one copy of the figure seemed to be missing. The copies now take colors from the brighter part of the palette.',
-'<strong>Newton sin(z) shows its basins as clean stripes.</strong> Each basin took its color from the angle of the root it converged to, but every root of sin(z) lies on the real axis, so the central basin came out as grain and the others shared two colors. Each basin now takes the color of its own root, and the seed control opens it on the edge between two basins instead of inside the central one.',
-'<strong>Gumowski-Mira and Hopalong open on the whole attractor.</strong> Gumowski-Mira\'s default view showed about a tenth of its orbit, so it looked nearly empty; Hopalong\'s sat off-center. Both now open centered on their orbit.',
-'<strong>Small figures fill the frame.</strong> Star of David, Lissajous, hypocycloid, epicycloid, Celtic knot, spirograph, Cassini ovals, Lissajous knot, Voderberg, Scherk surface, geodesic polyhedron, Hopf fibration, butterfly curve, Pythagoras tree, cyclic automaton, phyllotaxis and Poincaré disk drew at a third of the frame or less; each now fills about three quarters of its height, at every Layers value and view rotation it allows.',
-'<strong>Hopf fibration no longer throws a fibre off the frame,</strong> the golden spiral\'s squares now tile the golden rectangle around the spiral instead of floating beside it, and the torus knot opens facing you instead of edge-on.',
-'<strong>Gray-Scott opens on a field of growing shapes instead of one small blob.</strong> The reaction now starts from ten small patches spread over the field, so the default view fills with its pattern.',
-'<strong>Pinwheel opens at subdivision depth 2,</strong> so its triangles read in the Catalog preview instead of blurring into noise; the Depth control still reaches 5.',
-'<strong>Large IFS prints match the screen.</strong> A print export of an IFS fractal drew at most 8 million points, so a big print came out sparser and darker than the view it was made from; an export now draws up to 200 million, and past that it evens out the brightness the missing points would have added.',
-'<strong>Halvorsen, Thomas, Rössler and Aizawa open on their whole attractor.</strong> Halvorsen\'s default view cut off the top of its orbit and Thomas\'s the bottom, and Rössler and Aizawa sat well off center, so their Catalog previews looked cropped. Each now opens centered on its orbit.',
-'<strong>Enneper surface stays inside the frame as it turns.</strong> At some view angles its wings reached almost twice the frame\'s height, and its Catalog preview ran off the top edge. It now draws at a size that fits at every angle.',
-'<strong>Indra\'s Pearls draws its whole limit set, and its Catalog preview reads.</strong> The picture came from a random walk through the group, which kept returning to a few short words, so the default view and its Catalog preview showed a faint scatter. It now visits the group\'s reduced words in turn, shares its points out by how far each branch reaches, and shows both parabolic cusps on one finite view in larger marks.',
-'<strong>Flame exports past 8 million samples keep the view\'s tone.</strong> An export that asked the flame renderer for more samples than its 8 million cap drew its faint regions darker than the screen. Its tone mapping now scales the density it measured up to the samples the export asked for.',
 ],
 },
 ];
@@ -53718,6 +53854,8 @@ if (typeof toastWarning === 'function') toastWarning(t('file.save-busy'));
 return null;
 }
 
+if (typeof _palPreviewRevertSilent === 'function') _palPreviewRevertSilent();
+
 
 
 
@@ -53825,6 +53963,7 @@ if (typeof pushHist === 'function') pushHist();
 _loadProject(project);
 COMP_LAYERS[0][_sheetReturn] = { pre, ids: COMP_LAYERS.map(l => l.id) };
 _varSheetSync();
+if (typeof _histCheckpoint === 'function') _histCheckpoint(false)();
 _setDocDirty(true);
 if (typeof showToast === 'function') showToast(t('varsheet.made', { n: project.layers.length }), 'success');
 }
@@ -54329,6 +54468,8 @@ if(typeof _stopBackgroundRenderLoops==='function') _stopBackgroundRenderLoops();
 
 if(typeof stopTour==='function' && typeof _currentTour!=='undefined' && _currentTour) stopTour();
 
+if(!seeding && typeof _histRecordLive==='function')_histRecordLive();
+
 
 if(typeof dsClear==='function') dsClear();
 
@@ -54414,6 +54555,11 @@ if(miEl){_setRangeValue(miEl,snap.maxIter);document.getElementById('maxIter-v').
 
 if(Array.isArray(S.interiorColor)){const _ic=document.getElementById('interiorColor');if(_ic)_ic.value='#'+S.interiorColor.slice(0,3).map(n=>(n|0).toString(16).padStart(2,'0')).join('');}
 changeFractalType();
+
+if(snap.viewRot!=null){
+S.viewRot=snap.viewRot;
+if(typeof _syncViewRotUI==='function')_syncViewRotUI();
+}
 } else {
 const ptSel=document.getElementById('patternType');
 if(ptSel)ptSel.value=snap.pattern;
@@ -54537,11 +54683,7 @@ if(typeof renderCompLayerList==='function')renderCompLayerList();
 
 
 
-
-
-
-
-if(typeof _histCheckpoint==='function')setTimeout(_histCheckpoint(seeding),100);
+if(typeof _histCheckpoint==='function')_histCheckpoint(seeding)();
 
 
 
@@ -55619,6 +55761,8 @@ c.globalAlpha=S.strokeOpacity;
 
 
 function _kfSnapshot(){
+
+if(typeof _palPreviewRevertSilent==='function')_palPreviewRevertSilent();
 return {
 cx:S.centerX, cy:S.centerY,
 
@@ -55648,6 +55792,8 @@ viewRot:+S.viewRot||0,
 
 
 rotX:S.rotX||0, rotY:S.rotY||0,
+...(S.mode==='fractal'&&typeof _isFractal3D==='function'&&_isFractal3D(S.fractalType)
+? {_3dRotX:S._3dRotX||0,_3dRotY:S._3dRotY||0} : {}),
 juliaReal:S.juliaReal||0, juliaImag:S.juliaImag||0,
 
 
@@ -55656,11 +55802,12 @@ juliaReal:S.juliaReal||0, juliaImag:S.juliaImag||0,
 fractalPower:S.fractalPower??2,
 maxIter:S.maxIter||256,
 layers:S.layers||3, geoScale:S.geoScale||1,
-lineWeight:S.lineWeight||1.5,
+lineWeight:S.lineWeight??1.5,
 strokeOpacity:S.strokeOpacity!==undefined?S.strokeOpacity:1,
 fillOpacity:S.fillOpacity!==undefined?S.fillOpacity:0.15,
 mirrorH:!!S.mirrorH, mirrorV:!!S.mirrorV, mirrorK:S.mirrorK||1,
 customFormula:S.customFormula||'',
+...(S.mode==='fractal' && S.fractalType==='custom_3d' ? {customFormula3D:S.customFormula3D} : {}),
 mode:S.mode, fractalType:S.fractalType, pattern:S.pattern, pal:S.palette,
 
 
@@ -55865,6 +56012,12 @@ try{changePalette();}finally{if(typeof _histPause!=='undefined')_histPause=_hp;}
 function _applyKfType(kf){
 if(!kf)return;
 if(typeof kf.customFormula==='string' && kf.customFormula!==S.customFormula) S.customFormula=kf.customFormula;
+if(kf.mode==='fractal' && kf.fractalType==='custom_3d' && typeof kf.customFormula3D==='string' && kf.customFormula3D!==S.customFormula3D){
+
+const editor=document.getElementById('formula-editor-3d');
+if(editor && editor.value===S.customFormula3D) editor.value=kf.customFormula3D;
+S.customFormula3D=kf.customFormula3D;
+}
 if(kf.mode && kf.mode!==S.mode && typeof switchMode==='function') switchMode(kf.mode);
 if(kf.mode==='fractal'){
 
@@ -55890,6 +56043,13 @@ S.pattern=_kfP; const _pt=document.getElementById('patternType'); if(_pt)_pt.val
 }
 }
 
+
+function _kfOrbit(a,b,t){
+for(const k of ['_3dRotX','_3dRotY']){
+const x=a[k],y=b[k],v=Number.isFinite(x)&&Number.isFinite(y)?x+(y-x)*t:t>=1?y:x;
+if(Number.isFinite(v)&&Number.isFinite(Math.fround(v)))S[k]=v;
+}
+}
 function previewKeyframe(idx){
 if(_kfEditBusy())return;
 const kf=KEYFRAMES[idx];if(!kf)return;
@@ -55909,6 +56069,7 @@ if(typeof stopTour==='function' && typeof _currentTour!=='undefined' && _current
 if(kf.dsSnapshot&&typeof applySeedPayload==='function'){
 applySeedPayload(kf.dsSnapshot);
 }
+_kfOrbit(kf,kf,0);
 S.centerX=kf.cx;S.centerY=kf.cy;
 
 
@@ -56152,7 +56313,7 @@ elastic:     t=>t===0||t===1?t:-Math.pow(2,10*t-10)*Math.sin((t*10-10.75)*(2*Mat
 
 
 
-let _animDsKf=-1;
+let _animDsKf=-1, _animDsType;
 
 
 
@@ -56191,7 +56352,12 @@ _applyKfType(e>=1?b:a);
 
 {
 const _dsK=(e>=0.5)?i:(i-1), _dsSrc=(e>=0.5)?b:a;
-if(_dsK!==_animDsKf){if(_dsSrc.dsSnapshot&&typeof applySeedPayload==='function')applySeedPayload(_dsSrc.dsSnapshot);_animDsKf=_dsK;}
+
+const type=S.mode==='fractal'?S.fractalType:S.pattern;
+if(_dsK!==_animDsKf || type!==_animDsType){
+if(_dsSrc.dsSnapshot&&typeof applySeedPayload==='function')applySeedPayload(_dsSrc.dsSnapshot);
+_animDsKf=_dsK; _animDsType=type;
+}
 }
 
 
@@ -56279,6 +56445,7 @@ S.geoRotation=aR+dR*e;
 
 
 
+_kfOrbit(a,b,e);
 S.rotX=Math.max(-1e4,Math.min(1e4,lerp(a.rotX,b.rotX)));S.rotY=Math.max(-1e4,Math.min(1e4,lerp(a.rotY,b.rotY)));
 S.layers=Math.max(1,Math.min(64,Math.round(lerp(a.layers,b.layers))));
 
@@ -57215,14 +57382,14 @@ let writeFailed=false;
 _rdPngMotion=_scaleDensitySamples((_pngExpW*_pngExpH)/Math.max(1,_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH)));
 
 
+
+_pngPrevTA=_exportTransparentAlpha; _exportTransparentAlpha=!!exportTransparent;
 if(typeof _prepLayerCachesForMotionExport==='function')await _prepLayerCachesForMotionExport(_pngOrigGW,_pngOrigGH);
 _animDsKf=-1;   
 
 
 
 let _pngGlSnap=null;
-
-_pngPrevTA=_exportTransparentAlpha; _exportTransparentAlpha=!!exportTransparent;
 for(let i=0;i<totalFrames;i++){
 if(_animRecorder==='PNG_SEQ_ABORT')break;
 
@@ -57330,7 +57497,11 @@ if(!_pngGlSnap||_pngGlSnap.width!==glcv.width||_pngGlSnap.height!==glcv.height){
 _pngGlSnap=document.createElement('canvas');
 _pngGlSnap.width=glcv.width;_pngGlSnap.height=glcv.height;
 }
-try{ _pngGlSnap.getContext('2d').drawImage(glcv,0,0); }catch(_e){ _pngGlSnap=null;  }
+try{
+const snap=_pngGlSnap.getContext('2d');
+snap.globalCompositeOperation='copy';   
+snap.drawImage(glcv,0,0);
+}catch(_e){ _pngGlSnap=null;  }
 } else {
 _pngGlSnap=null;   
 }
@@ -58169,6 +58340,35 @@ _recStream=null;
 showGLError('Recording could not start: '+((err&&err.message)||'canvas capture or codec unavailable'));
 }
 
+function _saveLiveRecording(mime,seconds,sizeControls,flow){
+
+try{ _downloadLiveRecording(mime,seconds,sizeControls,flow); }
+catch(_){
+recordedChunks=[];
+showGLError('The video could not be saved.');
+}
+}
+function _downloadLiveRecording(mime,seconds,sizeControls,flow){
+const blob=new Blob(recordedChunks,{type:mime.split(';')[0]});
+recordedChunks=[];
+if(!blob.size){
+showGLError('No video data was captured. Nothing saved.');
+return;
+}
+if(seconds&&typeof _rememberVideoSize==='function')_rememberVideoSize('live',{blob,seconds},sizeControls);
+const ext=mime.startsWith('video/mp4')?'mp4':'webm';
+const d=new Date(),pad=n=>String(n).padStart(2,'0');
+const _ts=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+const layers=typeof _exportFilenameLayers==='function'?_exportFilenameLayers():[S];
+const subject=layers.includes(S)?S:layers[0];
+const type=typeof _exportTypeStem==='function'?_exportTypeStem(layers):(S.mode==='fractal'?S.fractalType:S.pattern);
+const name=`aeon-${type}-${flow?'flow':'recording'}-seed${subject?.seed??0}-${_ts}.${ext}`;
+const url=URL.createObjectURL(blob);
+try{ triggerDownload(url,name); }
+catch(err){ URL.revokeObjectURL(url); throw err; }
+}
+
+
 async function toggleRecord(){
 if(isRecording){stopRecording();return}
 
@@ -58204,7 +58404,6 @@ mime=await _pickRecorderMime(8000000);
 _recordStartFailed(stream, err);
 return;
 } finally { _recStarting=false; }
-const vidExt=mime.startsWith('video/mp4')?'mp4':'webm';
 recordedChunks=[];
 try{
 mediaRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});
@@ -58227,17 +58426,7 @@ showGLError('Recording error: '+msg+'. The download may be incomplete.');
 };
 const sizeControls=typeof _captureVideoControls==='function'?_captureVideoControls('live'):null;
 mediaRecorder.onstop=()=>{
-const blob=new Blob(recordedChunks,{type:mime.split(';')[0]});
-if(elapsed>=dur&&typeof _rememberVideoSize==='function')_rememberVideoSize('live',{blob,seconds:dur},sizeControls);
-recordedChunks=[];
-const url=URL.createObjectURL(blob);
-
-
-const _d=new Date();const _p=n=>String(n).padStart(2,'0');
-const _ts=`${_d.getFullYear()}${_p(_d.getMonth()+1)}${_p(_d.getDate())}-${_p(_d.getHours())}${_p(_d.getMinutes())}${_p(_d.getSeconds())}`;
-const _type=S.mode==='fractal'?S.fractalType:S.pattern;
-const fname=`aeon-${_type}-recording-seed${S.seed||0}-${_ts}.${vidExt}`;
-triggerDownload(url,fname);   
+_saveLiveRecording(mime,elapsed>=dur?dur:0,sizeControls,false);
 recBtn.textContent='⏺ Record';recBtn.classList.remove('is-recording');recSt.classList.add('is-hidden');
 isRecording=false;
 
@@ -58353,7 +58542,6 @@ if(_flowStartedHere && colorFlowId)toggleColorFlow();
 _recordStartFailed(stream, err);
 return;
 } finally { _recStarting=false; }
-const vidExt2=mime.startsWith('video/mp4')?'mp4':'webm';
 recordedChunks=[];
 try{
 mediaRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});
@@ -58374,14 +58562,7 @@ showGLError('Recording error: '+msg+'. The download may be incomplete.');
 };
 const sizeControls=typeof _captureVideoControls==='function'?_captureVideoControls('live'):null;
 mediaRecorder.onstop=()=>{
-const blob=new Blob(recordedChunks,{type:mime.split(';')[0]});
-if(elapsed>=dur&&typeof _rememberVideoSize==='function')_rememberVideoSize('live',{blob,seconds:dur},sizeControls);
-recordedChunks=[];
-const url=URL.createObjectURL(blob);
-
-const _d=new Date();const _p=n=>String(n).padStart(2,'0');
-const _ts=`${_d.getFullYear()}${_p(_d.getMonth()+1)}${_p(_d.getDate())}-${_p(_d.getHours())}${_p(_d.getMinutes())}${_p(_d.getSeconds())}`;
-triggerDownload(url,`aeon-${S.fractalType}-flow-seed${S.seed||0}-${_ts}.${vidExt2}`);   
+_saveLiveRecording(mime,elapsed>=dur?dur:0,sizeControls,true);
 btn.textContent='⏺ Record';btn.classList.remove('is-recording');
 
 btn.setAttribute('aria-pressed', 'false');
@@ -59162,6 +59343,7 @@ for(const i of hiFaces){const f=star.faces[i];c.beginPath();c.moveTo(pts2D[f[0]]
 }
 
 if(S.fill){
+c.globalAlpha=1;
 const dotR=Math.max(1.2, S.lineWeight*0.4);
 const BUCKETS=Math.min(32,N);
 for(let b=0;b<BUCKETS;b++){
@@ -59199,10 +59381,10 @@ const ga=c.globalAlpha;
 
 if(S.fill){
 const order=faces.map((f,i)=>i).sort((a,b)=>depth(faces[a])-depth(faces[b]));
-c.globalAlpha=ga*0.12;
+c.globalAlpha=0.12;
 order.forEach((i,k)=>{const b=Math.floor(k*32/order.length);c.fillStyle=geoFillColor(b,32,b,31);outline(faces[i]);c.fill();});
 }
-c.globalAlpha=ga*0.55;
+c.globalAlpha=0.55;
 const hiFaces=cells[hi].slice().sort((a,b)=>depth(faces[a])-depth(faces[b]));
 hiFaces.forEach((i,k)=>{c.fillStyle=geoFillColor(k,hiFaces.length,k,Math.max(1,hiFaces.length-1));outline(faces[i]);c.fill();});
 c.globalAlpha=ga;
@@ -59348,6 +59530,15 @@ if (typeof _TRANSIENT_STATE_EXCLUDE !== 'undefined') {
 for (const k of _TRANSIENT_STATE_EXCLUDE) delete snap[k];
 }
 return snap;
+}
+
+
+
+function _compositionSettings() {
+const {liveComposite, keybindings, exportDPI, exportPhysicalUnit, exportPhysicalW,
+exportPhysicalH, exportSupersample, exportFractalCompose} = S;
+return {liveComposite, keybindings, exportDPI, exportPhysicalUnit, exportPhysicalW,
+exportPhysicalH, exportSupersample, exportFractalCompose};
 }
 
 
@@ -59627,12 +59818,13 @@ if (typeof cv === 'undefined' || !cv) return;
 const _t0 = performance.now();
 const W2 = cv.width, H2 = cv.height;
 const cvCtx = cv.getContext('2d');
+const clear = typeof _motionBusy !== 'undefined' && _motionBusy === 'pngseq' && _exportTransparentAlpha;
 
 
 
 if (typeof glcv !== 'undefined' && glcv && glcv.classList.contains('is-shown')) {
-cvCtx.fillStyle = S.bgColor || '#090909';
-cvCtx.fillRect(0, 0, W2, H2);
+if (clear) cvCtx.clearRect(0, 0, W2, H2);
+else { cvCtx.fillStyle = S.bgColor || '#090909'; cvCtx.fillRect(0, 0, W2, H2); }
 cvCtx.drawImage(glcv, 0, 0, W2, H2);
 glcv.classList.remove('is-shown');
 }
@@ -59642,14 +59834,18 @@ const activeImg = _compositeActiveImg;
 
 
 
-if (!reuseActiveStash) activeImg.getContext('2d').drawImage(cv, 0, 0);
+if (!reuseActiveStash) {
+const activeCtx = activeImg.getContext('2d');
+if (clear) activeCtx.clearRect(0, 0, W2, H2);
+activeCtx.drawImage(cv, 0, 0);
+}
 
 
 
 const out = _compositeOut;
 const outCtx = out.getContext('2d');
-outCtx.fillStyle = S.bgColor || '#090909';
-outCtx.fillRect(0, 0, W2, H2);
+if (clear) outCtx.clearRect(0, 0, W2, H2);
+else { outCtx.fillStyle = S.bgColor || '#090909'; outCtx.fillRect(0, 0, W2, H2); }
 
 for (const layer of visibleLayers) {
 let layerCanvas;
@@ -59751,6 +59947,7 @@ return !!window._renderingLayerForComposite || _flattenInProgress;
 
 
 const _swapDeferred = [];
+let _swapReplayDepth = 0;
 function _deferDuringLayerSwap(fn, key) { if (!_layerSwapInProgress()) return false; const i = key === undefined ? -1 : _swapDeferred.findIndex((d) => d.__swapKey === key); fn.__swapKey = key; if (i >= 0) _swapDeferred[i] = fn; else _swapDeferred.push(fn); return true; }   
 
 function _refitDeferredForSwap() {
@@ -59769,7 +59966,9 @@ e.preventDefault(); e.stopImmediatePropagation();
 const kept = (e.type !== 'input' && e.type !== 'change') || t.type === 'file' ? null : t.type === 'checkbox' || t.type === 'radio' ? t.checked : t.value;
 const replay = () => {
 if (kept != null) { if (typeof kept === 'boolean') t.checked = kept; else if (t.value !== kept) t.value = kept; }
-const c = new e.constructor(e.type, e); c.__aeonReplay = true; t.dispatchEvent(c);
+const c = new e.constructor(e.type, e); c.__aeonReplay = true;
+_swapReplayDepth++;
+try { t.dispatchEvent(c); } finally { _swapReplayDepth--; }
 };   
 if (e.type === 'input' || e.type === 'change') _deferDuringLayerSwap(replay, ((t.__aeonSwapKeys = t.__aeonSwapKeys || {})[e.type] = t.__aeonSwapKeys[e.type] || {})); else _swapDeferred.push(replay);
 }
@@ -60005,10 +60204,10 @@ const _ii=document.getElementById('ifsIter');if(_ii)_setRangeValue(_ii,S.ifsIter
 const _iv=document.getElementById('ifsIter-v');if(_iv){const _mm=S.ifsIter/1e6;_iv.textContent=_mm>=1?_mm.toFixed(1)+'M':(S.ifsIter/1000).toFixed(0)+'K';}
 const _cgr=document.getElementById('cgRestrict');if(_cgr)_cgr.value=S.cgRestrict||'none';}
 { const _pz = document.getElementById('seed-preserve-zoom'); if (_pz) _pz.checked = !!S.preserveZoomOnSeed; }
-const sourceId = S.dataSeeds?.sourceId || '';
-const _dsSel = document.getElementById('ds-source');
-if (_dsSel) _dsSel.value = sourceId;
-if (typeof _ds_renderArgsPanel === 'function') _ds_renderArgsPanel(sourceId);
+const source = S.dataSeeds?.sourceId || '';
+const dsSel = document.getElementById('ds-source');
+if (dsSel) dsSel.value = source;
+if (typeof _ds_renderArgsPanel === 'function') _ds_renderArgsPanel(source);
 if (typeof _ds_syncShareModeForSource === 'function') _ds_syncShareModeForSource();
 { const _ps = document.getElementById('paletteSelect'); if (_ps && S.palette != null && _ps.querySelector(`option[value="${CSS.escape(String(S.palette))}"]`)) _ps.value = S.palette;
 if (typeof drawSwatches === 'function') drawSwatches();
@@ -60033,6 +60232,7 @@ if (typeof _exportBusyBail === 'function' && _exportBusyBail(()=>selectCompLayer
 
 
 
+if (typeof _palPreviewRevertSilent === 'function') _palPreviewRevertSilent();
 _saveActiveLayerParams();
 
 
@@ -60063,15 +60263,16 @@ if(typeof _populateLayerCaches==='function') setTimeout(() => { _populateLayerCa
 
 
 if (typeof _dsActiveController !== 'undefined' && _dsActiveController) { _dsActiveController._userCancelled = true; if (typeof _ds_abortPending === 'function') _ds_abortPending(); }
+if (idx !== _activeCompLayerIdx && typeof clearViewHistory === 'function') clearViewHistory();
 _activeCompLayerIdx = idx;
 const layer = COMP_LAYERS[idx];
 
 
 
 
-const liveComposite = S.liveComposite;  
+const settings = _compositionSettings();
 Object.assign(S, structuredClone(layer.params));
-S.liveComposite = liveComposite;
+Object.assign(S, settings);
 
 
 
@@ -60106,6 +60307,7 @@ _layerStatus('');
 const MAX_COMP_LAYERS = 32;
 function addCompLayer() {if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>addCompLayer()))return;
 if (COMP_LAYERS.length >= MAX_COMP_LAYERS) { if (typeof showToast === 'function') showToast(t('layer.max-reached',{max:MAX_COMP_LAYERS}), 'warning'); return; }
+if (typeof _palPreviewRevertSilent === 'function') _palPreviewRevertSilent();
 _saveActiveLayerParams();
 const _settled = _renderSettled(), activeThumb = _settled ? _captureLayerThumb() : null;   
 COMP_LAYERS[_activeCompLayerIdx].thumb = activeThumb;
@@ -60141,6 +60343,7 @@ thumb: activeThumb,
 cache: activeCache,
 };
 COMP_LAYERS.push(newLayer);
+if (typeof clearViewHistory === 'function') clearViewHistory();
 _activeCompLayerIdx = COMP_LAYERS.length - 1;
 renderCompLayerList();
 _layerStatus('Layer ' + COMP_LAYERS.length + ' added; edit to diverge');
@@ -60161,6 +60364,7 @@ if(!_settled) _captureCloneSourceWhenSettled(_srcLayer, newLayer, !_needFreshCac
 function dupCompLayer() {
 if (typeof _exportBusyBail === 'function' && _exportBusyBail(()=>dupCompLayer())) return;
 if (COMP_LAYERS.length >= MAX_COMP_LAYERS) { if (typeof showToast === 'function') showToast(t('layer.max-reached',{max:MAX_COMP_LAYERS}), 'warning'); return; }
+if (typeof _palPreviewRevertSilent === 'function') _palPreviewRevertSilent();
 _saveActiveLayerParams();
 const _settled = _renderSettled(); COMP_LAYERS[_activeCompLayerIdx].thumb = _settled ? _captureLayerThumb() : null;   
 COMP_LAYERS[_activeCompLayerIdx].cache = _settled ? _captureLayerCache() : null;
@@ -60189,6 +60393,7 @@ if(_needFreshCache){ _freeCanvas(cachedRef); src.cache = null; dup.cache = null;
 dup.id = _uid();
 dup.name = src.name + ' copy';
 COMP_LAYERS.splice(_activeCompLayerIdx + 1, 0, dup);
+if (typeof clearViewHistory === 'function') clearViewHistory();
 _activeCompLayerIdx += 1;
 renderCompLayerList();
 _layerStatus(dup.name + ' created');
@@ -60238,8 +60443,10 @@ if (typeof idx === 'undefined') idx = _activeCompLayerIdx;
 if (COMP_LAYERS.length <= 1) { _layerStatus('Cannot remove last layer'); return; }
 
 
+if (typeof _palPreviewRevertSilent === 'function') _palPreviewRevertSilent();
 if (idx !== _activeCompLayerIdx) _saveActiveLayerParams();
 _freeLayerCanvases(COMP_LAYERS[idx]);
+if (idx === _activeCompLayerIdx && typeof clearViewHistory === 'function') clearViewHistory();
 COMP_LAYERS.splice(idx, 1);
 
 
@@ -60247,9 +60454,9 @@ COMP_LAYERS.splice(idx, 1);
 if (idx < _activeCompLayerIdx) _activeCompLayerIdx--;
 else _activeCompLayerIdx = Math.min(_activeCompLayerIdx, COMP_LAYERS.length - 1);
 
-const liveComposite = S.liveComposite;  
+const settings = _compositionSettings();
 Object.assign(S, structuredClone(COMP_LAYERS[_activeCompLayerIdx].params));
-S.liveComposite = liveComposite;
+Object.assign(S, settings);
 
 
 
@@ -60305,6 +60512,7 @@ const _swA = document.activeElement;
 const _swRow = _swA && _swA.closest ? _swA.closest('.layer-item') : null;
 const _swFrom = _swRow ? parseInt(_swRow.dataset.layerIdx, 10) : null;
 const _swAct = _swA && _swA.dataset ? _swA.dataset.layerAction : null;
+if (typeof _palPreviewRevertSilent === 'function') _palPreviewRevertSilent();
 _saveActiveLayerParams();
 const tmp = COMP_LAYERS[a];
 COMP_LAYERS[a] = COMP_LAYERS[b];
@@ -60651,6 +60859,7 @@ return { cx, cy, corners, rotHandle };
 
 
 function _drawLayerMoveGizmo(ctx, W2, H2) {
+if (typeof _motionBusy !== 'undefined' && _motionBusy) return;   
 const g = _layerMoveGeom(W2, H2);
 ctx.save();
 
@@ -61741,7 +61950,8 @@ if (!PALS[S.palette]) S.palette = Object.keys(PALS)[0];
 const MAX_LAYERS = 32;
 
 
-if (Array.isArray(project.keyframes)) {
+if (!Array.isArray(project.keyframes)) project = { ...project, keyframes: [] };
+{
 KEYFRAMES.length = 0;
 
 if (project.keyframes.length > MAX_KEYFRAMES && typeof showToast === 'function') {
@@ -61806,9 +62016,9 @@ _activeCompLayerIdx = vis;
 
 
 
-const liveComposite = S.liveComposite;  
+const settings = _compositionSettings();
 Object.assign(S, structuredClone(COMP_LAYERS[_activeCompLayerIdx].params));
-S.liveComposite = liveComposite;
+Object.assign(S, settings);
 }
 }
 } else {
@@ -62004,7 +62214,7 @@ S.juliaExplorer = false; S.orbitViz = false;
 if (typeof _exploreToolsSync === 'function') _exploreToolsSync();
 _histPause = false;
 
-if (typeof _histCheckpoint === 'function') setTimeout(_histCheckpoint(true), 100);
+
 
 
 if (typeof _scheduleThumbRefresh === 'function') {
@@ -62061,6 +62271,8 @@ console.error('[_loadProject] state-application error — an app bug, not necess
 throw e;
 }
 });
+
+if (typeof clearViewHistory === 'function') clearViewHistory();
 } finally { if (typeof _histPause !== 'undefined') _histPause = false; }
 }
 
@@ -62264,10 +62476,12 @@ if (el.onclick !== restore) return;
 if (typeof _exportBusyBail === 'function' && _exportBusyBail(restore)) return;
 _layerStatusClear();
 try {
+if (typeof _histRecordLive === 'function') _histRecordLive();
 _loadProject(snap);
 
 _curFileHandle = null; _curFileName = null; _fileModelGen++;
 _setDocDirty(true); _updateDocTitle();
+if (typeof _histCheckpoint === 'function') _histCheckpoint(false)();
 if (typeof _armDegenerateRestoreHeal === 'function') _armDegenerateRestoreHeal();
 } catch (e) {
 console.warn('Autosave restore failed:', (e && e.name) || e);
@@ -64227,22 +64441,25 @@ function _buildExportFilename(w,h){
 const d=new Date();
 const pad=n=>String(n).padStart(2,'0');
 const stamp=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
-const type=_exportTypeStem();
-const seed=(S&&S.seed!=null)?S.seed:0;
+const layers=_exportFilenameLayers();
+const type=_exportTypeStem(layers);
+const source=layers.includes(S)?S:layers[0];
+const seed=source?.seed??0;
 return `aeon-${type}-${w}x${h}-seed${seed}-${stamp}`;
 }
 
 
-function _exportTypeStem(){
-const single = (S.mode==='fractal'?S.fractalType:S.pattern) || 'render';
-if(typeof COMP_LAYERS==='undefined' || !S.liveComposite) return single;
-const vis=COMP_LAYERS.filter(l=>l.visible);
-if(vis.length<2) return single;
+function _exportFilenameLayers(){
+if(typeof COMP_LAYERS==='undefined'||!COMP_LAYERS.length)return [S];
 const active=COMP_LAYERS[_activeCompLayerIdx];
-const names=vis.map(l=>{
-const p=(l===active)?S:(l.params||{});
-return (p.mode==='geometry'?p.pattern:p.fractalType) || 'layer';
-});
+const shown=S.liveComposite?COMP_LAYERS.filter(l=>l.visible):[active];
+if(!shown.length)return [S];  
+return shown.filter(l=>l && l.opacity!==0).map(l=>l===active?S:l.params||{});
+}
+
+function _exportTypeStem(layers=_exportFilenameLayers()){
+if(!layers.length)return 'composite';
+const names=layers.map(p=>(p.mode==='fractal'?p.fractalType:p.pattern)||'render');
 const CAP=3;
 const stem=names.slice(0,CAP).join('+');
 return names.length>CAP ? `${stem}+${names.length-CAP}-more` : stem;
@@ -64384,6 +64601,10 @@ if(exportFormat==='exr')on.push('EXR');
 tag.textContent=on.length?' · '+on.join(' · '):'';
 if(on.length)po.open=true;
 }
+function _printWorkingSize(w,h,ss){
+const k=Math.min(1,32768/(w*ss),32768/(h*ss));
+return [Math.max(1,Math.round(w*ss*k)),Math.max(1,Math.round(h*ss*k))];
+}
 function _resolvePrintExportPixels(){
 _equirectAspectForced=false;   
 _physPixelCapApplied=false;
@@ -64405,9 +64626,16 @@ const h=Math.max(0.5,(S&&S.exportPhysicalH)||20);
 const inW=unit==='mm'?w/25.4:unit==='cm'?w/2.54:w;
 const inH=unit==='mm'?h/25.4:unit==='cm'?h/2.54:h;
 
-if(Math.round(Math.min(inW,inH)*dpi)<64) effDpi=Math.ceil(64/Math.min(inW,inH));
+const shortInches=_equirectExportActive()?inH:Math.min(inW,inH);
+if(Math.round(shortInches*dpi)<64) effDpi=Math.ceil(64/shortInches);
 W2=Math.round(inW*effDpi);
 H2=Math.round(inH*effDpi);
+}
+
+
+if(_equirectExportActive()){
+_equirectAspectForced=W2!==2*H2;
+W2=2*H2;
 }
 
 
@@ -64419,18 +64647,6 @@ H2=Math.round(inH*effDpi);
 const _capK=Math.min(1, 32768/Math.max(1,W2), 32768/Math.max(1,H2));
 if(_capK<1){ W2=Math.round(W2*_capK); H2=Math.round(H2*_capK); effDpi=Math.max(1,Math.round(effDpi*_capK)); _physPixelCapApplied=true; }
 W2=Math.max(64,W2); H2=Math.max(64,H2);
-
-
-
-
-
-
-
-if(_equirectExportActive()){
-const _preW=W2,_preH=H2;
-H2=Math.min(H2,16384); W2=2*H2;
-_equirectAspectForced=(W2!==_preW||H2!==_preH);
-}
 _exportResolvedDPI=effDpi;
 return{W2,H2,supersample:ss};
 }
@@ -64452,6 +64668,7 @@ return{W2,H2,supersample:ss};
 
 
 function switchExportTab(tab){
+if(tab!==_exportTab && typeof _proofPanel==='function')_proofPanel(false);
 _exportTab=tab;
 if(typeof _syncAlphaPreview==='function')_syncAlphaPreview();
 
@@ -64820,7 +65037,6 @@ _exportEngines = new Set(); const signal = _exportAbortController.signal;
 
 
 
-
 const _pfmt=exportFormat;
 const _pfmtAlpha=_exportAlphaFormat(_pfmt);
 
@@ -64866,22 +65082,9 @@ showToast(t('export.supersample-adjusted',{ss:ssRaw,ss2:supersample,peak:(peakBy
 }
 }
 }
-
-
-let W2=W2_target*supersample;
-let H2=H2_target*supersample;
-
-
-
-
-
-
-const _clampK=Math.min(1, 32768/W2, 32768/H2);
-if(_clampK<1){
-W2=Math.max(1,Math.round(W2*_clampK));
-H2=Math.max(1,Math.round(H2*_clampK));
-if(typeof showToast==='function')showToast(t('export.size-capped',{w:W2,h:H2}),'info',5000);
-}
+const [W2,H2]=_printWorkingSize(W2_target,H2_target,supersample);
+if(Math.max(W2_target,H2_target)*supersample>32768 && typeof showToast==='function')
+showToast(t('export.size-capped',{w:W2,h:H2}),'info',5000);
 
 
 
@@ -64920,13 +65123,14 @@ if(typeof _restoreBackgroundLoops==='function') _restoreBackgroundLoops(_dpeLoop
 return;
 }
 
+let _turnRelease=null; try {
 const oc=_trackCanvas(document.createElement('canvas'));oc.width=W2;oc.height=H2;
 const octx=oc.getContext('2d');_exportBgFill(octx,W2,H2,_pfmtAlpha);
 let _pfxOnArtP=false;
 
 
 
-let _turnRelease=null; try { _turnRelease=await _layerRenderAcquire(); const _stateAtStart=_exportStateKey();   
+_turnRelease=await _layerRenderAcquire(); const _stateAtStart=_exportStateKey();   
 
 
 
@@ -65498,7 +65702,7 @@ if(_peakMB>1500 && !preview && typeof showToast==='function') showToast(t('expor
 const btn=document.getElementById('export-btn'),prog=document.getElementById('export-progress');
 const bar=document.getElementById('export-bar'),status=document.getElementById('export-status');
 btn.disabled=true;btn.textContent='Rendering…';prog.classList.add('show');status.classList.add('show');bar.style.setProperty('--progress','0%');
-_showExportCancel();
+_showExportCancel(preview);
 
 
 if(!_probeCanvasSizeSupported(W2,H2)){
@@ -66371,7 +66575,8 @@ function _exportProofKind(p){
 if(S.mode!=='fractal')return '';
 if(typeof _compositeLayerSet==='function' && _compositeLayerSet().length)return '';
 if(_PROOF_DENSITY_RE.test(S.fractalType))return 'tone';
-if(_dzNeedsCpu(p.artW*p.ss))return '';
+const [w,h]=_printWorkingSize(p.W2,p.H2,p.ss);
+if(_dzNeedsCpu((_fractalLetterboxFit(w,h,true)||[w,h])[0]))return '';
 return 'crop';
 }
 
@@ -66424,12 +66629,25 @@ return {canvas:c};
 }
 
 
-const c=document.createElement('canvas'); c.width=r.w*ss; c.height=r.h*ss;
-const g=c.getContext('2d'); _exportBgFill(g,c.width,c.height,false);
-await _renderFractalForPrint(g,p.artW*ss,p.artH*ss,null,status,signal,false,{x:r.x*ss,y:r.y*ss,w:r.w*ss,h:r.h*ss});
-if(ss===1)return {canvas:c};
+const [w,h]=_printWorkingSize(p.W2,p.H2,ss);
+const [aw,ah]=_fractalLetterboxFit(w,h,true)||[w,h];
+
+
+function axis(target,art,work,inner,start,size){
+const scale=work/target;
+const left=(Math.round((target-art)/2)+start)*scale-Math.round((work-inner)/2);
+const origin=Math.max(0,Math.floor(left));
+return [origin,Math.min(inner,Math.ceil(left+size*scale))-origin,left-origin,size*scale];
+}
+const [x,cw,sx,sw]=axis(p.W2,p.artW,w,aw,r.x,r.w);
+const [y,ch,sy,sh]=axis(p.H2,p.artH,h,ah,r.y,r.h);
+const c=document.createElement('canvas'); c.width=cw; c.height=ch;
+const g=c.getContext('2d'); _exportBgFill(g,cw,ch,false);
+await _renderFractalForPrint(g,aw,ah,null,status,signal,false,{x,y,w:cw,h:ch});
+if(w===p.W2 && h===p.H2)return {canvas:c};
 const d=document.createElement('canvas'); d.width=r.w; d.height=r.h;
-const dg=d.getContext('2d'); dg.imageSmoothingEnabled=true; dg.imageSmoothingQuality='high'; dg.drawImage(c,0,0,r.w,r.h);
+const dg=d.getContext('2d'); dg.imageSmoothingEnabled=true; dg.imageSmoothingQuality='high';
+dg.drawImage(c,sx,sy,sw,sh,0,0,r.w,r.h);
 c.width=0; c.height=0;
 return {canvas:d};
 }
@@ -66459,7 +66677,12 @@ el.style.setProperty('--proof-w',((c?c.width:0)/dpr)+'px');
 el.classList.toggle('is-hidden',!c);
 }
 
+let _proofSettings=null;
+function _proofKey(p){
+return JSON.stringify([p,exportFormat,exportTransparent,S.fractalType,S.projection3D,S.exportFractalCompose]);
+}
 function _proofPanel(show){
+if(!show)_proofSettings=null;
 const pn=document.getElementById('export-proof'); if(pn)pn.classList.toggle('is-hidden',!show);
 const btn=document.getElementById('export-btn'); if(btn)btn.classList.toggle('is-hidden',!!show);
 if(!show&&pn)pn.removeAttribute('data-verdict');
@@ -66467,9 +66690,11 @@ if(!show&&pn)pn.removeAttribute('data-verdict');
 
 async function _showExportProof(p){
 if(typeof _exportBusyBail==='function' && _exportBusyBail())return;
+if(_pendingCloseModalTimer){clearTimeout(_pendingCloseModalTimer);_pendingCloseModalTimer=null;}
 const kind=_exportProofKind(p), r=_exportProofRegion(p,kind);
 const pn=document.getElementById('export-proof'), verdictEl=document.getElementById('export-proof-verdict');
 const cap=document.getElementById('export-proof-art-cap'), go=document.getElementById('export-proof-go');
+_proofSettings=_proofKey(p);
 _proofPanel(true);
 pn.setAttribute('data-verdict','pending');
 if(go)go.disabled=true;
@@ -66509,7 +66734,18 @@ try{ if(typeof scheduleRender==='function')scheduleRender(); }catch(_){  }
 }
 }
 
-function exportProofConfirm(){ _exportProofOk=true; _proofPanel(false); doExportFromModal(); }
+function exportProofConfirm(){
+const shown=_proofSettings;
+_proofPanel(false);
+if(_exportTab!=='quick'||!shown)return;
+const p=_exportPlan();
+if(shown!==_proofKey(p)){
+if(_exportWantsProof(p))_showExportProof(p);
+return;
+}
+_exportProofOk=true;
+doExportFromModal();
+}
 function exportProofCancel(){ _abortCurrentExport(); _proofPanel(false); }
 
 
@@ -69753,7 +69989,11 @@ function _extBytes(o) {
 if (!o || typeof o !== 'object') return 0;
 let n = _extBytesCache.get(o);
 if (n === undefined) {
-try { n = JSON.stringify(o).length * 2; } catch (_) { n = 0; } 
+
+
+const data = ArrayBuffer.isView(o.data) ? o.data : null;
+n = data ? data.byteLength : 0;
+try { n += JSON.stringify(data ? {...o, data: undefined} : o).length * 2; } catch (_) {}
 _extBytesCache.set(o, n);
 }
 return n;
@@ -69910,7 +70150,14 @@ function _histSigReplacer(k, v) {
 if (k === '_3dRotX' || k === '_3dRotY') return v;
 return (k === 'thumb' || k === 'cache' || k[0] === '_') ? undefined : v;
 }
-function _histKey(e) { return { sig: JSON.stringify([e.S, e.kf, e.layers, e.ali, e._lutName, e._palKey], _histSigReplacer), flame: JSON.stringify(e._flameSystem), lut: e._lutData, pal: e._palStops }; }
+function _histKey(e) {
+
+
+const layers = e.layers.map((l, i) => i === e.ali ? {...l, params: undefined} : l);
+return { sig: JSON.stringify([e.S, e.kf, layers, e.ali, e._lutName, e._palKey], _histSigReplacer),
+flame: JSON.stringify(e._flameSystem),
+lut: e._lutData, pal: e._palStops };
+}
 function _histKeyEq(a, e) { const b = _histKey(e); return a.sig === b.sig && a.flame === b.flame && a.lut === b.lut && a.pal === b.pal; }
 
 
@@ -70190,6 +70437,8 @@ setTimeout(() => { _populateLayerCaches().catch(() => {}); }, 60);
 }
 }
 scheduleRender();
+
+if (typeof clearViewHistory==='function' && _rollbackLayers[_rollbackActiveIdx]?.id!==COMP_LAYERS[_activeCompLayerIdx]?.id) clearViewHistory();
 } catch (err) {
 console.error('[_applyHist] state-application error — an app bug, not necessarily the entry:', err);
 _rollbackLoadProjectApply(_rollbackS, _rollbackKeyframes, _rollbackLayers, _rollbackActiveIdx, _rollbackFlameSystem);

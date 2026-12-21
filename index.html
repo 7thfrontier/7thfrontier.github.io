@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.16.0</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.16.1</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.16.0</h2>
+    <h2>AEON · v7.16.1</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,25 +1162,25 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.16.0.</h2>
-    <p class="section-lede">See the file size before you record, large windows stay smooth with Bloom, and edits survive closing and opening · 2026-12-18</p>
+    <h2 class="section-title">What's new<br>in 7.16.1.</h2>
+    <p class="section-lede">Shared links and saved projects keep the exact picture, prints keep the size you set, and Undo keeps your edits · 2026-12-20</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Estimate size</strong> samples your picture for up to ten seconds before recording. A completed video gives a tighter estimate for the same settings.</li>
-    <li>On supported graphics cards, large opaque WebGL views preview Bloom at full canvas size when it is the only effect. The final picture and exports keep the same processing.</li>
-    <li><strong>Record Video</strong> keeps a slow Open or Open Recent from replacing the picture while the recorder checks video support.</li>
-    <li>Loading an older state file no longer carries over formulas, L-system rules or custom transforms from your previous view.</li>
-    <li>Older projects no longer pick up formulas and L-system rules from the file you had open before.</li>
-    <li>Opening a damaged project no longer replaces your current color table or clears the timeline selection when it fails.</li>
-    <li><strong>Save Project and Save State</strong> keep your image or audio seed without including the local filename. Older layers now ask you to pick a file again before applying it.</li>
-    <li><strong>Share links, copied reports and picture metadata</strong> leave out formulas and L-system text from other pictures.</li>
+    <li><strong>Record Video</strong> reports a failed download request and lets you record again.</li>
+    <li><strong>Video recordings</strong> use the visible layer names and seed when the selected layer contributes no pixels.</li>
+    <li><strong>Export filenames</strong> use the visible artwork’s type and seed when the selected layer is hidden or fully transparent.</li>
+    <li><strong>Export proof</strong> shows a fresh sample when you change the size or format before confirming a large export.</li>
+    <li><strong>Export proof</strong> stays open when you start a large export right after another one finished. The dialog used to close by itself and the large export never started.</li>
+    <li><strong>Large print proofs</strong> use the same pixel grid as the print when supersampling reaches the canvas limit.</li>
+    <li><strong>Image export</strong> keeps transparency and JPEG quality fixed while the file is being made.</li>
+    <li><strong>Transparent GIF previews</strong> now show which parts disappear and which become opaque when the picture is saved.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.16.0</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.16.1</p>
 </footer>
 
 <script>
