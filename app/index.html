@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-44miFXHqdB4HBq3ZvHUw9poVzfOrDQzF5O7fgq3ILDA=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-Q4PcxQj5dG6G6uJbZ8BtgiPSz6JF1dQNeucsF8iIzkM=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4094,12 +4094,12 @@
       <div class="rp-sub-head mt-0">Templates</div>
       <div class="anim-tpl-grid mb-10">
         <button type="button" class="anim-tpl-btn" data-anim-tpl="zoom-in" title="4 keyframes zooming into the current view. Replaces existing keyframes."><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-circle-plus"/></svg> Zoom In</button>
-        <button type="button" class="anim-tpl-btn" data-anim-tpl="deep-dive" title="Flythrough from 1× down to the current view, at any depth (10⁶⁰+). Duration scales with the zoom decades. Replaces existing keyframes.">↧ Deep Dive</button>
+        <button type="button" class="anim-tpl-btn" data-anim-tpl="deep-dive" title="Flythrough from a wider view to the current view, at any depth (10⁶⁰+). Duration scales with the zoom decades. Replaces existing keyframes.">↧ Deep Dive</button>
         <button type="button" class="anim-tpl-btn" data-anim-tpl="zoom-out" title="4 keyframes pulling back from the current view. Replaces existing keyframes.">⊖ Zoom Out</button>
-        <button type="button" class="anim-tpl-btn" data-anim-tpl="color-wave" title="4 keyframes rotating the palette a full turn. Replaces existing keyframes.">◐ Color Wave</button>
+        <button type="button" class="anim-tpl-btn" data-anim-tpl="color-wave" title="5 keyframes rotating the palette a full turn. Replaces existing keyframes.">◐ Color Wave</button>
         <button type="button" class="anim-tpl-btn" data-anim-tpl="julia-morph" title="5 keyframes walking the Julia constant around a circle. Switches to the Julia set and replaces existing keyframes.">⟳ Julia Morph</button>
         <button type="button" class="anim-tpl-btn" data-anim-tpl="orbit" title="5 keyframes circling the current center. Replaces existing keyframes.">◉ Orbit</button>
-        <button type="button" class="anim-tpl-btn" data-anim-tpl="geo-bloom" title="4 keyframes opening a geometry pattern. Switches to geometry mode and replaces existing keyframes.">❋ Geo Bloom</button>
+        <button type="button" class="anim-tpl-btn" data-anim-tpl="geo-bloom" title="6 keyframes opening a geometry pattern. Switches to geometry mode and replaces existing keyframes.">❋ Geo Bloom</button>
       </div>
 
       
@@ -4448,12 +4448,12 @@
 
 
 
-<!-- build: bcf334e7f902 -->
+<!-- build: 13886121722e -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.16.1
+ * AEON -- Universal Dynamics Reactor v7.16.2
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7634,7 +7634,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.16.1';
+const APP_VERSION='7.16.2';
 
 
 
@@ -7643,10 +7643,10 @@ const APP_VERSION='7.16.1';
 
 
 
-const MISSION_BUILD_HASH='bcf334e7f902';
-const MISSION_GIT_SHA='304391a941f5d46d0646fc54f8902172e23661a4';
+const MISSION_BUILD_HASH='13886121722e';
+const MISSION_GIT_SHA='1575034f8982dc3fbaacdf3b461ac5d979816748';
 
-const MISSION_RENDER_HASH='9a12f56c5a15';
+const MISSION_RENDER_HASH='379a6aeff16a';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -13948,6 +13948,7 @@ if (lm) { S.centerX = lm.cx; S.centerY = lm.cy; if(typeof _syncCenterStrFromNume
 }
 }
 updateZoomUI();
+if(typeof _syncHistUI==='function')_syncHistUI(true);
 scheduleRender();
 }
 
@@ -14003,13 +14004,11 @@ function _cancelViewAnims(){
 if(typeof zoomAnimId!=='undefined' && zoomAnimId){cancelAnimationFrame(zoomAnimId);zoomAnimId=null;}
 if(typeof _animPlaying!=='undefined' && _animPlaying && typeof stopAnimPlayback==='function')stopAnimPlayback();
 
-
-
-
 if(typeof _clickZoomTimer!=='undefined' && _clickZoomTimer){clearTimeout(_clickZoomTimer);_clickZoomTimer=null;}
 }
 
 function navBack(){
+if(S.mode==='geometry')return;
 if(histIdx<=0)return;
 const v=viewHistory[histIdx-1];
 
@@ -14022,6 +14021,7 @@ _cancelViewAnims();histIdx--;S.centerX=v.cx;S.centerY=v.cy;S.zoom=v.zoom;S.viewR
 }
 
 function navForward(){
+if(S.mode==='geometry')return;
 if(histIdx>=viewHistory.length-1)return;
 const v=viewHistory[histIdx+1];
 
@@ -16397,7 +16397,7 @@ if(fmt==='gif' && typeof _GIF_MAX_DIM!=='undefined' && dim>_GIF_MAX_DIM){
 msgs.push(`GIF exports are capped at ${_GIF_MAX_DIM}px, so this will be downscaled from ${w}×${h}.`);
 }
 if(fmt==='webp' && dim>_WEBP_MAX_DIM){
-const [fw,fh]=_webpFit(w,h);
+const [fw,fh]=_webpFit(w,h,_equirectExportActive());
 msgs.push(`WebP allows at most ${_WEBP_MAX_DIM}px per side, so this will export at ${fw}×${fh}.`);
 }
 if(fmt==='tiff' && dim>=4096){
@@ -17111,7 +17111,9 @@ if(v.ok){
 
 
 const bgr=(opts.bgRect===false||_wantTransp)?'':`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="${v.bg}"/>\n`;
-parts.push(`<g opacity="${op.toFixed(2)}"${style}${xf}>\n${layer.transparentBg?'':bgr}${v.inner}\n</g>`);
+
+const crop=xf?' clip-path="url(#aeon-frame)"':'';
+parts.push(`<g opacity="${op.toFixed(2)}"${style}${xf}${crop}>\n${layer.transparentBg?'':bgr}${v.inner}\n</g>`);
 placed=true;
 }
 }
@@ -19347,9 +19349,6 @@ if(_sb)_sb.disabled=false;
 
 
 
-
-
-
 const _BACKGROUND_LOOP_REGISTRY=[
 { name:'geoAnimate',
 isActive:()=>typeof S!=='undefined' && S.geoAnimate,
@@ -19395,10 +19394,6 @@ _BACKGROUND_LOOP_REGISTRY.forEach(e=>e.stop());
 
 
 if(typeof zoomAnimId!=='undefined' && zoomAnimId){cancelAnimationFrame(zoomAnimId);zoomAnimId=null;}
-
-
-
-
 
 if(typeof _clickZoomTimer!=='undefined' && _clickZoomTimer){clearTimeout(_clickZoomTimer);_clickZoomTimer=null;}
 }
@@ -19721,8 +19716,6 @@ if(typeof juliaMorphId!=='undefined' && juliaMorphId && typeof toggleJuliaMorph=
 
 
 if(!_opts.suppressDefaultView){
-
-
 
 if(typeof _cancelViewAnims==='function') _cancelViewAnims();
 
@@ -31925,7 +31918,8 @@ if(_doneBtn && typeof _doneBtn.focus==='function'){ try{ _doneBtn.focus(); }catc
 
 document.addEventListener('keydown',e=>{
 const tag=e.target.tagName;
-if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+const rangeHistory=tag==='INPUT' && e.target.type==='range' && (e.ctrlKey||e.metaKey) && /^[zy]$/i.test(e.key);
+if((tag==='INPUT'&&!rangeHistory)||tag==='TEXTAREA'||tag==='SELECT')return;
 if(e.target&&e.target.isContentEditable)return;
 if(_isTimelineSeekKey(e))return;
 
@@ -33169,7 +33163,7 @@ c.globalAlpha=S.strokeOpacity;
 
 function drawFruitOfLife3D(c, bR){
 const verts=_fruit3DVerts();
-const scale=bR*1.4;
+const scale=bR*0.85;
 const projected=verts.map(([x,y,z])=>{
 const [rx,ry,rz]=rot3D(x,y,z,S.rotX,S.rotY);
 const [px,py]=project(rx,ry,rz,scale);
@@ -33185,7 +33179,7 @@ const verts=[
 [-1,-1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1],
 [-1,-1, 1],[1,-1, 1],[-1,1, 1],[1,1, 1],
 ];
-const scale=bR*1.4;
+const scale=bR*0.66;
 const projected=verts.map(([x,y,z])=>{
 const [rx,ry,rz]=rot3D(x,y,z,S.rotX,S.rotY);
 const [px,py]=project(rx,ry,rz,scale);
@@ -33200,15 +33194,9 @@ function drawFlowerOfLife3D(c, bR){
 if(S.flowerFigure==='egg')return drawEggOfLife3D(c,bR);
 if(S.flowerFigure==='fruit')return drawFruitOfLife3D(c,bR);
 
-const pts=hexPoints(2);
-const inv3=1/Math.sqrt(3);
-const R=bR*1.1; 
-const verts=pts.map(([hx,hy])=>{
-const x=hx*R*inv3, y=hy*R*inv3;
-
-return [x, y, 0];
-});
-const scale=1.0; 
+const unit=1/(2*Math.sqrt(3));
+const verts=hexPoints(2).map(([x,y])=>[x*unit,y*unit,0]);
+const scale=bR*1.15;
 const projected=verts.map(([x,y,z])=>{
 const [rx,ry,rz]=rot3D(x,y,z,S.rotX,S.rotY);
 const [px,py]=project(rx,ry,rz,scale);
@@ -33221,7 +33209,7 @@ _drawSpheres3D(c, projected, sphereR, verts.length);
 
 function drawMetatronsCube3D(c, bR){
 const verts=_fruit3DVerts();
-const scale=bR*1.4;
+const scale=bR*0.85;
 const projected=verts.map(([x,y,z])=>{
 const [rx,ry,rz]=rot3D(x,y,z,S.rotX,S.rotY);
 const [px,py]=project(rx,ry,rz,scale);
@@ -33290,7 +33278,7 @@ c.globalAlpha=S.strokeOpacity;
 
 function drawFibonacciLattice3D(c, bR){
 const N=Math.max(50, Math.min(2000, (S.layers||3)*150 + 50));
-_drawSphericalDots(c, N, GOLDEN_ANGLE_RAD, bR*2.2, Math.max(1.5, bR*0.018));
+_drawSphericalDots(c, N, GOLDEN_ANGLE_RAD, bR*1.34, Math.max(1.5, bR*0.018));
 }
 
 
@@ -33304,7 +33292,7 @@ const N=Math.max(200, Math.min(2100, 200 + ((S.layers||3)-1)*100));
 
 const goldenAngle=(S.phylloAngle!=null?S.phylloAngle*Math.PI/180:GOLDEN_ANGLE_RAD);
 const dotR=Math.max(1.2, bR*0.014*(S.phylloDotScale!=null?S.phylloDotScale:1));
-_drawSphericalDots(c, N, goldenAngle, bR*2.4, dotR);
+_drawSphericalDots(c, N, goldenAngle, bR*1.4, dotR);
 }
 
 
@@ -33932,11 +33920,15 @@ function drawLissajous(c,bR){
 
 const R=bR*2.5;
 const a=Math.max(1,S.lissajousA||3),b=S.lissajousB>0?S.lissajousB:a+1,delta=(S.lissajousPhase||0)*DEG,steps=3000,total=Math.max(a,b);
+
+
+const turns=steps>=64*total*total?total:1;
+const nPts=Math.max(64,Math.ceil(steps/total));
 for(let seg=0;seg<total*2;seg++){
-const t0=seg/(total*2)*TAU*total,t1=(seg+1)/(total*2)*TAU*total;
+const t0=seg/(total*2)*TAU*turns,t1=(seg+1)/(total*2)*TAU*turns;
 c.strokeStyle=geoElemColor(seg,total*2,seg/total,R);
 c.beginPath();
-for(let i=0;i<=steps/total;i++){const t=t0+i*(t1-t0)/(steps/total);const x=R*Math.cos(a*t+delta),y=R*Math.sin(b*t);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}
+for(let i=0;i<=nPts;i++){const t=t0+i*(t1-t0)/nPts;const x=R*Math.cos(a*t+delta),y=R*Math.sin(b*t);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}
 c.stroke();
 }
 }
@@ -33982,10 +33974,10 @@ const span=TAU*loops;
 
 
 const steps=Math.min(60000,Math.max(300,loops*240)*Math.max(1,S.layers));
-const total=S.layers*3;
+const total=S.layers*3,nPts=Math.floor(steps/total);
 for(let seg=0;seg<total;seg++){
 c.strokeStyle=geoElemColor(seg,total,seg,total);c.beginPath();
-for(let i=0;i<=steps/total;i++){const t=(seg+i/(steps/total))/total*span;const x=(outerR-innerR)*Math.cos(t)+d*Math.cos(ratio*t);const y=(outerR-innerR)*Math.sin(t)-d*Math.sin(ratio*t);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}
+for(let i=0;i<=nPts;i++){const t=(seg+i/nPts)/total*span;const x=(outerR-innerR)*Math.cos(t)+d*Math.cos(ratio*t);const y=(outerR-innerR)*Math.sin(t)-d*Math.sin(ratio*t);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}
 c.stroke();
 }
 }
@@ -34068,14 +34060,12 @@ const env=Math.exp(-decay*t);
 if(env<0.005)break;
 const x=A*(Math.sin(f1*t+phase)*env+Math.sin(f2*t)*env*0.5);
 const y=A*(Math.cos(f2*t+phase*0.5)*env+Math.cos(f1*t)*env*0.5);
-const seg=Math.floor(i/Math.ceil(steps/total));
+const seg=Math.min(total-1,Math.floor(i/Math.ceil(steps/total)));
 if(seg!==prevSeg){
-if(prevSeg>=0)c.stroke();
+if(prevSeg>=0){c.lineTo(x,y);c.stroke();}
 c.strokeStyle=geoElemColor(seg,total,Math.sqrt(x*x+y*y),A*1.5);
 c.beginPath();c.moveTo(x,y);prevSeg=seg;
-}else{
-if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
-}
+}else c.lineTo(x,y);
 }
 c.stroke();
 }
@@ -34851,18 +34841,18 @@ const n=Math.max(3,S.layers*5+5),L=R*3.2;
 
 
 const nAxes=Math.max(2,Math.min(8,Math.round(S.parabolicAxes||4)));
-const total=n*nAxes;
+
+const pairs=nAxes===2?1:nAxes,step=nAxes===2?Math.PI/2:TAU/nAxes;
+const total=n*pairs;
 let idx=0;
-
-
 const axes=[];
-for(let k=0;k<nAxes;k++){
-const a1=k*TAU/nAxes, a2=((k+1)%nAxes)*TAU/nAxes;
+for(let k=0;k<pairs;k++){
+const a1=k*step, a2=((k+1)%nAxes)*step;
 axes.push({ax1:[L*Math.cos(a1),L*Math.sin(a1)], ax2:[L*Math.cos(a2),L*Math.sin(a2)]});
 }
 axes.forEach(({ax1,ax2})=>{
 for(let i=0;i<n;i++){
-const t1=i/n,t2=1-i/n;
+const t1=i/(nAxes===2?n-1:n),t2=1-t1;
 const x1=ax1[0]*t1,y1=ax1[1]*t1;
 const x2=ax2[0]*t2,y2=ax2[1]*t2;
 c.strokeStyle=geoElemColor(idx,total,idx/total*L,L);
@@ -34877,7 +34867,7 @@ c.globalAlpha=S.strokeOpacity*.2;
 c.strokeStyle=accentColor();
 c.beginPath();
 for(let k=0;k<nAxes;k++){
-const a=k*TAU/nAxes;
+const a=k*step;
 c.moveTo(0,0);c.lineTo(L*Math.cos(a),L*Math.sin(a));
 }
 c.stroke();
@@ -35307,7 +35297,7 @@ for(const ch of str){
 switch(ch){
 case'F':case'G':{
 const nx=tx+len*scale*Math.cos(heading),ny=ty+len*scale*Math.sin(heading);
-c.strokeStyle=geoElemColor(fi,total,Math.hypot(tx+ox,ty+oy),R*3);
+c.strokeStyle=geoElemColor(fi,total,Math.hypot(tx,ty),R*3);
 c.beginPath();c.moveTo(tx,ty);c.lineTo(nx,ny);c.stroke();
 tx=nx;ty=ny;fi++;break;
 }
@@ -35894,7 +35884,7 @@ if(next<mn)mn=next; if(next>mx)mx=next;
 }
 const span=mx-mn;
 const R=bR*5;
-const scale=R*1.6/span;
+const scale=6*bR/span;
 const ox=-(mn+span/2)*scale;
 const cy=0;
 for(let i=1;i<seq.length;i++){
@@ -40203,6 +40193,8 @@ function _ds_startAutoRefresh(seconds) {
 _ds_stopAutoRefresh();
 if (!seconds || seconds < 5) return;
 _dsAutoRefreshSec = seconds;
+const control = document.getElementById('ds-auto-refresh');
+if (control) control.value = String(seconds);
 _dsAutoRefreshTimer = setInterval(async () => {
 if (!S.dataSeeds || !S.dataSeeds.sourceId) { _ds_stopAutoRefresh(); return; }
 if (_DS_NO_AUTO_REFRESH.has(S.dataSeeds.sourceId)) return; 
@@ -40254,6 +40246,8 @@ function _ds_stopAutoRefresh() {
 if (_dsAutoRefreshTimer != null) {
 clearInterval(_dsAutoRefreshTimer);
 _dsAutoRefreshTimer = null;
+const control = document.getElementById('ds-auto-refresh');
+if (control) control.value = '0';
 }
 }
 
@@ -40312,6 +40306,7 @@ S.dataSeeds.args = { ...args };
 const sel = document.getElementById('ds-source');
 if (sel) sel.value = pickedId;
 _ds_renderArgsPanel(pickedId);
+_ds_syncShareModeForSource();
 try {
 const payload = await runDataSeed(pickedId, args);
 _ds_updateStatus(t('dataseed.status-inspired',{label:src.label}), payload);
@@ -41185,7 +41180,7 @@ frb:(S.frBands??3)|0,
 lxt:+(S.loxTurns??2.5).toFixed(2),
 lxc:(S.loxCross??1)|0,
 lxp:+(S.loxProj??0).toFixed(2),
-lys:typeof S.lyapunovSeq==='string'?S.lyapunovSeq.slice(0,16):'AB',
+lys:publicLink&&!(fractal&&S.fractalType==='lyapunov')?undefined:(typeof S.lyapunovSeq==='string'?S.lyapunovSeq.slice(0,16):'AB'),
 
 twg:+(S.truchetWeight??0.5).toFixed(3),
 isk:S.islamicSkip|0,
@@ -41387,7 +41382,7 @@ upn:S.upSnub?1:undefined,
 cpc:[2,5,10].includes(+S.compoundCopies)?+S.compoundCopies:undefined,
 pns:(S.penroseSet==='p1'||S.penroseSet==='p2'||S.penroseSet==='p3')?S.penroseSet:undefined,
 upd:(+S.upDual>0)?+(+S.upDual).toFixed(3):undefined,
-cab:(S.caStart==='bits'&&S.caBits)?S.caBits:undefined,
+cab:(S.caStart==='bits'&&S.caBits&&(!publicLink||(geometry&&S.pattern==='elementary-ca')))?S.caBits:undefined,
 hp:((S.hyperP|0)!==7)?(S.hyperP|0):undefined,
 hq:((S.hyperQ|0)!==3)?(S.hyperQ|0):undefined,
 gsf:(S.grayScottF!=null&&Math.abs(S.grayScottF-0.054)>1e-5)?+S.grayScottF.toFixed(4):undefined,
@@ -41401,7 +41396,7 @@ spc:(S.spectreCurvature!=null&&Math.abs(S.spectreCurvature-0.15)>1e-5)?+S.spectr
 mts:(Number.isFinite(+S.monotileShape)&&Math.round(S.monotileShape)!==60)?Math.round(S.monotileShape):undefined,
 p4d:(typeof S.polytope4d==='string'&&S.polytope4d!=='8-cell')?S.polytope4d:undefined,
 p4p:(Number.isFinite(+S.p4dPersp)&&Math.abs(S.p4dPersp-1)>1e-3)?+(+S.p4dPersp).toFixed(2):undefined,
-lfr:(typeof S.lifeRule==='string'&&S.lifeRule!=='B3/S23')?S.lifeRule:undefined,
+lfr:(!publicLink||(geometry&&S.pattern==='life-like-ca'))&&(typeof S.lifeRule==='string'&&S.lifeRule!=='B3/S23')?S.lifeRule:undefined,
 sts:(Number.isFinite(+S.starStellation)&&Math.round(S.starStellation)!==1)?Math.round(S.starStellation):undefined,
 p4w:(S.polytope4dWRate!=null&&Math.abs(S.polytope4dWRate-1)>1e-3)?+S.polytope4dWRate.toFixed(2):undefined,
 
@@ -43007,6 +43002,7 @@ if(snap.fog!=null)S.fogStart=snap.fog;
 if(snap.fgd!=null)S.fogDensity=snap.fgd;
 
 if(snap.p3d!=null)S.projection3D=snap.p3d;
+else if(snap.mode==='fractal'&&typeof GL_3D_TYPES!=='undefined'&&GL_3D_TYPES.has(snap.ft))S.projection3D='perspective';
 
 
 
@@ -46272,7 +46268,6 @@ let drag={active:false,startX:0,startY:0,startCX:0,startCY:0,dx:0,dy:0,moved:fal
 
 function _isFractal3D(ft){ return GL_3D_TYPES.has(ft) || (typeof IS_3D_ATTRACTORS!=='undefined' && IS_3D_ATTRACTORS.has(ft)); }
 
-
 let _clickZoomTimer=null;
 
 
@@ -46311,9 +46306,6 @@ cv.addEventListener('mousedown',e=>{
 if(e.button!==0)return;
 
 if(typeof _layerMoveActive!=='undefined' && _layerMoveActive)return;
-
-
-
 
 if(typeof _cancelViewAnims==='function')_cancelViewAnims();
 drag.active=true;drag.moved=false;drag.dx=0;drag.dy=0;
@@ -46574,7 +46566,7 @@ const {wx,wy,wxStr,wyStr}=_screenToFractal(e.clientX,e.clientY);
 animZoomTo(wx,wy,0.5,500,wxStr,wyStr);
 }
 }else{ 
-S.geoScale=Math.max(.2,Math.min(5,S.geoScale*0.5));if(typeof _syncGeoScaleUI==='function')_syncGeoScaleUI();scheduleRender();if(typeof pushView==='function')pushView();
+S.geoScale=Math.max(.2,Math.min(5,S.geoScale*0.5));if(typeof _syncGeoScaleUI==='function')_syncGeoScaleUI();scheduleRender();
 }
 });
 
@@ -47410,10 +47402,6 @@ if((documentGen!==null && documentGen!==_fileModelGen) ||
 if(typeof stopTour==='function' && typeof _currentTour!=='undefined' && _currentTour) stopTour();
 
 if(typeof stopAnimPlayback==='function')stopAnimPlayback();
-
-
-
-
 
 
 
@@ -49130,6 +49118,31 @@ if(parsed[key].stops)savedPalStops[key]=parsed[key].stops;
 
 
 
+function _moveProjectPalette(key, incoming){
+let n=1, alias;
+do{alias='custom__'+key.slice(7,47)+'_'+n++;}while(PALS[alias] || incoming[alias]);
+PALS[alias]=PALS[key];
+savedPalettes[alias]=savedPalettes[key];
+if(savedPalStops[key])savedPalStops[alias]=savedPalStops[key];
+const move=(state,layers,frames)=>{
+if(state?.palette===key)state.palette=alias;
+for(const l of layers)if(l.params?.palette===key)l.params.palette=alias;
+for(const k of frames)if(k.pal===key)k.pal=alias;
+};
+move(S,typeof COMP_LAYERS==='undefined'?[]:COMP_LAYERS,typeof KEYFRAMES==='undefined'?[]:KEYFRAMES);
+if(typeof HIST!=='undefined')for(const e of HIST){
+move(e.S,e.layers,e.kf);
+if(e._palKey===key)e._palKey=alias;
+}
+if(typeof _cleanView!=='undefined' && _cleanView?.palette===key)_cleanView.palette=alias;
+if(typeof _palPreviewStash!=='undefined' && _palPreviewStash===key)_palPreviewStash=alias;
+const sel=document.getElementById('paletteSelect');
+const opt=sel?.querySelector('option[value="'+key+'"]');
+if(opt)opt.value=alias;
+}
+
+
+
 function _syncSavedPals(event){
 let raw;
 if(event && !event.storageArea){
@@ -49160,9 +49173,13 @@ if (sel) { const opt = sel.querySelector(`option[value="${CSS.escape(String(key)
 if (typeof _reassignDeletedPaletteRefs === 'function') _reassignDeletedPaletteRefs(key);
 }
 for (const key in parsed) {
+const changed = typeof PALS !== 'undefined' && JSON.stringify(PALS[key]) !== JSON.stringify(parsed[key].colors);
+if(!(key in previous) && savedPalettes[key] && typeof PALS !== 'undefined' && PALS[key] &&
+(changed || JSON.stringify(savedPalStops[key] || []) !== JSON.stringify(parsed[key].stops || []))){
+_moveProjectPalette(key,parsed);
+}
 savedPalettes[key] = parsed[key].name;
 if (typeof PALS !== 'undefined') {
-const changed = JSON.stringify(PALS[key]) !== JSON.stringify(parsed[key].colors);
 PALS[key] = parsed[key].colors;
 if (changed) {
 _refreshPaletteLayers(key);
@@ -49886,7 +49903,10 @@ let key='custom_'+safe;
 
 if(savedPalettes[key]!==undefined && savedPalettes[key]!==name){
 let n=2,cand;
-do{ cand=key+'_'+n; n++; }while(savedPalettes[cand]!==undefined && savedPalettes[cand]!==name);
+do{
+const suffix='_'+n++;
+cand='custom_'+safe.slice(0,60-suffix.length)+suffix;
+}while(savedPalettes[cand]!==undefined && savedPalettes[cand]!==name);
 key=cand;
 }
 PALS[key]=_stopsToHexArray(16);
@@ -50331,7 +50351,7 @@ return colors.length>=2?colors:null;
 }
 
 function _applyImportedColorList(colors,msg){
-const step=Math.max(1,Math.floor(colors.length/8));
+const step=colors.length<=16?1:Math.floor(colors.length/8);
 const kept=colors.filter((_,i)=>i%step===0||i===colors.length-1).slice(0,16);
 const n=kept.length;
 customStops=kept.map((color,i)=>({color,pos:n===1?0:i/(n-1)}));
@@ -50399,7 +50419,7 @@ const stops=parseUGR(input);
 if(stops&&stops.length>=2){
 
 
-const step=Math.max(1,Math.floor(stops.length/8));
+const step=stops.length<=16?1:Math.floor(stops.length/8);
 customStops=stops.filter((_,i)=>i%step===0||i===stops.length-1).slice(0,16);
 _normStops();gradSelIdx=null;
 
@@ -50427,7 +50447,7 @@ if(/^\s*\d+\s+\d+\s+\d+/m.test(input)){
 const stops=parseMAP(input);
 if(stops&&stops.length>=2){
 
-const step=Math.max(1,Math.floor(stops.length/8));
+const step=stops.length<=16?1:Math.floor(stops.length/8);
 customStops=stops.filter((_,i)=>i%step===0||i===stops.length-1).slice(0,16);
 _normStops();gradSelIdx=null;
 initGradCanvas();refreshPalPreview();
@@ -50733,6 +50753,43 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.16.2',
+date:'2026-12-21',
+headline:'Figures keep their whole shape, gradients and palettes keep every color, and Undo follows your last change.',
+items:[
+'In Geometry, right-click zoom, Back and Forward leave fractal navigation history alone.',
+'Opening a project with its own palette keeps its colors when another tab first saves a palette with a matching name.',
+'Exporting a flame keeps small transition weights and the exact opacity, color speed and tone settings.',
+'Saved palettes with the same long name prefix keep their separate colors after reopening Reactor.',
+'L-system strokes now use the center of the drawing for radial color and opacity.',
+'Opening a perspective 3D link after a panorama restores the perspective camera and export aspect.',
+'Zoomed flame files keep exact camera and transform offsets when reopened.',
+'Importing a gradient with up to 16 stops keeps every color.',
+'SVG exports keep geometry cropped to its layer when you shrink or move it.',
+'Recamán’s Sequence draws smaller so both ends fit at the default scale.',
+'Flower of Life in 3D keeps both rings in proportion at every export size.',
+'In 3D, Egg of Life, Fruit of Life, Metatron’s Cube, Fibonacci Lattice and Phyllotaxis draw smaller to fit the frame.',
+'Harmonograph and Spirograph keep the pen down across color changes. Lissajous curves stay connected and resolve high frequencies.',
+'Parabolic String Art draws a right angle at two axes so the strings form a curve.',
+'Shared links, PNG files and copied reports omit the custom starting row from Elementary CA when sharing another picture.',
+'Shared pictures omit custom Lyapunov sequences and Life rules from inactive editors.',
+'Undo is available immediately after moving Zoom, including with keyboard focus on the slider.',
+'Inspire Me restores the selected sharing mode when leaving a local file source.',
+'Data Seeds shows Off when opening a project stops automatic refresh.',
+'The WebP size warning now matches the exported width of a 360° panorama.',
+'Resizing an A/B comparison fills new margins with the captured background.',
+'Switching layers in an older project leaves Focus Mode in sync with the window.',
+'Motion Studio now describes the actual Color Wave and Geo Bloom frame counts and Deep Dive starting view.',
+'Previewing a keyframe updates the 2D formula editor and preserves unfinished typing.',
+'Opening a project resets the playhead and hides the previous first-frame hint.',
+'Undo accounts for nested variation sheets while keeping every live return picture.',
+'Saving a layer opacity or frame duration change clears its pending Undo timer.',
+'Saving a Zoom change keeps the project clean when its Undo timer fires.',
+'Opening a new project now dismisses late read errors from an earlier choice.',
+],
+},
+{
+
 version:'7.16.1',
 date:'2026-12-20',
 headline:'Shared links and saved projects keep the exact picture, prints keep the size you set, and Undo keeps your edits.',
@@ -50977,16 +51034,6 @@ items:[
 '<strong>Exports keep the visible layer.</strong> Video and PNG sequence exports keep the only visible artwork when the selected layer is hidden and the frame size changes.',
 '<strong>Imported color tables grade correctly.</strong> Imported .cube color tables now use their declared range for each channel and reject invalid bounds.',
 '<strong>Times-Table Circle no longer goes blank.</strong> It shows its points when every chord ends where it starts, including at multiplier 1.',
-],
-},
-{
-
-version:'7.14.6',
-date:'2026-12-08',
-headline:'Kleinian opens with its whole chain in view, and the website\'s Quaternion Julia image matches the studio.',
-items:[
-'<strong>Kleinian opens with its whole chain in view.</strong> The default view cut about half a percent of the circle chain off the bottom edge; it now opens a little smaller, with room for the chain\'s lower tip.',
-'<strong>The website gallery\'s Quaternion Julia image matches the studio again.</strong> The tile had drifted brighter than the studio\'s own render and was never refreshed; it is now a fresh capture, and a check compares the tile with that capture.',
 ],
 },
 ];
@@ -53704,8 +53751,9 @@ function _fsaSupported(){ return typeof window !== 'undefined' && 'showSaveFileP
 
 
 const MAX_AEON_BYTES = 10 * 1024 * 1024;
-async function _readAeonHandle(handle){
+async function _readAeonHandle(handle, current=()=>true){
 const file = await handle.getFile();
+if (!current()) return null;
 if (file.size > MAX_AEON_BYTES){
 showToast(t('layer.project-too-large', { cap: 10 }), 'warning');
 return null;
@@ -54157,6 +54205,7 @@ async function fileSave(){
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => fileSave())) return;
 if (!_fsaSupported() || !_curFileHandle){ return fileSaveAs(); }
 if (_fileSaveInFlight) return;
+if(typeof _checkpointSlidersBeforeSave==='function')_checkpointSlidersBeforeSave();
 _fileSaveInFlight = true;
 const gen = _fileModelGen, opened = _openedProjectSeq, seq = _docEditSeq, savedHandle = _curFileHandle, savedName = _curFileName;
 try {
@@ -54184,6 +54233,7 @@ if (!_fsaSupported()){
 if (typeof exportProject === 'function') exportProject();
 return;
 }
+if(typeof _checkpointSlidersBeforeSave==='function')_checkpointSlidersBeforeSave();
 const seq = _docEditSeq, opened = _openedProjectSeq;
 const obj = _buildProjectObject();
 if (!obj) return;
@@ -54259,19 +54309,20 @@ if (inp) inp.click();
 return;
 }
 const gen = _fileModelGen;   
-
-
 if (typeof _exportBusyBail === 'function' && _exportOwnsCanvas() && _exportBusyBail()) return;
+let request=_projectReadSeq;
+const current=()=>gen===_fileModelGen && request===_projectReadSeq;
 try {
 const [handle] = await window.showOpenFilePicker({
 types:[{ description:'AEON project', accept:{ 'application/json':['.aeon'] } }],
 });
-const request=++_projectReadSeq;
-const read = await _readAeonHandle(handle);
+if(gen!==_fileModelGen)return;
+request=++_projectReadSeq;
+const read = await _readAeonHandle(handle,current);
 if (!read) return;                                  
 await _replaceProjectFile(gen, request, () => _openProjectInto(read, gen, handle, true));
 } catch (err){
-if (err && err.name === 'AbortError') return;
+if (!current() || err?.name === 'AbortError') return;
 showToast(t('file.open-failed'), 'error');
 }
 }
@@ -54356,23 +54407,25 @@ db.close();
 async function openRecent(entryOrIndex){
 const gen = _fileModelGen;   
 const request=++_projectReadSeq;
+const current=()=>gen===_fileModelGen && request===_projectReadSeq;
 const entry = typeof entryOrIndex === 'number' ? (await _getRecentFiles())[entryOrIndex] : entryOrIndex;
-if (!entry || !entry.handle) return;
+if (!current() || !entry || !entry.handle) return;
 try {
 if (entry.handle.queryPermission){
 const perm = await entry.handle.queryPermission({ mode:'read' });
 
 
 
+if(!current())return;
 if (perm !== 'granted' && (await entry.handle.requestPermission({ mode:'read' })) !== 'granted') {
-showToast(t('file.permission-denied'), 'warning');
+if(current())showToast(t('file.permission-denied'), 'warning');
 return;
 }
 }
-const read = await _readAeonHandle(entry.handle);
+const read = await _readAeonHandle(entry.handle,current);
 if (!read) return;                                  
 await _replaceProjectFile(gen, request, () => _openProjectInto(read, gen, entry.handle, false));
-} catch (_e){ showToast(t('file.open-failed'), 'error'); }
+} catch (_e){ if(current())showToast(t('file.open-failed'), 'error'); }
 }
 
 
@@ -56011,7 +56064,11 @@ try{changePalette();}finally{if(typeof _histPause!=='undefined')_histPause=_hp;}
 
 function _applyKfType(kf){
 if(!kf)return;
-if(typeof kf.customFormula==='string' && kf.customFormula!==S.customFormula) S.customFormula=kf.customFormula;
+if(typeof kf.customFormula==='string' && kf.customFormula!==S.customFormula){
+const editor=document.getElementById('formula-editor');
+if(editor && editor.value===S.customFormula) editor.value=kf.customFormula;
+S.customFormula=kf.customFormula;
+}
 if(kf.mode==='fractal' && kf.fractalType==='custom_3d' && typeof kf.customFormula3D==='string' && kf.customFormula3D!==S.customFormula3D){
 
 const editor=document.getElementById('formula-editor-3d');
@@ -59601,7 +59658,7 @@ return [Math.min(W2, Math.round(H2 * a)), Math.min(H2, Math.round(W2 / a))];
 
 function _drawAnchored(c, src, w, h){
 const k = Math.min(w, h) / Math.min(src.width, src.height), dw = src.width * k, dh = src.height * k;
-c.fillStyle = S.bgColor; c.fillRect(0, 0, w, h);
+c.fillStyle = src === _compareASource ? _compareABackground : S.bgColor; c.fillRect(0, 0, w, h);
 c.drawImage(src, (w - dw) / 2, (h - dh) / 2, dw, dh);
 }
 
@@ -61525,7 +61582,7 @@ let _compareModeActive = false;
 let _compareSplit = 0.5;
 
 
-let _compareASource = null;
+let _compareASource = null, _compareABackground;
 
 
 function toggleCompareMode() {
@@ -61556,6 +61613,7 @@ if (!cva) return;
 cva.width = cv.width; cva.height = cv.height;
 cva.getContext('2d').drawImage(src, 0, 0);
 
+_compareABackground = S.bgColor;
 _compareASource = document.createElement('canvas');
 _compareASource.width = cva.width; _compareASource.height = cva.height;
 _compareASource.getContext('2d').drawImage(cva, 0, 0);
@@ -61690,6 +61748,7 @@ return;
 const gen = _fileModelGen, request=++_projectReadSeq;
 const reader = new FileReader();
 reader.onload = async e => {
+if(gen!==_fileModelGen || request!==_projectReadSeq)return;
 try {
 const project = JSON.parse(e.target.result);
 await _replaceProjectFile(gen, request, () => {
@@ -61712,6 +61771,7 @@ console.error('Project import error', err);
 
 
 reader.onerror = () => {
+if(gen!==_fileModelGen || request!==_projectReadSeq)return;
 const msg = reader.error ? reader.error.message : 'unknown read error';
 _layerStatus('Error: could not read .aeon file. ' + msg);
 if (typeof showToast === 'function') showToast(t('file.open-failed'), 'error');   
@@ -61981,6 +62041,8 @@ return out;
 
 
 if (typeof _selectedKfIdx !== 'undefined') _selectedKfIdx = -1;
+if (typeof _animScrubT !== 'undefined') _animScrubT = 0;
+document.getElementById('kf-first-hint')?.classList.add('is-hidden');
 {const _dc=document.getElementById('kf-dur-ctrl');if(_dc)_dc.classList.add('is-hidden');
 const _ec=document.getElementById('kf-ease-ctrl');if(_ec)_ec.classList.add('is-hidden');}
 renderKfList();
@@ -61996,6 +62058,8 @@ if (project.layers.length > MAX_LAYERS && typeof showToast === 'function') {
 showToast(t('layer.layers-capped',{cap:MAX_LAYERS,had:project.layers.length}),'warning');
 }
 const layers = _migrateProjectLayers(_sanitiseList(project.layers), MAX_LAYERS, _ftDrops);
+
+for (const layer of layers) if (layer.params) delete layer.params.zenMode;
 COMP_LAYERS.push(...layers);
 
 
@@ -68718,10 +68782,12 @@ function exportFlame(){
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => exportFlame())) return;
 if(!flameSystem||!flameSystem.length){showToast(t('flame.type-required'));return}
+
+const precise=(v,d=6)=>Number(v.toFixed(d))===v?v.toFixed(d):String(v);
 const size=_screenShape(CANVAS_SIZE);
 const scale=Math.min(...size)*S.zoom/FRACTAL_VIEW_WIDTH;
 let xml=`<flames name="AEON Flame">\n`;
-xml+=`  <flame name="AEON Export" version="Reactor ${APP_VERSION}" size="${size.join(' ')}" center="${S.centerX.toFixed(6)} ${S.centerY.toFixed(6)}" scale="${scale}" oversample="1" filter="0.2" quality="100" background="0 0 0" brightness="${(S.flameBrightness||4).toFixed(1)}" gamma="${(S.flameGamma||2.2).toFixed(2)}" vibrancy="${(Number.isFinite(S.flameVibrancy)?S.flameVibrancy:1).toFixed(2)}" gamma_threshold="0.04">\n`;
+xml+=`  <flame name="AEON Export" version="Reactor ${APP_VERSION}" size="${size.join(' ')}" center="${precise(S.centerX)} ${precise(S.centerY)}" scale="${scale}" oversample="1" filter="0.2" quality="100" background="0 0 0" brightness="${precise(S.flameBrightness||4,1)}" gamma="${precise(S.flameGamma||2.2,2)}" vibrancy="${precise(Number.isFinite(S.flameVibrancy)?S.flameVibrancy:1,2)}" gamma_threshold="0.04">\n`;
 
 
 
@@ -68731,16 +68797,16 @@ const emitXform=(tf,tagName)=>{
 
 
 
-const coefs=`${tf.a.toFixed(6)} ${tf.c.toFixed(6)} ${tf.b.toFixed(6)} ${tf.d.toFixed(6)} ${tf.e.toFixed(6)} ${tf.f.toFixed(6)}`;
+const coefs=`${precise(tf.a)} ${precise(tf.c)} ${precise(tf.b)} ${precise(tf.d)} ${precise(tf.e)} ${precise(tf.f)}`;
 
 const pa=tf.paActive && tf.pa ? tf.pa : _paIdentity();
-const post=`${pa.a.toFixed(6)} ${pa.c.toFixed(6)} ${pa.b.toFixed(6)} ${pa.d.toFixed(6)} ${pa.e.toFixed(6)} ${pa.f.toFixed(6)}`;
-const cs=(tf.colorSpeed??0.5).toFixed(3);
-const sym=((tf.colorSpeed??0.5)*2-1).toFixed(3);
-const chaos=tf.xaos?` chaos="${tf.xaos.map(v=>v.toFixed(3)).join(' ')}"`:' chaos=""';
+const post=`${precise(pa.a)} ${precise(pa.c)} ${precise(pa.b)} ${precise(pa.d)} ${precise(pa.e)} ${precise(pa.f)}`;
+const cs=precise(tf.colorSpeed??0.5,3);
+const sym=precise((tf.colorSpeed??0.5)*2-1,3);
+const chaos=tf.xaos?` chaos="${tf.xaos.map(v=>precise(v,3)).join(' ')}"`:' chaos=""';
 let varAttrs='';Object.entries(tf.vars).forEach(([k,wv])=>{
 if(tf.flam3===true&&(k==='ngon_flam3'||k==='radial_blur_flam3')&&!Object.hasOwn(tf.vars,k.slice(0,-6)))k=k.slice(0,-6);
-varAttrs+=` ${k}="${wv.toFixed(6)}"`});
+varAttrs+=` ${k}="${precise(wv)}"`});
 
 
 let extraAttrs=tf.flam3===true?' reactor_flam3="1"':'';
@@ -68758,14 +68824,14 @@ extraAttrs+=` ${k}="${_esc(v)}"`;
 
 
 if(tf._motion && tf._motion.length){
-xml+=`    <${tagName} weight="${tf.w.toFixed(6)}" color="${tf.color.toFixed(6)}" color_speed="${cs}" symmetry="${sym}"${varAttrs} coefs="${coefs}" post="${post}" opacity="${(tf.opacity??1).toFixed(2)}"${chaos}${extraAttrs}>\n`;
+xml+=`    <${tagName} weight="${precise(tf.w)}" color="${precise(tf.color)}" color_speed="${cs}" symmetry="${sym}"${varAttrs} coefs="${coefs}" post="${post}" opacity="${precise(tf.opacity??1,2)}"${chaos}${extraAttrs}>\n`;
 for(const m of tf._motion){
-const mc=m.coefs.map(v=>v.toFixed(6)).join(' ');
-xml+=`      <motion motion_frequency="${(m.freq||1).toFixed(3)}" motion_func="${_esc(m.func||'sin')}" coefs="${mc}"/>\n`;
+const mc=m.coefs.map(v=>precise(v)).join(' ');
+xml+=`      <motion motion_frequency="${precise(m.freq||1,3)}" motion_func="${_esc(m.func||'sin')}" coefs="${mc}"/>\n`;
 }
 xml+=`    </${tagName}>\n`;
 } else {
-xml+=`    <${tagName} weight="${tf.w.toFixed(6)}" color="${tf.color.toFixed(6)}" color_speed="${cs}" symmetry="${sym}"${varAttrs} coefs="${coefs}" post="${post}" opacity="${(tf.opacity??1).toFixed(2)}"${chaos}${extraAttrs}/>\n`;
+xml+=`    <${tagName} weight="${precise(tf.w)}" color="${precise(tf.color)}" color_speed="${cs}" symmetry="${sym}"${varAttrs} coefs="${coefs}" post="${post}" opacity="${precise(tf.opacity??1,2)}"${chaos}${extraAttrs}/>\n`;
 }
 };
 nonFinal.forEach(tf=>emitXform(tf,'xform'));
@@ -70000,19 +70066,34 @@ return n;
 }
 
 
-function _histTotalBytes() {
-let sum = 0;
-
-
-
-
-
+function _histTotalBytes(charges) {
 const seen = new Set();
-for (const e of HIST) {
-if (!e) continue;
-sum += e._bytes || 0;
-if (e._lutData && !seen.has(e._lutData)) { seen.add(e._lutData); sum += _extBytes(e._lutData); }
-if (e._palStops && !seen.has(e._palStops)) { seen.add(e._palStops); sum += _extBytes(e._palStops); }
+function visit(entry) {
+let bytes = 0;
+const stack = [entry];
+while (stack.length) {
+const e = stack.pop();
+if (!e || seen.has(e)) continue;
+seen.add(e);
+bytes += e._bytes || 0;
+for (const ref of [e._lutData, e._palStops]) {
+if (ref && !seen.has(ref)) { seen.add(ref); bytes += _extBytes(ref); }
+}
+if (typeof _sheetReturn !== 'undefined') {
+for (const layer of e.layers || []) {
+const parent = layer[_sheetReturn]?.pre;
+if (parent) stack.push(parent);
+}
+}
+}
+return bytes;
+}
+let sum = typeof COMP_LAYERS === 'undefined' ? 0 : visit({layers: COMP_LAYERS});
+if (charges) sum = 0;
+for (let i = HIST.length - 1; i >= 0; i--) {
+const bytes = visit(HIST[i]);
+if (charges) charges.set(HIST[i], bytes);
+sum += bytes;
 }
 return sum;
 }
@@ -70054,28 +70135,11 @@ if (_histIdx < HIST.length - 1) HIST.length = _histIdx + 1;
 HIST.push(_histEntry());
 
 if (HIST.length > HIST_MAX) { HIST.shift(); } else { _histIdx++; }
-
-
-
-
-
-
-let total = _histTotalBytes();   
-if (HIST.length > 1 && total > HIST_BYTES_CAP) {
-const extRef = new Map();
-for (const e of HIST) {
-if (!e) continue;
-if (e._lutData) extRef.set(e._lutData, (extRef.get(e._lutData) || 0) + 1);
-if (e._palStops) extRef.set(e._palStops, (extRef.get(e._palStops) || 0) + 1);
-}
+const charges = new Map();
+let total = _histTotalBytes(charges);
 while (HIST.length > 1 && total > HIST_BYTES_CAP) {
-const e = HIST.shift();
+total -= charges.get(HIST.shift());
 if (_histIdx > 0) _histIdx--;
-if (!e) continue;
-total -= e._bytes || 0;
-if (e._lutData) { const c = (extRef.get(e._lutData) || 1) - 1; extRef.set(e._lutData, c); if (c === 0) total -= _extBytes(e._lutData); }
-if (e._palStops) { const c = (extRef.get(e._palStops) || 1) - 1; extRef.set(e._palStops, c); if (c === 0) total -= _extBytes(e._palStops); }
-}
 }
 _histCooldown = Date.now() + 1200;
 _syncHistUI();
@@ -70112,6 +70176,16 @@ return true;
 }
 
 
+function _checkpointSlidersBeforeSave(){
+const layer = typeof _layerHistTimer !== 'undefined' && _layerHistTimer;
+const frame = typeof _kfHistTimer !== 'undefined' && _kfHistTimer;
+if (!layer && !frame) return;
+if (layer) { clearTimeout(layer); _layerHistTimer = null; }
+if (frame) { clearTimeout(frame); _kfHistTimer = null; }
+pushHist();
+}
+
+
 function _histDebounce() {
 if (_histPause || _animPlaying) return;
 
@@ -70140,7 +70214,11 @@ if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(_fire, 
 const remaining = _histCooldown - Date.now();
 if (remaining > 0) { _histTimer = setTimeout(_fire, remaining); return; }
 if (_histIdx >= 0 && _histStateEquals(HIST[_histIdx]?.S)) return;
-pushHist();
+
+
+if (typeof _cleanView !== 'undefined' && _cleanView && !_docDirty && _histStateEquals(_cleanView))
+_histCheckpoint(true)();
+else pushHist();
 };
 _histTimer = setTimeout(_fire, 800);
 }
@@ -70457,12 +70535,14 @@ HIST.length = 0; _histIdx = -1;
 _historyGeneration++;
 _histCheckpoint(true)();
 }
-function _syncHistUI() {
+function _syncHistUI(checkZoom = false) {
 const undoBtn = document.getElementById('undo-btn');
 const redoBtn = document.getElementById('redo-btn');
 const badge   = document.getElementById('hist-badge');
-const undoOff = _histIdx <= 0;
-const redoOff = _histIdx >= HIST.length - 1;
+
+const pending = checkZoom && _histIdx >= 0 && !_histStateEquals(HIST[_histIdx].S);
+const undoOff = _histIdx <= 0 && !pending;
+const redoOff = pending || _histIdx >= HIST.length - 1;
 if (undoBtn) { undoBtn.disabled = undoOff; undoBtn.setAttribute('aria-disabled', undoOff ? 'true' : 'false');
 
 
