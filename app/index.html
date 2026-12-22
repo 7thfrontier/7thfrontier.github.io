@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-slbtIBNAu0TehzljbmKc/4X5cjxA+HtjrHfI1uyWT1c=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-uoLyJhf1FX2plli4XVZ+cmJFwRVi9512JgqTHv7n8KY=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4448,12 +4448,12 @@
 
 
 
-<!-- build: fe403ae4fb51 -->
+<!-- build: 31e77d287969 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.16.3
+ * AEON -- Universal Dynamics Reactor v7.16.4
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7634,7 +7634,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.16.3';
+const APP_VERSION='7.16.4';
 
 
 
@@ -7643,10 +7643,10 @@ const APP_VERSION='7.16.3';
 
 
 
-const MISSION_BUILD_HASH='fe403ae4fb51';
-const MISSION_GIT_SHA='c4c3e3faaa769089a7a66947602309e4dbf4d6f8';
+const MISSION_BUILD_HASH='31e77d287969';
+const MISSION_GIT_SHA='967fb46d7df4e6c0d63c1ec204d41fed0125f85b';
 
-const MISSION_RENDER_HASH='379a6aeff16a';
+const MISSION_RENDER_HASH='e47f8b2fa773';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -11051,8 +11051,6 @@ const _cgRD=(S.fractalType==='ifs_polygon')?_cgRestrictDist(S.cgRestrict,nT):-1;
 let _lastTi=-1;
 const copyT=_tf.map((_,k)=>_ifsCopyT(k,nT));
 
-
-
 const CHUNK=opts.animate?Math.min(40000,Math.max(5000,Math.ceil(nIter/90))):60000;
 if(_rsS){x=_rsS.x;y=_rsS.y;rng=_rsS.rng;_lastTi=_rsS.lastTi;maxD=_rsS.maxD;}
 let delivered=_rsS?_rsS.base:0;for(let base=delivered;base<nIter;base+=CHUNK){   
@@ -11102,12 +11100,12 @@ if(density[idx]>maxD)maxD=density[idx];
 }
 
 
-
-
-
-
 if(_dueForProgressivePaint(opts.signal,end>=nIter)) renderIFSFrame(density,colorAcc,maxD,densComp);
-if(!opts.signal||end<nIter)await new Promise(r=>opts.animate?requestAnimationFrame(()=>r()):setTimeout(r,0));   
+
+
+if(end<nIter && opts.signal && !opts.animate && typeof window!=='undefined' &&
+window._renderingForExport>0 && typeof window.scheduler?.yield==='function') await window.scheduler.yield();
+else if(!opts.signal||end<nIter)await new Promise(r=>opts.animate?requestAnimationFrame(()=>r()):setTimeout(r,0));   
 }
 if(t===tok){
 _setPillProgress('IFS',null);
@@ -26539,6 +26537,7 @@ en: {
 'session.autosave-found':     'Autosave found ({age}), open Layers to restore.',
 'gallery.downloading':        '⬇ Downloading…',
 'gallery.not-found':          'Work not found in gallery.',
+'gallery.damaged':            'This saved work is damaged or unsupported. Your current work is unchanged.',
 'gallery.delete-failed':      'Could not delete, storage unavailable.',
 'gallery.save-failed':        'Could not save to gallery, storage full or unavailable.',
 'flame.too-large':            '.flame file too large · limit is 256 KB.',
@@ -50753,6 +50752,16 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.16.4',
+date:'2026-12-22',
+headline:'Gallery keeps your picture and Undo history when a saved work is damaged, and large IFS exports skip timer delays.',
+items:[
+'<strong>Large fern and other IFS exports</strong> skip the timer delay between blocks of points in browsers with scheduler support. The point count stays the same.',
+'<strong>Gallery</strong> keeps your current picture, text and Undo history when a saved work has a damaged view or flame list.',
+],
+},
+{
+
 version:'7.16.2',
 date:'2026-12-21',
 headline:'Figures keep their whole shape, gradients and palettes keep every color, and Undo follows your last change.',
@@ -51019,21 +51028,6 @@ items:[
 '<strong>Screen Colors warns when SVG drops Glow.</strong> The Vector pane shows the notice before export.',
 '<strong>The 7.13.0 notes said too much about WebM.</strong> They said WebM video that Reactor encodes itself records everything needed to reopen the piece. It carries a short summary only, so save the .aeon project to reopen an animation.',
 '<strong>Deep zoom repairs itself on the graphics card at every window width.</strong> At most widths the repair of badly computed areas failed, and Reactor drew the picture again more slowly on the processor.',
-],
-},
-{
-
-version:'7.14.10',
-date:'2026-12-16',
-headline:'Save keeps to the right file, Record recovers after a failed start, and exports keep the visible layer.',
-items:[
-'<strong>Save no longer writes over the wrong file.</strong> If you open another project or choose Reset All while Save As finishes, the next Save writes to the opened file or asks where to save the reset artwork.',
-'<strong>Open Recent opens the file you clicked,</strong> even if another tab has reordered the list.',
-'<strong>Record recovers after a failed start.</strong> Studio recording now reports capture and codec startup errors and lets you retry without reloading. A failed fractal recording restores the previous color-flow state, and completed recordings release their captured data after creating the download.',
-'<strong>A video export stops when a frame fails.</strong> Frame-Exact and Record Video now stop at the first rejected frame and show the encoder error without saving an incomplete video.',
-'<strong>Exports keep the visible layer.</strong> Video and PNG sequence exports keep the only visible artwork when the selected layer is hidden and the frame size changes.',
-'<strong>Imported color tables grade correctly.</strong> Imported .cube color tables now use their declared range for each channel and reject invalid bounds.',
-'<strong>Times-Table Circle no longer goes blank.</strong> It shows its points when every chord ends where it starts, including at multiplier 1.',
 ],
 },
 ];
@@ -54972,6 +54966,25 @@ if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>galleryRestore(id)
 const arr=_galleryLoad();
 const w=arr.find(a=>String(a.id)===String(id));
 if(!w){showToast(t('gallery.not-found'));return;}
+
+const snap=w.state;
+
+const validView=snap?.mode==='fractal' ? typeof snap.fractalType==='string' && snap.fractalType.trim().length>0
+: snap?.mode==='geometry' && (_isRegistryMember(snap.pattern,GTYPE_LABELS) ||
+_isRegistryMember(snap.pattern,_RETIRED_PATTERNS_V5_1));
+const flame=w.flameSystem;
+
+
+const affine=row=>row && ['a','b','c','d','e','f'].every(k=>Number.isFinite(row[k]));
+const validFlame=flame==null || (Array.isArray(flame) && flame.every(x=>
+affine(x) && Number.isFinite(x.w) && Number.isFinite(x.color) &&
+x.vars && typeof x.vars==='object' && !Array.isArray(x.vars) &&
+Object.values(x.vars).every(Number.isFinite) &&
+(x.pa==null || affine(x.pa)) && (x.opacity===undefined || Number.isFinite(x.opacity)) &&
+(x.xaos==null || (Array.isArray(x.xaos) && x.xaos.every(Number.isFinite)))));
+if(!validView || !validFlame){
+showToast(t('gallery.damaged'),'warning');return;
+}
 closeGallery();
 _galleryRestore(w.state, w.pals, w.flameSystem, w.lut);
 if(w.state.pfxLUT && !w.lut && !S.pfxLUT)showToast(t('gallery.lut-reimport-hint'),'info');
