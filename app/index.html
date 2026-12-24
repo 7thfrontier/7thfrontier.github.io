@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-uoLyJhf1FX2plli4XVZ+cmJFwRVi9512JgqTHv7n8KY=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-yOAQtUT5QRvALbXOjJeEFpwzAc6WnfSr4fBo7tlCZcA=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4448,12 +4448,12 @@
 
 
 
-<!-- build: 31e77d287969 -->
+<!-- build: 3d18a7e0bfca -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.16.4
+ * AEON -- Universal Dynamics Reactor v7.16.5
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7634,7 +7634,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.16.4';
+const APP_VERSION='7.16.5';
 
 
 
@@ -7643,10 +7643,10 @@ const APP_VERSION='7.16.4';
 
 
 
-const MISSION_BUILD_HASH='31e77d287969';
-const MISSION_GIT_SHA='967fb46d7df4e6c0d63c1ec204d41fed0125f85b';
+const MISSION_BUILD_HASH='3d18a7e0bfca';
+const MISSION_GIT_SHA='c70202346b435f01ed4500c8f9aa297ab2c33a8c';
 
-const MISSION_RENDER_HASH='e47f8b2fa773';
+const MISSION_RENDER_HASH='cd9da6ceb7e6';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -17265,6 +17265,20 @@ if (typeof showToast === 'function') showToast(t('export.svg-failed',{error:err 
 
 
 
+function _beginLoad(target){
+const order=_beginLoad.order??={project:0,layers:new Map()};
+if(!arguments.length){
+order.layers.clear();
+const project=++order.project;
+return ()=>order.project===project;
+}
+const ticket={};
+order.layers.set(target,ticket);
+return ()=>order.layers.get(target)===ticket;
+}
+
+
+
 async function saveState(){
 
 const state={...S,_v:_STATE_V_ROT_CCW,_ts:Date.now()};
@@ -17352,11 +17366,11 @@ const f=inp.files[0];if(!f)return;
 
 if(f.size>10*1024*1024){showToast(t('state.save-file-too-large',{mb:(f.size/1024/1024).toFixed(1)}),'warning');return}
 
-const request=loadState.latest={};
 const target=typeof _dsActiveLayerId==='function'?_dsActiveLayerId():null;
+const current=_beginLoad(target);
 const reader=new FileReader();
 reader.onload=()=>{
-if(request!==loadState.latest)return;
+if(!current())return;
 if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>reader.onload()))return;
 if(target!=null && target!==_dsActiveLayerId())return;
 
@@ -17611,7 +17625,7 @@ showToast(t('state.load-failed',{error:e.message}),'warning');
 
 
 reader.onerror=()=>{
-if(request!==loadState.latest)return;
+if(!current())return;
 const m=reader.error?reader.error.message:'unknown read error';
 if(typeof showToast==='function')showToast(t('state.read-file-failed',{m}),'warning');
 console.error('FileReader error for state import:',reader.error);
@@ -24276,7 +24290,6 @@ dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag
 
 
 function _bindPNGStateDrop(){
-let latestDrop=0;
 
 
 
@@ -24329,8 +24342,9 @@ e.preventDefault();
 
 
 
-const drop=++latestDrop, gen=_fileModelGen, opened=_openedProjectSeq, edit=_docEditSeq;
-const stale=()=>drop!==latestDrop || gen!==_fileModelGen ||
+const layer=typeof _dsActiveLayerId==='function'?_dsActiveLayerId():null;
+const current=_beginLoad(layer), gen=_fileModelGen, opened=_openedProjectSeq, edit=_docEditSeq;
+const stale=()=>!current() || gen!==_fileModelGen ||
 opened!==_openedProjectSeq || edit!==_docEditSeq;
 
 
@@ -24347,6 +24361,7 @@ if (typeof showToast === 'function') showToast(t('state.png-file-too-large', {mb
 return;
 }
 try {
+if(layer!=null && layer!==_dsActiveLayerId())return;
 if(original===undefined)original=_exportStateKey();
 else if(original!==_exportStateKey())return;
 const buf = await f.arrayBuffer();
@@ -24354,7 +24369,7 @@ if(stale())return;
 
 
 if(typeof _exportBusyBail==='function' && _exportBusyBail(_restore))return;
-if(original!==_exportStateKey())return;
+if((layer!=null && layer!==_dsActiveLayerId()) || original!==_exportStateKey())return;
 const stateUrl = extractPNGState(new Uint8Array(buf));
 if (!stateUrl) {
 if (typeof showToast === 'function') showToast(t('state.png-no-state'), 'warning');
@@ -24393,6 +24408,7 @@ if (typeof showToast === 'function') showToast(t('state.png-restored', {filename
 }
 }
 } catch (err) {
+if(stale() || (layer!=null && layer!==_dsActiveLayerId()))return;
 console.warn('[PNG-drop] failed to read PNG state:', err);
 if (typeof showToast === 'function') showToast(t('state.png-read-failed'), 'warning');
 }
@@ -24482,6 +24498,7 @@ return parsed && typeof parsed === 'object' ? parsed : null;
 
 _histSeeding = true;
 try {
+if(window.location.hash.startsWith('#state='))_beginLoad();
 const _hashLoadOk = loadFromHash();
 const _restoredFromPersisted = _hashLoadOk||loadFromQuery();
 
@@ -24817,8 +24834,12 @@ window._selfHashWrite = false;
 try {
 window.addEventListener('hashchange', function _onHashChange() {
 if (window._selfHashWrite) { window._selfHashWrite = false; return; }
-
-if (typeof _swapHoldsUserWrites === 'function' && _swapHoldsUserWrites() && _deferDuringLayerSwap(_onHashChange, 'hashchange')) return;
+const hash=window.location.hash;
+if(!hash.startsWith('#state='))return;
+const current=_beginLoad();
+function applyLink(){
+if(!current() || window.location.hash!==hash)return;
+if(typeof _swapHoldsUserWrites==='function' && _swapHoldsUserWrites() && _deferDuringLayerSwap(applyLink,'hashchange'))return;
 try {
 if (typeof loadFromHash !== 'function' || !loadFromHash()) return;
 if (S.mode === 'fractal' && typeof selectType === 'function') {
@@ -24826,6 +24847,8 @@ try { selectType(S.fractalType, { suppressDefaultView: true }); } catch (_e) {  
 }
 if (typeof scheduleRender === 'function') scheduleRender();
 } catch (_e) {  }
+}
+applyLink();
 });
 } catch (_e) {  }
 
@@ -26628,7 +26651,6 @@ en: {
 'dataseed.applied':           'Data seed applied: {label}',
 'dataseed.arg-time':          'Time (blank for now)',
 'dataseed.error':             'Data seed error: {msg}',
-'dataseed.fetch-in-progress': 'Data fetch already in progress.',
 'dataseed.inspired':          'Inspired by data: {label}',
 'share.project-required':    'Share links omit {features}. Use Save Project (.aeon) to keep the complete piece.',
 'share.save-project':        'Save Project (.aeon)',
@@ -26687,7 +26709,6 @@ en: {
 
 
 
-'dataseed.status-already-fetching': 'Already fetching… (in flight)',
 'dataseed.status-pick-source': 'Pick a source first.',
 'dataseed.status-pick-file': 'Pick a file first.',
 'dataseed.status-fetching': 'Fetching…',
@@ -39587,7 +39608,7 @@ return null;
 
 
 function applySeedPayload(payload, snapshot) {
-if (typeof S === 'undefined' || !payload) return [];
+if (typeof S === 'undefined' || !payload || (snapshot?.current && !snapshot.current())) return [];
 
 
 
@@ -39880,7 +39901,7 @@ if (cur && presets[cur]) sel.value = cur;
 }
 
 
-async function runDataSeed(sourceId, args) {
+async function runDataSeed(sourceId, args, current) {
 const src = DATA_SOURCES[sourceId];
 if (!src) throw new Error('Unknown data source: ' + sourceId);
 
@@ -39895,15 +39916,16 @@ layerId: (typeof _dsActiveLayerId === 'function') ? _dsActiveLayerId() : null,
 
 sWriteGen: (typeof _sWriteGen !== 'undefined') ? _sWriteGen : null,
 };
+current ??= _beginLoad(snapshot.layerId);
+snapshot.current=current;
 let raw;
 try {
 raw = await src.fetcher(args || {});
 } finally {
 
-
-
-_dsActiveController = null;
+if(current() && (snapshot.layerId==null || snapshot.layerId===_dsActiveLayerId())) _dsActiveController = null;
 }
+if(!current())return null;
 const payload = src.transformer(raw, args || {});
 
 const sig = _ds_argsSig(args || {});
@@ -40072,11 +40094,7 @@ st.textContent = (msg || 'Applied.') + ' [' + payload.meta.sourceId + '] ' + (sc
 }
 
 
-let _dsApplyInFlight = false;
-
-
 async function dsApply() {
-if (_dsApplyInFlight) { _ds_updateStatus(t('dataseed.status-already-fetching'), null); return; }
 const sel = document.getElementById('ds-source');
 const sourceId = sel ? sel.value : '';
 if (!sourceId) {
@@ -40095,7 +40113,7 @@ _ds_updateStatus(t('dataseed.status-pick-file'), null);
 return;
 }
 S.dataSeeds.sourceId = sourceId;
-_dsApplyInFlight = true;
+const current = _beginLoad(_dsActiveLayerId());
 try {
 _ds_updateStatus(t('dataseed.status-fetching'), null);
 
@@ -40105,7 +40123,8 @@ const _vBefore = { mode: S.mode, ft: S.fractalType, pat: S.pattern, layerId: (ty
 
 const editor = S.dataSeeds;
 const submitted = editor.draft ? _ds_argsSig(editor.args) : null;
-const payload = await runDataSeed(sourceId, editor.args || {});
+const payload = await runDataSeed(sourceId, editor.args || {}, current);
+if(!current())return;
 const _layerAfter = (typeof _dsActiveLayerId === 'function') ? _dsActiveLayerId() : null;
 if (S.mode !== _vBefore.mode || S.fractalType !== _vBefore.ft || S.pattern !== _vBefore.pat || _layerAfter !== _vBefore.layerId
 || ((typeof _sWriteGen !== 'undefined') ? _sWriteGen : null) !== _vBefore.gen) {
@@ -40117,6 +40136,7 @@ _ds_updateStatus(t('dataseed.status-applied'), payload);
 if (typeof showToast === 'function') showToast(t('dataseed.applied',{label:DATA_SOURCES[sourceId].label}), 'success');
 }
 } catch (err) {
+if(!current())return;
 
 
 
@@ -40128,12 +40148,11 @@ _ds_updateStatus(t('dataseed.status-error',{msg:_msg}), null);
 if (typeof showToast === 'function') showToast(t('dataseed.error',{msg:_msg}), 'error');
 }
 } finally {
-_dsApplyInFlight = false;
 
 
 
 
-if (!_dsAutoRefreshTimer && S.dataSeeds && S.dataSeeds.sourceId) {
+if (current() && !_dsAutoRefreshTimer && S.dataSeeds && S.dataSeeds.sourceId) {
 const _arEl = document.getElementById('ds-auto-refresh');
 const _arN = _arEl ? (+_arEl.value || 0) : 0;
 if (_arN > 0) _ds_startAutoRefresh(_arN);
@@ -40197,7 +40216,6 @@ if (control) control.value = String(seconds);
 _dsAutoRefreshTimer = setInterval(async () => {
 if (!S.dataSeeds || !S.dataSeeds.sourceId) { _ds_stopAutoRefresh(); return; }
 if (_DS_NO_AUTO_REFRESH.has(S.dataSeeds.sourceId)) return; 
-if (_dsApplyInFlight) return;                              
 
 
 
@@ -40217,9 +40235,10 @@ mode: S.mode,
 fractalType: S.fractalType,
 pattern: S.pattern,
 };
-_dsApplyInFlight = true;
+const current = _beginLoad(_dsActiveLayerId());
 try {
-await runDataSeed(S.dataSeeds.sourceId, S.dataSeeds.args || {});
+await runDataSeed(S.dataSeeds.sourceId, S.dataSeeds.args || {}, current);
+if(!current())return;
 
 if (S.dataSeeds.sourceId !== _tickSnap.sourceId
 || S.mode !== _tickSnap.mode
@@ -40233,10 +40252,9 @@ _ds_updateStatus(t('dataseed.status-autorefresh-skipped'), null);
 }
 }
 catch (err) {
+if(!current())return;
 _ds_updateStatus(t('dataseed.status-autorefresh-error',{msg:err.message}), null);
 _ds_stopAutoRefresh();
-} finally {
-_dsApplyInFlight = false;
 }
 }, seconds * 1000);
 }
@@ -40265,17 +40283,6 @@ const _DS_INSPIRE_TEXTS = [
 ];
 
 async function dsInspire() {
-
-
-
-if (_dsApplyInFlight) {
-if (typeof showToast === 'function') showToast(t('dataseed.fetch-in-progress'), 'info');
-return;
-}
-
-
-_dsApplyInFlight = true;
-try {
 let pickedId, src, args;
 while (true) {
 const localIds = Object.keys(DATA_SOURCES);
@@ -40306,15 +40313,15 @@ const sel = document.getElementById('ds-source');
 if (sel) sel.value = pickedId;
 _ds_renderArgsPanel(pickedId);
 _ds_syncShareModeForSource();
+const current = _beginLoad(_dsActiveLayerId());
 try {
-const payload = await runDataSeed(pickedId, args);
+const payload = await runDataSeed(pickedId, args, current);
+if(!current())return;
 _ds_updateStatus(t('dataseed.status-inspired',{label:src.label}), payload);
 if (typeof showToast === 'function') showToast(t('dataseed.inspired',{label:src.label}), 'success');
 } catch (err) {
+if(!current())return;
 _ds_updateStatus(t('dataseed.status-inspire-error',{msg:err.message}), null);
-}
-} finally {
-_dsApplyInFlight = false;
 }
 }
 
@@ -44376,11 +44383,14 @@ showToast(t('bookmark.deleted',{name}),'success');
 return true;
 }
 
-function gotoBookmark(bm){
+function gotoBookmark(bm,current){
+if(current && !current())return;
+if(typeof _exportOwnsCanvas==='function' && _exportOwnsCanvas() && _exportBusyBail())return;
+current ??= _beginLoad();
 
 
 
-if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>gotoBookmark(bm)))return;
+if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>gotoBookmark(bm,current)))return;
 
 
 
@@ -47333,6 +47343,7 @@ function randSeed(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>
 const _SEED_HINT_ZOOM_FLOOR = 100;
 let _seedZoomHintShown = false;
 function _seedChangeWithZoomPolicy(value) {
+_beginLoad(_dsActiveLayerId());
 
 
 
@@ -47371,6 +47382,7 @@ if(typeof _palPreviewExit==='function')_palPreviewExit();
 
 
 const _resetMsg='This clears your view, seed, palette, post-effects, custom formula, and every per-type tweak. Use Undo (⌘Z / Ctrl-Z) afterward to restore.';
+const unchanged=_observeProjectLoad();
 const documentGen=typeof _fileModelGen==='undefined'?null:_fileModelGen;
 const opened=typeof _openedProjectSeq==='undefined'?null:_openedProjectSeq;
 let _ok;
@@ -47380,11 +47392,13 @@ _ok = await _confirmDialog(_resetMsg, {title:'Reset all parameters to defaults?'
 try { _ok = confirm('Reset all parameters to defaults?\n\n'+_resetMsg); } catch(_e){ _ok=false; }
 } else { _ok=false; }
 if (!_ok) return false;
+if (!unchanged()) return false;
+const current=_beginLoad();
 
 
 while(typeof _layerSwapInProgress==='function' && _layerSwapInProgress())
 await new Promise(resolve=>_deferDuringLayerSwap(resolve));
-if((documentGen!==null && documentGen!==_fileModelGen) ||
+if(!current() || (documentGen!==null && documentGen!==_fileModelGen) ||
 (opened!==null && opened!==_openedProjectSeq))return false;
 
 
@@ -50372,8 +50386,10 @@ if(f.size>1048576){showImportStatus('File too large (>1 MB)',true);return}
 
 
 const _layerAtRead=(typeof _dsActiveLayerId==='function')?_dsActiveLayerId():null;
+const current=_beginLoad(_layerAtRead);
 try{
 const buf=new Uint8Array(await f.arrayBuffer());
+if(!current())return;
 if(_layerAtRead!=null&&typeof _dsActiveLayerId==='function'&&_dsActiveLayerId()!==_layerAtRead)return;
 if(buf.length>=4&&buf[0]===0x41&&buf[1]===0x53&&buf[2]===0x45&&buf[3]===0x46){
 const colors=parseASE(buf);
@@ -50382,8 +50398,8 @@ showImportStatus('Could not parse .ase (need ≥2 RGB/CMYK/LAB/Gray entries)',tr
 }
 const ta=document.getElementById('pal-import-input');
 if(ta)ta.value=new TextDecoder().decode(buf).slice(0,65536);
-importPalette();
-}catch(_e){showImportStatus('Could not read file',true)}
+importPalette(current);
+}catch(_e){if(current())showImportStatus('Could not read file',true)}
 }
 
 
@@ -50409,9 +50425,10 @@ if(typeof scheduleRender==='function')scheduleRender();
 showImportStatus(statusMsg,false);
 }
 
-function importPalette(){
+function importPalette(current){
 const input=document.getElementById('pal-import-input').value.trim();
 if(!input){showImportStatus('Paste a URL, hex codes, .ugr or .map text first',true);return}
+if(typeof current!=='function')_beginLoad(_dsActiveLayerId());
 
 if(input.includes('index=')&&input.includes('color=')){
 const stops=parseUGR(input);
@@ -50752,6 +50769,15 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.16.5',
+date:'2026-12-23',
+headline:'Flame imports and Load State keep your newest choice when an older load finishes late.',
+items:[
+'<strong>Flame imports and Load State</strong> respect newer choices on the same layer and Gallery restores. Loading another layer keeps the first layer’s pending read.',
+],
+},
+{
+
 version:'7.16.4',
 date:'2026-12-22',
 headline:'Gallery keeps your picture and Undo history when a saved work is damaged, and large IFS exports skip timer delays.',
@@ -51009,27 +51035,6 @@ items:[
 '<strong>Show control brings the suggested input into focus.</strong> The first-visit guide opens folded sections for keyboard and touch input and respects reduced motion.',
 ],
 },
-{
-
-version:'7.14.11',
-date:'2026-12-16',
-headline:'Ammann-Beenker no longer turns black, Lenia draws faster, and print exports keep their size.',
-items:[
-'<strong>Ammann-Beenker no longer turns black.</strong> In a large or high-resolution window its glow could overload the graphics card, freeze the page for a second and leave an empty canvas. The whole tiling now shares one glow.',
-'<strong>Pinwheel, Hyperbolic Tiling and Penrose P1, P2 and P3 draw at every Detail.</strong> At the highest Detail they could freeze a large or high-resolution window, Pinwheel for over half a minute, and leave it black. When a picture would need thousands of separate glows, the whole figure now shares one. The default pictures are unchanged while Fill is off.',
-'<strong>Lenia draws a new field faster</strong> when you change its grid, seed or kernel radius. The simulation keeps the same steps and cell values.',
-'<strong>Cassini Ovals have no gaps.</strong> The curves now meet at the center of the figure eight and at both ends of each smaller oval.',
-'<strong>Oversized projects keep the previous save.</strong> Save, Save As and download show the project size and what to shorten when a file would exceed the 10 MB opening limit.',
-'<strong>Every Inspector tab works on a phone during the first visit.</strong> The Getting started guide and its small progress button no longer cover the open Inspector, and both return when you close it.',
-'<strong>Slider bars match their knobs.</strong> After you pick a figure or a fractal, or load a saved state, the colored part of every slider ends at its knob instead of at the previous value.',
-'<strong>PNG exports keep the selected print size.</strong> Export replaces any density supplied by the encoder with the selected DPI.',
-'<strong>Metric print sizes survive reopening.</strong> Projects and share links keep physical dimensions in the selected unit, including A4 in millimetres.',
-'<strong>Small prints keep their shape.</strong> When a side needs the 64-pixel minimum, export raises the density on both axes to preserve the requested print size.',
-'<strong>Screen Colors warns when SVG drops Glow.</strong> The Vector pane shows the notice before export.',
-'<strong>The 7.13.0 notes said too much about WebM.</strong> They said WebM video that Reactor encodes itself records everything needed to reopen the piece. It carries a short summary only, so save the .aeon project to reopen an animation.',
-'<strong>Deep zoom repairs itself on the graphics card at every window width.</strong> At most widths the repair of badly computed areas failed, and Reactor drew the picture again more slowly on the processor.',
-],
-},
 ];
 
 
@@ -51274,9 +51279,9 @@ let attempt = 0, best = null;
 
 
 
-const gen = ++_heroChainGen;
+const current = _heroChain = _beginLoad();
 (function tryNext(){
-if (gen !== _heroChainGen) return;
+if (current !== _heroChain || !current()) return;
 const hero = WELCOME_PRESETS[_pickHeroIdx()];
 attempt++;
 if (!hero || !hero.snap) { if (attempt < WELCOME_PRESETS.length) tryNext(); else if (best) { _galleryRestore(best.snap, undefined, undefined, undefined, true); _guideRebase(); }; return; }
@@ -51297,7 +51302,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{
 
 
 
-if (gen !== _heroChainGen || !_fs) return;
+if (current !== _heroChain || !current() || !_fs) return;
 const mean = _heroCanvasMean();
 if (mean === null || mean >= _HERO_DARK_FLOOR) return;          
 if (!best || mean > best.mean) best = { snap: hero.snap, mean };
@@ -51337,7 +51342,7 @@ const _FS_KEY = 'aeon-first-steps-v1';
 const _FS_SESSION = 'aeon-first-steps-session';   
 const _GUIDE_STATE = 'aeon-guide-state';          
 const _GUIDE_STEPS = ['zoom','catalog','palette'];
-let _heroChainGen = 0;
+let _heroChain = null;
 let _fs = null;   
 
 function _fsTestBoot(){ try{ return !!localStorage.getItem('aeon-test-seed'); }catch(_e){ return false; } }
@@ -51408,7 +51413,7 @@ _firstStepsMaybeShow({ force:true, focus:true });
 
 
 function closeWelcome(remember, skipFocusRestore){
-_heroChainGen++;
+_heroChain=null;
 if(remember){ _safeSetItem(WELCOME_KEY,'1'); }
 _firstStepsClose(skipFocusRestore===true);
 
@@ -51479,7 +51484,7 @@ if(o.focus){ const h=document.getElementById('guide-title'); if(h) h.focus({prev
 function _guideTouched(){ _guideClearNudge(); }
 
 function _guideEngaged(){
-_heroChainGen++;
+_heroChain=null;
 document.removeEventListener('pointerdown', _guideEngaged, true);
 document.removeEventListener('keydown', _guideEngaged, true);
 }
@@ -51621,7 +51626,7 @@ function guideUnfold(){ _guideUnfold(); }
 
 function _firstStepsMark(id){
 if(!_fs || _fs.finished || _fs.done.has(id)) return;
-_heroChainGen++;   
+_heroChain=null;   
 _fs.done.add(id);
 if(id==='zoom') _guideClearNudge();
 _guideSave();
@@ -53169,7 +53174,7 @@ const card = _expCardEl(); if (card) card.classList.add('show');
 function _expApplyStop(){
 if (!_expActive) return;
 const stop = _expActive.exp.stops[_expActive.idx];
-if (typeof _galleryRestore === 'function') _galleryRestore(stop.snap);
+if (typeof _galleryRestore === 'function') { _beginLoad(); _galleryRestore(stop.snap); }
 _expRenderCard();
 }
 
@@ -53753,6 +53758,7 @@ showToast(t('layer.project-too-large', { cap: 10 }), 'warning');
 return null;
 }
 const text = await file.text();
+if (!current()) return null;
 return { project: JSON.parse(text), text };
 }
 
@@ -54153,8 +54159,6 @@ e.returnValue = '';
 }
 
 
-
-
 let _fileSaveInFlight = false;
 let _projectWritePending = false;
 
@@ -54193,7 +54197,11 @@ if (status) { clearTimeout(timer); status.textContent = ''; }
 }
 let _fileModelGen = 0;   
 let _openedProjectSeq = 0; 
-let _projectReadSeq = 0; 
+
+function _observeProjectLoad(){
+const project=_beginLoad.order?.project ?? 0;
+return ()=>project===(_beginLoad.order?.project ?? 0);
+}
 async function fileSave(){
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => fileSave())) return;
@@ -54259,7 +54267,7 @@ _fileSaveInFlight = false;
 
 
 async function _replaceProjectFile(gen, request, apply){
-const stale=()=>gen!==_fileModelGen || request!==_projectReadSeq;
+const stale=()=>gen!==_fileModelGen || !request();
 if(stale())return;
 const pending=()=> (typeof _layerHistTimer!=='undefined' && _layerHistTimer) ||
 (typeof _kfHistTimer!=='undefined' && _kfHistTimer);
@@ -54280,13 +54288,12 @@ if(stale() || opened!==_openedProjectSeq)return;
 if(pending() || edit!==_docEditSeq || changed(consent)){showToast(t('file.open-changed'),'warning');return;}
 try{apply();}catch(err){if(!err?.toastShown)showToast(t('file.open-failed'),'error');}
 };
+if(stale())return;
 if(typeof _exportBusyBail==='function' && _exportBusyBail(commit))return;
 commit();
 }
 
 function _openProjectInto(read, gen, handle, remember){
-
-
 if (gen !== _fileModelGen) return;
 _loadProject(read.project);
 _fileVersions.set(handle, read.text);
@@ -54304,14 +54311,14 @@ return;
 }
 const gen = _fileModelGen;   
 if (typeof _exportBusyBail === 'function' && _exportOwnsCanvas() && _exportBusyBail()) return;
-let request=_projectReadSeq;
-const current=()=>gen===_fileModelGen && request===_projectReadSeq;
+let request=_observeProjectLoad();
+const current=()=>gen===_fileModelGen && request();
 try {
 const [handle] = await window.showOpenFilePicker({
 types:[{ description:'AEON project', accept:{ 'application/json':['.aeon'] } }],
 });
-if(gen!==_fileModelGen)return;
-request=++_projectReadSeq;
+if(!current())return;
+request=_beginLoad();
 const read = await _readAeonHandle(handle,current);
 if (!read) return;                                  
 await _replaceProjectFile(gen, request, () => _openProjectInto(read, gen, handle, true));
@@ -54399,23 +54406,20 @@ db.close();
 }
 
 async function openRecent(entryOrIndex){
-const gen = _fileModelGen;   
-const request=++_projectReadSeq;
-const current=()=>gen===_fileModelGen && request===_projectReadSeq;
+const gen=_fileModelGen, request=_beginLoad();
+const current=()=>gen===_fileModelGen && request();
 const entry = typeof entryOrIndex === 'number' ? (await _getRecentFiles())[entryOrIndex] : entryOrIndex;
 if (!current() || !entry || !entry.handle) return;
 try {
 if (entry.handle.queryPermission){
 const perm = await entry.handle.queryPermission({ mode:'read' });
-
-
-
 if(!current())return;
 if (perm !== 'granted' && (await entry.handle.requestPermission({ mode:'read' })) !== 'granted') {
 if(current())showToast(t('file.permission-denied'), 'warning');
 return;
 }
 }
+if(!current())return;
 const read = await _readAeonHandle(entry.handle,current);
 if (!read) return;                                  
 await _replaceProjectFile(gen, request, () => _openProjectInto(read, gen, entry.handle, false));
@@ -54960,9 +54964,21 @@ return html`<div class="gallery-card">
 
 
 function galleryRestore(id){
+const w=_galleryEntry(id);
+if(!w)return;
+if(typeof _exportOwnsCanvas==='function' && _exportOwnsCanvas() && _exportBusyBail())return;
+const current=_beginLoad();
+restore();
+function restore(){
+if(!current())return;
+if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>restore()))return;
+closeGallery();
+_galleryRestore(w.state, w.pals, w.flameSystem, w.lut);
+if(w.state.pfxLUT && !w.lut && !S.pfxLUT)showToast(t('gallery.lut-reimport-hint'),'info');
+}
+}
 
-
-if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>galleryRestore(id)))return;
+function _galleryEntry(id){
 const arr=_galleryLoad();
 const w=arr.find(a=>String(a.id)===String(id));
 if(!w){showToast(t('gallery.not-found'));return;}
@@ -54985,9 +55001,7 @@ Object.values(x.vars).every(Number.isFinite) &&
 if(!validView || !validFlame){
 showToast(t('gallery.damaged'),'warning');return;
 }
-closeGallery();
-_galleryRestore(w.state, w.pals, w.flameSystem, w.lut);
-if(w.state.pfxLUT && !w.lut && !S.pfxLUT)showToast(t('gallery.lut-reimport-hint'),'info');
+return w;
 }
 
 
@@ -61758,10 +61772,10 @@ if (typeof showToast === 'function') showToast(t('layer.project-too-large',{cap:
 input.value = '';
 return;
 }
-const gen = _fileModelGen, request=++_projectReadSeq;
+const gen = _fileModelGen, request=_beginLoad();
 const reader = new FileReader();
 reader.onload = async e => {
-if(gen!==_fileModelGen || request!==_projectReadSeq)return;
+if(gen!==_fileModelGen || !request())return;
 try {
 const project = JSON.parse(e.target.result);
 await _replaceProjectFile(gen, request, () => {
@@ -61771,6 +61785,7 @@ _curFileHandle = null; _curFileName = null; _fileModelGen++; _setDocDirty(false)
 _histRebase();
 });
 } catch (err) {
+if(!request())return;
 _layerStatus('Error: ' + err.message);
 
 
@@ -61784,7 +61799,7 @@ console.error('Project import error', err);
 
 
 reader.onerror = () => {
-if(gen!==_fileModelGen || request!==_projectReadSeq)return;
+if(gen!==_fileModelGen || !request())return;
 const msg = reader.error ? reader.error.message : 'unknown read error';
 _layerStatus('Error: could not read .aeon file. ' + msg);
 if (typeof showToast === 'function') showToast(t('file.open-failed'), 'error');   
@@ -62550,7 +62565,12 @@ el.title = _snapLabel ? ('Restore autosaved session · ' + _snapLabel) : 'Restor
 
 const restore = () => {
 if (el.onclick !== restore) return;
-if (typeof _exportBusyBail === 'function' && _exportBusyBail(restore)) return;
+if (typeof _exportOwnsCanvas === 'function' && _exportOwnsCanvas() && _exportBusyBail()) return;
+applyRecovery(_beginLoad());
+};
+const applyRecovery = current => {
+if (!current() || el.onclick !== restore) return;
+if (typeof _exportBusyBail === 'function' && _exportBusyBail(()=>applyRecovery(current))) return;
 _layerStatusClear();
 try {
 if (typeof _histRecordLive === 'function') _histRecordLive();
@@ -63961,8 +63981,9 @@ if(typeof _pfxSyncUI==='function')_pfxSyncUI();
 
 
 const _LUT_FILE_MAX_BYTES=8*1024*1024;
-function _pfxApplyLoadedLUT(f, text, _layerAtRead){
-if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>_pfxApplyLoadedLUT(f, text, _layerAtRead)))return;   
+function _pfxApplyLoadedLUT(f, text, _layerAtRead, current){
+if(current && !current())return;
+if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>_pfxApplyLoadedLUT(f, text, _layerAtRead, current)))return;   
 
 
 
@@ -63996,9 +64017,10 @@ const f=inp.files[0];if(!f)return;
 if(f.size>_LUT_FILE_MAX_BYTES){showToast(t('postfx.cube-too-large'));return;}
 const _layerAtRead=(typeof _dsActiveLayerId==='function')?_dsActiveLayerId():null;   
 const reader=new FileReader();
-reader.onload=()=>_pfxApplyLoadedLUT(f, reader.result, _layerAtRead);
+const current=_beginLoad(_layerAtRead);
+reader.onload=()=>_pfxApplyLoadedLUT(f, reader.result, _layerAtRead, current);
 
-reader.onerror=()=>{const m=reader.error?reader.error.message:'unknown read error';if(typeof showToast==='function')showToast(t('postfx.cube-read-failed',{msg:m}),'warning');console.error('FileReader error for .cube LUT:',reader.error);};
+reader.onerror=()=>{if(!current())return;const m=reader.error?reader.error.message:'unknown read error';if(typeof showToast==='function')showToast(t('postfx.cube-read-failed',{msg:m}),'warning');console.error('FileReader error for .cube LUT:',reader.error);};
 reader.readAsText(f);
 };
 inp.click();
@@ -64011,9 +64033,10 @@ if(!f.name.toLowerCase().endsWith('.cube')){showToast(t('postfx.drop-cube'));ret
 if(f.size>_LUT_FILE_MAX_BYTES){showToast(t('postfx.cube-too-large'));return;}
 const _layerAtRead=(typeof _dsActiveLayerId==='function')?_dsActiveLayerId():null;   
 const reader=new FileReader();
-reader.onload=()=>_pfxApplyLoadedLUT(f, reader.result, _layerAtRead);
+const current=_beginLoad(_layerAtRead);
+reader.onload=()=>_pfxApplyLoadedLUT(f, reader.result, _layerAtRead, current);
 
-reader.onerror=()=>{const m=reader.error?reader.error.message:'unknown read error';if(typeof showToast==='function')showToast(t('postfx.cube-read-failed',{msg:m}),'warning');console.error('FileReader error for .cube LUT drop:',reader.error);};
+reader.onerror=()=>{if(!current())return;const m=reader.error?reader.error.message:'unknown read error';if(typeof showToast==='function')showToast(t('postfx.cube-read-failed',{msg:m}),'warning');console.error('FileReader error for .cube LUT drop:',reader.error);};
 reader.readAsText(f);
 }
 
@@ -68456,7 +68479,17 @@ inp.onchange=e=>{const f=e.target.files[0];if(!f)return;
 
 
 if(f.size>_FLAME_MAX_BYTES){if(typeof showToast==='function')showToast(t('flame.too-large'),'warning');return}
-const _layerAtRead=(typeof _dsActiveLayerId==='function')?_dsActiveLayerId():null;const rd=new FileReader();rd.onload=ev=>_parseFlameXML(ev.target.result,_layerAtRead);rd.onerror=()=>{const m=rd.error?rd.error.message:'unknown read error';if(typeof showToast==='function')showToast(t('flame.read-failed',{msg:m}),'warning');console.error('FileReader error for .flame import:',rd.error);};rd.readAsText(f)};
+const target=_dsActiveLayerId(), current=_beginLoad(target);
+const rd=new FileReader();
+rd.onload=ev=>_parseFlameXML(ev.target.result,target,current);
+rd.onerror=()=>{
+if(!current())return;
+const m=rd.error?.message || 'unknown read error';
+showToast(t('flame.read-failed',{msg:m}),'warning');
+console.error('FileReader error for .flame import:',rd.error);
+};
+rd.readAsText(f);
+};
 inp.click();
 }
 
@@ -68466,10 +68499,15 @@ e.preventDefault();document.getElementById('flame-dropzone').classList.remove('d
 const f=e.dataTransfer.files[0];if(!f)return;
 
 if(f.size>_FLAME_MAX_BYTES){if(typeof showToast==='function')showToast(t('flame.too-large'),'warning');return}
-const _layerAtRead=(typeof _dsActiveLayerId==='function')?_dsActiveLayerId():null;
-const rd=new FileReader();rd.onload=ev=>_parseFlameXML(ev.target.result,_layerAtRead);
-
-rd.onerror=()=>{const m=rd.error?rd.error.message:'unknown read error';if(typeof showToast==='function')showToast(t('flame.drop-read-failed',{msg:m}),'warning');console.error('FileReader error for .flame drop:',rd.error);};
+const target=_dsActiveLayerId(), current=_beginLoad(target);
+const rd=new FileReader();
+rd.onload=ev=>_parseFlameXML(ev.target.result,target,current);
+rd.onerror=()=>{
+if(!current())return;
+const m=rd.error?.message || 'unknown read error';
+showToast(t('flame.drop-read-failed',{msg:m}),'warning');
+console.error('FileReader error for .flame drop:',rd.error);
+};
 rd.readAsText(f);
 }
 
@@ -68530,11 +68568,12 @@ return [Math.round(r*255),Math.round(g*255),Math.round(b*255)];
 }
 
 
-function _parseFlameXML(xml,_layerAtRead){
+function _parseFlameXML(xml,_layerAtRead,current){
+if(current && !current())return;
 
 
 
-if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>_parseFlameXML(xml,_layerAtRead)))return;
+if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>_parseFlameXML(xml,_layerAtRead,current)))return;
 
 
 
