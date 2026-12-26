@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-Gc/Kk5vzGhqemzRexb3k8l2zCqq3cjqremImUiIT1tM=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-J0hPFowi3FbFJq2cDpSk63s/qdj4Z/rBXxscIhsRxKA=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4449,12 +4449,12 @@
 
 
 
-<!-- build: 5427d6813df8 -->
+<!-- build: 6a761d6f83ef -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.17.0
+ * AEON -- Universal Dynamics Reactor v7.17.1
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7635,7 +7635,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.17.0';
+const APP_VERSION='7.17.1';
 
 
 
@@ -7644,10 +7644,10 @@ const APP_VERSION='7.17.0';
 
 
 
-const MISSION_BUILD_HASH='5427d6813df8';
-const MISSION_GIT_SHA='54bacc07db4726e1b578f71cc9d419be29eb36b6';
+const MISSION_BUILD_HASH='6a761d6f83ef';
+const MISSION_GIT_SHA='cb5925d49b1407adf85ceaa3e2f53104ad5bf9c5';
 
-const MISSION_RENDER_HASH='8627d769504a';
+const MISSION_RENDER_HASH='5994a7677358';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -41118,7 +41118,7 @@ z:+S.zoom,jr:+S.juliaReal,ji:+S.juliaImag,
 
 
 
-ca:_omitDef(S.colorAlgo,'smooth'),cm:_omitDef(S.colorMode,'spectrum'),pal:S.palette,cc:+S.colorCycle.toFixed(4),co:+S.colorOffset.toFixed(4),   
+ca:_omitDef(S.colorAlgo,'smooth'),cm:_omitDef(S.colorMode,'spectrum'),pal:S.palette,cc:+S.colorCycle,co:+S.colorOffset,   
 mi:S.maxIter,er:S.escRad,tm:S.trapMode,
 
 
@@ -41306,9 +41306,9 @@ pcf:S.poincareFamilies|0,
 
 cf:(S.colorField&&S.colorField!=='auto')?S.colorField:undefined,
 cw:(S.colorWarp&&S.colorWarp!=='linear')?S.colorWarp:undefined,
-cwa:(S.colorWarpAmt!=null&&Math.abs(S.colorWarpAmt-1)>1e-3)?+S.colorWarpAmt.toFixed(4):undefined,   
+cwa:(S.colorWarpAmt!=null&&Math.abs(S.colorWarpAmt-1)>1e-3)?+S.colorWarpAmt:undefined,   
 crp:((S.colorRepeat|0)>1)?(S.colorRepeat|0):undefined,
-cph:(S.colorPhase>0)?+S.colorPhase.toFixed(4):undefined,   
+cph:(S.colorPhase>0)?+S.colorPhase:undefined,   
 cb:((S.colorBands|0)!==8)?(S.colorBands|0):undefined,
 cns:(Math.abs((S.colorNoiseScale||1)-1)>1e-3)?+S.colorNoiseScale.toFixed(2):undefined,
 caa:((S.colorAxisAngle|0)!==0)?(S.colorAxisAngle|0):undefined,
@@ -50780,6 +50780,17 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.17.1',
+date:'2026-12-26',
+headline:'Command-line renders use the app\'s workers and show its warnings, and share links keep exact colors.',
+items:[
+'<strong>Command-line renders</strong> start the app\'s geometry and CPU fractal workers, as the app does, instead of running on the main thread because the page was opened from a file.',
+'<strong>Command-line renders</strong> print each warning the app logs to standard error, so a problem during a render is visible. A warning does not change the exit code.',
+'<strong>Share links</strong> keep a scene\'s color offset, phase, repeat and warp at full precision, so a link renders exactly like the project it came from. A link for such a scene is up to about 60 characters longer.',
+],
+},
+{
+
 version:'7.17.0',
 date:'2026-12-25',
 headline:'File > Versions restores earlier saves, the command line exports every app format, and Record Video gives MP4.',
@@ -50996,36 +51007,6 @@ items:[
 '<strong>Catalog.</strong> The star matches the saved Favorites count when the browser refuses a change.',
 '<strong>Seed links</strong> update both seed fields, Layer Studio shows the selected pattern immediately, and the flame import count and fractal descriptions display correctly.',
 '<strong>Touch screens.</strong> The canvas hides mouse instructions when touch is the primary input.',
-],
-},
-{
-
-version:'7.15.1',
-date:'2026-12-17',
-headline:'Flame files keep their colors and framing, Undo brings back the seed, and variation sheets close one at a time.',
-items:[
-'<strong>Slider values.</strong> Incomplete numbers now warn and leave the slider alone. Whole-number sliders and Iters read 1,000 as one thousand.',
-'<strong>Fractal Info.</strong> Mandelbrot and Julia now show the selected Fractal Power in the formula. The descriptions identify the default quadratic case.',
-'<strong>Layered exports.</strong> Print SVG names and counts only the patterns it draws. Export metadata now distinguishes a composite from the active layer its link opens.',
-'<strong>Flame import.</strong> When a .flame file asks for rotation, the import message now tells you which angle was left out.',
-'<strong>Zoom and Iters warn about incomplete numbers and stray text</strong> without changing the picture or stopping playback.',
-'<strong>Undo restores the previous seed number</strong> along with the picture, view and palette.',
-'<strong>Previous and Next view remember each toolbar zoom.</strong> Zooming at the limit keeps the next view available.',
-'<strong>A keyframe preview keeps the edits you made after applying a Data Seed,</strong> just as playback and export do.',
-'<strong>Motion playback and exports keep Palette Repeats at 0.05 and Max Iterations at 32</strong> when you choose those minimums. The readouts distinguish 0.05 from 0.1.',
-'<strong>Zoom In, Zoom Out and Deep Dive use the available zoom range.</strong> At the limit, a message explains why the timeline stayed unchanged.',
-'<strong>Escape restores your original picture when you leave a guided tour.</strong> Tab and modifier keys no longer end the tour.',
-'<strong>Transparency preview.</strong> Drawing a tile no longer adds a temporary view to Undo or marks a new preview out of date.',
-'<strong>Close or press Escape to return one variation sheet at a time,</strong> even after Undo or Redo.',
-'<strong>Variation sheets.</strong> Close sheet stays within reach below the toolbar and inside the open phone inspector.',
-'<strong>Typing a malformed position such as 0.8.5 now warns</strong> and leaves the gradient stop where it was.',
-'<strong>Deleting a flame transform keeps the remaining Xaos weights on the right targets.</strong> Applying symmetry clears weights for the transforms it replaces.',
-'<strong>Flame files use their picture size and zoom for framing in other programs.</strong> Earlier AEON files keep their original framing.',
-'<strong>Reopening a flame keeps disabled Post-Affine transforms off.</strong> Zero Vibrancy stays gray in AEON and Reactor files and keeps the colors in other files.',
-'<strong>Gallery entries, bookmarks and saved states recover their own colors</strong> even when another palette has the same name.',
-'<strong>Reopening a saved palette keeps all 256 flame colors</strong>.',
-'<strong>Importing another flame keeps the earlier colors</strong> available to layers, keyframes and Undo.',
-'<strong>Replacing or deleting a saved palette in either tab updates the other layers on screen</strong> to match their exported colors.',
 ],
 },
 ];

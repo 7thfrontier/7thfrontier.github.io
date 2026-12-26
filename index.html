@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.0</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.1</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.17.0</h2>
+    <h2>AEON · v7.17.1</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,21 +1162,20 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.17.0.</h2>
-    <p class="section-lede">File &gt; Versions restores earlier saves, the command line exports every app format, and Record Video gives MP4 · 2026-12-25</p>
+    <h2 class="section-title">What's new<br>in 7.17.1.</h2>
+    <p class="section-lede">Command-line renders use the app's workers and show its warnings, and share links keep exact colors · 2026-12-26</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Motion Studio and PNG Sequence</strong> offer a 3840×2160 size, so an animation can match a 4K still.</li>
-    <li>The command line now exports TIFF, GIF stills, EXR, SVG, WebM, MP4 and PNG sequences using the app’s encoders.</li>
-    <li><strong>File &gt; Versions</strong> keeps up to five saves per project in this browser. Restore an earlier version without overwriting the file. Clearing site data removes the history.</li>
-    <li><strong>Record Video</strong> checks a one-second H.264 recording before choosing MP4, and falls back to WebM when that recording is empty.</li>
+    <li><strong>Command-line renders</strong> start the app's geometry and CPU fractal workers, as the app does, instead of running on the main thread because the page was opened from a file.</li>
+    <li><strong>Command-line renders</strong> print each warning the app logs to standard error, so a problem during a render is visible. A warning does not change the exit code.</li>
+    <li><strong>Share links</strong> keep a scene's color offset, phase, repeat and warp at full precision, so a link renders exactly like the project it came from. A link for such a scene is up to about 60 characters longer.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.0</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.1</p>
 </footer>
 
 <script>
