@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-W0isbz0KTp9GXVt3VrRzv39FZVTLDw5gecOP0GXGZes='; font-src 'self'; script-src 'self' 'sha256-yOAQtUT5QRvALbXOjJeEFpwzAc6WnfSr4fBo7tlCZcA=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-Gc/Kk5vzGhqemzRexb3k8l2zCqq3cjqremImUiIT1tM=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -1102,7 +1102,7 @@
           #etab-quick,#etab-vector,
           #rpt-tab-edit,#rpt-tab-style,#rpt-tab-compose,#rpt-tab-output,
           #it-next,#it-prev,#it-skip,
-          #vres-hd,#vres-screen,#vres-square,#vres-vert,
+          #vres-hd,#vres-4k,#vres-screen,#vres-square,#vres-vert,
           #pfx-bloom-btn,#pfx-ca-btn,#pfx-grain-btn,#pfx-lut-btn,#pfx-tonemap-btn,#pfx-vignette-btn,
           #cxCustomApply,#gallery-close-btn,#grad-stop-del,#mobile-fab,#pill-cancel,#skip-link,
           .kf-del,.kf-ease-btn,.kf-preview-btn,
@@ -4166,6 +4166,7 @@
         <button type="button" class="anim-res-chip active" id="vres-screen" data-anim-res="screen" role="radio" aria-checked="true">860×860</button>
         <button type="button" class="anim-res-chip" id="vres-square" data-anim-res="square" role="radio" aria-checked="false">1080²</button>
         <button type="button" class="anim-res-chip" id="vres-hd" data-anim-res="hd" role="radio" aria-checked="false">1920×1080</button>
+        <button type="button" class="anim-res-chip" id="vres-4k" data-anim-res="4k" role="radio" aria-checked="false">3840×2160</button>
         <button type="button" class="anim-res-chip" id="vres-vert" data-anim-res="vertical" role="radio" aria-checked="false">1080×1920</button>
       </div>
       <div class="export-lbl" id="anim-compose-label">Framing <span class="inline-29 lp-letter-spacing-0">(fractal, other shape than the screen)</span></div>
@@ -4448,12 +4449,12 @@
 
 
 
-<!-- build: 3d18a7e0bfca -->
+<!-- build: 5427d6813df8 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.16.5
+ * AEON -- Universal Dynamics Reactor v7.17.0
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7634,7 +7635,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.16.5';
+const APP_VERSION='7.17.0';
 
 
 
@@ -7643,10 +7644,10 @@ const APP_VERSION='7.16.5';
 
 
 
-const MISSION_BUILD_HASH='3d18a7e0bfca';
-const MISSION_GIT_SHA='c70202346b435f01ed4500c8f9aa297ab2c33a8c';
+const MISSION_BUILD_HASH='5427d6813df8';
+const MISSION_GIT_SHA='54bacc07db4726e1b578f71cc9d419be29eb36b6';
 
-const MISSION_RENDER_HASH='cd9da6ceb7e6';
+const MISSION_RENDER_HASH='8627d769504a';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -26589,6 +26590,13 @@ en: {
 'motion.kf-max-reached':      'Maximum {max} keyframes reached',
 'layer.layers-capped':        'Capped at {cap} layers (had {had})',
 'file.saving':                'Saving {name}…',
+'file.version-missed': 'Could not keep a local version. Check browser storage.',
+'file.version-gone': 'That version is no longer available. Choose another version.',
+'file.version-download': 'Download requested',
+'file.versions-loading': 'Looking for versions in this browser…',
+'file.versions-info': 'Choose a version to restore. The file stays unchanged until you save. Clearing site data removes versions.',
+'file.versions-empty': 'No versions yet. Save a project to keep up to five versions in this browser.',
+'file.versions-unavailable': 'Cannot read versions. Check browser storage.',
 'file.saved':                 'Saved {name}',
 'file.changed-on-disk':       'This file changed since you opened or saved it. Use Save As to keep your edits in a different file.',
 'file.save-failed':           'Could not save the project.',
@@ -42432,7 +42440,7 @@ if(!params.has('factory-reset'))return;
 let proceed = false;
 try {
 if (typeof confirm === 'function') {
-proceed = confirm('Factory reset will delete ALL saved bookmarks, gallery entries, palettes, and settings from this app. This cannot be undone. Proceed?');
+proceed = confirm('Factory reset will delete ALL project versions, saved bookmarks, gallery entries, palettes, and settings from this app. This cannot be undone. Proceed?');
 }
 } catch (_e) { proceed = false; }
 if (!proceed) {
@@ -42460,7 +42468,10 @@ keys.filter(_isAppOwnedStorageKey).forEach(k=>{ try{ localStorage.removeItem(k);
 
 
 try{
-if(typeof indexedDB!=='undefined') indexedDB.deleteDatabase('aeon-recents');
+if(typeof indexedDB!=='undefined'){
+indexedDB.deleteDatabase('aeon-recents');
+indexedDB.deleteDatabase('aeon-project-versions');
+}
 }catch(_){  }
 try{
 if(typeof caches!=='undefined'){
@@ -50769,6 +50780,18 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.17.0',
+date:'2026-12-25',
+headline:'File > Versions restores earlier saves, the command line exports every app format, and Record Video gives MP4.',
+items:[
+'<strong>Motion Studio and PNG Sequence</strong> offer a 3840×2160 size, so an animation can match a 4K still.',
+'The command line now exports TIFF, GIF stills, EXR, SVG, WebM, MP4 and PNG sequences using the app’s encoders.',
+'<strong>File > Versions</strong> keeps up to five saves per project in this browser. Restore an earlier version without overwriting the file. Clearing site data removes the history.',
+'<strong>Record Video</strong> checks a one-second H.264 recording before choosing MP4, and falls back to WebM when that recording is empty.',
+],
+},
+{
+
 version:'7.16.5',
 date:'2026-12-23',
 headline:'Flame imports and Load State keep your newest choice when an older load finishes late.',
@@ -51003,36 +51026,6 @@ items:[
 '<strong>Reopening a saved palette keeps all 256 flame colors</strong>.',
 '<strong>Importing another flame keeps the earlier colors</strong> available to layers, keyframes and Undo.',
 '<strong>Replacing or deleting a saved palette in either tab updates the other layers on screen</strong> to match their exported colors.',
-],
-},
-{
-
-version:'7.15.0',
-date:'2026-12-16',
-headline:'Preview transparent exports, see the file name until a save is done, and keep imported palettes and color grades with the project.',
-items:[
-'<strong>Preview transparent exports.</strong> Switch on Transparent background to see the picture over a checkerboard. Choose Update preview after changing the picture or export settings.',
-'<strong>Saving shows the file name until it is done.</strong> Closing the tab during a write asks for confirmation.',
-'<strong>Imported palettes survive opening a project in a fresh session.</strong> The artwork and its layers use the colors embedded in the file.',
-'<strong>Opening an older project keeps its palette even when a newer gradient has the same name.</strong> Its layers and keyframes use the embedded colors, and the newer palette stays available.',
-'<strong>Imported color grades survive saving and recovery.</strong> Projects keep the table and its channel ranges. If browser storage fills, recovery keeps the rest of the latest artwork and identifies the missing grade.',
-'<strong>Gallery explains a missing imported color grade.</strong> Opening a saved work tells you how to reimport its .cube file in Post-FX.',
-'<strong>Project files store pasted text once.</strong> A long Data Seeds paste now counts once toward the file size limit for the active layer.',
-'<strong>Data Seeds keeps edits from other tabs.</strong> Changing a binding now updates only the field you edited.',
-'<strong>Bookmarks report omitted text.</strong> Saving a view tells you if a long Data Seeds paste was left out.',
-'<strong>Undo and Redo keep each 3D camera angle.</strong> Orbiting a fractal and immediately pressing Undo could skip the preceding angle and lose the final angle on Redo.',
-'<strong>Undo and Redo restore the gradient editor’s original stops.</strong> Re-saving a named gradient after Undo keeps its restored colors, positions and opacity.',
-'<strong>Transparent Quick PNG exports preserve palette opacity.</strong> On devices without WebGL2, translucent palette stops and opacity fields now match Print exports.',
-'<strong>Screen Colors SVG keeps opaque layers opaque.</strong> Covered artwork stays covered, and moved layers keep their position on portrait paper.',
-'<strong>SVG line weights stay the same across displays.</strong> Exporting Golden Spiral and other figures on a high-density screen no longer thickens their strokes.',
-'<strong>Hyperbolic Tiling keeps its boundary color in SVG.</strong> When the chosen polygon settings leave only a circle, the screen and export now use the same palette color.',
-'<strong>Monochrome SVG describes its black strokes and fills.</strong> The Vector pane no longer says that filled shapes are removed.',
-'<strong>Resolve color tables use their declared input range.</strong> Imported .cube files with a custom range now map shadows and highlights as intended.',
-'<strong>A second touch leaves the dragged gradient stop under your finger.</strong> Moving or lifting the second finger preserves the first drag.',
-'<strong>The timeline’s arrow keys no longer turn the camera.</strong> Seeking with the arrow keys or Home keeps playback running.',
-'<strong>The timeline slider reads the current duration.</strong> Screen readers get precise times while paused and updates at whole-percent intervals during playback.',
-'<strong>A refused keyframe move keeps focus on the same row.</strong> The screen reader reports the actual position when a keyboard reorder cannot move the row.',
-'<strong>Show control brings the suggested input into focus.</strong> The first-visit guide opens folded sections for keyboard and touch input and respects reduced motion.',
 ],
 },
 ];
@@ -53210,6 +53203,7 @@ const APP_ACTIONS = [
 { id:'file-open',     label:'Open…',      group:'file', run:()=>fileOpen() },
 { id:'file-save',     label:'Save',       group:'file', run:()=>fileSave() },
 { id:'file-save-as',  label:'Save As…',   group:'file', run:()=>fileSaveAs() },
+{ id:'file-versions', label:'Versions…', group:'file', run:()=>showProjectVersions() },
 { id:'file-variation-sheet', label:'Variation sheet', group:'file', run:()=>makeVariationSheet() },
 
 { id:'view-gallery',  label:'Gallery',    group:'view', run:()=>toggleGallery(), keybindingId:'gallery' },
@@ -54185,6 +54179,7 @@ await writer.write(json);
 await writer.close();
 committed = true;
 _fileVersions.set(handle, json);
+if(typeof _captureProjectVersion==='function')_captureProjectVersion(handle,json);
 return true;
 } finally {
 
@@ -54424,6 +54419,184 @@ const read = await _readAeonHandle(entry.handle,current);
 if (!read) return;                                  
 await _replaceProjectFile(gen, request, () => _openProjectInto(read, gen, entry.handle, false));
 } catch (_e){ if(current())showToast(t('file.open-failed'), 'error'); }
+}
+
+
+
+
+const _versionLimit=50*1024*1024;
+let _versionWrites=Promise.resolve(), _downloadHistory=null;
+
+async function _withVersions(work){
+const db=await new Promise((resolve,reject)=>{
+const req=indexedDB.open('aeon-project-versions',1);
+let blocked=false;
+req.onupgradeneeded=()=>req.result.createObjectStore('versions');
+req.onblocked=()=>{blocked=true;reject(Error('Storage blocked'));};
+req.onerror=()=>reject(req.error);
+req.onsuccess=()=>blocked?req.result.close():resolve(req.result);
+});
+db.onversionchange=()=>db.close();
+try{return await work(db);}finally{db.close();}
+}
+
+function _versionRead(db,key){
+return new Promise((resolve,reject)=>{
+const tx=db.transaction('versions');
+const req=tx.objectStore('versions').get(key);
+tx.oncomplete=()=>resolve(req.result);
+tx.onabort=()=>reject(tx.error);
+});
+}
+
+async function _versionProject(rows,handle){
+const checked=new Set();
+for(const row of rows){
+if(!row.handle || checked.has(row.project))continue;
+checked.add(row.project);
+if(await handle.isSameEntry(row.handle))return row.project;
+}
+return null;
+}
+
+
+
+async function _appendVersion(db,handle,download,blob,time){
+if(blob.size>_versionLimit)throw Error('Version too large');
+for(;;){
+const rows=await _versionRead(db,'catalog') || [];
+const project=download || await _versionProject(rows,handle) || crypto.randomUUID();
+const tx=db.transaction('versions','readwrite');
+const store=tx.objectStore('versions');
+const req=store.get('catalog');
+let written=false;
+req.onsuccess=()=>{
+try{
+const current=req.result || [];
+if(current[0]?.seq!==rows[0]?.seq)return;
+const seq=(current[0]?.seq || 0)+1;
+const next=[{project,seq,time,handle,size:blob.size}];
+let count=1, bytes=blob.size;
+for(const row of current){
+if(row.project===project && ++count>5){store.delete(row.seq);continue;}
+bytes+=row.size;
+if(bytes>_versionLimit)store.delete(row.seq);
+else next.push(row);
+}
+store.add(blob,seq);
+store.put(next,'catalog');
+written=true;
+}catch{
+
+tx.abort();
+}
+};
+await _idbTxDone(tx);
+if(written)return;
+}
+}
+
+function _captureProjectVersion(handle,data){
+const documentKey=[_fileModelGen,_openedProjectSeq].join('/');
+const time=Date.now();
+_versionWrites=_versionWrites.then(()=>{
+if(!handle && _downloadHistory?.documentKey!==documentKey){
+_downloadHistory={documentKey,project:crypto.randomUUID()};
+}
+const blob=handle?new Blob([data],{type:'application/json'}):data;
+return _withVersions(db=>_appendVersion(db,handle,handle?null:_downloadHistory.project,blob,time));
+}).catch(()=>showToast(t('file.version-missed'),'warning'));
+}
+
+async function _listProjectVersions(handle){
+await _versionWrites;
+const rows=await _withVersions(db=>_versionRead(db,'catalog')) || [];
+if(!handle)return rows;
+const project=await _versionProject(rows,handle);
+return rows.filter(row=>row.project===project);
+}
+
+async function _restoreProjectVersion(row){
+const gen=_fileModelGen, opened=_openedProjectSeq, edit=_docEditSeq, handle=_curFileHandle;
+const request=_beginLoad();
+const current=()=>request() && gen===_fileModelGen && opened===_openedProjectSeq && handle===_curFileHandle;
+try{
+const blob=await _withVersions(async db=>{
+const rows=await _versionRead(db,'catalog') || [];
+const found=rows.find(r=>r.seq===row.seq && r.project===row.project);
+if(!found || (handle && (!found.handle || !await handle.isSameEntry(found.handle))))return null;
+return _versionRead(db,row.seq);
+});
+if(!current())return;
+if(!blob){
+showToast(t('file.version-gone'),'warning');
+showProjectVersions();
+return;
+}
+const project=JSON.parse(await blob.text());
+
+while(current() && edit===_docEditSeq && (_exportInFlight() || _layerSwapInProgress())){
+await new Promise(resolve=>requestAnimationFrame(resolve));
+}
+if(!current())return;
+if(edit!==_docEditSeq){showToast(t('file.open-changed'),'warning');return;}
+await _replaceProjectFile(gen,current,()=>{
+_loadProject(project);
+_openedProjectSeq++;
+_histRebase();
+if(!row.handle)_downloadHistory={documentKey:[gen,_openedProjectSeq].join('/'),project:row.project};
+_setDocDirty(true);
+});
+}catch(err){
+if(current() && !err?.toastShown)showToast(t('file.open-failed'),'error');
+}
+}
+
+async function showProjectVersions(){
+if(document.getElementById('project-versions'))return;
+const modal=document.createElement('div');
+modal.id='project-versions';
+modal.className='modal-overlay open';
+modal.setAttribute('role','dialog');
+modal.setAttribute('aria-modal','true');
+modal.setAttribute('aria-labelledby','versions-title');
+const add=(parent,tag,cls,text)=>{
+const el=document.createElement(tag);
+el.className=cls;
+el.textContent=text;
+parent.appendChild(el);
+return el;
+};
+const panel=add(modal,'div','modal modal--520 modal--plate','');
+const title=add(panel,'h2','','Versions');
+title.id='versions-title';
+const handle=_curFileHandle, gen=_fileModelGen, opened=_openedProjectSeq;
+const status=add(panel,'p','modal-sub',t('file.versions-loading'));
+status.setAttribute('role','status');
+const close=()=>{releaseFocus(modal);modal.remove();};
+const done=add(panel,'button','modal-close','×');
+done.type='button';
+done.setAttribute('aria-label','Close versions');
+done.addEventListener('click',close);
+modal.addEventListener('click',event=>{if(event.target===modal)close();});
+document.body.appendChild(modal);
+trapFocus(modal,close);
+try{
+const rows=await _listProjectVersions(handle);
+if(!modal.isConnected)return;
+status.textContent=rows.length?t('file.versions-info'):t('file.versions-empty');
+for(const row of rows){
+const label=row.handle?row.handle.name:t('file.version-download');
+const button=add(panel,'button','btn ghost chrome-menu-item',
+label+' · '+new Date(row.time).toLocaleString()+' · '+Math.ceil(row.size/1024)+' KiB · #'+row.seq);
+button.type='button';
+button.addEventListener('click',()=>{
+close();
+if(handle!==_curFileHandle || gen!==_fileModelGen || opened!==_openedProjectSeq){showToast(t('file.open-changed'),'warning');return;}
+_restoreProjectVersion(row);
+});
+}
+}catch(_err){status.textContent=t('file.versions-unavailable');}
 }
 
 
@@ -56881,11 +57054,6 @@ if(typeof showToast==='function')showToast(t('motion.frame-stale',{n}),'warning'
 
 
 
-
-
-
-
-
 let _recorderMime=null;
 async function _pickRecorderMime(bitrate){
 if(_recorderMime)return _recorderMime;
@@ -56899,36 +57067,49 @@ return (_recorderMime=_recorderMime||'video/webm');
 
 
 
-async function _recorderEncodesPlayable(mt,bitrate){
-try{
-const c=document.createElement('canvas');c.width=128;c.height=128;const cx=c.getContext('2d');
-const useGen=typeof MediaStreamTrackGenerator==='function'&&typeof VideoFrame==='function';
-let stream,gen=null,writer=null;
-if(useGen){gen=new MediaStreamTrackGenerator({kind:'video'});writer=gen.writable.getWriter();stream=new MediaStream([gen]);}
-else stream=c.captureStream(0);
-const rc=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:bitrate||2000000});
-const chunks=[];rc.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data);};
-const stopped=new Promise(r=>rc.onstop=r);
-rc.start();
-for(let f=0;f<6;f++){
-cx.fillStyle='hsl('+(f*53)+',85%,50%)';cx.fillRect(0,0,128,128);   
-if(writer){const vf=new VideoFrame(c,{timestamp:f*33333,duration:33333});await writer.write(vf);vf.close();}
-else{const t=stream.getVideoTracks()[0];if(t&&t.requestFrame)t.requestFrame();}
+
+async function _decodeRecorderMP4(buffer){
+const bytes=new Uint8Array(buffer), view=new DataView(buffer);
+
+
+function box(type,start=0,end=bytes.length){
+for(let i=start;i+8<=end;){
+const size=view.getUint32(i);
+if(size<8||size>end-i)break;
+if(String.fromCharCode(...bytes.subarray(i+4,i+8))===type)return {start:i,end:i+size};
+i+=size;
 }
-if(writer)await writer.close();
-rc.stop();await stopped;stream.getTracks().forEach(t=>t.stop());
-const blob=new Blob(chunks,{type:mt.split(';')[0]});
-if(blob.size<512)return false;                                       
-return await new Promise(res=>{
-const v=document.createElement('video');v.muted=true;v.preload='metadata';
-const url=URL.createObjectURL(blob);let settled=false;
-const fin=ok=>{if(settled)return;settled=true;URL.revokeObjectURL(url);res(ok);};
-v.onloadedmetadata=()=>fin(v.videoWidth>0&&v.videoHeight>0);        
-v.onerror=()=>fin(false);
-setTimeout(()=>fin(false),2500);                                    
-v.src=url;
+throw new Error('Missing MP4 '+type);
+}
+const child=(parent,type,skip=0)=>box(type,parent.start+8+skip,parent.end);
+const stsd=['trak','mdia','minf','stbl','stsd'].reduce((p,t)=>child(p,t),box('moov'));
+const avc=child(child(stsd,'avc1',8),'avcC',78);
+const description=bytes.subarray(avc.start+8,avc.end);
+if(description.length<7||description[0]!==1)return false;
+const codec='avc1.'+Array.from(description.subarray(1,4),b=>b.toString(16).padStart(2,'0')).join('');
+const moof=box('moof'), run=child(child(moof,'traf'),'trun'), data=box('mdat',moof.end);
+
+const flags=view.getUint32(run.start+8);
+if((flags&0x201)!==0x201||!view.getUint32(run.start+12))return false;
+const offset=moof.start+view.getInt32(run.start+16);
+const sizeAt=run.start+20+((flags&4)?4:0)+((flags&0x100)?4:0);
+if(sizeAt+4>run.end||offset<data.start+8)return false;
+const size=view.getUint32(sizeAt);
+if(!size||offset+size>data.end)return false;
+let decoded=false, failed=false, timer;
+const decoder=new VideoDecoder({
+output(frame){decoded=frame.displayWidth===320&&frame.displayHeight===180;frame.close();},
+error(){failed=true;}
 });
-}catch(_){return false;}
+try{
+decoder.configure({codec,description});
+decoder.decode(new EncodedVideoChunk({type:'key',timestamp:0,data:bytes.subarray(offset,offset+size)}));
+await Promise.race([decoder.flush(),new Promise(resolve=>{timer=setTimeout(resolve,2500);})]);
+return decoded&&!failed;
+}finally{
+clearTimeout(timer);
+if(decoder.state!=='closed')decoder.close();
+}
 }
 
 
@@ -57990,6 +58171,7 @@ const _ANIM_RES={
 get screen(){ return _screenShape(CANVAS_SIZE); },   
 square:  [1080,1080],
 hd:      [1920,1080],
+'4k':    [3840,2160],
 vertical:[1080,1920],
 };
 
@@ -58394,6 +58576,40 @@ if(itv)itv.textContent=String(S.ceIter);
 scheduleRender();
 }
 
+
+
+async function _recorderEncodesPlayable(mt,bitrate){
+if(typeof VideoDecoder!=='function'||typeof EncodedVideoChunk!=='function')return false;
+let stream,rc,timer;
+try{
+const c=document.createElement('canvas');c.width=320;c.height=180;
+const cx=c.getContext('2d'),chunks=[];
+stream=c.captureStream(30);
+rc=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:bitrate||2000000});
+let failed=false;
+rc.onerror=()=>{failed=true;};
+rc.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+const stopped=new Promise(resolve=>{rc.onstop=()=>resolve(true);});
+
+
+rc.start(250);
+const start=performance.now();
+for(let f=0;performance.now()-start<1000;f++){
+if(failed||rc.state!=='recording')return false;
+cx.fillStyle='hsl('+(f*12)+',85%,50%)';cx.fillRect(0,0,320,180);
+cx.fillStyle='#fff';cx.fillRect(f*7%300,80,20,20);
+await new Promise(resolve=>setTimeout(resolve,33));
+}
+rc.stop();
+if(!await Promise.race([stopped,new Promise(resolve=>{timer=setTimeout(()=>resolve(false),2500);})])||failed)return false;
+return await _decodeRecorderMP4(await new Blob(chunks).arrayBuffer());
+}catch(_){return false;}
+finally{
+clearTimeout(timer);
+if(rc&&rc.state==='recording')rc.stop();
+if(stream)stream.getTracks().forEach(t=>t.stop());
+}
+}
 
 let isRecording=false,mediaRecorder=null,recordedChunks=[],_recStream=null,_recBoundIsGl=null;
 
@@ -61754,6 +61970,7 @@ if (json === null) return;
 const blob = new Blob([json], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 triggerDownload(url, 'aeon-project-' + new Date().toISOString().slice(0, 10) + '.aeon');   
+if(typeof _captureProjectVersion==='function')_captureProjectVersion(null,blob);
 _layerStatus('Project saved');
 }
 
