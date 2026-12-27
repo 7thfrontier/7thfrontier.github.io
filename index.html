@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.1</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.2</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.17.1</h2>
+    <h2>AEON · v7.17.2</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,20 +1162,20 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.17.1.</h2>
-    <p class="section-lede">Command-line renders use the app's workers and show its warnings, and share links keep exact colors · 2026-12-26</p>
+    <h2 class="section-title">What's new<br>in 7.17.2.</h2>
+    <p class="section-lede">Layer settings are kept, a full gallery or bookmark list refuses instead of deleting, and each flame layer keeps its own flame · 2026-12-26</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Command-line renders</strong> start the app's geometry and CPU fractal workers, as the app does, instead of running on the main thread because the page was opened from a file.</li>
-    <li><strong>Command-line renders</strong> print each warning the app logs to standard error, so a problem during a render is visible. A warning does not change the exit code.</li>
-    <li><strong>Share links</strong> keep a scene's color offset, phase, repeat and warp at full precision, so a link renders exactly like the project it came from. A link for such a scene is up to about 60 characters longer.</li>
+    <li><strong>Gallery and bookmarks</strong> now ask you to delete an item before saving beyond 60 works or 100 bookmarks. Your oldest saved item stays in place.</li>
+    <li><strong>Composition layers</strong> keep their saved pattern settings when you switch or delete a layer, undo, or redo. For example, a Voronoi layer with 20 sites now keeps all 20 when you save again.</li>
+    <li><strong>Fractal Flame layers</strong> each keep their own flame. A new or edited flame on one layer no longer replaces the flame of the others, on screen, in exports or in the saved project.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.1</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.2</p>
 </footer>
 
 <script>

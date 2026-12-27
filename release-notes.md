@@ -1,7 +1,7 @@
-Command-line renders use the app's workers and show its warnings, and share links keep exact colors · 2026-12-26
+Layer settings are kept, a full gallery or bookmark list refuses instead of deleting, and each flame layer keeps its own flame · 2026-12-26
 
-- **Command-line renders** start the app's geometry and CPU fractal workers, as the app does, instead of running on the main thread because the page was opened from a file.
-- **Command-line renders** print each warning the app logs to standard error, so a problem during a render is visible. A warning does not change the exit code.
-- **Share links** keep a scene's color offset, phase, repeat and warp at full precision, so a link renders exactly like the project it came from. A link for such a scene is up to about 60 characters longer.
+- **Gallery and bookmarks** now ask you to delete an item before saving beyond 60 works or 100 bookmarks. Your oldest saved item stays in place.
+- **Composition layers** keep their saved pattern settings when you switch or delete a layer, undo, or redo. For example, a Voronoi layer with 20 sites now keeps all 20 when you save again.
+- **Fractal Flame layers** each keep their own flame. A new or edited flame on one layer no longer replaces the flame of the others, on screen, in exports or in the saved project.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.

@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-J0hPFowi3FbFJq2cDpSk63s/qdj4Z/rBXxscIhsRxKA=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-E5GrGFUNCmbDn2K5VYi54Ntmf+jZxwkGbT1qL329sAw=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4449,12 +4449,12 @@
 
 
 
-<!-- build: 6a761d6f83ef -->
+<!-- build: 8067cabe039e -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.17.1
+ * AEON -- Universal Dynamics Reactor v7.17.2
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7635,7 +7635,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.17.1';
+const APP_VERSION='7.17.2';
 
 
 
@@ -7644,10 +7644,10 @@ const APP_VERSION='7.17.1';
 
 
 
-const MISSION_BUILD_HASH='6a761d6f83ef';
-const MISSION_GIT_SHA='cb5925d49b1407adf85ceaa3e2f53104ad5bf9c5';
+const MISSION_BUILD_HASH='8067cabe039e';
+const MISSION_GIT_SHA='aa8fb8c9190f07fc2063a5b137e7c871469effc7';
 
-const MISSION_RENDER_HASH='5994a7677358';
+const MISSION_RENDER_HASH='9357aa697418';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -12051,7 +12051,7 @@ return !_renderRafId && _cpuPathInFlight<=0 && !(typeof _wgpuRenderInFlight!=='u
 function _captureCloneSourceWhenSettled(src, clone, cacheToo, n = 0){
 if (!COMP_LAYERS.includes(src)) return;
 if (!_renderSettled() && n < 1800) { requestAnimationFrame(() => _captureCloneSourceWhenSettled(src, clone, cacheToo, n + 1)); return; }
-if (_renderSettled() && COMP_LAYERS[_activeCompLayerIdx] === clone && JSON.stringify(_layerSnapshot()) === JSON.stringify(src.params)) {
+if (_renderSettled() && COMP_LAYERS[_activeCompLayerIdx] === clone && JSON.stringify([_layerSnapshot(), flameSystem]) === JSON.stringify([src.params, src.flame ?? null])) {
 if (cacheToo) { _freeCanvas(src.cache); src.cache = _captureLayerCache(); }
 src.thumb = clone.thumb = _captureLayerThumb(); renderCompLayerList(); scheduleRender();
 } else { _refreshMissingLayerThumbs().then(() => renderCompLayerList()).catch(() => {}); if (cacheToo) _populateLayerCaches().catch(() => {}); }
@@ -14190,12 +14190,14 @@ const _SEED_AFFECTED_GEO=new Set([
 function _patternUsesSeed(pattern){ return _SEED_AFFECTED_GEO.has(pattern)||(pattern==='elementary-ca'&&S.caStart==='random'); }
 
 
+function _patternLayerCap(cfg){
+if(S.pattern==='l-system')return LSYS_PRESETS[S.lsysPreset||'koch']?.maxDepth??8;
+return cfg?.maxLayers??8;
+}
 
 
-
-
-
-function _applyPatternConfigToUI(cfg){
+function _applyPatternConfigToUI(cfg,{useDefaultLayers=false}={}){
+if(S.pattern==='l-system')cfg={...cfg,maxLayers:_patternLayerCap(cfg)};
 const lc=document.getElementById('layers-ctrl'),sc=document.getElementById('symmetry-ctrl'),rc=document.getElementById('rotation-ctrl');
 
 const _ffFixed=S.pattern==='flower-of-life'&&(S.flowerFigure==='egg'||S.flowerFigure==='fruit');
@@ -14265,17 +14267,16 @@ lEl.min=(cfg.minLayers!==undefined)?cfg.minLayers:1;
 
 const lv=document.getElementById('layers-v');
 if(lv)lv.textContent='';
-
-S.layers=_patternConfigValues(cfg,S.layers,S.symmetry).layers;
+S.layers=_patternConfigValues(cfg,S.layers,S.symmetry,useDefaultLayers).layers;
 if(lEl)_setRangeValue(lEl,S.layers);
 if(lv)lv.textContent=S.layers;
 }
 
-function _patternConfigValues(cfg,layers,symmetry){
+function _patternConfigValues(cfg,layers,symmetry,useDefaultLayers=true){
 const maxSym=cfg.maxSym!==undefined?cfg.maxSym:24;
 let sym=Math.min(symmetry,maxSym);
 if(cfg.symOdd&&sym%2===0)sym=(sym+1<=maxSym)?sym+1:sym-1;
-if(cfg.defaultLayers!==undefined)return {layers:cfg.defaultLayers,symmetry:sym};
+if(useDefaultLayers&&cfg.defaultLayers!==undefined)return {layers:cfg.defaultLayers,symmetry:sym};
 const cap=cfg.maxLayers!==undefined?cfg.maxLayers:8,min=cfg.minLayers!==undefined?cfg.minLayers:1;
 return {layers:Math.min(cap,Math.max(min,layers)),symmetry:sym};
 }
@@ -14290,7 +14291,7 @@ if(typeof _recordRecentType==='function')_recordRecentType(S.pattern);
 
 if(_userInitiatedPatternChange)Object.assign(S,_patternPickDefaults(S.pattern));
 const cfg=PATTERN_CONFIG[S.pattern]||{layers:false,sym:false,rot:true};
-_applyPatternConfigToUI(cfg);
+_applyPatternConfigToUI(cfg,{useDefaultLayers:true});
 _syncPatternPanels();
 _finalizePatternChange();
 }
@@ -17544,7 +17545,7 @@ changePattern();
 
 if(_savedLayers!=null){
 const _pcfg=(typeof PATTERN_CONFIG!=='undefined')?PATTERN_CONFIG[S.pattern]:null;
-const _lyCap=(_pcfg&&_pcfg.maxLayers!==undefined)?_pcfg.maxLayers:8;
+const _lyCap=_patternLayerCap(_pcfg);
 const _lyMin=(_pcfg&&_pcfg.minLayers!==undefined)?_pcfg.minLayers:1;
 S.layers=Math.max(_lyMin,Math.min(_lyCap,_savedLayers));
 const _lyEl=document.getElementById('layers');if(_lyEl)_setRangeValue(_lyEl,S.layers);const _lyV=document.getElementById('layers-v');if(_lyV)_lyV.textContent=S.layers;
@@ -20896,7 +20897,7 @@ if(stop.fractalType)S.fractalType=_coerceFractalType(stop.fractalType);
 if(stop.pattern){
 S.pattern=stop.pattern;
 if(typeof PATTERN_CONFIG!=='undefined' && typeof _applyPatternConfigToUI==='function'){
-_applyPatternConfigToUI(PATTERN_CONFIG[S.pattern]||{layers:false,sym:false,rot:true});
+_applyPatternConfigToUI(PATTERN_CONFIG[S.pattern]||{layers:false,sym:false,rot:true},{useDefaultLayers:true});
 }
 if(typeof _syncPatternPanels==='function')_syncPatternPanels();
 }
@@ -26542,6 +26543,7 @@ en: {
 
 'state.load-success':         'State loaded · {name}',
 'bookmark.saved-no-paste':    'Bookmark saved · {name}. Its pasted text is too long for a bookmark. Save a project to keep it.',
+'bookmark.full':              'Bookmarks full ({limit} bookmarks). Delete a bookmark first.',
 'bookmark.saved':             '★ Bookmark saved · {name}',
 
 
@@ -26554,6 +26556,7 @@ en: {
 'bookmark.delete.canceled':   'Delete canceled for {name}.',
 'hyperbolic.euclidean':       '{tile} is a Euclidean tiling (1/p+1/q=1/2), not hyperbolic.',
 'hyperbolic.spherical':       '{tile} is a spherical tiling (1/p+1/q>1/2), not hyperbolic.',
+'gallery.full':               'Gallery full ({limit} works). Delete a work first.',
 'gallery.saved':              'Saved to gallery · {name}',
 'postfx.lut-applied':         '{name} LUT applied',
 
@@ -35216,9 +35219,6 @@ function _syncLSystemUI(){
 const sel=document.getElementById('lsys-preset');
 if(sel && S.lsysPreset)sel.value=S.lsysPreset;
 
-
-
-
 const p=LSYS_PRESETS[S.lsysPreset||'koch'];
 const lEl=document.getElementById('layers');
 if(p && lEl){ lEl.max=p.maxDepth; if(+lEl.value>p.maxDepth){ _setRangeValue(lEl,p.maxDepth); const lv=document.getElementById('layers-v'); if(lv)lv.textContent=lEl.value; } }
@@ -43365,7 +43365,7 @@ if(snap.u4s!=null){S.use4DSchlegel=!!snap.u4s;document.querySelectorAll('#seg-sc
 
 if(snap.ly!=null){
 const _pcfg=(typeof PATTERN_CONFIG!=='undefined')?PATTERN_CONFIG[S.pattern]:null;
-const _lyCap=(_pcfg&&_pcfg.maxLayers!==undefined)?_pcfg.maxLayers:8;
+const _lyCap=_patternLayerCap(_pcfg);
 const _lyMin=(_pcfg&&_pcfg.minLayers!==undefined)?_pcfg.minLayers:1;
 S.layers=Math.max(_lyMin,Math.min(_lyCap,snap.ly));
 const _lyEl=document.getElementById('layers');if(_lyEl)_setRangeValue(_lyEl,S.layers);const _lyV=document.getElementById('layers-v');if(_lyV)_lyV.textContent=S.layers;
@@ -44023,6 +44023,7 @@ return Array.isArray(arr) ? arr.filter(e => e != null) : arr;
 function _readBookmarks(previous = []){
 return _sanitizeBookmarksArray(_safeGetJSON('reactor_bookmarks',[],Array.isArray,previous));
 }
+const BOOKMARK_MAX=100;
 let bookmarks=_readBookmarks();
 
 
@@ -44314,14 +44315,12 @@ if(!name)return;
 
 const bm={id:_uid(),name,...snap, _full, pals:_pals, flameSystem:_flame};   
 bookmarks=_readBookmarks(bookmarks);
+if (bookmarks.length>=BOOKMARK_MAX) {
+renderBookmarks();
+if (typeof showToast === 'function') showToast(t('bookmark.full',{limit:BOOKMARK_MAX}), 'warning');
+return;
+}
 bookmarks.unshift(bm);
-
-
-
-
-
-
-const _evicted = bookmarks.length>100 ? bookmarks.pop() : null;
 
 
 
@@ -44329,7 +44328,6 @@ const _evicted = bookmarks.length>100 ? bookmarks.pop() : null;
 const persisted = _safeSetItem('reactor_bookmarks', JSON.stringify(bookmarks));
 if (!persisted) {
 bookmarks.shift();
-if (_evicted) bookmarks.push(_evicted);
 renderBookmarks();
 if (typeof showToast === 'function') showToast(t('bookmark.save.failed'), 'error');
 return;
@@ -44559,7 +44557,8 @@ else if(bm.fractalType==='newton4'||bm.fractalType==='newton5'||bm.fractalType==
 
 
 if(bm.mode==='fractal'&&bm.fractalType&&(typeof FRACTAL_REGISTRY==='undefined'||_isRegistryMember(bm.fractalType,FRACTAL_REGISTRY))){document.getElementById('fractalType').value=bm.fractalType;if(bm.maxIter){const _mi=Math.max(32,Math.min(10000,bm.maxIter|0));S.maxIter=_mi;_setRangeValue(document.getElementById('maxIter'),_mi);document.getElementById('maxIter-v').textContent=_mi}changeFractalType();if(_bmPow!=null){S.fractalPower=_bmPow;const _fp=document.getElementById('fractalPower');if(_fp)_setRangeValue(_fp,_bmPow);const _fpv=document.getElementById('fractalPower-v');if(_fpv)_fpv.textContent=(+_bmPow).toFixed(2);}}
-else if(bm.mode==='geometry'&&bm.pattern&&(typeof GTYPE_LABELS==='undefined'||_isRegistryMember(bm.pattern,GTYPE_LABELS))){S.pattern=bm.pattern;document.getElementById('patternType').value=bm.pattern;if(bm.layers){const _pcfg0=(typeof PATTERN_CONFIG!=='undefined')?PATTERN_CONFIG[S.pattern]:null;const _lyCap0=(_pcfg0&&_pcfg0.maxLayers!==undefined)?_pcfg0.maxLayers:8;const _lyMin0=(_pcfg0&&_pcfg0.minLayers!==undefined)?_pcfg0.minLayers:1;const _bl=Math.max(_lyMin0,Math.min(_lyCap0,Math.round(bm.layers)||0));S.layers=_bl;_setRangeValue(document.getElementById('layers'),_bl);document.getElementById('layers-v').textContent=_bl}changePattern();}   
+
+else if(bm.mode==='geometry'&&bm.pattern&&(typeof GTYPE_LABELS==='undefined'||_isRegistryMember(bm.pattern,GTYPE_LABELS))){S.pattern=bm.pattern;document.getElementById('patternType').value=bm.pattern;if(bm.layers){const _pcfg0=(typeof PATTERN_CONFIG!=='undefined')?PATTERN_CONFIG[S.pattern]:null;const _lyCap0=_patternLayerCap(_pcfg0);const _lyMin0=(_pcfg0&&_pcfg0.minLayers!==undefined)?_pcfg0.minLayers:1;const _bl=Math.max(_lyMin0,Math.min(_lyCap0,Math.round(bm.layers)||0));S.layers=_bl;_setRangeValue(document.getElementById('layers'),_bl);document.getElementById('layers-v').textContent=_bl}changePattern();}
 
 
 
@@ -44592,7 +44591,8 @@ if(typeof _setCenterProvenance==='function')_setCenterProvenance(S.centerXStr,S.
 
 
 
-if(bm.mode==='geometry'&&bm.layers){const _pcfg1=(typeof PATTERN_CONFIG!=='undefined')?PATTERN_CONFIG[S.pattern]:null;const _lyCap1=(_pcfg1&&_pcfg1.maxLayers!==undefined)?_pcfg1.maxLayers:8;const _lyMin1=(_pcfg1&&_pcfg1.minLayers!==undefined)?_pcfg1.minLayers:1;const _bl=Math.max(_lyMin1,Math.min(_lyCap1,Math.round(bm.layers)||0));S.layers=_bl;const _lyB=document.getElementById('layers');if(_lyB)_setRangeValue(_lyB,_bl);const _lyBv=document.getElementById('layers-v');if(_lyBv)_lyBv.textContent=_bl;}   
+
+if(bm.mode==='geometry'&&bm.layers){const _pcfg1=(typeof PATTERN_CONFIG!=='undefined')?PATTERN_CONFIG[S.pattern]:null;const _lyCap1=_patternLayerCap(_pcfg1);const _lyMin1=(_pcfg1&&_pcfg1.minLayers!==undefined)?_pcfg1.minLayers:1;const _bl=Math.max(_lyMin1,Math.min(_lyCap1,Math.round(bm.layers)||0));S.layers=_bl;const _lyB=document.getElementById('layers');if(_lyB)_setRangeValue(_lyB,_bl);const _lyBv=document.getElementById('layers-v');if(_lyBv)_lyBv.textContent=_bl;}
 
 
 
@@ -50780,6 +50780,17 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.17.2',
+date:'2026-12-26',
+headline:'Layer settings are kept, a full gallery or bookmark list refuses instead of deleting, and each flame layer keeps its own flame.',
+items:[
+'<strong>Gallery and bookmarks</strong> now ask you to delete an item before saving beyond 60 works or 100 bookmarks. Your oldest saved item stays in place.',
+'<strong>Composition layers</strong> keep their saved pattern settings when you switch or delete a layer, undo, or redo. For example, a Voronoi layer with 20 sites now keeps all 20 when you save again.',
+'<strong>Fractal Flame layers</strong> each keep their own flame. A new or edited flame on one layer no longer replaces the flame of the others, on screen, in exports or in the saved project.',
+],
+},
+{
+
 version:'7.17.1',
 date:'2026-12-26',
 headline:'Command-line renders use the app\'s workers and show its warnings, and share links keep exact colors.',
@@ -50974,39 +50985,6 @@ items:[
 '<strong>Orbit traps without WebGL.</strong> The CPU now colors solid interiors and follows the chosen Mandelbrot or Julia power. Transparent interiors stay clear.',
 '<strong>Chaos Game.</strong> Vertex restrictions now hold even when all twelve retries pick forbidden vertices.',
 '<strong>Slider tracks.</strong> The colored bar follows the knob when a gesture, animation or editor changes a slider.',
-],
-},
-{
-
-version:'7.15.2',
-date:'2026-12-17',
-headline:'Open and Save protect unsaved work, layers keep their own colors, and deep zoom colors stay steady.',
-items:[
-'<strong>Dialog buttons.</strong> Warnings let clicks reach the open dialog. Update controls wait until it closes.',
-'<strong>Flame Studio.</strong> Undo and Redo now restore transform edits in both new and imported flames.',
-'<strong>Imported flames.</strong> External .flame files now use flam3 variation formulas and keep their colors at zero vibrancy. The import notice lists unknown numeric attributes. Existing projects keep their original look.',
-'<strong>Layer Undo.</strong> Undoing an edit on another layer keeps your custom Fractal Flame transforms in the picture and the saved project.',
-'<strong>Opening projects.</strong> Open, Open Recent and Load Project now ask before discarding unsaved changes and clearing Undo.',
-'<strong>Saving during playback.</strong> Recovery keeps the view from before playback. Pause the timeline to save the current frame as a project.',
-'<strong>Save.</strong> If another tab or program has changed the project file, Save now warns you to use Save As instead of overwriting those changes.',
-'<strong>Undo.</strong> A data seed that finishes loading after Undo can no longer replace the restored seed in saved projects and keyframes.',
-'<strong>Project gradients.</strong> Saving another gradient in a second tab no longer removes a project’s own colors from layers and keyframes.',
-'<strong>Layer colors.</strong> Saving a project and recovering a session now keep a layer’s color table even when the selected layer has it turned off.',
-'<strong>Open.</strong> Starting a new document cancels pending file opens so a late read cannot overwrite another project on the next Save.',
-'<strong>Deep zoom.</strong> Colors no longer jump by one step when you zoom in.',
-'<strong>Phoenix.</strong> Angle and Trap keep their interior colors past 10¹³× zoom.',
-'<strong>Multibrot.</strong> Distance Estimate follows the selected power on both WebGL and WebGPU.',
-'<strong>Normal Map.</strong> Orbit traps keep their interior tint in deep zoom.',
-'<strong>Flame variations.</strong> Saved and random flames that use Tangent or Arch will look different because previously dropped points now appear.',
-'<strong>Flame import.</strong> Möbius, Perspective and complex power now keep explicit zero coefficients.',
-'<strong>Normal Map.</strong> Fine details keep their relief as you zoom in.',
-'<strong>Bookmarks.</strong> Saving or deleting a view keeps changes already saved in another tab.',
-'<strong>Bookmarks.</strong> If the browser cannot delete a bookmark, the screen reader now announces the failure.',
-'<strong>Updates.</strong> Reload and What’s New open the latest release even if two updates arrive while the tab stays open.',
-'<strong>Palettes.</strong> Edits keep palettes saved in another tab. Confirming a deletion leaves a newer replacement intact.',
-'<strong>Catalog.</strong> The star matches the saved Favorites count when the browser refuses a change.',
-'<strong>Seed links</strong> update both seed fields, Layer Studio shows the selected pattern immediately, and the flame import count and fractal descriptions display correctly.',
-'<strong>Touch screens.</strong> The canvas hides mouse instructions when touch is the primary input.',
 ],
 },
 ];
@@ -53893,14 +53871,16 @@ appVersion: APP_VERSION,
 created: new Date().toISOString(),
 state: _state,
 keyframes: KEYFRAMES.map(k => ({...k})),
-layers: COMP_LAYERS.map(l => ({
+layers: COMP_LAYERS.map((l, i) => ({
 id: l.id, name: l.name, visible: l.visible, opacity: l.opacity,
 blend: l.blend, transparentBg: !!l.transparentBg,
 transform: l.transform ? { ...l.transform } : undefined,
 params: _stripTransientParams(l.params), thumb: null,
+flame: i !== _activeCompLayerIdx && l.flame ? structuredClone(l.flame) : undefined,   
 })),
 activeLayerIdx: _activeCompLayerIdx,
-flameSystem: (typeof flameSystem !== 'undefined' && flameSystem) ? structuredClone(flameSystem) : null,
+
+flameSystem: structuredClone((typeof flameSystem !== 'undefined' && flameSystem) || COMP_LAYERS.find(l => l.flame && l.params.fractalType === 'fractal_flame')?.flame || null),
 
 
 lut: (S.pfxLUT && typeof _builtinLUTName !== 'undefined' && _builtinLUTName) ? _builtinLUTName : null,
@@ -54956,7 +54936,12 @@ name=defName;
 if(!name)return; 
 
 const safeName=name.trim().slice(0,128)||defName;
+
 const arr=_galleryLoad();
+if(arr.length>=GALLERY_MAX){
+showToast(t('gallery.full',{limit:GALLERY_MAX}),'warning');
+return;
+}
 const id=_uid();
 arr.unshift({
 id,
@@ -54971,7 +54956,6 @@ flameSystem:pressFlame,
 lut:pressLut,
 state:pressState,
 });
-if(arr.length>GALLERY_MAX)arr.splice(GALLERY_MAX);
 
 
 
@@ -60256,8 +60240,22 @@ if (e.type === 'input' || e.type === 'change') _deferDuringLayerSwap(replay, ((t
 function _replayHeldLayerSwapEvents() { while (_swapDeferred.length && !_layerSwapInProgress()) { try { _swapDeferred.shift()(); } catch (err) { console.error('[layer-swap] deferred call failed', err); } } }
 if (typeof window !== 'undefined') for (const type of ['wheel', 'keydown', 'click', 'contextmenu', 'input', 'change']) window.addEventListener(type, _holdDuringLayerSwap, { capture: true, passive: false });
 
+
+
+function _adoptLayerFlame(layer) {
+if (typeof renderFlameXformList !== 'function') return;   
+flameSystem = layer.flame ? structuredClone(layer.flame) : null;
+_flameActiveXform = Math.max(0, Math.min(_flameActiveXform, (flameSystem ? flameSystem.length : 1) - 1));
+renderFlameXformList();
+updateFlameEditor();
+}
+
+function _layerFlameFor(layer) { return layer === COMP_LAYERS[_activeCompLayerIdx] ? undefined : layer.flame; }
+
 function _saveActiveLayerParams() {
 if (!COMP_LAYERS[_activeCompLayerIdx]) return;
+
+if (typeof flameSystem !== 'undefined') COMP_LAYERS[_activeCompLayerIdx].flame = flameSystem ? structuredClone(flameSystem) : null;
 
 
 
@@ -60554,6 +60552,7 @@ const layer = COMP_LAYERS[idx];
 const settings = _compositionSettings();
 Object.assign(S, structuredClone(layer.params));
 Object.assign(S, settings);
+_adoptLayerFlame(layer);
 
 
 
@@ -60617,6 +60616,7 @@ blend: 'source-over',
 transparentBg: !!_srcLayer.transparentBg,
 transform: _srcLayer.transform ? { ..._srcLayer.transform } : { ..._LAYER_XFORM_DEFAULT },
 params: _layerSnapshot(),
+flame: _srcLayer.flame,
 
 
 
@@ -60738,6 +60738,7 @@ else _activeCompLayerIdx = Math.min(_activeCompLayerIdx, COMP_LAYERS.length - 1)
 const settings = _compositionSettings();
 Object.assign(S, structuredClone(COMP_LAYERS[_activeCompLayerIdx].params));
 Object.assign(S, settings);
+_adoptLayerFlame(COMP_LAYERS[_activeCompLayerIdx]);
 
 
 
@@ -61408,6 +61409,7 @@ const swappedIn = {}; for (const k of Object.keys(S)) swappedIn[k] = JSON.string
 
 
 _layerCloseView = {state:savedS, spatial};
+_renderFlame = _layerFlameFor(layer);
 window._renderingLayerForComposite = (window._renderingLayerForComposite | 0) + 1;
 try {
 
@@ -61524,6 +61526,7 @@ for (const k of Object.keys(savedS)) if (JSON.stringify(S[k]) === swappedIn[k]) 
 Object.assign(S, restore);
 }
 _layerCloseView = null;
+_renderFlame = undefined;
 window._renderingLayerForComposite = Math.max(0, (window._renderingLayerForComposite | 0) - 1);
 _exportTransparentAlpha = _prevLayerTA;   
 _replayHeldLayerSwapEvents();
@@ -62105,6 +62108,7 @@ for (const l of project.layers) {
 if (!l.params || typeof l.params !== 'object') {
 throw new Error('Invalid .aeon project file: a layer is missing its params object');
 }
+_rejectNullEntries(l.flame, 'layer flame');
 }
 }
 
@@ -62332,9 +62336,15 @@ _activeCompLayerIdx = 0;
 
 
 
-if (project.flameSystem && typeof flameSystem !== 'undefined') {
+
 const cap = (typeof _FLAME_MAX_XFORMS === 'number') ? _FLAME_MAX_XFORMS : 256;
-flameSystem = _sanitiseList(project.flameSystem).slice(0, cap);
+const _projectFlame = project.flameSystem ? _sanitiseList(project.flameSystem).slice(0, cap) : null;
+COMP_LAYERS.forEach((l, i) => {
+l.flame = l.flame ? _sanitiseList(l.flame).slice(0, cap) : (i === _activeCompLayerIdx || l.params.fractalType === 'fractal_flame' ? _projectFlame : null);
+});
+const _activeFlame = COMP_LAYERS[_activeCompLayerIdx].flame;
+if (_activeFlame) {
+flameSystem = structuredClone(_activeFlame);
 
 
 
@@ -62426,7 +62436,7 @@ if (_restoreMode === 'geometry' && _layersSaved != null) {
 
 
 const _pcfg = (typeof PATTERN_CONFIG !== 'undefined') ? PATTERN_CONFIG[S.pattern] : null;
-const _lyCap = (_pcfg && _pcfg.maxLayers !== undefined) ? _pcfg.maxLayers : 8;
+const _lyCap = _patternLayerCap(_pcfg);
 const _lyMin = (_pcfg && _pcfg.minLayers !== undefined) ? _pcfg.minLayers : 1;
 S.layers = Math.max(_lyMin, Math.min(_lyCap, _layersSaved));
 const _lyEl = document.getElementById('layers'); if (_lyEl) _setRangeValue(_lyEl,S.layers);
@@ -66776,7 +66786,7 @@ const _densityRefineStats={passes:0,completed:0,aborts:0,saved:0,resumed:0};
 function _isDensityLayer(layer){const p=(layer&&layer.params)||{};return p.mode!=='geometry'&&_DENSITY_EXPORT_RE.test(p.fractalType||'');}
 
 async function _densityCellRender(layer,scale,signal){
-const c=await _renderLayerToCanvas({params:layer.params,transparentBg:layer.transparentBg,keepScreen:true},scale,false,signal||new AbortController().signal);
+const c=await _renderLayerToCanvas({params:layer.params,flame:_layerFlameFor(layer),transparentBg:layer.transparentBg,keepScreen:true},scale,false,signal||new AbortController().signal);
 if(scale<1)c._densityPreview=true;
 return c;
 }
@@ -66798,7 +66808,7 @@ if(!_compositeWouldEngage()||!S.liveComposite){_densityRefineParked=true;return;
 _densityRefineParked=false;
 const idle=performance.now()-_densityLastInputMs;
 if(idle<_DENSITY_REFINE_IDLE_MS||!_renderSettled()||_layerSwapInProgress()||_exportOwnsCanvas()){_scheduleDensityRefine(Math.max(50,_DENSITY_REFINE_IDLE_MS-idle));return;}
-const W2=cv.width,H2=cv.height,key=JSON.stringify(layer.params),ctl=_densityRefineCtl=new AbortController();
+const W2=cv.width,H2=cv.height,key=JSON.stringify([layer.params,layer.flame]),ctl=_densityRefineCtl=new AbortController();
 const rkey=key+'@'+W2+'x'+H2;
 if(!_densityResume||_densityResume.key!==rkey){_densityResumeDrop();_densityResume={key:rkey,signal:null,state:null,done:0,total:0};}
 _densityResume.signal=ctl.signal;
@@ -66816,7 +66826,7 @@ if(c)_densityRefineStats.completed++;
 else if(ctl.signal.aborted){_densityRefineStats.aborts++;if(left&&left!==held)_densityRefineStats.saved++;}
 if(c&&_densityResume&&_densityResume.key===rkey)_densityResumeDrop();   
 if(c&&COMP_LAYERS.includes(layer)&&COMP_LAYERS[_activeCompLayerIdx]!==layer&&layer.cache&&layer.cache._densityPreview
-&&JSON.stringify(layer.params)===key&&cv.width===W2&&cv.height===H2){
+&&JSON.stringify([layer.params,layer.flame])===key&&cv.width===W2&&cv.height===H2){
 layer.cache=_swapLayerCanvas(layer.cache,c);
 const tc=document.createElement('canvas');tc.width=tc.height=36;_drawCover(tc.getContext('2d'),c,36,36);
 layer.thumb=tc.toDataURL('image/jpeg',0.8);tc.width=tc.height=0;
@@ -67542,6 +67552,9 @@ return out;
 
 let flameSystem=null;
 
+
+let _renderFlame;
+
 let _flameActiveXform=0;
 
 let _flameHandlesActive=false;
@@ -67954,12 +67967,13 @@ return[ox,oy];
 async function renderFractalFlame(rtok,signal){   
 document.getElementById('pill').classList.add('show');
 _setPillProgress('FLAME',null);
+const layerFlame=typeof _renderFlame==='undefined'?undefined:_renderFlame;   
 
 
 
 
 await new Promise(r=>setTimeout(r,0));
-if(!flameSystem)flameSystem=buildRandomFlame(S.seed);
+if(layerFlame===undefined&&!flameSystem)flameSystem=buildRandomFlame(S.seed);
 
 
 
@@ -67967,7 +67981,7 @@ if(!flameSystem)flameSystem=buildRandomFlame(S.seed);
 
 
 const motionT=S.flameMotionTime||0;
-let sys=flameSystem.slice();
+let sys=layerFlame===undefined?flameSystem.slice():(layerFlame||buildRandomFlame(S.seed));
 const channelGamma=S.flameVibrancy!==1&&sys.some(tf=>tf?.flam3===true);
 if(motionT > 0){
 const anyMotion=sys.some(tf=>tf._motion && tf._motion.length);
@@ -70481,7 +70495,7 @@ return (k === 'thumb' || k === 'cache' || k[0] === '_') ? undefined : v;
 function _histKey(e) {
 
 
-const layers = e.layers.map((l, i) => i === e.ali ? {...l, params: undefined} : l);
+const layers = e.layers.map((l, i) => i === e.ali ? {...l, params: undefined, flame: undefined} : l);
 return { sig: JSON.stringify([e.S, e.kf, layers, e.ali, e._lutName, e._palKey], _histSigReplacer),
 flame: JSON.stringify(e._flameSystem),
 lut: e._lutData, pal: e._palStops };
