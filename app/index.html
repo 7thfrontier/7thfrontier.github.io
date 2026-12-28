@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-qETJre/C9/9zGQDjZ8lQ3BiMBzWolbRc3Y8ZTcSU/P4=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-Q1XzHV4YF+56euk/4JH5verzYk7OeP46wmgrCuHAxsw=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -3995,6 +3995,7 @@
         <button type="button" class="btn ghost" data-action="flattenComposite" title="Render every visible layer at full resolution and bake them into one composite frame on the canvas. Useful to refresh all layer caches, or to see the composite when Live composite preview is off."><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-circle-plus"/></svg> Flatten</button>
         <button type="button" class="btn ghost" id="compare-btn" data-action="toggleCompareMode" aria-pressed="false" title="A/B split-view compare"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-swap-h"/></svg> Compare</button>
       </div>
+      <details id="recovery-panel"><summary>Recover saved sessions</summary><div id="recovery-list"></div></details>
       <div aria-live="polite" aria-atomic="true" id="layer-status" class="inline-19"></div>
     </div>
 
@@ -4449,12 +4450,12 @@
 
 
 
-<!-- build: f90eef11430f -->
+<!-- build: e0e892b0ae23 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.17.3
+ * AEON -- Universal Dynamics Reactor v7.17.4
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7646,7 +7647,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.17.3';
+const APP_VERSION='7.17.4';
 
 
 
@@ -7655,10 +7656,10 @@ const APP_VERSION='7.17.3';
 
 
 
-const MISSION_BUILD_HASH='f90eef11430f';
-const MISSION_GIT_SHA='be8d47f983bb463cc3657d346628d8dfa62e3833';
+const MISSION_BUILD_HASH='e0e892b0ae23';
+const MISSION_GIT_SHA='aa2a0d1a8aae0f35d65948abe7d5037c07fa8a0a';
 
-const MISSION_RENDER_HASH='9ba631e86145';
+const MISSION_RENDER_HASH='d4937894ddd1';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -40843,7 +40844,7 @@ const ver = (typeof APP_VERSION !== 'undefined') ? APP_VERSION : '?';
 showToast(t('state.load-unknown-ft', {ft: [...new Set(drops)].join(', '), ver}), 'warning');
 }
 
-function _migrateState(raw, drops) {
+function _migrateState(raw, drops, scope, excluded = []) {
 if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { _v: _STATE_V_ROT_CCW };
 if (_allowedStateKeys === null) {
 _allowedStateKeys = new Set(Object.keys(S));
@@ -41048,14 +41049,6 @@ _dropInvalidEnumKey('pattern', typeof GTYPE_LABELS !== 'undefined' ? GTYPE_LABEL
 _dropInvalidEnumKey('fractalType', typeof FRACTAL_REGISTRY !== 'undefined' ? FRACTAL_REGISTRY : undefined, 'fractalType');
 
 
-if ((cleaned.mode === 'geometry' || cleaned.mode === 'fractal') && cleaned.pattern && typeof DS !== 'undefined') {
-for (const k of ['flowerFigure','kolamStyle','kolamExtra','geodesicDual','lifeRule',
-'cyclicStates','cyclicThreshold','butterflyWings','compoundCopies','penroseSet','starStellation','monotileShape']) {
-if (!(k in raw) && k in DS) cleaned[k] = DS[k];
-}
-}
-
-
 for (const axis of ['centerX','centerY']) {
 const key = axis + 'Str';
 if (Number.isFinite(cleaned[axis]) && typeof cleaned[key] !== 'string' && _allowedStateKeys.has(key))
@@ -41067,6 +41060,18 @@ if(fileArgs?._file && typeof fileArgs._file.arrayBuffer!=='function'){
 const args={...fileArgs};
 delete args._file;
 cleaned.dataSeeds={...cleaned.dataSeeds,args};
+}
+
+
+if ((scope || raw.mode) && typeof DS !== 'undefined') {
+const composition = scope !== 'project' && typeof _compositionSettings === 'function' ? _compositionSettings() : {};
+const transient = typeof _TRANSIENT_STATE_EXCLUDE !== 'undefined' ? _TRANSIENT_STATE_EXCLUDE : [];
+for (const key of Object.keys(DS)) {
+if (Object.hasOwn(raw,key) || Object.hasOwn(cleaned,key) || !_allowedStateKeys.has(key)) continue;
+if (Object.hasOwn(composition,key) || key === 'zenMode' || key === 'useWebGPU' || transient.includes(key) || excluded.includes(key)) continue;
+const value = DS[key];
+cleaned[key] = value && typeof value === 'object' ? structuredClone(value) : value;
+}
 }
 return cleaned;
 }
@@ -43862,7 +43867,7 @@ if (quota && opts && opts.onQuota) { opts.onQuota(); return false; }
 const quiet = !!(opts && opts.periodic) && warned.has(key);
 warned.add(key);
 if (quota) {
-if (!quiet && typeof showToast === 'function') showToast('Storage full · delete older works to free space','warning');
+if (!quiet && typeof showToast === 'function') showToast(key.startsWith('aeon-autosave-v4:') ? 'Storage full · review saved sessions in Layers before closing' : 'Storage full · delete older works to free space','warning');
 } else {
 
 
@@ -50882,6 +50887,17 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.17.4',
+date:'2026-12-28',
+headline:'Unsaved work from every tab can be recovered, and older pictures open the way they were saved.',
+items:[
+'<strong>Session recovery</strong> keeps unsaved work from separate tabs. Open Layers and choose Recover saved sessions even after the reminder disappears.',
+'<strong>Older pictures</strong> open with defaults for settings added since they were saved. A rotated view no longer turns the next older picture you open.',
+'<strong>Domain Coloring</strong> keeps the background transparent in Quick and Print PNG exports when Lift to 3D and Transparent background are both on.',
+],
+},
+{
+
 version:'7.17.3',
 date:'2026-12-27',
 headline:'Timelines that zoom between two centers keep their target in view, and over 60 repairs to pictures, exports and controls.',
@@ -51040,74 +51056,6 @@ items:[
 'Saving a layer opacity or frame duration change clears its pending Undo timer.',
 'Saving a Zoom change keeps the project clean when its Undo timer fires.',
 'Opening a new project now dismisses late read errors from an earlier choice.',
-],
-},
-{
-
-version:'7.16.1',
-date:'2026-12-20',
-headline:'Shared links and saved projects keep the exact picture, prints keep the size you set, and Undo keeps your edits.',
-items:[
-'<strong>Record Video</strong> reports a failed download request and lets you record again.',
-'<strong>Video recordings</strong> use the visible layer names and seed when the selected layer contributes no pixels.',
-'<strong>Export filenames</strong> use the visible artwork’s type and seed when the selected layer is hidden or fully transparent.',
-'<strong>Export proof</strong> shows a fresh sample when you change the size or format before confirming a large export.',
-'<strong>Export proof</strong> stays open when you start a large export right after another one finished. The dialog used to close by itself and the large export never started.',
-'<strong>Large print proofs</strong> use the same pixel grid as the print when supersampling reaches the canvas limit.',
-'<strong>Image export</strong> keeps transparency and JPEG quality fixed while the file is being made.',
-'<strong>Transparent GIF previews</strong> now show which parts disappear and which become opaque when the picture is saved.',
-'<strong>TIFF export</strong> keeps the software name on a word boundary for any length of embedded picture link.',
-'<strong>Browser Print</strong> asks you to retry when a layer or export is rendering or the picture cannot be captured. This keeps temporary layers and earlier pictures out of print preview.',
-'<strong>Copy Image</strong> asks you to try again if a layer refresh would copy a blank picture.',
-'Shared links and bookmarks preserve the exact settings of chaotic attractors, so a time-based Lorenz picture follows the same path when reopened.',
-'After many turns of a 3D fractal, reopening a project or Gallery item restores the saved viewing angle.',
-'Reopening a fractal from the Gallery keeps the angle you saved.',
-'Motion Studio keeps the angle of a 3D fractal at each new keyframe when you preview or export the animation.',
-'Zooming deeper into a shared fractal and sharing it again keeps the same center for the next viewer.',
-'A pan moves the picture only once when the pointer leaves the canvas and comes back before you release the mouse button.',
-'A long press or pinch started before switching layers or opening another project no longer changes the new picture.',
-'At deep zoom, Back returns to the original point after a right-click or long press. Saving during the zoom keeps the current position.',
-'Switching layers during a right-click zoom no longer moves the picture you switch to.',
-'Back and Forward no longer move a new project or layer to a view from the previous one.',
-'Editing one fractal weight and sharing the picture no longer rounds the other weights and changes the pattern.',
-'Shared views preserve the exact center and zoom so fine details stay in the same place when reopened.',
-'Shared links and bookmarks preserve the exact point you picked on the Julia pad, keeping zoomed details in place.',
-'Bookmarks and shared links keep fine adjustments to fractal transforms so branches stay distinct at high zoom.',
-'Shared links, PNG files and copied reports now leave out custom transforms and weights that the picture does not use.',
-'Opening a project without a timeline now clears the previous project’s keyframes before you save.',
-'<strong>Custom Domain Coloring</strong> keeps your formula in the flat view when you switch from a lifted surface. If WebGL2 is missing, the editor identifies the substitute picture.',
-'<strong>Domain Coloring</strong> now removes bands at zero strength and keeps the lifted surface steady as you drag through zero rotation.',
-'When you load two state files in quick succession, a slow first read can no longer replace the second picture.',
-'Undo returns to the bookmarked picture when you edit it immediately after opening it.',
-'Undo and Redo preserve the first edit on a variation sheet or a recovered autosave.',
-'Undo and Redo keep edits made just before or after restoring a Gallery picture or loading a state file.',
-'Motion Studio keyframes and templates keep your selected palette even when the pointer rests on another swatch.',
-'Switching or copying layers during a palette preview now keeps each layer’s selected colors.',
-'Saving a project while pointing at a palette now keeps the colors you selected.',
-'Motion Studio now keeps each Custom 3D keyframe’s formula in previews and exported animations.',
-'Selecting another layer no longer brings back old keyboard shortcuts when you save the project.',
-'Changing the selected layer now keeps the print dimensions, DPI, supersampling and framing you chose for the composition.',
-'<strong>Recording.</strong> If capture stops before any video arrives, Geometry and Fractal now explain what happened and skip the empty download.',
-'<strong>PNG Sequence.</strong> A moving fractal no longer leaves old pixels in transparent areas of a PNG sequence.',
-'<strong>PNG Sequence.</strong> Geometry patterns such as Flower of Life now keep the background transparent in PNG sequences when requested.',
-'<strong>Timeline.</strong> After selecting a keyframe with Enter or Space, you can keep moving through the list with the arrow keys.',
-'<strong>Motion Studio.</strong> Move handles remain visible in the editor and stay out of recorded, frame-exact and PNG motion output.',
-'<strong>Motion Studio.</strong> Transparent PNG sequences preserve layer opacity and clear areas across frames, including static layers.',
-'<strong>2D formulas.</strong> Error lines now count blank lines at the top of the editor. A comment after the last statement no longer breaks a valid formula.',
-'<strong>Undo.</strong> Importing a large .cube color table no longer wipes out earlier edits or prevents Undo on later changes.',
-'<strong>Data Seeds.</strong> Switching layers now clears the previous layer’s file field and restores the selected layer’s sharing options.',
-'<strong>Data Seeds.</strong> Restoring a Live bookmark after sharing a local image now makes Live available and selects it again.',
-'<strong>Redo.</strong> Saving a project or letting autosave run after Undo no longer discards the next Redo step.',
-'<strong>Small prints.</strong> TIFF and EXR files now keep the displayed print density when the minimum pixel size raises it above 2400 DPI.',
-'<strong>360° prints.</strong> Panoramas now use the requested height to calculate pixel limits and print density, even on very wide or tall paper.',
-'<strong>Image export.</strong> If the browser returns PNG instead of WebP or JPEG, Reactor now explains how to save as PNG and skips the mislabeled download.',
-'<strong>Keyframes.</strong> Adding a keyframe with Line Weight set to zero now keeps outlines off.',
-'<strong>Seeded animations.</strong> A keyframe that changes patterns now applies the new pattern’s data settings whether you play through or jump straight to it.',
-'<strong>Voronoi.</strong> Fill opacity now works independently of stroke opacity, and cells follow the fill opacity field. Cells and edges respect transparent palette colors, and zero Line Weight removes the edges.',
-'<strong>Geometry fills.</strong> Turning down Stroke Opacity no longer fades filled shapes on the canvas or in exports.',
-'<strong>Shared pictures.</strong> Opening a link or bookmark that needs a custom color table clears the previous picture’s grade while you find the file.',
-'<strong>Older geometry projects.</strong> Opening an earlier drawing now restores its original figure even if you just used a different one, such as Egg or Fruit of Life.',
-'<strong>Sharing older projects.</strong> A deep zoom opened from a file that stores only numeric coordinates now shares its own center instead of the previous picture’s.',
 ],
 },
 ];
@@ -53797,11 +53745,69 @@ return gradeNotice;
 }
 
 const _recoveryGradeWarnings = new WeakSet();
+
+let _pageRecoveryKey;
+function _recoveryKey() {
+return _pageRecoveryKey ??= 'aeon-autosave-v4:' + _uid();
+}
+
+
+let _recoveryOwner = null;
+function _startRecoveryOwner() {
+try {
+if (typeof navigator === 'undefined' || !navigator.locks || _recoveryOwner) return;
+const key = _recoveryKey();
+navigator.locks.request(key, () => {
+_recoveryOwner = key;
+_trimRecoveryCopies();
+return new Promise(() => {});
+}).catch(() => { _recoveryOwner = null; });
+} catch (_) {  }
+}
+function _trimRecoveryCopies() {
+if (!_recoveryOwner) return;
+try {
+const locks = navigator.locks;
+locks.request('aeon-recovery-trim', async () => {
+const copies = [];
+for (let i = 0; i < localStorage.length; i++) {
+const key = localStorage.key(i);
+if (!key?.startsWith('aeon-autosave-v4:')) continue;
+const bytes = localStorage.getItem(key), snap = JSON.parse(bytes);
+if (!snap?.state || !Number.isFinite(snap.ts)) return;
+copies.push({key, bytes, ts:snap.ts, owned:snap.owner === key});
+}
+if (copies.length <= 10) return;
+
+
+const {held, pending} = await locks.query();
+const active = new Set([...held,...pending].map(lock => lock.name));
+if (!active.has(_recoveryOwner)) return;
+const closed = copies.filter(c => c.owned && !active.has(c.key));
+const excess = copies.length - 10;
+if (closed.length < excess) return;
+const trim = closed.sort((a,b) => a.ts - b.ts).slice(0,excess);
+if (trim.some(c => localStorage.getItem(c.key) !== c.bytes)) return;
+const removed = [];
+try {
+for (const c of trim) {
+localStorage.removeItem(c.key);
+removed.push(c);
+}
+} catch (_) {
+for (const c of removed) localStorage.setItem(c.key,c.bytes);
+}
+}).catch(() => {  });
+} catch (_) {  }
+}
 function _writeRecoverySlot(snap) {
 const table = _customTableForSave(snap);
 function writeSlot(options) {
+if (_recoveryOwner) snap.owner = _recoveryOwner;
 if (typeof _stampChecksum === 'function') snap._stamp = _stampChecksum(snap);
-return _safeSetItem('aeon-autosave-v4', JSON.stringify(snap), options);
+const saved = _safeSetItem(_recoveryKey(), JSON.stringify(snap), options);
+if (saved) _trimRecoveryCopies();
+return saved;
 }
 const periodic = { periodic: true };
 if (!table) return writeSlot(periodic) === true;
@@ -54074,13 +54080,31 @@ current.palette=_palPreviewStash;
 }
 return current;
 }
-function _pendingCloseEdit(){
+
+
+let _cleanEditors=null;
+function _recoveryEditors(view,project){
+const layers=project?.layers || (typeof COMP_LAYERS==='undefined'?[]:COMP_LAYERS);
+const active=project?.activeLayerIdx ?? (typeof _activeCompLayerIdx==='undefined'?-1:_activeCompLayerIdx);
+const flame=project ? project.flameSystem : (typeof flameSystem==='undefined'?null:flameSystem);
+
+const entry=(state,system)=>[state?.dataSeeds,state?.fractalType==='fractal_flame'?system:null];
+return JSON.stringify([view?.keybindings,entry(view,flame),
+layers.map((l,i)=>i===active?null:entry(l.params,l.flame))]);
+}
+function _pendingCloseEdit(recovery=false){
 if(((typeof _layerHistTimer!=='undefined' && _layerHistTimer) ||
 (typeof _kfHistTimer!=='undefined' && _kfHistTimer)) &&
 _cleanSliders!==_sliderValues())return true;
 if(typeof S==='undefined')return false;
 const held=typeof _layerCloseView!=='undefined' && _layerCloseView, view=held ? held.state : S;
 if(typeof _userHasInteracted!=='undefined' && !_userHasInteracted)return false;
+if(recovery){
+try {
+if(_cleanEditors!==null && _recoveryEditors(view)!==_cleanEditors)return true;
+if(_cleanEditors===null && (view.dataSeeds || view.keybindings || view.fractalType==='fractal_flame'))return true;
+} catch (_) { return true; }
+}
 if(typeof _histStateEquals!=='function')return false;
 const baseline=_cleanView || (typeof HIST!=='undefined' && HIST[_histIdx]?.S);
 const current=_stillView(view,held);
@@ -54092,6 +54116,8 @@ if(v)_docEditSeq++;
 else {
 _cleanView=saved || (typeof S==='undefined'?null:_stripTransientParams(structuredClone(S)));
 _cleanSliders=_sliderValues(project);
+_cleanEditors=_recoveryEditors(_cleanView,project);
+if (typeof _pageRecoveryKey !== 'undefined' && _pageRecoveryKey) _safeRemoveItem(_pageRecoveryKey);
 }
 if(_docDirty===v)return;
 _docDirty=v; _updateDocTitle();
@@ -54104,7 +54130,7 @@ if (_projectWritePending) { e.preventDefault(); e.returnValue = ''; return; }
 
 if (typeof _palPreviewActive !== 'undefined' && _palPreviewActive &&
 typeof _palPreviewExit === 'function' && !(typeof _layerSwapInProgress === 'function' && _layerSwapInProgress())) _palPreviewExit();
-if (!_docDirty && !_pendingCloseEdit()) return;
+if (!_docDirty && !_pendingCloseEdit(true)) return;
 
 if (typeof _autoSaveSession === 'function') { _autoSaveSession(); if (_autoSaveLanded) return; }
 e.preventDefault();
@@ -54674,7 +54700,7 @@ try {
 
 const _ftDrops = [];
 if(typeof _restorePaletteSnapshot==='function')snap=_restorePaletteSnapshot(snap,pals);
-snap = (typeof _migrateState === 'function') ? _migrateState(snap, _ftDrops) : snap;
+snap = (typeof _migrateState === 'function') ? _migrateState(snap, _ftDrops, 'gallery', _GALLERY_SNAPSHOT_EXCLUDE) : snap;
 if (typeof _noteDroppedFractalTypes === 'function') _noteDroppedFractalTypes(_ftDrops);
 
 
@@ -60981,7 +61007,7 @@ transform: _sanitizeLayerXform(l.transform),
 
 
 
-params: _normalizeLazyIfsKeys((l.params && typeof _migrateState === 'function') ? _migrateState(l.params, drops) : l.params),
+params: _normalizeLazyIfsKeys((l.params && typeof _migrateState === 'function') ? _migrateState(l.params, drops, 'layer') : l.params),
 }));
 }
 
@@ -62194,7 +62220,7 @@ project = { ...project, state: remap(project.state, 'palette'),
 layers: Array.isArray(project.layers) ? project.layers.map(l => ({ ...l, params: remap(l.params, 'palette') })) : project.layers,
 keyframes: Array.isArray(project.keyframes) ? project.keyframes.map(k => remap(k, 'pal')) : project.keyframes };
 }
-const _pState = _normalizeLazyIfsKeys(_migrateState(project.state, _ftDrops));
+const _pState = _normalizeLazyIfsKeys(_migrateState(project.state, _ftDrops, 'project'));
 Object.assign(S, _pState);
 
 
@@ -62606,6 +62632,7 @@ throw e;
 });
 
 if (typeof clearViewHistory === 'function') clearViewHistory();
+return true;
 } finally { if (typeof _histPause !== 'undefined') _histPause = false; }
 }
 
@@ -62741,6 +62768,10 @@ if (window._renderingLayerForComposite || _flattenInProgress || (typeof _motionB
 
 if (COMP_LAYERS.length > 64) return;
 try {
+if (typeof _docDirty !== 'undefined' && !_docDirty && !_pendingCloseEdit(true)) {
+if (_pageRecoveryKey) _safeRemoveItem(_pageRecoveryKey);
+return;
+}
 _saveActiveLayerParams();
 const snap = {
 ts: Date.now(),
@@ -62772,63 +62803,114 @@ _autoSaveLanded = _writeRecoverySlot(snap);
 } catch (e) { console.warn('Aeon autosave skipped:', e.name); }
 }
 
-
-function _checkAutosaveRestore() {
+function _recoveryEntries() {
+const keys = ['aeon-autosave-v4'];
 try {
-const snap = _safeGetJSON('aeon-autosave-v4', null);
-if (!snap || !snap.state) return;
-const age = Date.now() - (snap.ts || 0);
-if (age > 7 * 24 * 60 * 60 * 1000) return; 
-
-
-
-
-if ((location.hash||'').startsWith('#state=')) return;
-
-const ageStr = age < 60000 ? 'moments ago'
-: age < 3600000 ? Math.round(age / 60000) + 'm ago'
-: Math.round(age / 3600000) + 'h ago';
-
-
-
-
-const _st = snap.state || {}, _geo = _st.mode === 'geometry';
-const _key = _geo ? _st.pattern : _st.fractalType;
-const _map = _geo ? (typeof GTYPE_LABELS !== 'undefined' && GTYPE_LABELS)
+for (let i = 0; i < localStorage.length; i++) {
+const key = localStorage.key(i);
+if (key?.startsWith('aeon-autosave-v4:')) keys.push(key);
+}
+} catch (_) {  }
+const entries = [];
+for (const key of keys) {
+const snap = _safeGetJSON(key, null);
+if (!snap?.state) continue;
+const st = snap.state, geo = st.mode === 'geometry';
+const type = geo ? st.pattern : st.fractalType;
+const labels = geo ? (typeof GTYPE_LABELS !== 'undefined' && GTYPE_LABELS)
 : (typeof FTYPE_LABELS !== 'undefined' && FTYPE_LABELS);
-const _snapLabel = ((_map && _map[_key]) || _key) || '';
-_layerStatus('Autosave found (' + ageStr + (_snapLabel ? ' · ' + _snapLabel : '') + '); click to restore', {sticky:true});
-const el = document.getElementById('layer-status');
-if (el) {
-el.classList.add('is-clickable');
-el.title = _snapLabel ? ('Restore autosaved session · ' + _snapLabel) : 'Restore autosaved session';
+const label = typeof type === 'string' ? (labels && Object.hasOwn(labels,type) && labels[type]) || type : '';
+entries.push({key, snap, label});
+}
+return entries.sort((a,b) => b.snap.ts - a.snap.ts);
+}
 
 
-const restore = () => {
-if (el.onclick !== restore) return;
+function _sameRecovery(entry) {
+return JSON.stringify(_safeGetJSON(entry.key, null)) === entry.bytes;
+}
+function _restoreSession(entry, active) {
+if (!active() || !_sameRecovery(entry)) return _showRecoveryList();
 if (typeof _exportOwnsCanvas === 'function' && _exportOwnsCanvas() && _exportBusyBail()) return;
-applyRecovery(_beginLoad());
-};
-const applyRecovery = current => {
-if (!current() || el.onclick !== restore) return;
-if (typeof _exportBusyBail === 'function' && _exportBusyBail(()=>applyRecovery(current))) return;
+const current = _beginLoad();
+const apply = () => {
+if (!current() || !active()) return;
+if (!_sameRecovery(entry)) return _showRecoveryList();
 _layerStatusClear();
 try {
 if (typeof _histRecordLive === 'function') _histRecordLive();
-_loadProject(snap);
-
+if (!_loadProject(entry.snap)) return;
 _curFileHandle = null; _curFileName = null; _fileModelGen++;
 _setDocDirty(true); _updateDocTitle();
 if (typeof _histCheckpoint === 'function') _histCheckpoint(false)();
 if (typeof _armDegenerateRestoreHeal === 'function') _armDegenerateRestoreHeal();
+_autoSaveSession();
+if (_autoSaveLanded && entry.key !== _pageRecoveryKey && _sameRecovery(entry)) _safeRemoveItem(entry.key);
+_showRecoveryList();
 } catch (e) {
 console.warn('Autosave restore failed:', (e && e.name) || e);
 if (typeof showToast === 'function') showToast(t('autosave.restore-failed'), 'error');
 }
 };
+if (_docDirty || _pendingCloseEdit()) return _replaceProjectFile(_fileModelGen, current, apply);
+if (typeof _exportBusyBail === 'function' && _exportBusyBail(apply)) return;
+apply();
+}
+
+function _showRecoveryList() {
+const list = document.getElementById('recovery-list');
+if (!list) return;
+list.replaceChildren();
+const entries = _recoveryEntries().filter(e => e.key !== _pageRecoveryKey);
+list.textContent = entries.length ? '' : 'No other saved sessions';
+for (const entry of entries) {
+entry.bytes = JSON.stringify(entry.snap);
+const row = document.createElement('div');
+row.textContent = entry.label + ' · ' + new Date(entry.snap.ts).toLocaleString();
+const restore = document.createElement('button'), dismiss = document.createElement('button');
+restore.type = dismiss.type = 'button';
+restore.className = dismiss.className = 'btn ghost';
+restore.textContent = 'Restore';
+dismiss.textContent = 'Dismiss';
+restore.setAttribute('aria-label', 'Restore ' + row.textContent);
+dismiss.setAttribute('aria-label', 'Dismiss ' + row.textContent);
+restore.onclick = () => _restoreSession(entry, () => row.isConnected);
+dismiss.onclick = () => {
+if (_sameRecovery(entry)) _safeRemoveItem(entry.key);
+_showRecoveryList();
+document.querySelector?.('#recovery-panel summary')?.focus();
+};
+row.append(restore, dismiss);
+list.append(row);
+}
+}
+
+function _checkAutosaveRestore() {
+_startRecoveryOwner();
+const panel = document.getElementById('recovery-panel');
+if (panel) panel.ontoggle = () => { if (panel.open) _showRecoveryList(); };
+if ((location.hash || '').startsWith('#state=')) return;
+const entry = _recoveryEntries()[0];
+if (!entry) return;
+entry.bytes = JSON.stringify(entry.snap);
+const age = Date.now() - (entry.snap.ts || 0);
+
+if (age > 7 * 86400000) return;
+const ageStr = age < 60000 ? 'moments ago' : age < 3600000 ? Math.round(age / 60000) + 'm ago' : Math.round(age / 3600000) + 'h ago';
+const label = entry.label ? ' · ' + entry.label : '';
+_layerStatus('Autosave found (' + ageStr + label + '); click to restore', {sticky:true});
+const el = document.getElementById('layer-status');
+if (el) {
+el.classList.add('is-clickable');
+el.title = 'Restore autosaved session' + label;
+let clicked = false;
+const restore = () => {
+clicked = true;
+return _restoreSession(entry, () => el.onclick === restore);
+};
 el.onclick = restore;
 setTimeout(() => {
-if (el.onclick !== restore) return;
+if (clicked || el.onclick !== restore) return;
 if (el.textContent.startsWith('Autosave')) {
 el.textContent = '';
 }
@@ -62837,17 +62919,7 @@ el.classList.remove('is-clickable');
 el.title = '';
 }, 12000);
 }
-
-
-
-
-if (typeof showToast === 'function') {
-showToast(t('session.autosave-found', {age: ageStr}), 'warning');
-}
-} catch (_) {
-
-
-}
+if (typeof showToast === 'function') showToast(t('session.autosave-found', {age: ageStr}), 'warning');
 }
 
 
@@ -64780,6 +64852,15 @@ else { ctx.fillStyle=S.bgColor; ctx.fillRect(0,0,w,h); }
 }
 
 
+
+function _drawExportGeometry(c,bR,alphaCapable){
+const previous=_exportTransparentAlpha;
+_exportTransparentAlpha=!!(exportTransparent && alphaCapable);
+try{ _drawGeomWithMirrors(c,bR); }
+finally{ _exportTransparentAlpha=previous; }
+}
+
+
 function _buildExportFilename(w,h){
 const d=new Date();
 const pad=n=>String(n).padStart(2,'0');
@@ -65533,7 +65614,7 @@ applyStrokeStyle(c,S.lineWeight*(Math.min(W2,H2)/CANVAS_SIZE));wrapGeoFill(c);
 c.globalAlpha=S.strokeOpacity;
 if(S.glow&&S.glowIntensity>0){c.shadowBlur=S.lineWeight*6*S.glowIntensity*(Math.min(W2,H2)/CANVAS_SIZE);c.shadowColor=accentColor();}
 if(typeof _drawGeoGuides==='function')_drawGeoGuides(c,bR);   
-_drawGeomWithMirrors(c,bR);c.restore();
+_drawExportGeometry(c,bR,_pfmtAlpha);c.restore();
 octx.drawImage(oc2,0,0);
 }finally{W=oW;H=oH;}   
 bar.style.setProperty('--progress','70%');status.textContent='Applying Post-FX…';await new Promise(r=>setTimeout(r,10));
@@ -66083,14 +66164,15 @@ await _compositeLayersToExportHeld(octx,W2,H2,_fmt==='png'||_fmt==='webp'||_fmt=
 _noteExportEngine('Canvas 2D'); const oW=W,oH=H;W=W2;H=H2;
 try{
 const oc2=_trackCanvas(document.createElement('canvas'));oc2.width=W2;oc2.height=H2;const c=oc2.getContext('2d');
-const bR=Math.min(W2,H2)*.15;_exportBgFill(c,W2,H2,_fmt==='png'||_fmt==='webp'||_fmt==='gif');
+const bR=Math.min(W2,H2)*.15, alphaCapable=_exportAlphaFormat(_fmt);
+_exportBgFill(c,W2,H2,alphaCapable);
 c.save();c.translate(W2/2,H2/2);if(!isGeo3D())c.rotate(-S.geoRotation*DEG);
 c.scale(S.geoScale,S.geoScale);
 applyStrokeStyle(c,S.lineWeight*(Math.min(W2,H2)/CANVAS_SIZE));wrapGeoFill(c);
 c.globalAlpha=S.strokeOpacity;
 const gi=S.glowIntensity;if(S.glow&&gi>0){c.shadowBlur=S.lineWeight*6*gi*(Math.min(W2,H2)/CANVAS_SIZE);c.shadowColor=accentColor();}
 if(typeof _drawGeoGuides==='function')_drawGeoGuides(c,bR);   
-_drawGeomWithMirrors(c,bR);c.restore();octx.drawImage(oc2,0,0);
+_drawExportGeometry(c,bR,alphaCapable);c.restore();octx.drawImage(oc2,0,0);
 }finally{W=oW;H=oH;}   
 } else {
 

@@ -1,68 +1,7 @@
-Timelines that zoom between two centers keep their target in view, and over 60 repairs to pictures, exports and controls · 2026-12-27
+Unsaved work from every tab can be recovered, and older pictures open the way they were saved · 2026-12-28
 
-- **Getting started** opens over the default view. Choose a different form when you’re ready.
-- **Motion Studio** keeps the target in view when a timeline zooms between two places. The path used to cross in a straight line, so a deep zoom showed neither place for most of the clip. Saved timelines that zoom between different centers now play along the new path. A pan at one zoom level is unchanged.
-- **Motion exports** keep the picture you started with: algorithm, interior, trap, antialiasing, geometry, L-system, flame and palette controls and the Julia pad now wait until a video, frame or PNG sequence export ends, as the sliders already did.
-- **Previous view** goes back to the view you left after any one move: a click, drag, wheel, key, touch, the zoom slider, a typed center or zoom, a landmark or Reset view. It could not return to the view you started from, and skipped typed values. Turning a 3D fractal is now a step too.
-- **Guided tours** draw what their text describes, whatever was open before. They kept the Power, rotation, mirrors, fill and 3D setting of the open picture, so the Mandelbrot tour after Multibrot showed another set. The last stop of that tour, Minibrot, was one flat color and now shows a whole small Mandelbrot set. Your own settings still come back when the tour ends.
-- **SVG export** blends the lowest layer with the page background, as the screen does. A layer in Multiply or another blend mode over the background came out too light. Plotter and Monochrome files are unchanged.
-- **Move on canvas** on a touch screen moves only the layer. The view panned, or the pattern turned, with the same drag.
-- **Palette import** reads bare hex colors made of digits only, one per line, as those colors. A list such as 000000, 333333, 666666, 999999 came in as black and three reds.
-- **Palette import** of an Ultra Fractal .ugr file with several gradients takes the first one and says so. It mixed the stops of all of them into one palette.
-- **Open, Open Recent, Load Project and Versions** work while a figure spins, colors cycle, a Julia set morphs or keyframes play. Motion alone no longer counts as an unsaved edit.
-- **Restoring your last session** keeps a view whose middle is one color, such as one centered on a mini-Mandelbrot. Only a picture that is one color everywhere returns to the default view.
-- **Opacity ramps** turned around with Invert open as saved from projects, bookmarks and share links, instead of as a nearly flat fade.
-- **Reset** in the Shape section puts back every setting that Random params can change, for all 73 figures. Before, 20 kept some of the random values. A mandala built from rings returns to the plain one; Undo brings the rings back.
-- **Share links** of a view with a very long typed center open again; the link now carries as many digits as the app uses.
-- **Old bookmarks** of the retired types Multibrot z^4 and Newton z^4 to z^6 open the same picture on every click, not only on the first.
-- **Opacity Min and Max** move freely after Invert. A small drag no longer jumps to the other end and undoes the inverted ramp.
-- **Dates** on Gallery cards and in the name of a saved project file are the day on your own clock.
-- **Gallery search** finds a work by the type name on its card, such as Burning Ship.
-- **Chladni Figures** draw the diagonal line that was missing from every figure.
-- **Large exports** keep the line width of the Poincaré Disk, the glow of Metatron's Cube and Sri Yantra, the dots of the 4D polytopes and Cassini Ovals, and the cell edges of Voronoi. These stayed at screen size, so they came out thinner than on screen.
-- **Compound of Five Cubes** with Fill faces fills the 30 squares of the cubes instead of triangles and pentagons between them.
-- **Domain Coloring with Lift to 3D** draws a pole of 1/z, Weierstrass ℘, Gamma and zeta as the highest point instead of a pit.
-- **Pinwheel Tiling** keeps the color of every tile while you zoom or resize. Tiles swapped their two colors as others left the frame.
-- **Data Seeds, Pasted text** changes the colors of every fractal. In most fractals the app said "Applied" and the picture stayed the same.
-- **Girih Tiles** no longer draw the tiles of rings 2 and 3 on top of the ones inside them.
-- **Color Field: Radial** gives the rim the last palette color instead of the first. Figures that were one flat color now show a gradient, such as the Klein bottle and the aperiodic tilings. Opacity Field: Radial also fades across the Hopf fibration, the Lissajous knot and those tilings, quasicrystal included.
-- **Deep zoom** draws the detail around a small Mandelbrot copy centered in the view. Past zoom 1e25 the whole picture could turn into the flat interior color.
-- **Transparent background** on a 3D fractal or Buddhabrot layer shows the layer below when Use WebGPU is on.
-- **Composite exports** with Use WebGPU on keep a Buddhabrot layer's Color Warp, Repeat, Phase and palette transparency, as the screen does.
-- **Flame files** that carry the older symmetry attribute without a color speed, from early Apophysis and flam3, open with their own colors. The app also writes the attribute the right way around.
-- **Flame files** whose chaos rows leave out trailing 1s, as flam3 writes them, draw with those rows instead of without them.
-- **PNG and print exports** of a 4D polytope taken while it tumbles show the pose on screen. They used to show the shape at rest.
-- **Monochrome SVG** puts its black lines on a white sheet. It used the canvas background, so with the default dark one the drawing could not be seen.
-- **The Julia Morph template** switches to the Julia set from Geometry too when Julia was the last fractal. It used to stay in Geometry and play a still picture.
-- **Motion Studio** exports follow a timeline that switches between Fractal and Geometry. Record Video, Frame-Exact and PNG Sequence kept the mode that was open, so whole clips could show the wrong picture. A switch of fractal type during an export no longer changes the frame size.
-- **Notable spots** each show detail in a place of their own. Mini-Mandelbrot (-1.77), a Misiurewicz point and spots of the Tricorn, Phoenix and Newton opened on one color, and Main Hull and Armada of the Burning Ship were the same view. The Misiurewicz points now carry the numbers their orbits have, and the Mandelbrot tour names the right bulb beside Seahorse Valley.
-- **The Zoom slider on the Tricorn** goes to a place with detail, as it does for the other types. From Zoom 20 on it showed one flat color.
-- **The Zoom slider** zooms on the center of the view after a small pan. It could jump to a listed spot a full screen away.
-- **The Zoom slider** on 3D fractals rests at the zoom in use. Dragged past the limit of 50, it used to stay where it was dropped.
-- **The Power slider** shows the Power in use after Newton. It stood at 3 while the Power was 2, so the next key press made the picture jump.
-- **Print size** fields show the size that is exported after a change of unit. A number outside the limits of the new unit used to stay on screen while the export used the limit.
-- **The Julia explorer** uses the Power on screen. At any Power but 2 its preview and the set it opened were those of Power 2.
-- **The orbit view** counts the steps to escape right. It said one too many.
-- **During a recording** a menu, checkbox or field that refuses a change shows the value in use again. It kept showing the refused one, and choosing that again afterwards did nothing.
-- **The Info dialog** prints the formulas the app draws for Torus Knot, Chladni and Lissajous, and gets several facts right: among them the twists of a cut Möbius strip, the symmetries of five cubes, and who wrote the equations of the Aizawa attractor.
-- **Flame variations** with a negative weight, from an imported .flame file, show as on. Switching another variation keeps their sign.
-- **Distance Estimate** coloring keeps its detail in the deepest zooms. Past about 1e45 everything outside the set had one color.
-- **Animate emergence** on a strange attractor places an Opacity Field as the still picture and the export do, also with the right panel open.
-- **Bloom** no longer says that it has no effect while it does. The note measured the picture after Reinhard or Filmic tonemapping had darkened it.
-- **Motion Studio** starts a new template, a new timeline or an opened project at its first keyframe. After a pause, Play used to begin at the old position.
-- **The Orbit template** circles the current center at any depth. Past zoom 1e15 the clip used to leave the view.
-- **Command-line renders** read `--iter 1e3` as 1000, and the same for `--seed` and `--wait`. It used to be 1. A value such as `42abc` is refused instead of read as 42.
-- **Command-line renders** with `--state` use `--quality` for WebP and for JPEG below 0.6. WebP used to ignore it and JPEG went no lower than 0.6.
-- **Domain Coloring, zeta** shows each zero of the Riemann zeta function once. Every zero appeared twice, on both sides of the critical line, and the picture jumped there. The false zero at 0 is gone too.
-- **Mandelbrot landmark labels** name the right period or Misiurewicz point. Seven labels were wrong. Three of those markers now sit on a point that fits the name.
-- **Pythagoras Tree** spreads the palette over all its squares, level by level. More than half of them had the same color.
-- **Star of David** gives its outermost ring the last palette color instead of the first.
-- **Line Weight** changes the line width of Moiré, Truchet Tiles and Poincaré Disk, where the slider did nothing to the lines. Saved work with a Line Weight other than 1.5 looks different in these three. Work at the default of 1.5 stays the same.
-- **Domain Coloring, zeta and Gamma** keep their colors far from the real axis in the left half of the plane. From about 57i in zeta and 28i in Gamma the picture was white there, as at a pole.
-- **Lenia** paints cells at full strength in the last palette color. They had the first one, so most of the picture was in the darkest color of the palette. Saved Lenia pictures look clearly different now. The same slip is gone from Superformula, Lissajous Knot, Gray-Scott, Gierer-Meinhardt, the larger 4D polytopes and Sri Yantra with one or two layers, where a few lines or cells change color, also in saved work.
-- **Motion Studio** exports an IFS, attractor, flame or Buddhabrot at full density when it follows a keyframe of another type. Those frames used to keep the preview's point count and came out sparse in large videos and PNG sequences.
-- **Motion Studio** templates Zoom In, Zoom Out and Deep Dive now move a geometry pattern, through its Scale. They used to make a clip in which nothing moved. Orbit needs a fractal, so in Geometry it keeps your keyframes and says why.
-- **Projects** reopen a layer that had no flame of its own without one, so switching it to Fractal Flame gives a fresh flame. It used to get a copy of another layer's.
-- **MP4 export** gives slow H.264 encoders more time to finish the test recording. If the check fails, the command line reports which step failed and why.
+- **Session recovery** keeps unsaved work from separate tabs. Open Layers and choose Recover saved sessions even after the reminder disappears.
+- **Older pictures** open with defaults for settings added since they were saved. A rotated view no longer turns the next older picture you open.
+- **Domain Coloring** keeps the background transparent in Quick and Print PNG exports when Lift to 3D and Transparent background are both on.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.
