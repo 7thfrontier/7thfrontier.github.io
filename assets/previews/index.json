@@ -5,7 +5,7 @@
     120
   ],
   "canvas": "1440x900",
-  "totalBytes": 492204,
+  "totalBytes": 495250,
   "entries": [
     {
       "mode": "fractal",
@@ -395,7 +395,7 @@
       "mode": "geometry",
       "type": "chladni",
       "file": "geometry-chladni.jpg",
-      "bytes": 5396
+      "bytes": 5736
     },
     {
       "mode": "geometry",
@@ -491,7 +491,7 @@
       "mode": "geometry",
       "type": "girih",
       "file": "geometry-girih.jpg",
-      "bytes": 5734
+      "bytes": 5212
     },
     {
       "mode": "geometry",
@@ -503,7 +503,7 @@
       "mode": "geometry",
       "type": "gray-scott",
       "file": "geometry-gray-scott.jpg",
-      "bytes": 3694
+      "bytes": 3689
     },
     {
       "mode": "geometry",
@@ -575,7 +575,7 @@
       "mode": "geometry",
       "type": "lenia",
       "file": "geometry-lenia.jpg",
-      "bytes": 5294
+      "bytes": 7711
     },
     {
       "mode": "geometry",
@@ -587,7 +587,7 @@
       "mode": "geometry",
       "type": "lissajous-knot",
       "file": "geometry-lissajous-knot.jpg",
-      "bytes": 2668
+      "bytes": 2700
     },
     {
       "mode": "geometry",
@@ -653,19 +653,19 @@
       "mode": "geometry",
       "type": "pinwheel",
       "file": "geometry-pinwheel.jpg",
-      "bytes": 9849
+      "bytes": 9887
     },
     {
       "mode": "geometry",
       "type": "poincare-disk",
       "file": "geometry-poincare-disk.jpg",
-      "bytes": 3867
+      "bytes": 3920
     },
     {
       "mode": "geometry",
       "type": "polytope-4d",
       "file": "geometry-polytope-4d.jpg",
-      "bytes": 2456
+      "bytes": 2580
     },
     {
       "mode": "geometry",
@@ -677,7 +677,7 @@
       "mode": "geometry",
       "type": "pythagoras-tree",
       "file": "geometry-pythagoras-tree.jpg",
-      "bytes": 3233
+      "bytes": 3546
     },
     {
       "mode": "geometry",
@@ -737,7 +737,7 @@
       "mode": "geometry",
       "type": "star-of-david",
       "file": "geometry-star-of-david.jpg",
-      "bytes": 2612
+      "bytes": 2855
     },
     {
       "mode": "geometry",
@@ -755,7 +755,7 @@
       "mode": "geometry",
       "type": "superformula",
       "file": "geometry-superformula.jpg",
-      "bytes": 1855
+      "bytes": 1868
     },
     {
       "mode": "geometry",

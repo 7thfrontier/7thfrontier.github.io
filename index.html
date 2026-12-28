@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.2</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.3</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.17.2</h2>
+    <h2>AEON · v7.17.3</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,20 +1162,25 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.17.2.</h2>
-    <p class="section-lede">Layer settings are kept, a full gallery or bookmark list refuses instead of deleting, and each flame layer keeps its own flame · 2026-12-26</p>
+    <h2 class="section-title">What's new<br>in 7.17.3.</h2>
+    <p class="section-lede">Timelines that zoom between two centers keep their target in view, and over 60 repairs to pictures, exports and controls · 2026-12-27</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Gallery and bookmarks</strong> now ask you to delete an item before saving beyond 60 works or 100 bookmarks. Your oldest saved item stays in place.</li>
-    <li><strong>Composition layers</strong> keep their saved pattern settings when you switch or delete a layer, undo, or redo. For example, a Voronoi layer with 20 sites now keeps all 20 when you save again.</li>
-    <li><strong>Fractal Flame layers</strong> each keep their own flame. A new or edited flame on one layer no longer replaces the flame of the others, on screen, in exports or in the saved project.</li>
+    <li><strong>Getting started</strong> opens over the default view. Choose a different form when you’re ready.</li>
+    <li><strong>Motion Studio</strong> keeps the target in view when a timeline zooms between two places. The path used to cross in a straight line, so a deep zoom showed neither place for most of the clip. Saved timelines that zoom between different centers now play along the new path. A pan at one zoom level is unchanged.</li>
+    <li><strong>Motion exports</strong> keep the picture you started with: algorithm, interior, trap, antialiasing, geometry, L-system, flame and palette controls and the Julia pad now wait until a video, frame or PNG sequence export ends, as the sliders already did.</li>
+    <li><strong>Previous view</strong> goes back to the view you left after any one move: a click, drag, wheel, key, touch, the zoom slider, a typed center or zoom, a landmark or Reset view. It could not return to the view you started from, and skipped typed values. Turning a 3D fractal is now a step too.</li>
+    <li><strong>Guided tours</strong> draw what their text describes, whatever was open before. They kept the Power, rotation, mirrors, fill and 3D setting of the open picture, so the Mandelbrot tour after Multibrot showed another set. The last stop of that tour, Minibrot, was one flat color and now shows a whole small Mandelbrot set. Your own settings still come back when the tour ends.</li>
+    <li><strong>SVG export</strong> blends the lowest layer with the page background, as the screen does. A layer in Multiply or another blend mode over the background came out too light. Plotter and Monochrome files are unchanged.</li>
+    <li><strong>Move on canvas</strong> on a touch screen moves only the layer. The view panned, or the pattern turned, with the same drag.</li>
+    <li><strong>Palette import</strong> reads bare hex colors made of digits only, one per line, as those colors. A list such as 000000, 333333, 666666, 999999 came in as black and three reds.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.2</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.3</p>
 </footer>
 
 <script>

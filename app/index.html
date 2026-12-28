@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-E5GrGFUNCmbDn2K5VYi54Ntmf+jZxwkGbT1qL329sAw=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-qETJre/C9/9zGQDjZ8lQ3BiMBzWolbRc3Y8ZTcSU/P4=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4098,7 +4098,7 @@
         <button type="button" class="anim-tpl-btn" data-anim-tpl="zoom-out" title="4 keyframes pulling back from the current view. Replaces existing keyframes.">⊖ Zoom Out</button>
         <button type="button" class="anim-tpl-btn" data-anim-tpl="color-wave" title="5 keyframes rotating the palette a full turn. Replaces existing keyframes.">◐ Color Wave</button>
         <button type="button" class="anim-tpl-btn" data-anim-tpl="julia-morph" title="5 keyframes walking the Julia constant around a circle. Switches to the Julia set and replaces existing keyframes.">⟳ Julia Morph</button>
-        <button type="button" class="anim-tpl-btn" data-anim-tpl="orbit" title="5 keyframes circling the current center. Replaces existing keyframes.">◉ Orbit</button>
+        <button type="button" class="anim-tpl-btn" data-anim-tpl="orbit" title="5 keyframes circling the current center of a fractal. Replaces existing keyframes.">◉ Orbit</button>
         <button type="button" class="anim-tpl-btn" data-anim-tpl="geo-bloom" title="6 keyframes opening a geometry pattern. Switches to geometry mode and replaces existing keyframes.">❋ Geo Bloom</button>
       </div>
 
@@ -4361,7 +4361,7 @@
             <div class="plotter-row" role="radiogroup" aria-label="Preset">
               <button type="button" class="plotter-chip active" data-plotter-preset="screen" title="Keeps the on-screen colors, so the sheet carries the dark background. Best for viewing or a color printer." role="radio" aria-checked="true">Screen Colors</button>
               <button type="button" class="plotter-chip" data-plotter-preset="plotter" title="White sheet, outlines only, no fills. The pen-plotter format (AxiDraw and similar)." role="radio" aria-checked="false">Plotter (AxiDraw)</button>
-              <button type="button" class="plotter-chip" data-plotter-preset="mono" title="Black lines and fills on the background color. Best for a monochrome laser printer." role="radio" aria-checked="false">Monochrome</button>
+              <button type="button" class="plotter-chip" data-plotter-preset="mono" title="White sheet, black lines and fills. Best for a monochrome laser printer." role="radio" aria-checked="false">Monochrome</button>
             </div>
             <div id="plotter-info" class="inline-28" role="status" aria-live="polite" aria-atomic="true">Full color strokes and fills</div>
           </div>
@@ -4449,12 +4449,12 @@
 
 
 
-<!-- build: 8067cabe039e -->
+<!-- build: f90eef11430f -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.17.2
+ * AEON -- Universal Dynamics Reactor v7.17.3
  * Proprietary. See LICENSE for terms.
  */
 
@@ -4706,7 +4706,7 @@ defaults:{a:1.4,b:0.3,c:0,d:0,label:['a','b','—','—'],hasD:false},
 params:{labels:['a','b','—','—'],ranges:[{min:0,max:2,step:0.001,def:1.4},{min:-1,max:1,step:0.001,def:0.3},{min:-5,max:5,step:0.01,def:0},{min:-5,max:5,step:0.01,def:0}],has4:false}}},
 attractor_aizawa:{family:null,juliaMode:false,label:'Aizawa',fd:{cx:0,cy:0.75,zoom:0.6},
 info:{name:'Aizawa Attractor',formula:'ẋ=(z−b)x−dy, ẏ=dx+(z−b)y, ż=c+az−z³/3−(x²+y²)(1+ez)+fzx³'},
-desc:{f:'3D, Aizawa system',d:'Yoji Aizawa\'s 1982 system. Six-parameter 3D flow with characteristic ring + central protrusion.'},
+desc:{f:'3D, Aizawa system',d:'W. F. Langford\'s 1984 system, widely named after Yoji Aizawa. Six-parameter 3D flow with characteristic ring + central protrusion.'},
 attractor:{
 defaults:{a:0.95,b:0.7,c:0.6,d:3.5,label:['a','b','c','d'],hasD:true},
 params:{labels:['a','b','c','d'],ranges:[{min:0,max:2,step:0.01,def:0.95},{min:0,max:2,step:0.01,def:0.7},{min:0,max:2,step:0.01,def:0.6},{min:0,max:5,step:0.01,def:3.5}],has4:true}}},
@@ -5060,6 +5060,8 @@ return t;
 
 function _resolveColorT(idx,total,dist,maxDist,field,opts){
 let t=_fieldT(idx,total,dist,maxDist,field,opts);
+
+if(t===1&&field==='radial')t=1-1e-9;
 t=(((t*((S&&S.colorCycle)||1)+((S&&S.colorOffset)||0))%1)+1)%1;
 t=_warpT(t,(S&&S.colorWarp)||'linear',(S&&S.colorWarpAmt)||1);
 
@@ -5455,9 +5457,12 @@ break;
 }
 return {orbit, seriesA, seriesB, validity};
 }
+const SERIES_REL_TOL=1e-4;
 
 function _chooseSeriesSkipStep(seriesA, seriesB, validity, pixelMaxMag, maxIter, tol=1e-6){
-for(let n=Math.min(maxIter-1, validity.length-1); n>0; n--){
+const end=Math.min(maxIter, validity.length);
+let skip=0;
+for(let n=1; n<end; n++){
 if(!validity[n])continue;   
 const aRe=seriesA[2*n], aIm=seriesA[2*n+1];
 const bRe=seriesB[2*n], bIm=seriesB[2*n+1];
@@ -5465,9 +5470,10 @@ if(!Number.isFinite(aRe) || !Number.isFinite(bRe))continue;
 const aMag=Math.hypot(aRe, aIm), bMag=Math.hypot(bRe, bIm);
 
 const err=bMag*aMag*Math.pow(pixelMaxMag, 3);
-if(err < tol)return n;
+if(err >= tol || (bMag*pixelMaxMag/aMag)**2 >= SERIES_REL_TOL)break;
+skip=n;
 }
-return 0;
+return skip;
 }
 
 function _seriesInitDelta(seriesA, seriesB, n, dcx, dcy){
@@ -5531,16 +5537,19 @@ return {orbit, seriesA, seriesB, seriesC, validity};
 }
 
 function _chooseSeriesSkipStep3(seriesA, seriesB, seriesC, validity, pixelMaxMag, maxIter, tol=1e-6){
-for(let n=Math.min(maxIter-1, validity.length-1); n>0; n--){
+const end=Math.min(maxIter, validity.length);
+let skip=0;
+for(let n=1; n<end; n++){
 if(!validity[n])continue;
 const aRe=seriesA[2*n], aIm=seriesA[2*n+1];
 const cRe=seriesC[2*n], cIm=seriesC[2*n+1];
-const aMag=Math.hypot(aRe, aIm), cMag=Math.hypot(cRe, cIm);
+const aMag=Math.hypot(aRe, aIm), bMag=Math.hypot(seriesB[2*n], seriesB[2*n+1]), cMag=Math.hypot(cRe, cIm);
 
 const err=cMag*aMag*Math.pow(pixelMaxMag, 4);
-if(err < tol)return n;
+if(err >= tol || (cMag*pixelMaxMag/aMag)*(bMag*pixelMaxMag/aMag)*pixelMaxMag >= SERIES_REL_TOL)break;
+skip=n;
 }
-return 0;
+return skip;
 }
 
 function _seriesInitDelta3(seriesA, seriesB, seriesC, n, dcx, dcy){
@@ -6513,7 +6522,9 @@ algoData=_algo?_floatAcquire(w*h):null;
 trapData=_trapOn?_floatAcquire(w*h):null;
 fzData=_intMode?_floatAcquire(2*w*h):null;
 const _ex={v:0,trap:1e10,fzx:0,fzy:0};
-const _keep=(i, r)=>{ results[i]=r; if(algoData)algoData[i]=_ex.v; if(trapData)trapData[i]=_ex.trap; if(fzData){fzData[2*i]=_ex.fzx;fzData[2*i+1]=_ex.fzy;} };
+
+const _deUp=_algo===4&&z>=1e40?2**120:1;
+const _keep=(i, r)=>{ results[i]=r; if(algoData)algoData[i]=_deUp>1?Math.min(3e38,_ex.v*_deUp):_ex.v; if(trapData)trapData[i]=_ex.trap; if(fzData){fzData[2*i]=_ex.fzx;fzData[2*i+1]=_ex.fzy;} };
 const _algoSeed=((_algo||_trapOn)&&skipN>0)?_dzAlgoPrefix(orbit, skipN, _algo, _opts):null;
 
 let _pxSinceCheck=0, _yieldClock=performance.now();
@@ -6768,7 +6779,7 @@ for(let i=0;i<results.length;i++){
 const r=results[i];
 let rgba;
 if(r===DZ_GLITCH){rgba=[80,80,80,255]} 
-else rgba=colorize(r, algoData?algoData[i]:0, i);
+else rgba=colorize(r, algoData?algoData[i]/_deUp:0, i);
 const off=i*4;
 data[off]=rgba[0]; data[off+1]=rgba[1]; data[off+2]=rgba[2]; data[off+3]=rgba[3];
 }
@@ -7635,7 +7646,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.17.2';
+const APP_VERSION='7.17.3';
 
 
 
@@ -7644,10 +7655,10 @@ const APP_VERSION='7.17.2';
 
 
 
-const MISSION_BUILD_HASH='8067cabe039e';
-const MISSION_GIT_SHA='aa8fb8c9190f07fc2063a5b137e7c871469effc7';
+const MISSION_BUILD_HASH='f90eef11430f';
+const MISSION_GIT_SHA='be8d47f983bb463cc3657d346628d8dfa62e3833';
 
-const MISSION_RENDER_HASH='9357aa697418';
+const MISSION_RENDER_HASH='9ba631e86145';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -7913,6 +7924,7 @@ const gc=document.getElementById('grad-canvas');
 if(gc && gc.offsetParent!==null && typeof drawGradCanvas==='function'){ try{ drawGradCanvas(); }catch(_){ _swallowed('_redrawGradCanvasIfShown', _); } }
 }
 function _resizeCanvasForAspect(aspect){ if(typeof _refitDeferredForSwap==='function' && _refitDeferredForSwap()) return;   
+if(typeof _motionBusy!=='undefined' && _motionBusy) return;   
 const wrap=document.getElementById('cv-wrap');
 
 
@@ -11215,7 +11227,8 @@ if(await _tryRenderWGPU(renderFractalWebGPU)){updateCoordBar();return}
 
 
 
-if(S.useWebGPU&&_wgpuAvailable&&WGPU_3D_TYPES.has(S.fractalType)&&(S.colorWarp==null||S.colorWarp==='linear')&&((S.colorRepeat||1)<=1)&&((S.colorPhase||0)===0)&&(_OPAC_FIELD_CODES[S.opacityFieldStroke]||0)===0&&!_activePaletteHasAlpha()){
+if(S.useWebGPU&&_wgpuAvailable&&WGPU_3D_TYPES.has(S.fractalType)&&(S.colorWarp==null||S.colorWarp==='linear')&&((S.colorRepeat||1)<=1)&&((S.colorPhase||0)===0)&&!_exportTransparentAlpha&&(_OPAC_FIELD_CODES[S.opacityFieldStroke]||0)===0&&!_activePaletteHasAlpha()){
+
 
 
 if(await _tryRenderWGPU(renderMandelbulbWebGPU)){updateCoordBar();return}
@@ -11228,7 +11241,7 @@ if(await _tryRenderWGPU(renderMandelbulbWebGPU)){updateCoordBar();return}
 
 
 
-if(S.useWebGPU&&_wgpuAvailable&&WGPU_DENSITY_TYPES.has(S.fractalType)&&(S.colorWarp==null||S.colorWarp==='linear')&&((S.colorRepeat||1)<=1)&&((S.colorPhase||0)===0)&&!_activePaletteHasAlpha()){   
+if(S.useWebGPU&&_wgpuAvailable&&WGPU_DENSITY_TYPES.has(S.fractalType)&&(S.colorWarp==null||S.colorWarp==='linear')&&((S.colorRepeat||1)<=1)&&((S.colorPhase||0)===0)&&!_exportTransparentAlpha&&!_activePaletteHasAlpha()){   
 
 
 
@@ -12080,7 +12093,11 @@ else { const SAMPLE=16; sw=SAMPLE; sh=SAMPLE; sx=((w-SAMPLE)>>1); sy=((h-SAMPLE)
 const fb=new Uint8Array(sw*sh*4);
 gl_.readPixels(sx,sy,sw,sh,gl_.RGBA,gl_.UNSIGNED_BYTE,fb);
 
-const step=fullFrame?Math.max(1,Math.floor((sw*sh)/4096))*4:4;
+
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+let n=fullFrame?Math.floor((sw*sh)/4096)|1:1;
+while(gcd(sw,n)>1)n+=2;
+const step=n*4;
 let rmin=255,rmax=0,gmin=255,gmax=0,bmin=255,bmax=0;
 for(let i=0;i<fb.length;i+=step){
 const r=fb[i],g=fb[i+1],b=fb[i+2];
@@ -12117,7 +12134,7 @@ if(typeof gl!=='undefined'&&gl&&glReady){
 if(!glcv.classList.contains('is-shown')) return;
 if(gl.getContextAttributes()?.preserveDrawingBuffer===false) render();
 }
-const _s=_canvasIsFlat();
+const _s=_canvasIsFlat(true);   
 const allFlat = _s.read ? _s.flat : true;   
 const r0 = _s.r0;
 if(!allFlat) return;
@@ -13920,10 +13937,9 @@ if(!Number.isFinite(newZoom)) return;
 
 if(typeof _cancelViewAnims==='function')_cancelViewAnims();
 if(S.mode!=='fractal'){S.geoScale=Math.max(.2,Math.min(5,newZoom));if(typeof _syncGeoScaleUI==='function')_syncGeoScaleUI();scheduleRender();return;}   
+_viewBurst();
+const near=3.5e-4/S.zoom;   
 S.zoom=_clampZoom(newZoom);
-
-
-
 
 
 
@@ -13934,8 +13950,8 @@ const ft = S.fractalType;
 const fd = (typeof FD !== 'undefined') ? FD[ft] : null;
 const landmarks = (typeof LOCS_BY_TYPE !== 'undefined') ? LOCS_BY_TYPE[ft] : null;
 if (fd && landmarks) {
-const atDefault = Math.abs(S.centerX - fd.cx) < 0.05
-&& Math.abs(S.centerY - fd.cy) < 0.05;
+const atDefault = Math.abs(S.centerX - fd.cx) < near
+&& Math.abs(S.centerY - fd.cy) < near;
 if (atDefault) {
 
 
@@ -13946,15 +13962,16 @@ if (lm) { S.centerX = lm.cx; S.centerY = lm.cy; if(typeof _syncCenterStrFromNume
 }
 }
 }
+_lastZoomVal=null;   
 updateZoomUI();
 if(typeof _syncHistUI==='function')_syncHistUI(true);
 scheduleRender();
 }
 
-let viewHistory=[],histIdx=-1,zoomAnimId=null;
+let viewHistory=[],histIdx=-1,zoomAnimId=null,wheelTimer=null,_burstSettle=null;
 function pushView(){
 if(typeof _swapHoldsUserWrites==='function'&&_swapHoldsUserWrites()&&_deferDuringLayerSwap(pushView,'pushView'))return;   
-if(histIdx<viewHistory.length-1)viewHistory=viewHistory.slice(0,histIdx+1);
+if(wheelTimer){clearTimeout(wheelTimer);wheelTimer=null;if(_burstSettle)_burstSettle();}   
 
 
 
@@ -13971,10 +13988,18 @@ mode:S.mode,fractalType:S.mode==='fractal'?S.fractalType:null,pattern:S.mode==='
 
 const _top=viewHistory[histIdx];
 if(_top&&_top.cx===_nv.cx&&_top.cy===_nv.cy&&_top.zoom===_nv.zoom&&_top.r3x===_nv.r3x&&_top.r3y===_nv.r3y&&_top.vr===_nv.vr&&_top.cxs===_nv.cxs&&_top.cys===_nv.cys&&_top.mode===_nv.mode&&_top.fractalType===_nv.fractalType&&_top.pattern===_nv.pattern){updateHistBtns();return;}
+viewHistory=viewHistory.slice(0,histIdx+1);   
 viewHistory.push(_nv);
 if(viewHistory.length>60)viewHistory.shift();
 histIdx=viewHistory.length-1;updateHistBtns();
 }
+
+
+function _viewBurst(settle){
+if(wheelTimer)clearTimeout(wheelTimer);else pushView();
+_burstSettle=settle;wheelTimer=setTimeout(pushView,400);
+}
+function _endViewBurst(){if(wheelTimer)pushView();}
 
 
 
@@ -13984,6 +14009,7 @@ function clearViewHistory(){
 if(typeof _cancelViewTouches==='function')_cancelViewTouches();
 
 if(zoomAnimId!==null){cancelAnimationFrame(zoomAnimId);zoomAnimId=null;}
+clearTimeout(wheelTimer);wheelTimer=null;
 viewHistory=[];histIdx=-1;if(typeof updateHistBtns==='function')updateHistBtns();
 }
 
@@ -14008,6 +14034,7 @@ if(typeof _clickZoomTimer!=='undefined' && _clickZoomTimer){clearTimeout(_clickZ
 
 function navBack(){
 if(S.mode==='geometry')return;
+_endViewBurst();
 if(histIdx<=0)return;
 const v=viewHistory[histIdx-1];
 
@@ -14021,6 +14048,7 @@ _cancelViewAnims();histIdx--;S.centerX=v.cx;S.centerY=v.cy;S.zoom=v.zoom;S.viewR
 
 function navForward(){
 if(S.mode==='geometry')return;
+_endViewBurst();
 if(histIdx>=viewHistory.length-1)return;
 const v=viewHistory[histIdx+1];
 
@@ -14076,7 +14104,7 @@ const PATTERN_CONFIG={
 'parabolic-art':{layers:'Lines',hint:'Number of string lines per quadrant',sym:false,rot:true},
 'apollonian':{layers:'Depth',hint:'Recursion depth (1–5)',sym:false,rot:true,defaultLayers:4,maxLayers:5},
 'hilbert-curve':{layers:'Order',hint:'Curve order n: 4ⁿ segments (1–7)',sym:false,rot:true,defaultLayers:5,maxLayers:7},
-'pythagoras-tree':{layers:'Depth',hint:'Recursion depth: 2ⁿ−1 squares (1–10)',sym:false,rot:true,defaultLayers:8,maxLayers:10},
+'pythagoras-tree':{layers:'Depth',hint:'Recursion depth: 2ⁿ⁺¹−1 squares (1–10)',sym:false,rot:true,defaultLayers:8,maxLayers:10},
 'chladni':{layers:'M mode',hint:'Horizontal mode number',sym:false,rot:true},
 'voronoi':{minLayers:3,layers:'Sites',hint:'Number of Voronoi seed sites (3–24)',sym:false,rot:false,defaultLayers:8,maxLayers:24},
 'zellij-rosette':{layers:'Fold',hint:'Rosette fold count (n-pointed star)',sym:false,rot:true,defaultLayers:5,maxLayers:11},
@@ -15564,19 +15592,20 @@ pushHist();
 if(kind==='center'){
 const c=_parseCoordCenter(t);
 if(c&&Number.isFinite(c.x)&&Number.isFinite(c.y)){   
-checkpoint();
+checkpoint();pushView();
 S.centerX=c.x; S.centerY=c.y;
 
 
 S.centerXStr=c.xStr; S.centerYStr=c.yStr;
 if(typeof _setCenterProvenance==='function')_setCenterProvenance(c.xStr,c.yStr);   
+pushView();
 if(typeof scheduleRender==='function')scheduleRender();
 restored=true;
 }
 }else if(kind==='zoom'){
 const z=_parseZoom(t);
 if(z!=null){
-checkpoint();
+checkpoint();pushView();
 S.zoom=_clampZoom(z);   
 
 
@@ -15584,6 +15613,7 @@ S.zoom=_clampZoom(z);
 
 
 if(typeof updateZoomUI==='function')updateZoomUI();
+pushView();
 if(typeof scheduleRender==='function')scheduleRender();
 restored=true;
 }
@@ -17093,7 +17123,8 @@ for(const layer of visible){
 Object.assign(S,(layer===activeLayer)?liveState:layer.params);
 const op=(typeof layer.opacity==='number')?layer.opacity:1;
 const blend=_blendToCSS(_validBlend(layer.blend));
-const style=(blend!=='normal')?` style="mix-blend-mode:${blend}"`:'';
+
+const style=(blend!=='normal'&&opts.blends!==false)?` style="mix-blend-mode:${blend}"`:'';
 
 
 
@@ -17177,6 +17208,7 @@ if(typeof scheduleRender==='function') scheduleRender();
 if(!body){ showToast(_svgRasterMsg()); return; }
 
 
+
 const _bgRect=exportTransparent?'':`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}" fill="${S.bgColor}"/>\n`;
 
 
@@ -17192,8 +17224,8 @@ const _bgRect=exportTransparent?'':`<rect x="${f.x}" y="${f.y}" width="${f.w}" h
 const _rootBg=exportTransparent?'':` style="background:${S.bgColor}"`;
 const svg=`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${f.x} ${f.y} ${f.w} ${f.h}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"${_rootBg}>
-${_svgFrameClip(f)}${_bgRect}<g clip-path="url(#aeon-frame)">
-${body}
+${_svgFrameClip(f)}<g clip-path="url(#aeon-frame)">
+${_bgRect}${body}
 </g>
 </svg>`;
 _downloadSVG(svg,`aeon-composite-${visible.length}layers.svg`);
@@ -17772,15 +17804,6 @@ sliders: [
 ['geoRotation','rotation-v', v=>(+v).toFixed(1)+'°'],  
 ['geoScale','geoScale-v', v=>(+v).toFixed(1)+'×'],
 ],
-
-
-
-
-
-
-bespoke: {
-
-},
 },
 
 
@@ -17794,7 +17817,6 @@ sliders: [
 ['colorNoiseScale','colorNoiseScale-v', v=>(+v).toFixed(2)],
 ['colorAxisAngle','colorAxisAngle-v', v=>Math.round(+v)+'°'],
 ],
-bespoke: {},
 },
 
 
@@ -17815,7 +17837,6 @@ sliders: [
 ['opacityPhaseFill','opacityPhaseFill-v', v=>(+v).toFixed(2)],
 ['opacityWarpAmt','opacityWarpAmt-v', v=>(+v).toFixed(2)],
 ],
-bespoke: {},
 },
 
 
@@ -17833,7 +17854,6 @@ sliders: [
 ['colorNoiseScale','colorNoiseScale-v', v=>(+v).toFixed(2)],
 ['colorAxisAngle','colorAxisAngle-v', v=>Math.round(+v)+'°'],
 ],
-bespoke: {},
 },
 
 
@@ -17854,7 +17874,6 @@ sliders: [
 ['dashGap','dashGap-v', v=>(+v).toFixed(2)+'×'],
 ['dashOffset','dashOffset-v', v=>(+v).toFixed(2)],
 ],
-bespoke: {},
 },
 };
 
@@ -18204,20 +18223,8 @@ if((sectionId==='sec-color-field'||sectionId==='sec-field-generators'||sectionId
 if(sectionId==='sec-geo-shape'){
 
 
-
-if(cfg.bespoke && cfg.bespoke[S.pattern]) {
-for(const entry of cfg.bespoke[S.pattern]) {
-S[entry.sKey] = entry.value;
-if(entry.sliderId) {
-const el = document.getElementById(entry.sliderId);
-if(el) el.value = entry.value;
-}
-if(entry.badgeId && entry.fmt) {
-const bv = document.getElementById(entry.badgeId);
-if(bv) bv.textContent = entry.fmt(entry.value);
-}
-}
-}
+if(S.pattern==='mandala') S.mandalaRings=DS.mandalaRings.slice();
+for(const k of Object.keys(_SECTION_RANDOMIZERS[sectionId]())) if(!(k in cfg.state)) S[k]=DS[k];
 if(typeof changePattern==='function') changePattern();
 return;
 }
@@ -19500,6 +19507,7 @@ _touches=[...e.touches].map(t=>({clientX:t.clientX,clientY:t.clientY}));
 cv.addEventListener('touchmove',e=>{
 e.preventDefault();
 if(!_touches||_touches.length===0) return;
+if(typeof _layerMoveActive!=='undefined' && _layerMoveActive)return;   
 if(typeof _swapHoldsUserWrites==='function'&&_swapHoldsUserWrites())return;   
 const cur=[...e.touches].map(t=>({clientX:t.clientX,clientY:t.clientY}));
 const rect=cv.getBoundingClientRect();
@@ -19606,8 +19614,8 @@ if(e.touches.length===0){
 
 
 if(_touchViewMoved){
-if(S.mode==='fractal'&&!GL_3D_TYPES.has(S.fractalType)&&!(typeof IS_3D_ATTRACTORS!=='undefined'&&IS_3D_ATTRACTORS.has(S.fractalType)))pushView();
-else if(S.mode==='fractal'&&typeof IS_3D_ATTRACTORS!=='undefined'&&IS_3D_ATTRACTORS.has(S.fractalType)){scheduleRender();pushView();}   
+if(S.mode==='fractal'&&typeof IS_3D_ATTRACTORS!=='undefined'&&IS_3D_ATTRACTORS.has(S.fractalType))scheduleRender();   
+if(S.mode==='fractal')pushView();
 }
 _touches=null; _touchViewMoved=false;
 }else{
@@ -19633,7 +19641,7 @@ const TYPE_INFO = {
 'golden-spiral':{name:'Golden Spiral',formula:'r = φ^(2θ/π), φ=(1+√5)/2'},
 'star-of-david':{name:'Star of David',formula:'2 overlapping equilateral triangles'},
 'fibonacci-lattice':{name:'Fibonacci Lattice',formula:'θ=2πφ⁻²·n, r=√n (phyllotaxis)'},
-'lissajous':{name:'Lissajous Curves',formula:'x=sin(at+δ), y=sin(bt)'},
+'lissajous':{name:'Lissajous Curves',formula:'x=cos(at+δ), y=sin(bt)'},
 'celtic-knot':{name:'Celtic Knot',formula:'Interlaced over-under periodic curves'},
 'spirograph':{name:'Spirograph',formula:'x=(R−r)cos(t)+d·cos((R−r)t/r)'},
 'hypocycloid':{name:'Hypocycloid',formula:'inner circle rolling inside outer'},
@@ -19642,7 +19650,7 @@ const TYPE_INFO = {
 'harmonograph':{name:'Harmonograph',formula:'x=A·sin(f₁t+φ)·e^(−dt) + A·sin(f₂t)·e^(−dt)'},
 'maurer-rose':{name:'Maurer Rose',formula:'r=sin(nθ), sampled at integer degree steps d'},
 'poincare-disk':{name:'Poincaré Disk',formula:'Geodesic families via coth(kh)-spaced circular arcs ⊥ ∂𝔻'},
-'torus-knot':{name:'Torus Knot',formula:'(R+r·cos(pt))cos(qt), …, r·sin(pt)'},
+'torus-knot':{name:'Torus Knot',formula:'(R+r·cos(qt))cos(pt), …, r·sin(qt)'},
 'islamic-star':{name:'Islamic Star',formula:'n-fold rotational star polygon'},
 'penrose':{name:'Penrose Tiling',formula:'Aperiodic rhombi, or P1, P2 and P3 · 5-fold'},
 'rose-curve':{name:'Rose Curve',formula:'r = cos(kθ), k = n/d'},
@@ -19664,7 +19672,7 @@ const TYPE_INFO = {
 'apollonian':{name:'Apollonian Gasket',formula:'Fractal circle packing · Descartes thm'},
 'hilbert-curve':{name:'Hilbert Curve',formula:'Space-filling curve · 4ⁿ-cell recursion (Hilbert 1891)'},
 'pythagoras-tree':{name:'Pythagoras Tree',formula:'Recursive square + right-triangle (Bosman 1942)'},
-'chladni':{name:'Chladni Figures',formula:'sin(nx)sin(my) − sin(mx)sin(ny) = 0'},
+'chladni':{name:'Chladni Figures',formula:'cos(mx)cos(ny) − cos(nx)cos(my) = 0'},
 'voronoi':{name:'Voronoi Diagram',formula:'V(p) = {x : d(x,p)≤d(x,q) ∀q≠p}'},
 'zellij-rosette':{name:'Zellij Rosette',formula:'{n/k} star + tangent petal band (polygons in contact)'},
 'rose-window':{name:'Rose Window',formula:'n tangent foils: r = ρ·sin(π/n)'},
@@ -20561,10 +20569,10 @@ narration:'The main cardioid contains parameters with attracting fixed points. B
 {label:'Period-2 bulb', mode:'fractal', fractalType:'mandelbrot', S:{centerX:-1, centerY:0, zoom:5, maxIter:300}, duration:4000,
 narration:'The disk attached at c = −0.75 hosts attracting period-2 cycles.'},
 {label:'Seahorse Valley', mode:'fractal', fractalType:'mandelbrot', S:{centerX:-0.745, centerY:0.113, zoom:120, maxIter:600}, duration:5000,
-narration:'Seahorse Valley: filaments that look like seahorses, on the boundary between the main cardioid and a period-3 bulb.'},
-{label:'Misiurewicz point', mode:'fractal', fractalType:'mandelbrot', S:{centerX:-1.7497, centerY:0, zoom:1500, maxIter:800}, duration:5000,
+narration:'Seahorse Valley: filaments that look like seahorses, on the boundary between the main cardioid and the period-2 bulb.'},
+{label:'Misiurewicz point', mode:'fractal', fractalType:'mandelbrot', S:{centerX:-0.10109636, centerY:0.95628651, zoom:800, maxIter:800}, duration:5000,
 narration:'Misiurewicz parameters: the critical orbit becomes preperiodic. Tan Lei (1990) proved M and J_c are asymptotically self-similar here, up to rotation.'},
-{label:'Minibrot', mode:'fractal', fractalType:'mandelbrot', S:{centerX:-1.7676, centerY:0.0017, zoom:200000, maxIter:2000}, duration:5000,
+{label:'Minibrot', mode:'fractal', fractalType:'mandelbrot', S:{centerX:-1.98545336, centerY:0, zoom:18000, maxIter:2000}, duration:5000,
 narration:'A baby Mandelbrot ("minibrot") deep in the antenna. Each is the parameter image of a quadratic-like renormalization (Douady-Hubbard 1985).'},
 ],
 },
@@ -20629,12 +20637,15 @@ function _clearTourResume(){ if(_tourResumeListener){ document.removeEventListen
 
 
 let _preTourState=null;
+
+
+const _TOUR_SHAPE_KEYS=['fractalPower','escRad','viewRot','geoRotation','geoScale','mirrorH','mirrorV','mirrorK','fill','flowerOfLife3D','metatronsCube3D','metatronShowHex','metatronOpacity'];
 const _PRE_TOUR_KEYS=[
 'mode','fractalType','pattern',
 'centerX','centerY','zoom','iter','maxIter',
 'palette','colorAlgo','colorOffset','colorCycle',
 'juliaReal','juliaImag','juliaMode',
-'layers','rotation','scale','complexity',
+'layers','rotation','scale','complexity',..._TOUR_SHAPE_KEYS,
 
 
 ...Object.values(TOURS).flatMap(tour=>tour.stops.flatMap(st=>Object.keys(st.S||{})))
@@ -20885,6 +20896,7 @@ if (typeof _dsActiveController !== 'undefined' && _dsActiveController) { _dsActi
 if((stop.mode&&stop.mode!==S.mode)||(stop.fractalType&&stop.fractalType!==S.fractalType)||(stop.pattern&&stop.pattern!==S.pattern)){ if(typeof tok!=='undefined')tok++; }
 if(stop.mode){S.mode=stop.mode; document.body.dataset.appMode=stop.mode}
 if(stop.fractalType)S.fractalType=_coerceFractalType(stop.fractalType);
+for(const k of _TOUR_SHAPE_KEYS)S[k]=DS[k];
 
 
 
@@ -21358,7 +21370,8 @@ show('sec-frac-power',ft==='mandelbrot'||ft==='julia'||ft==='phoenix'||ft==='lya
 
 
 { const _fpEl=document.getElementById('fractalPower'); if(_fpEl){ const _nw=ft==='newton3';
-_fpEl.min=_nw?'3':'1'; _fpEl.max=_nw?'6':'8'; _fpEl.step=_nw?'1':'0.05'; } }
+_fpEl.min=_nw?'3':'1'; _fpEl.max=_nw?'6':'8'; _fpEl.step=_nw?'1':'0.05';
+_setRangeValue(_fpEl,S.fractalPower??2); } }   
 
 
 
@@ -22501,7 +22514,7 @@ _legibleTable,_legibleT,
 
 _lwK,
 
-_geoFrameExt,_wallpaperGroup,_geoGrowLevels,_geoCullTris,_geoPolyKey,_geoGrowSun,_penroseJoin,_penrosePath,
+_geoFrameExt,_wallpaperGroup,_geoGrowLevels,_geoCullTris,_geoTileDist,_geoPolyKey,_geoGrowSun,_penroseJoin,_penrosePath,
 
 
 drawPenroseP1,drawPenroseP2,drawPenroseP3,_penroseP1Tiles,_penroseRhombDeflate,_penroseRhombSeed,
@@ -22514,6 +22527,8 @@ _mirrorConfigs,_drawGeomWithMirrors,_withCompositedGlow,_glowSelfManaged,
 
 
 
+
+_strokeByField,
 drawVesicaPiscis,drawEggOfLife,drawFlowerOfLife,drawFruitOfLife,
 
 
@@ -23900,10 +23915,10 @@ if(cl!==v){ el.value=cl; if(typeof showToast==='function')showToast(t('export.si
 
 
 
-['phys-w','phys-h'].forEach(id=>{
-const el=document.getElementById(id);
-if(!el)return;
-el.addEventListener('change',()=>{
+const phys=['phys-w','phys-h'].map(id=>document.getElementById(id)).filter(Boolean);
+
+for(const [src,els] of [...phys.map(el=>[el,[el]]),[document.getElementById('phys-unit'),phys]]){
+if(src)src.addEventListener('change',()=>els.forEach(el=>{
 const mn=+el.min, mx=+el.max, v=parseFloat(el.value);
 if(!Number.isFinite(v))return;
 const cl=Math.min(mx,Math.max(mn,v));
@@ -23912,8 +23927,8 @@ el.value=cl.toFixed(2);
 const unit=(document.getElementById('phys-unit')||{}).value||'in';
 if(typeof showToast==='function')showToast(t('export.phys-size-clamped',{min:mn,max:mx,unit}),'info');
 }
-});
-});
+}));
+}
 }
 
 
@@ -25291,10 +25306,12 @@ window.addEventListener('pageshow', (e) => { if (e.persisted) _resumeAllLoops();
 
 
 
+
 let _palPreviewStash=null, _palPreviewActive=false, _palPreviewT=null;
 function _palPreviewEnter(key){
 if(typeof PALS==='undefined'||!PALS[key]||key===S.palette)return;
 if(_lastRenderMs>HEAVY_RENDER_MS)return;   
+if(typeof _motionBusy!=='undefined' && _motionBusy)return;
 if(typeof _swapHoldsUserWrites==='function'&&_swapHoldsUserWrites())return;   
 if(_palPreviewStash===null)_palPreviewStash=S.palette;
 _palPreviewActive=true;
@@ -26391,7 +26408,6 @@ en: {
 'firststeps.done':            'done',
 'firststeps.step-done':       'Done: {step}',
 'firststeps.finished':        'That\'s the basics. Press ? at any time to see every shortcut.',
-'welcome.inspire-failed':     'Welcome: open the catalog (/) to pick a type, and the inspector to shape it.',
 
 
 'tour.ui.next':               'Next →',
@@ -26676,7 +26692,6 @@ en: {
 'state.share-decode-failed':  'Shared link could not be decoded · using defaults',
 'state.share-apply-rolled-back': 'That shared view could not be applied; your previous view was restored. (Technical detail: {msg})',
 'state.share-apply-mixed-state': "That shared view didn't finish applying; the page may now be in a mixed state. Reload for a clean view. (Technical detail: {msg})",
-'welcome.first-run-toast':    'Welcome · {what} · {palName}',
 'inspire.applied':            'Inspire · {what} · {palName}{note}',
 'showcase.applied':           '{title}',
 'gallery.item-deleted':       'Deleted "{name}"',
@@ -32067,6 +32082,7 @@ if(S.mode==='fractal'){
 if(typeof _isFractal3D==='function'?_isFractal3D(S.fractalType):GL_3D_TYPES.has(S.fractalType)){
 
 const d=e.shiftKey?20:5;
+_viewBurst();
 if(e.key==='ArrowLeft')S._3dRotY-=d;
 else if(e.key==='ArrowRight')S._3dRotY+=d;
 else if(e.key==='ArrowUp')S._3dRotX-=d;
@@ -32076,11 +32092,6 @@ else S._3dRotX+=d;
 
 if(typeof _userHasInteractedWithCamera!=='undefined')_userHasInteractedWithCamera=true;
 scheduleRender();
-
-
-
-
-if(typeof _attrPvActive==='function'&&_attrPvActive()){clearTimeout(wheelTimer);wheelTimer=setTimeout(pushView,400);}
 } else {
 
 
@@ -32093,6 +32104,7 @@ else if(e.key==='ArrowRight')_dcx=sc*px;
 else if(e.key==='ArrowUp')_dcy=-sc*px;
 else _dcy=sc*px;
 [_dcx,_dcy]=_rotV(_dcx,_dcy);   
+_viewBurst();
 S.centerX+=_dcx;S.centerY+=_dcy;
 
 
@@ -32100,7 +32112,7 @@ S.centerX+=_dcx;S.centerY+=_dcy;
 
 
 if(typeof _hiNavAddDelta==='function')_hiNavAddDelta(_dcx,_dcy);
-scheduleRender();clearTimeout(wheelTimer);wheelTimer=setTimeout(pushView,400);
+scheduleRender();
 }
 } else if(S.mode==='geometry'){
 
@@ -32135,8 +32147,8 @@ _syncGeoScaleUI();
 scheduleRender();
 }
 break;}
-case'+':case'=':if(typeof _cancelViewAnims==='function')_cancelViewAnims();if(S.mode==='fractal'){S.zoom=_clampZoom(S.zoom*1.4);updateZoomUI();scheduleRender();clearTimeout(wheelTimer);wheelTimer=setTimeout(pushView,400);}else{S.geoScale=Math.min(5,S.geoScale*1.1);_syncGeoScaleUI();scheduleRender();}break;
-case'-':if(typeof _cancelViewAnims==='function')_cancelViewAnims();if(S.mode==='fractal'){S.zoom=_clampZoom(S.zoom/1.4);updateZoomUI();scheduleRender();clearTimeout(wheelTimer);wheelTimer=setTimeout(pushView,400);}else{S.geoScale=Math.max(.2,S.geoScale/1.1);_syncGeoScaleUI();scheduleRender();}break;
+case'+':case'=':if(typeof _cancelViewAnims==='function')_cancelViewAnims();if(S.mode==='fractal'){_viewBurst();S.zoom=_clampZoom(S.zoom*1.4);updateZoomUI();scheduleRender();}else{S.geoScale=Math.min(5,S.geoScale*1.1);_syncGeoScaleUI();scheduleRender();}break;
+case'-':if(typeof _cancelViewAnims==='function')_cancelViewAnims();if(S.mode==='fractal'){_viewBurst();S.zoom=_clampZoom(S.zoom/1.4);updateZoomUI();scheduleRender();}else{S.geoScale=Math.max(.2,S.geoScale/1.1);_syncGeoScaleUI();scheduleRender();}break;
 case'Home':e.preventDefault();resetView();break;
 case'b':case'B':navBack();break;
 case'f':case'F':navForward();break;
@@ -32622,7 +32634,16 @@ let target=null;
 for(const g of groups){if(g.length===60){target=g;break}}
 return (target||groups[3]||[]).map(({i,j})=>[i,j]);
 })();
-SOLIDS['compound-five-cubes']={verts:dodec5Verts,edges:c5cEdges};
+
+const c5cFaces=[], c5cJoined=dodec5Verts.map(()=>new Set());
+for(const [a,b] of c5cEdges){c5cJoined[a].add(b);c5cJoined[b].add(a);}
+const c5cD2=(a,b)=>dodec5Verts[a].reduce((s,x,i)=>s+(x-dodec5Verts[b][i])**2,0), c5cDiag=2*c5cD2(...c5cEdges[0]);
+for(let a=0;a<dodec5Verts.length;a++)for(let c=a+1;c<dodec5Verts.length;c++){
+if(Math.abs(c5cD2(a,c)/c5cDiag-1)>1e-6)continue;
+const mid=[...c5cJoined[a]].filter(v=>c5cJoined[c].has(v));
+for(const b of mid)for(const d of mid)if(a<b&&b<d&&Math.abs(c5cD2(b,d)/c5cDiag-1)<1e-6)c5cFaces.push([a,b,c,d]);
+}
+SOLIDS['compound-five-cubes']={verts:dodec5Verts,edges:c5cEdges,faces:c5cFaces};
 
 
 
@@ -33099,7 +33120,7 @@ const maxDist=2*R*1.05;
 const gi=S.glowIntensity;
 const lwScale=_lwK();
 c.save();
-if(S.glow&&gi>0){c.shadowBlur=S.lineWeight*3*gi;c.shadowColor=accentColor();}
+if(S.glow&&gi>0){c.shadowBlur=S.lineWeight*3*gi*lwScale;c.shadowColor=accentColor();}
 const _mtOp=(S.metatronOpacity!=null?S.metatronOpacity:0.5);
 
 
@@ -33367,21 +33388,21 @@ return out;
 
 
 function drawSriYantra(c,bR){
-const R=bR*3,depth=Math.min(S.layers,4),total=depth*2+1,gi=S.glowIntensity;let idx=0;
+const R=bR*3,depth=Math.min(S.layers,4),total=Math.max(depth*4+2,depth*2+7),gi=S.glowIntensity;let idx=0;
 
-c.strokeStyle=geoElemColor(idx++,total*2,R,R);c.beginPath();c.arc(0,0,R,0,TAU);c.stroke();
-c.strokeStyle=geoElemColor(idx++,total*2,R*.95,R);c.beginPath();c.arc(0,0,R*.95,0,TAU);c.stroke();
-c.strokeStyle=geoElemColor(idx++,total*2,R*.9,R);c.beginPath();c.arc(0,0,R*.9,0,TAU);c.stroke();
+c.strokeStyle=geoElemColor(idx++,total,R,R);c.beginPath();c.arc(0,0,R,0,TAU);c.stroke();
+c.strokeStyle=geoElemColor(idx++,total,R*.95,R);c.beginPath();c.arc(0,0,R*.95,0,TAU);c.stroke();
+c.strokeStyle=geoElemColor(idx++,total,R*.9,R);c.beginPath();c.arc(0,0,R*.9,0,TAU);c.stroke();
 
-c.save();c.shadowBlur=(S.glow&&gi>0)?S.lineWeight*3*gi:0;
+c.save();c.shadowBlur=(S.glow&&gi>0)?S.lineWeight*3*gi*_lwK():0;
 for(let ring=0;ring<2;ring++){
 const petalR=R*(ring===0?.95:.85),petalInR=R*(ring===0?.85:.78),n=ring===0?16:8;
-c.strokeStyle=geoElemColor(idx++,total*2,petalR,R);
+c.strokeStyle=geoElemColor(idx++,total,petalR,R);
 for(let i=0;i<n;i++){
 const a1=(i/n)*TAU-TAU/n/2,a2=(i/n)*TAU+TAU/n/2,amid=(i/n)*TAU;
 c.beginPath();c.moveTo(petalInR*Math.cos(a1),petalInR*Math.sin(a1));
 c.quadraticCurveTo(petalR*1.08*Math.cos(amid),petalR*1.08*Math.sin(amid),petalInR*Math.cos(a2),petalInR*Math.sin(a2));
-if(S.fill){c.fillStyle=geoFillColor(idx,total*2,petalR,R);_geoFillPath(c)}
+if(S.fill){c.fillStyle=geoFillColor(idx,total,petalR,R);_geoFillPath(c)}
 c.stroke();
 }
 }
@@ -33395,8 +33416,8 @@ const byW=(list)=>list.slice().sort((p,q)=>q.w-p.w);
 const up=byW(all.filter((t)=>t.i>=6)), dn=byW(all.filter((t)=>t.i<=5));
 const triangles=up.slice(0,Math.min(depth,4)).concat(dn.slice(0,Math.min(depth+1,5)));
 for(const t of triangles){
-c.strokeStyle=geoElemColor(idx++,total*2,Math.abs(t.ay)*R,R);
-if(S.fill)c.fillStyle=geoFillColor(idx,total*2,Math.abs(t.ay)*R,R);
+c.strokeStyle=geoElemColor(idx++,total,Math.abs(t.ay)*R,R);
+if(S.fill)c.fillStyle=geoFillColor(idx,total,Math.abs(t.ay)*R,R);
 c.beginPath();
 c.moveTo(0,t.ay*iR);
 c.lineTo(-t.w*iR,t.by*iR);
@@ -33408,7 +33429,7 @@ c.stroke();
 
 c.fillStyle=accentColor();c.beginPath();c.arc(0,0,R*.015,0,TAU);c.fill();
 
-c.strokeStyle=geoElemColor(idx,total*2,R,R);
+c.strokeStyle=geoElemColor(idx,total,R,R);
 const sq=R*1.15,gate=R*.12;
 c.beginPath();
 c.moveTo(-sq,-sq);c.lineTo(-gate,-sq);
@@ -33882,11 +33903,11 @@ const R=bR*2.5;
 for(let l=1;l<=S.layers;l++){
 const r=R*l/S.layers;
 [0,Math.PI/3].forEach((off,ti)=>{
-const col=geoElemColor(l*2+ti,S.layers*2,r,R);
+const col=geoElemColor(l*2-2+ti,S.layers*2,r,R);
 c.strokeStyle=col;c.beginPath();
 for(let i=0;i<4;i++){const a=i*TAU/3+off;if(i===0)c.moveTo(r*Math.cos(a),r*Math.sin(a));else c.lineTo(r*Math.cos(a),r*Math.sin(a))}
 c.closePath();
-if(S.fill){c.fillStyle=geoFillColor(l*2+ti,S.layers*2,r,R);_geoFillPath(c)}
+if(S.fill){c.fillStyle=geoFillColor(l*2-2+ti,S.layers*2,r,R);_geoFillPath(c)}
 c.stroke();
 });
 }
@@ -33964,13 +33985,36 @@ c.stroke();
 }
 }
 
+function _strokeByField(c,pts,idx,total,maxR){
+const trace=(p)=>{c.beginPath();p.forEach(([x,y],i)=>{if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.stroke();};
+const at=(d)=>geoElemColor(idx,total,d,maxR);
+if(geoColorFieldActive()!=='radial'){c.strokeStyle=at(maxR);trace(pts);return;}
+if(c.createRadialGradient){
+const g=c.createRadialGradient(0,0,0,0,0,maxR),n=96;
+for(let i=0;i<=n;i++)g.addColorStop(i/n,at(maxR*i/n));
+c.strokeStyle=g;trace(pts);return;
+}
+const start=c.lineDashOffset||0; let run=start;
+for(let i=1;i<pts.length;i++){
+const [px,py]=pts[i-1],[x,y]=pts[i];
+c.lineDashOffset=run;c.strokeStyle=at(Math.hypot((x+px)/2,(y+py)/2));trace([pts[i-1],pts[i]]);
+run+=Math.hypot(x-px,y-py);
+}
+c.lineDashOffset=start;
+}
+
 function drawCelticKnot(c,bR){
 
 const R=bR*2.9;
-const n=Math.max(2,S.layers),rInner=R*.35,rOuter=R*.85;
+const n=Math.max(2,S.layers),rInner=R*.35,rOuter=R*.85,radial=geoColorFieldActive()==='radial';
 for(let k=0;k<2;k++){
 for(let i=0;i<n;i++){
 const a0=i*TAU/n+k*Math.PI/n,a1=(i+1)*TAU/n+k*Math.PI/n,am=(a0+a1)/2;
+if(radial){
+const p=[a0,am,a1].map((a,j)=>{const d=j===1?rOuter:rInner;return[d*Math.cos(a),d*Math.sin(a)];});
+_strokeByField(c,Array.from({length:25},(_,j)=>{const t=j/24,u=1-t;return[0,1].map(d=>u*u*p[0][d]+2*u*t*p[1][d]+t*t*p[2][d]);}),i*2+k,n*2,rOuter);
+continue;
+}
 c.strokeStyle=geoElemColor(i*2+k,n*2,0,1);
 c.beginPath();
 c.moveTo(rInner*Math.cos(a0),rInner*Math.sin(a0));
@@ -33978,7 +34022,9 @@ c.quadraticCurveTo(rOuter*Math.cos(am),rOuter*Math.sin(am),rInner*Math.cos(a1),r
 c.stroke();
 }
 }
+if(radial)c.strokeStyle=geoElemColor(0,1,rInner,rOuter);
 c.beginPath();c.arc(0,0,rInner,0,TAU);c.stroke();
+if(radial)c.strokeStyle=geoElemColor(0,1,rOuter,rOuter);
 c.beginPath();c.arc(0,0,rOuter,0,TAU);c.globalAlpha=S.strokeOpacity*.3;c.stroke();c.globalAlpha=S.strokeOpacity;
 }
 
@@ -34070,7 +34116,7 @@ const x=r*Math.cos(theta),y=r*Math.sin(theta);
 if(first){c.moveTo(x,y);first=false;}else c.lineTo(x,y);
 
 if(i>0&&i%Math.ceil(steps/total)===0){
-c.strokeStyle=geoElemColor(Math.floor(i*total/steps),total,r,scale);
+c.strokeStyle=geoElemColor(i/Math.ceil(steps/total)-1,total,r,scale);
 c.stroke();c.beginPath();c.moveTo(x,y);
 }
 }
@@ -34145,7 +34191,7 @@ let ci=0;
 
 c.save();
 c.beginPath();c.arc(0,0,R,0,TAU);c.clip();
-c.lineWidth=1.1;
+c.lineWidth=1.1*(S.lineWeight/1.5)*_lwK();
 
 
 function drawArc(cx,cy){
@@ -34184,7 +34230,7 @@ drawArc(-cp*a,-sp*a);
 }
 
 
-c.lineWidth=2;
+c.lineWidth=2*(S.lineWeight/1.5)*_lwK();
 c.strokeStyle=geoElemColor(0,1,R,R);
 c.beginPath();c.arc(0,0,R,0,TAU);c.stroke();
 
@@ -34768,7 +34814,7 @@ const trunkSide=R*0.55;
 
 
 
-const total=Math.max(1,(1<<depth)-1);
+const total=(2<<depth)-1;
 let idx=0;
 
 
@@ -34804,6 +34850,7 @@ stack.push({x:apexX,y:apexY,side:rightRatio*side,angle:aplusT-Math.PI/2,level:le
 let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
 for(const q of quads)for(let j=0;j<8;j+=2){x0=Math.min(x0,q[j]);x1=Math.max(x1,q[j]);y0=Math.min(y0,q[j+1]);y1=Math.max(y1,q[j+1]);}
 const f=2.5*R/Math.max(1e-9,(x1-x0)/2,(y1-y0)/2),mx=(x0+x1)/2,my=(y0+y1)/2;
+quads.sort((a,b)=>a[8]-b[8]);   
 for(const q of quads){
 const X=(j)=>(q[j]-mx)*f,Y=(j)=>(q[j+1]-my)*f;
 c.strokeStyle=geoElemColor(idx,total,q[8]/depth*R,R);
@@ -35059,10 +35106,12 @@ const v00=grid[ix][iy],v10=grid[ix+1][iy],v01=grid[ix][iy+1],v11=grid[ix+1][iy+1
 const px=-L+ix*step,py=-L+iy*step;
 
 const edgePts=[];
-if(v00*v10<0){const t=v00/(v00-v10);edgePts.push([px+t*step,py])}
-if(v10*v11<0){const t=v10/(v10-v11);edgePts.push([px+step,py+t*step])}
-if(v01*v11<0){const t=v01/(v01-v11);edgePts.push([px+t*step,py+step])}
-if(v00*v01<0){const t=v00/(v00-v01);edgePts.push([px,py+t*step])}
+
+const n00=v00<0,n10=v10<0,n01=v01<0,n11=v11<0;
+if(n00!==n10){const t=v00/(v00-v10);edgePts.push([px+t*step,py])}
+if(n10!==n11){const t=v10/(v10-v11);edgePts.push([px+step,py+t*step])}
+if(n01!==n11){const t=v01/(v01-v11);edgePts.push([px+t*step,py+step])}
+if(n00!==n01){const t=v00/(v00-v01);edgePts.push([px,py+t*step])}
 if(edgePts.length>=2){
 
 
@@ -35076,7 +35125,10 @@ t=((t*S.colorCycle+S.colorOffset)%1+1)%1;
 t=0.22+0.78*t;
 c.strokeStyle=palCSS(t);
 }
-c.beginPath();c.moveTo(edgePts[0][0],edgePts[0][1]);c.lineTo(edgePts[1][0],edgePts[1][1]);c.stroke();
+
+for(let k=0;k<edgePts.length;k+=2){
+c.beginPath();c.moveTo(edgePts[k][0],edgePts[k][1]);c.lineTo(edgePts[k+1][0],edgePts[k+1][1]);c.stroke();
+}
 segIdx++;
 }
 }
@@ -35173,7 +35225,8 @@ const ed=edgeImg.data;
 
 const [er,eg,eb,alpha]=channels(geoElemColor(0,1,0,1));
 const edgeAlpha=Math.round(alpha*255);
-const lw=Math.max(1,Math.round(S.lineWeight||1));
+
+const lw=Math.max(1,Math.round((S.lineWeight||1)*sz/(CANVAS_SIZE*0.9)));
 for(let py=0;py<sz;py++){
 for(let px=0;px<sz;px++){
 const k=py*sz+px;
@@ -35382,7 +35435,7 @@ const half=cell/2;
 const rng=mulberry32(S.seed||1);
 const ox=-(gridN/2)*cell,oy=-(gridN/2)*cell;
 c.save();
-c.lineWidth=Math.max(1,cell*0.13);
+c.lineWidth=Math.max(1,cell*0.13*(S.lineWeight/1.5));
 const total=gridN*gridN;
 
 
@@ -35488,24 +35541,17 @@ if(depth<2)return;
 
 
 
-
-
 for(let i=0;i<n;i++){
-const pa=pentVerts[i],pb=pentVerts[(i+1)%n];
-
-
-
-const va=pa[3],vb=pa[4],vc=pb[3],vd=pb[2];
-
-const bv=[va,vb,vc,vd];
-poly(bv,n+1+i);
+const pa=pentVerts[i],pb=pentVerts[(i+1)%n],v=pa[2];
+const tip=[pa[3][0]+pb[3][0]-v[0],pa[3][1]+pb[3][1]-v[1]];
+poly([v,pa[3],tip,pb[3]],n+1+i);
 }
 
 if(depth<3)return;
 
 
-const phi=PHI;
-const s2=s*phi;
+
+const s2=s*2;
 const r10b=s2/(2*Math.sin(Math.PI/n));
 const dvb=Array.from({length:n},(_,i)=>{
 const a=i*TAU/n+off;return[r10b*Math.cos(a),r10b*Math.sin(a)];
@@ -35956,34 +36002,31 @@ c.lineWidth=Math.max(1, S.lineWeight*0.8*_lwK());
 
 for(let j=0;j<=M;j++){
 const v=(j/M*2 - 1)*w;
-c.strokeStyle=geoElemColor(j, M+1, R, R);
-c.beginPath();
+const pts=[];
 for(let i=0;i<=N;i++){
 const u=i/N*TAU;
 const cu=Math.cos(u), su=Math.sin(u);
 const cu2=Math.cos(twist*u/2), su2=Math.sin(twist*u/2);
 const X=(R + v*cu2)*cu, Y=(R + v*cu2)*su, Z=v*su2;
 
-const p=_geoRot3D(X,Y,Z,cosX,sinX,cosY,sinY),pp=3.5/(3.5+p.z/R),px=p.x*pp,py=p.y*pp; 
-if(i===0)c.moveTo(px, py);
-else c.lineTo(px, py);
+const p=_geoRot3D(X,Y,Z,cosX,sinX,cosY,sinY),pp=3.5/(3.5+p.z/R); 
+pts.push([p.x*pp,p.y*pp]);
 }
-c.stroke();
+_strokeByField(c,pts,j,M+1,R+w);
 }
 
-c.strokeStyle=geoElemColor(0, 2, R, R);
 for(let i=0;i<N;i+=Math.max(2,Math.floor(N/24))){
 const u=i/N*TAU;
 const cu=Math.cos(u), su=Math.sin(u);
 const cu2=Math.cos(twist*u/2), su2=Math.sin(twist*u/2);
-c.beginPath();
+const pts=[];
 for(let j=0;j<=1;j++){
 const v=(j*2 - 1)*w;
 const X=(R + v*cu2)*cu, Y=(R + v*cu2)*su, Z=v*su2;
-const p=_geoRot3D(X,Y,Z,cosX,sinX,cosY,sinY),pp=3.5/(3.5+p.z/R),px=p.x*pp,py=p.y*pp; 
-if(j===0)c.moveTo(px, py); else c.lineTo(px, py);
+const p=_geoRot3D(X,Y,Z,cosX,sinX,cosY,sinY),pp=3.5/(3.5+p.z/R); 
+pts.push([p.x*pp,p.y*pp]);
 }
-c.stroke();
+_strokeByField(c,pts,0,2,R+w);
 }
 c.restore();
 }
@@ -36002,8 +36045,7 @@ c.save();
 c.lineWidth=Math.max(1, S.lineWeight*0.7*_lwK());
 for(let j=0;j<M;j++){
 const v=(j/M)*TAU;
-c.strokeStyle=geoElemColor(j, M, R, R);
-c.beginPath();
+const pts=[];
 for(let i=0;i<=N;i++){
 const u=i/N*TAU;
 const cu=Math.cos(u), su=Math.sin(u);
@@ -36011,11 +36053,10 @@ const cu2=Math.cos(u/2), su2=Math.sin(u/2);
 const sv=Math.sin(v), s2v=Math.sin(2*v);
 const r=R + tr*(cu2*sv - su2*s2v);
 const X=r*cu, Y=r*su, Z=tr*(su2*sv + cu2*s2v);
-const p=_geoRot3D(X,Y,Z,cosX,sinX,cosY,sinY),pp=3.5/(3.5+p.z/R),px=p.x*pp,py=p.y*pp; 
-if(i===0)c.moveTo(px, py);
-else c.lineTo(px, py);
+const p=_geoRot3D(X,Y,Z,cosX,sinX,cosY,sinY),pp=3.5/(3.5+p.z/R); 
+pts.push([p.x*pp,p.y*pp]);
 }
-c.stroke();
+_strokeByField(c,pts,j,M,R+tr*1.8);
 }
 c.restore();
 }
@@ -36111,7 +36152,7 @@ v+=Math.cos(xx*Math.cos(ang) + yy*Math.sin(ang));
 
 const t=(v + k)/(2*k);
 if(t>0.55 && t<0.65){
-c.fillStyle=geoElemColor(Math.floor(t*64), 64, bR, bR);
+c.fillStyle=geoElemColor(Math.floor(t*64), 64, Math.hypot(px-N/2,py-N/2)*scale, bR*10/3);
 c.fillRect((px-N/2)*scale, (py-N/2)*scale, scale*1.05, scale*1.05);
 }
 }
@@ -36152,17 +36193,17 @@ const MANDELBROT_FEATURES=[
 {kind:'period', re: -1.31070,     im:  0,        label:'Period 4 (real-axis)',        period:4},
 {kind:'period', re:  0.282271,    im:  0.530061, label:'Period 4 (upper-right)',      period:4},
 
-{kind:'period', re: -0.504097,    im:  0.562747, label:'Period 5',                     period:5},
+{kind:'period', re: -0.504340,    im:  0.562766, label:'Period 5',                     period:5},
 {kind:'period', re: -1.476014,    im:  0,         label:'Period 6 (real-axis bulb)',    period:6},
-{kind:'period', re: -1.255320,    im:  0,         label:'Period 7 (real-axis bulb)',    period:7},
-{kind:'period', re: -1.380286,    im:  0,         label:'Period 8 (real-axis bulb)',    period:8},
+{kind:'period', re: -1.574889,    im:  0,         label:'Period 7 (real-axis bulb)',    period:7},
+{kind:'period', re: -1.381547,    im:  0,         label:'Period 8 (real-axis bulb)',    period:8},
 
-{kind:'misiurewicz', re: -2,           im:  0,        label:'M(1,1): c=-2 (real-axis tip)', m:1, period:1},
-{kind:'misiurewicz', re: -0.10109636, im:  0.95628668,label:'M(2,1): "Misiurewicz spiral"', m:2, period:1},
-{kind:'misiurewicz', re: -1.5436890,  im:  0,         label:'M(2,2)',                       m:2, period:2},
-{kind:'misiurewicz', re:  0.41197,    im:  0.61348,   label:'M(3,1) (Mandelbrot needle)',   m:3, period:1},
-{kind:'misiurewicz', re: -1.85871,    im:  0,         label:'M(3,2)',                        m:3, period:2},
-{kind:'misiurewicz', re: -0.22815,    im:  1.11515,   label:'M(4,1)',                        m:4, period:1},
+{kind:'misiurewicz', re: -2,           im:  0,        label:'M(2,1): c=-2 (real-axis tip)', m:2, period:1},
+{kind:'misiurewicz', re: -0.10109636, im:  0.95628668,label:'M(4,1): "Misiurewicz spiral"', m:4, period:1},
+{kind:'misiurewicz', re: -1.5436890,  im:  0,         label:'M(3,1)',                       m:3, period:1},
+{kind:'misiurewicz', re:  0.4196434,  im:  0.6062907, label:'M(3,2)',                       m:3, period:2},
+{kind:'misiurewicz', re: -1.8392868,  im:  0,         label:'M(3,2)',                       m:3, period:2},
+{kind:'misiurewicz', re: -0.2281555,  im:  1.1151425, label:'M(3,1)',                       m:3, period:1},
 
 {kind:'feigenbaum', re: -1.401155189, im: 0, label:"Feigenbaum point (period-doubling limit)"},
 ];
@@ -36423,7 +36464,7 @@ segs.push({a:fb.pts[i], b:fb.pts[i+1], idx:fb.idx, total:fb.total});
 }
 segs.sort((a,b)=>(b.a.depth + b.b.depth) - (a.a.depth + a.b.depth)); 
 for(const s of segs){
-c.strokeStyle=geoElemColor(s.idx, s.total, bR, bR);
+c.strokeStyle=geoElemColor(s.idx, s.total, Math.hypot(s.a.px+s.b.px,s.a.py+s.b.py)*bR*0.425, bR*2.9);
 c.beginPath(); c.moveTo(s.a.px*bR*0.85, s.a.py*bR*0.85); c.lineTo(s.b.px*bR*0.85, s.b.py*bR*0.85); c.stroke();
 }
 c.restore();
@@ -36645,7 +36686,11 @@ void main(){gl_Position=vec4(a_pos,0.0,1.0);}`;
 const _DC_GLSL_GAMMA_HELPER = `
 const float SQRT2PI=2.5066282746310002;
 const float PC0=0.99999999999980993,PC1=676.5203681218851,PC2=-1259.1392167224028,PC3=771.32342877765313,PC4=-176.61502916214059,PC5=12.507343278686905,PC6=-0.13857109526572012,PC7=9.9843695780195716e-6,PC8=1.5056327351493116e-7;
-vec2 _dcLanczos(vec2 z){
+
+vec2 _dcExp(vec2 v){float m=exp(min(700.0,v.x));return vec2(m*cos(v.y),m*sin(v.y));}
+
+vec2 _dcSinScaled(vec2 a){float q=exp(-2.0*abs(a.y));return 0.5*vec2(sin(a.x)*(1.0+q),cos(a.x)*(a.y<0.0?q-1.0:1.0-q));}
+vec2 _dcLogGamma(vec2 z){
   
   vec2 zM1=z-vec2(1.0,0.0);
   vec2 x=vec2(PC0,0.0);
@@ -36659,18 +36704,14 @@ vec2 _dcLanczos(vec2 z){
   x+=PC8*cdiv(vec2(1.0,0.0),zM1+vec2(8.0,0.0));
   vec2 t=zM1+vec2(7.5,0.0);
   vec2 logT=vec2(0.5*log(t.x*t.x+t.y*t.y),atan(t.y,t.x));
-  vec2 e=cmul(zM1+vec2(0.5,0.0),logT)-t;
-  float ea=exp(min(700.0,e.x));
-  return SQRT2PI*cmul(vec2(ea*cos(e.y),ea*sin(e.y)),x);
+  return cmul(zM1+vec2(0.5,0.0),logT)-t+vec2(log(SQRT2PI)+0.5*log(x.x*x.x+x.y*x.y),atan(x.y,x.x));
 }
 vec2 _dcGamma(vec2 z){
   if(z.x<0.5){
     vec2 piZ=3.141592653589793*z;
-    float piZc=clamp(piZ.y,-700.0,700.0);
-    vec2 sPi=vec2(sin(piZ.x)*cosh(piZc),cos(piZ.x)*sinh(piZc));
-    return cdiv(vec2(3.141592653589793,0.0),cmul(sPi,_dcLanczos(vec2(1.0,0.0)-z)));
+    return cdiv(3.141592653589793*_dcExp(-_dcLogGamma(vec2(1.0,0.0)-z)-vec2(abs(piZ.y),0.0)),_dcSinScaled(piZ));
   }
-  return _dcLanczos(z);
+  return _dcExp(_dcLogGamma(z));
 }`;
 
 
@@ -36678,15 +36719,16 @@ vec2 _dcGamma(vec2 z){
 const _DC_GLSL_ZETA_HELPER = `
 vec2 _dcEtaSum(vec2 z){
   
-  vec2 eta=vec2(0.0);
+  vec2 eta=vec2(0.0), c=vec2(0.0);
   for(int k=1;k<=60;k++){
     float lk=log(float(k));
     float eR=-z.x*lk, eI=-z.y*lk;
     float m=exp(min(700.0,eR));
-    vec2 c=vec2(m*cos(eI),m*sin(eI));
+    c=vec2(m*cos(eI),m*sin(eI));
     eta+=((k&1)==1?1.0:-1.0)*c;
   }
-  return eta;
+  
+  return eta+cmul(c,vec2(0.5,0.0)-z/240.0+cmul(cmul(z,z+vec2(1.0,0.0)),z+vec2(2.0,0.0))/10368000.0);
 }
 vec2 _dcZetaDirect(vec2 z){
   
@@ -36699,26 +36741,30 @@ vec2 _dcZetaDirect(vec2 z){
   return cdiv(eta,d);
 }
 vec2 _dcZeta(vec2 z){
-  if(z.x>=0.5) return _dcZetaDirect(z);
+  if(z.x>=0.0) return _dcZetaDirect(z);   
   
   vec2 oneMs=vec2(1.0,0.0)-z;
   vec2 zRef=_dcZetaDirect(oneMs);
-  vec2 gRef=_dcGamma(oneMs);
-  float ln2=0.6931471805599453, lnpi=1.1447298858494002;
-  
-  float m2=exp(min(700.0,z.x*ln2));
-  vec2 t2=vec2(m2*cos(z.y*ln2),m2*sin(z.y*ln2));
-  
-  float mP=exp(min(700.0,(z.x-1.0)*lnpi));
-  vec2 tP=vec2(mP*cos(z.y*lnpi),mP*sin(z.y*lnpi));
-  
-  float piHx=1.5707963267948966*z.x, piHy=1.5707963267948966*z.y;
-  float piHyc=clamp(piHy,-700.0,700.0);
-  vec2 ssin=vec2(sin(piHx)*cosh(piHyc),cos(piHx)*sinh(piHyc));
-  
-  vec2 p=cmul(cmul(cmul(cmul(t2,tP),ssin),gRef),zRef);
-  return p;
+  vec2 a=1.5707963267948966*z;
+  float ln2pi=1.8378770664093453, lnpi=1.1447298858494002;
+  vec2 g=_dcExp(_dcLogGamma(oneMs)+vec2(z.x*ln2pi-lnpi+abs(a.y),z.y*ln2pi));
+  return cmul(cmul(g,_dcSinScaled(a)),zRef);
 }`;
+
+
+const _DC_ETA_N = 60, _DC_LOG_K = Array.from({ length: _DC_ETA_N + 1 }, (_, k) => Math.log(k));
+function _dcEtaSum(zr, zi, o) {
+let eR = 0, eI = 0, cR = 0, cI = 0;
+for (let k = 1; k <= _DC_ETA_N; k++) {
+const m = Math.exp(Math.min(700, -zr * _DC_LOG_K[k])), a = -zi * _DC_LOG_K[k];
+cR = m * Math.cos(a); cI = m * Math.sin(a);
+if (k & 1) { eR += cR; eI += cI; } else { eR -= cR; eI -= cI; }
+}
+
+const uR = zr*(zr + 1) - zi*zi, uI = zi*(2*zr + 1), vR = uR*(zr + 2) - uI*zi, vI = uR*zi + uI*(zr + 2);
+const qR = 0.5 - zr/240 + vR/10368000, qI = -zi/240 + vI/10368000;
+o[0] = eR + cR*qR - cI*qI; o[1] = eI + cR*qI + cI*qR;
+}
 
 
 
@@ -37054,8 +37100,11 @@ function _drawDCSurface3D(c, bR) {
 const Wi = c.canvas.width | 0, Hi = c.canvas.height | 0;
 c.save();
 c.setTransform(1, 0, 0, 1, 0, 0);
+if (typeof _exportTransparentAlpha !== 'undefined' && _exportTransparentAlpha) c.clearRect(0, 0, Wi, Hi);
+else {
 c.fillStyle = (typeof S !== 'undefined' && S.bgColor) ? S.bgColor : '#000';
 c.fillRect(0, 0, Wi, Hi);
+}
 c.translate(Wi / 2, Hi / 2);
 
 
@@ -37174,18 +37223,9 @@ fn = gammaFull;
 } else {
 
 
-const NT = 60;
-const logK = new Float64Array(NT + 1);
-for (let kk = 1; kk <= NT; kk++) logK[kk] = Math.log(kk);
 const zetaDirect = (zr, zi, o) => {
-let etaR = 0, etaI = 0;
-for (let kk = 1; kk <= NT; kk++) {
-const lk = logK[kk];
-const eR = -zr*lk, eI = -zi*lk;
-const m = Math.exp(Math.min(700, eR));
-const cR = m*Math.cos(eI), cI = m*Math.sin(eI);
-if (kk & 1) { etaR += cR; etaI += cI; } else { etaR -= cR; etaI -= cI; }
-}
+_dcEtaSum(zr, zi, o);
+const etaR = o[0], etaI = o[1];
 const log2 = Math.LN2;
 const aR = (1-zr)*log2, aI = -zi*log2;
 const mA = Math.exp(Math.min(700, aR));
@@ -37196,7 +37236,7 @@ o[0] = (etaR*dR + etaI*dI) / dd;
 o[1] = (etaI*dR - etaR*dI) / dd;
 };
 fn = (zr, zi, o) => {
-if (zr >= 0.5) { zetaDirect(zr, zi, o); return; }
+if (zr >= 0) { zetaDirect(zr, zi, o); return; }
 const oneR = 1 - zr, oneI = -zi;
 const zRef = [0, 0]; zetaDirect(oneR, oneI, zRef);
 const gRef = [0, 0]; gammaFull(oneR, oneI, gRef);
@@ -37226,7 +37266,7 @@ fn = (zr, zi, o) => { o[0] = zr*zr - zi*zi; o[1] = 2*zr*zi; };
 
 const G = 48;
 const verts = new Array((G+1) * (G+1));
-const out = [0, 0];
+const out = [0, 0], near = [0, 0];
 for (let j = 0; j <= G; j++) {
 for (let i = 0; i <= G; i++) {
 const u = (i / G) * 2 - 1;
@@ -37234,7 +37274,12 @@ const v = (j / G) * 2 - 1;
 const zr = cxR + u * halfRe;
 const zi = cxI + v * halfIm;
 fn(zr, zi, out);
-const wr = out[0], wi = out[1];
+
+
+const ask = fnId !== 'zeta' || (zr === 1 && zi === 0);
+if (ask) fn(zr + 1e-9, zi, near);
+const pole = ask && Math.hypot(near[0], near[1]) > 1e6 * (1 + Math.hypot(out[0], out[1]));
+const wr = pole ? near[0] : out[0], wi = pole ? near[1] : out[1];
 const mag = Math.sqrt(wr*wr + wi*wi);
 const isOK = isFinite(mag) && mag < 1e30;
 const h = isOK ? Math.min(3, Math.log1p(mag) * 0.6) : 3;
@@ -37498,11 +37543,6 @@ lanczos(zr, zi, out);
 
 
 
-
-const NT=60;
-const logK=new Float64Array(NT+1);
-for(let kk=1;kk<=NT;kk++) logK[kk]=Math.log(kk);
-
 const PC=[0.99999999999980993, 676.5203681218851, -1259.1392167224028,
 771.32342877765313, -176.61502916214059, 12.507343278686905,
 -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
@@ -37528,21 +37568,9 @@ const efR=efA*Math.cos(fI), efI=efA*Math.sin(fI);
 out[0]=SQRT2PI*(efR*xR - efI*xI);
 out[1]=SQRT2PI*(efR*xI + efI*xR);
 };
-const etaSum=function(zr,zi,out){
-
-let etaR=0, etaI=0;
-for(let kk=1;kk<=NT;kk++){
-const lk=logK[kk];
-const eR=-zr*lk, eI=-zi*lk;
-const m=Math.exp(Math.min(700, eR));
-const cR=m*Math.cos(eI), cI=m*Math.sin(eI);
-if(kk&1){etaR+=cR; etaI+=cI;} else {etaR-=cR; etaI-=cI;}
-}
-out[0]=etaR; out[1]=etaI;
-};
 const zetaDirect=function(zr,zi,out){
 
-const eta=[0,0]; etaSum(zr, zi, eta);
+const eta=[0,0]; _dcEtaSum(zr, zi, eta);
 const ln2=Math.LN2;
 const aR=(1-zr)*ln2, aI=-zi*ln2;
 const mA=Math.exp(Math.min(700, aR));
@@ -37553,7 +37581,7 @@ out[0]=(eta[0]*dR + eta[1]*dI)/dd;
 out[1]=(eta[1]*dR - eta[0]*dI)/dd;
 };
 fn=function(zr,zi,out){
-if(zr>=0.5){
+if(zr>=0){
 zetaDirect(zr, zi, out);
 return;
 }
@@ -38098,8 +38126,8 @@ c.stroke();
 
 c.globalAlpha=1;
 c.fillStyle=geoFillColor(0, 1, bR, bR);
-c.beginPath(); c.arc(cFoci, 0, Math.max(2, S.lineWeight*0.5), 0, TAU); c.fill();
-c.beginPath(); c.arc(-cFoci, 0, Math.max(2, S.lineWeight*0.5), 0, TAU); c.fill();
+c.beginPath(); c.arc(cFoci, 0, Math.max(2, S.lineWeight*0.5)*_lwK(), 0, TAU); c.fill();
+c.beginPath(); c.arc(-cFoci, 0, Math.max(2, S.lineWeight*0.5)*_lwK(), 0, TAU); c.fill();
 c.restore();
 }
 
@@ -38143,7 +38171,7 @@ segs.sort((a,b)=>b.depth-a.depth);
 for(const s of segs){
 const a=pts[s.i], b=pts[s.i+1];
 const shade=Math.min(1, Math.max(0, (s.depth+1)/2));
-c.strokeStyle=geoElemColor(Math.floor(shade*32), 32, bR, bR);
+c.strokeStyle=geoElemColor(Math.min(31,Math.floor(shade*32)), 32, Math.hypot(a[0]+b[0],a[1]+b[1])/2, bR*2.95);
 c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
 }
 c.restore();
@@ -38163,6 +38191,8 @@ function _geoCullTris(tris, pts, E){
 return tris.filter((t)=>{ const p=pts(t), cx=(p[0][0]+p[1][0]+p[2][0])/3, cy=(p[0][1]+p[1][1]+p[2][1])/3;
 let r=0; for(const v of p) r=Math.max(r, Math.hypot(v[0]-cx, v[1]-cy)); return Math.hypot(cx, cy)-r<=E; });
 }
+
+function _geoTileDist(p){ let x=0,y=0; for(const v of p){x+=v[0];y+=v[1];} return Math.hypot(x,y)/p.length; }
 
 function _geoPolyKey(p, bR){ return p.map((v)=>Math.round(v[0]/bR*1e5)+','+Math.round(v[1]/bR*1e5)).sort().join(';'); }
 
@@ -38237,8 +38267,8 @@ c.save();
 c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 for(const p of _penroseJoin(tris, 'AB')){
 const ci=p.type==='kite'?0:1;
-c.strokeStyle=geoElemColor(ci, 2, bR, bR);
-if(S.fill){ c.fillStyle=geoFillColor(ci, 2, bR, bR); _penrosePath(c, p, true); _geoFillPath(c); }
+c.strokeStyle=geoElemColor(ci, 2, _geoTileDist(p.poly), bR*10/3);
+if(S.fill){ c.fillStyle=geoFillColor(ci, 2, _geoTileDist(p.poly), bR*10/3); _penrosePath(c, p, true); _geoFillPath(c); }
 _penrosePath(c, p, false); c.stroke();
 }
 c.restore();
@@ -38289,8 +38319,8 @@ c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 
 for(const p of _penroseJoin(tris, 'BC')){
 const ci=p.type==='red'?0:1;
-c.strokeStyle=geoElemColor(ci, 2, bR, bR);
-if(S.fill){ c.fillStyle=geoFillColor(ci, 2, bR, bR); _penrosePath(c, p, true); _geoFillPath(c); }
+c.strokeStyle=geoElemColor(ci, 2, _geoTileDist(p.poly), bR*10/3);
+if(S.fill){ c.fillStyle=geoFillColor(ci, 2, _geoTileDist(p.poly), bR*10/3); _penrosePath(c, p, true); _geoFillPath(c); }
 _penrosePath(c, p, false); c.stroke();
 }
 c.restore();
@@ -38356,8 +38386,8 @@ c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 const draw=(P, ci)=>{
 if(Math.hypot(P[0][0], P[0][1])>E+bR) return;
 c.beginPath(); c.moveTo(P[0][0], P[0][1]); for(let i=1;i<P.length;i++) c.lineTo(P[i][0], P[i][1]); c.closePath();
-if(S.fill){ c.fillStyle=geoFillColor(ci, 4, bR, bR); _geoFillPath(c); }
-c.strokeStyle=geoElemColor(ci, 4, bR, bR); c.stroke();
+if(S.fill){ c.fillStyle=geoFillColor(ci, 4, _geoTileDist(P), bR*10/3); _geoFillPath(c); }
+c.strokeStyle=geoElemColor(ci, 4, _geoTileDist(P), bR*10/3); c.stroke();
 };
 for(const P of pents) draw(P, 0);
 for(const g of gaps) draw(g.P, g.type==='star'?1:g.type==='boat'?2:3);
@@ -38381,8 +38411,8 @@ const angle=t*TAU*turns;
 const r1=bR*0.225 + t*bR*2.25;  
 const r2=bR*0.225 + (i+1)/total*bR*2.25;
 const a1=angle, a2=angle + TAU/segPerTurn;
-c.strokeStyle=geoElemColor(i%6, 6, bR, bR);
-if(S.fill)c.fillStyle=geoFillColor(i%6, 6, bR, bR);
+c.strokeStyle=geoElemColor(i%6, 6, (r1+r2)/2, bR*2.5);
+if(S.fill)c.fillStyle=geoFillColor(i%6, 6, (r1+r2)/2, bR*2.5);
 c.beginPath();
 c.moveTo(r1*Math.cos(a1), r1*Math.sin(a1));
 c.lineTo(r2*Math.cos(a1), r2*Math.sin(a1));
@@ -38445,8 +38475,9 @@ if(rE*rE>K*K*0.78){ const have=new Set(tiles.map((t)=>t.id)); for(const t of bui
 c.save();
 c.lineWidth=Math.max(1, S.lineWeight*0.6*_lwK());
 for(const t of tiles){
-c.strokeStyle=geoElemColor(t.kind, 2, bR, bR);
-if(S.fill)c.fillStyle=geoFillColor(t.kind, 2, bR, bR);
+const dist=_geoTileDist(t.quad.map((q)=>[(q[0]-cx)*scale,(q[1]-cy)*scale]));
+c.strokeStyle=geoElemColor(t.kind, 2, dist, bR*10/3);
+if(S.fill)c.fillStyle=geoFillColor(t.kind, 2, dist, bR*10/3);
 c.beginPath();
 for(let i=0;i<4;i++){ const x=(t.quad[i][0]-cx)*scale, y=(t.quad[i][1]-cy)*scale; if(i===0)c.moveTo(x,y); else c.lineTo(x,y); }
 c.closePath();
@@ -38476,7 +38507,11 @@ for(const t of tris){
 const P=t[0],Q=t[1],R=t[2];
 const qx=Q[0]-P[0], qy=Q[1]-P[1], rx=R[0]-P[0], ry=R[1]-P[1];
 const map=(u,v)=>[P[0]+u*qx+v*rx, P[1]+u*qy+v*ry];
-for(const ch of CH) out.push([map(ch[0][0],ch[0][1]), map(ch[1][0],ch[1][1]), map(ch[2][0],ch[2][1])]);
+CH.forEach((ch,i)=>{
+const tri=[map(ch[0][0],ch[0][1]), map(ch[1][0],ch[1][1]), map(ch[2][0],ch[2][1])];
+tri.color=((t.color||0)+i)%2;   
+out.push(tri);
+});
 }
 return out;
 }
@@ -38493,8 +38528,8 @@ c.save();
 c.lineWidth=Math.max(1, S.lineWeight*0.5*_lwK());
 for(let i=0;i<tris.length;i++){
 const t=tris[i];
-c.strokeStyle=geoElemColor(i%2, 2, bR, bR);
-if(S.fill)c.fillStyle=geoFillColor(i%2, 2, bR, bR);
+c.strokeStyle=geoElemColor(t.color, 2, _geoTileDist(t), bR*10/3);
+if(S.fill)c.fillStyle=geoFillColor(t.color, 2, _geoTileDist(t), bR*10/3);
 c.beginPath(); c.moveTo(t[0][0],t[0][1]); c.lineTo(t[1][0],t[1][1]); c.lineTo(t[2][0],t[2][1]); c.closePath();
 if(S.fill)_geoFillPath(c);
 c.stroke();
@@ -38560,7 +38595,7 @@ const L=Math.round(_figClamp(S.layers,2,4,2)),type=Math.round(_figClamp(S.moireT
 const sp=_figClamp(S.moireSpacing,0.03,0.3,0.09)*R,ang=_figClamp(S.moireAngle,0,45,4)*Math.PI/180;
 const off=_figClamp(S.moireOffset,0,1.5,0.25)*R,D=R*3.1;
 const lw0=c.lineWidth;
-c.lineWidth=Math.max(0.5,sp*0.48);
+c.lineWidth=Math.max(0.5,sp*0.48*(S.lineWeight/1.5));
 for(let l=0;l<L;l++){
 
 const f=l-(L-1)/2,th=f*ang,dx=Math.cos(th),dy=Math.sin(th),cx=f*off*dx,cy=f*off*dy;
@@ -39391,6 +39426,7 @@ return _ds_makePayload(
 hash,
 {
 textLength: len,
+textHash: (Math.imul(hash, 0x9E3779B1) >>> 0) / 4294967296,   
 letterE: freq[4],
 letterT: freq[19],
 letterA: freq[0],
@@ -39463,6 +39499,8 @@ _dsRow('scalar.imageLuminance', 'colorOffset'),
 _dsRow('scalar.imageSaturation', 'colorRepeat', _dsBind.intRange(4)),
 _dsRow('scalar.audioBass', 'colorOffset'),
 _dsRow('scalar.audioPresence', 'colorRepeat', _dsBind.intRange(4)),
+
+_dsRow('scalar.textHash', 'colorOffset'),
 ],
 'mandelbrot': [
 _dsRow('hash', 'seed'),
@@ -41087,6 +41125,8 @@ if(s.lxf) l.transform=_sanitizeLayerXform({x:s.lxf[0],y:s.lxf[1],scale:s.lxf[2],
 if(s.lop!=null) l.opacity=s.lop; if(s.lbl!=null) l.blend=_validBlend(s.lbl);
 if(s.ltb) l.transparentBg=true; renderCompLayerList();
 }
+
+function _shareCenterStr(s){ if(typeof s!=='string'||s.length<=_HASH_SCHEMA.cxs.maxLen)return s; const b=_bigCreate(); return b.toStr(b.fromStr(s),76).slice(0,_HASH_SCHEMA.cxs.maxLen); }
 function _buildShareSnap(scope){
 const publicLink=scope==='public';
 
@@ -41110,7 +41150,7 @@ const sourceMismatch=(payloadSource && payloadSource!==S.dataSeeds.sourceId) ||
 const _isAttr=(S.fractalType||'').startsWith('attractor_');
 return {v:_HASH_CURRENT_V,mode:S.mode,ft:S.fractalType,cx:+S.centerX,cy:+S.centerY,
 
-...((S.zoom||1)>1e9 && typeof S.centerXStr==='string' ? {cxs:S.centerXStr,cys:S.centerYStr} : {}),
+...((S.zoom||1)>1e9 && typeof S.centerXStr==='string' ? {cxs:_shareCenterStr(S.centerXStr),cys:_shareCenterStr(S.centerYStr)} : {}),
 z:+S.zoom,jr:+S.juliaReal,ji:+S.juliaImag,
 ...((+S.viewRot||0)?{vrot:+(+S.viewRot).toFixed(2)}:{}),   
 ..._shareLoneLayerLook(),
@@ -41313,7 +41353,7 @@ cb:((S.colorBands|0)!==8)?(S.colorBands|0):undefined,
 cns:(Math.abs((S.colorNoiseScale||1)-1)>1e-3)?+S.colorNoiseScale.toFixed(2):undefined,
 caa:((S.colorAxisAngle|0)!==0)?(S.colorAxisAngle|0):undefined,
 ofs:(S.opacityFieldStroke&&S.opacityFieldStroke!=='constant')?S.opacityFieldStroke:undefined,
-osm:(S.opacityRangeStrokeMin!=null&&S.opacityRangeStrokeMin<1)?+S.opacityRangeStrokeMin.toFixed(3):undefined,
+osm:(S.opacityRangeStrokeMin!=null)?+S.opacityRangeStrokeMin.toFixed(3):undefined,
 oxm:(S.opacityRangeStrokeMax!=null&&S.opacityRangeStrokeMax<1)?+S.opacityRangeStrokeMax.toFixed(3):undefined,
 ows:(S.opacityWarpStroke&&S.opacityWarpStroke!=='linear')?S.opacityWarpStroke:undefined,
 owa:(S.opacityWarpAmt!=null&&Math.abs(S.opacityWarpAmt-1)>1e-3)?+S.opacityWarpAmt.toFixed(3):undefined,
@@ -41324,7 +41364,7 @@ ons:(S.opacityNoiseScale!=null)?+(+S.opacityNoiseScale).toFixed(3):undefined,
 oaa:(S.opacityAxisAngle!=null)?(S.opacityAxisAngle|0):undefined,
 ops:(S.opacityPhaseStroke>0)?+S.opacityPhaseStroke.toFixed(3):undefined,
 off2:(S.opacityFieldFill&&S.opacityFieldFill!=='constant')?S.opacityFieldFill:undefined,
-ofm:(S.opacityRangeFillMin!=null&&S.opacityRangeFillMin<1)?+S.opacityRangeFillMin.toFixed(3):undefined,
+ofm:(S.opacityRangeFillMin!=null)?+S.opacityRangeFillMin.toFixed(3):undefined,
 ofx:(S.opacityRangeFillMax!=null&&S.opacityRangeFillMax<1)?+S.opacityRangeFillMax.toFixed(3):undefined,
 owf:(S.opacityWarpFill&&S.opacityWarpFill!=='linear')?S.opacityWarpFill:undefined,
 opf:(S.opacityPhaseFill>0)?+S.opacityPhaseFill.toFixed(3):undefined,
@@ -43073,11 +43113,7 @@ if(snap.ofx!=null)S.opacityRangeFillMax=snap.ofx;
 if(snap.owf!=null)S.opacityWarpFill=snap.owf;
 if(snap.opf!=null)S.opacityPhaseFill=snap.opf;
 
-
-
-
-if(typeof _clampOpacRangeMin==='function'){_clampOpacRangeMin('Stroke');_clampOpacRangeMin('Fill');}
-if(typeof _clampOpacRangeMax==='function'){_clampOpacRangeMax('Stroke');_clampOpacRangeMax('Fill');}
+if(typeof _restoreOpacRange==='function'){_restoreOpacRange('Stroke');_restoreOpacRange('Fill');}
 if(snap.edp!=null)S.exportDPI=snap.edp;
 if(snap.epu!=null)S.exportPhysicalUnit=snap.epu;
 if(snap.epw!=null)S.exportPhysicalW=snap.epw;
@@ -44539,13 +44575,13 @@ S[_sk]=Array.isArray(DS[_sk])?DS[_sk].slice():DS[_sk];
 
 
 let _bmPow=null;
-if(bm.mode==='geometry' && typeof _RETIRED_PATTERNS_V5_1!=='undefined' && typeof bm.pattern==='string' && _RETIRED_PATTERNS_V5_1[bm.pattern]) bm.pattern=_RETIRED_PATTERNS_V5_1[bm.pattern];
+if(bm.mode==='geometry' && typeof _RETIRED_PATTERNS_V5_1!=='undefined' && typeof bm.pattern==='string' && _RETIRED_PATTERNS_V5_1[bm.pattern]) bm={...bm,pattern:_RETIRED_PATTERNS_V5_1[bm.pattern]};
 
 
 if(bm.mode==='geometry' && typeof bm.pattern==='string' && bm.pattern && typeof GTYPE_LABELS!=='undefined' && !_isRegistryMember(bm.pattern,GTYPE_LABELS)){ _bmUnknownPat=bm.pattern.slice(0,256); bm={...bm,pattern:'flower-of-life'}; }
 if(bm.mode==='fractal'){
-if(bm.fractalType==='multibrot4'){ _bmPow=(bm.fractalPower==null||bm.fractalPower===2)?4:bm.fractalPower; bm.fractalType='multibrot3'; }
-else if(bm.fractalType==='newton4'||bm.fractalType==='newton5'||bm.fractalType==='newton6'){ _bmPow=+bm.fractalType.slice(6); bm.fractalType='newton3'; }
+if(bm.fractalType==='multibrot4'){ _bmPow=(bm.fractalPower==null||bm.fractalPower===2)?4:bm.fractalPower; bm={...bm,fractalType:'multibrot3'}; }   
+else if(bm.fractalType==='newton4'||bm.fractalType==='newton5'||bm.fractalType==='newton6'){ _bmPow=+bm.fractalType.slice(6); bm={...bm,fractalType:'newton3'}; }
 }
 
 
@@ -44637,10 +44673,7 @@ if(bm.opacityPhaseFill!=null)S.opacityPhaseFill=bm.opacityPhaseFill;
 
 if(bm.opacityWarpAmt!=null)S.opacityWarpAmt=Math.max(0.05,Math.min(8,bm.opacityWarpAmt));
 
-
-
-if(typeof _clampOpacRangeMin==='function'){_clampOpacRangeMin('Stroke');_clampOpacRangeMin('Fill');}
-if(typeof _clampOpacRangeMax==='function'){_clampOpacRangeMax('Stroke');_clampOpacRangeMax('Fill');}
+if(typeof _restoreOpacRange==='function'){_restoreOpacRange('Stroke');_restoreOpacRange('Fill');}
 
 
 if(bm.colorAlgo!=null)S.colorAlgo=bm.colorAlgo;
@@ -45159,10 +45192,7 @@ if (typeof _stopBackgroundRenderLoops === 'function') _stopBackgroundRenderLoops
 
 if (typeof stopTour === 'function' && typeof _currentTour !== 'undefined' && _currentTour) stopTour();
 
-
 const silent = !!(opts && opts.silent);
-
-
 if (!silent) document.querySelectorAll('[data-action="inspireMe"]').forEach(b=>{
 b.classList.remove('inspire-settle'); void b.offsetWidth; b.classList.add('inspire-settle');
 setTimeout(()=>b.classList.remove('inspire-settle'), 500);
@@ -45181,9 +45211,6 @@ _flashCv.classList.add('is-flashing','is-flash-dim');
 }
 }catch(_e){}
 const filterSet=_activeFilteredTypeSet();
-
-
-
 
 const _instant=!!(opts&&opts.instant);
 const _isAsyncType=t=>t.startsWith('attractor_')||t.startsWith('ifs_')||t==='buddhabrot'||t==='buddhabrot_anti'||t==='fractal_flame';
@@ -45671,11 +45698,12 @@ const parsed=parse(v);
 if(parsed===undefined) return true;
 if(cfg.ps){ ParamStore.set(cfg.ps, parsed); }
 else if(cfg.s){
+_inpPrev=S[cfg.s];
 S[cfg.s]=parsed;
 if(cfg.badge){ const fmt=_INP_FMT[cfg.fmt]||_INP_FMT.raw; _INP_setBadge(cfg.badge, fmt(v)); }
 if(cfg.render) scheduleRender();
 }
-if(cfg.side) cfg.side();
+try{ if(cfg.side) cfg.side(); } finally{ _inpPrev=null; }
 return true;
 }
 
@@ -45823,7 +45851,8 @@ document.addEventListener('change',function _onNamedChange(e){
 
 
 
-if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>_onNamedChange(e),'chg:'+(e.target&&e.target.id)))return;
+const _busy=typeof _exportBusyBail==='function' && _exportBusyBail(()=>_onNamedChange(e),'chg:'+(e.target&&e.target.id));
+if(_busy){ if(_busy===true)_showNamedInUse(e.target); return; }
 const id=e.target.id,v=e.target.value;
 switch(id){
 case 'fractalType':      changeFractalType(); break;   
@@ -45948,6 +45977,46 @@ if(!el.classList.contains('xaos-cell'))return;
 const from=el.dataset.xaosFrom,to=el.dataset.xaosTo;
 if(from!=null&&to!=null)flameSetXaos(parseInt(from, 10),parseInt(to, 10),el.value);
 });
+for(const type of ['click','keydown','input','change','pointerdown','mousedown','touchstart'])
+document.addEventListener(type,_refuseDuringMotionExport,true);
+}
+
+
+
+const _NAMED_BOXES=['layer-live-composite','layer-transparent-bg','seed-preserve-zoom','fp-active','flame-handles-chk','anim-loop','cgCenter','ifsAnimate','chaosAnimate','cxAnimRot','cxLift3D'];
+const _NAMED_IN_USE={
+'fractalType':()=>S.fractalType, 'patternType':()=>S.pattern, 'paletteSelect':()=>S.palette, 'lsys-preset':()=>S.lsysPreset||'koch',
+'seed-field':()=>S.seed, 'sb-seed-input':()=>S.seed, 'layer-blend-sel':()=>COMP_LAYERS[_activeCompLayerIdx]?.blend||'normal', 'cgRestrict':()=>S.cgRestrict||'none',
+'formula-preset':()=>-1, 'cxFn':()=>S.cxFn||'z2', 'cxSupersample':()=>S.cxSupersample||1,
+'project-file-input':()=>'', 'pal-file-input':()=>'',   
+};
+function _showNamedInUse(el){
+if(el.id.startsWith('layer-')&&el.id.endsWith('-n'))_syncLayerTransformBadges(el);
+else if(_NAMED_BOXES.includes(el.id))el.checked=!el.checked;
+else if(_NAMED_IN_USE[el.id])el.value=_NAMED_IN_USE[el.id]();
+}
+
+
+
+const _MOTION_CLICKS='[data-algo],[data-aa],[data-vmetric],[data-melem],[data-trap],[data-dash],[data-geo-prop],[data-interior],'
++'[data-mirror-axes],[data-seg-prop],[data-jre],[data-var-name],[data-flame-sym],[data-flame-sym-dihedral],[data-pal],.saved-pal-chip,'
++'[data-coord-edit],#raise-iter-badge,#webgpu-badge,#useWebGPU,#cxCustomApply,#metatronShowHex,#polyFill,#vesicaCanonical,#geodesicDual,#upSnub,'
++'#flowerOfLife3D,#metatronsCube3D,#fibonacci3D,#phyllotaxis3D';
+const _MOTION_FIELDS='[data-ifs-weight-idx],[data-ifs-dust-scale],[data-ifs-tf-idx],.xaos-cell,#lsysCustomAxiom,#lsysCustomRules,#lsysCustomAngle,#composite-preset,#formula-preset-3d';
+function _refuseDuringMotionExport(e){
+if(typeof _motionBusy==='undefined'||!_motionBusy||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;
+const field=e.type==='input'||e.type==='change', key=e.type==='click'||e.type==='keydown';
+const el=e.target.closest&&e.target.closest(field?_MOTION_FIELDS:key?_MOTION_CLICKS:'#julia-pad');
+if(!el)return;
+e.stopImmediatePropagation();
+if(e.type!=='touchstart')e.preventDefault();   
+if(field||key||e.type==='pointerdown')_exportBusyBail();   
+if(!field)return;
+
+if(el.tagName==='SELECT')el.value='';
+else if(el.id.startsWith('lsys'))el.type==='range'?_setRangeValue(el,S[el.id]):el.value=S[el.id];
+else if(el.matches('.xaos-cell'))renderXaosGrid();
+else buildIFSWeightSliders(S.fractalType);
 }
 
 
@@ -46054,6 +46123,7 @@ scheduleRender();
 return;
 }
 const d=FD[S.fractalType]||{cx:0,cy:0,zoom:1};
+pushView();
 S.centerX=d.cx; S.centerY=d.cy; S.zoom=d.zoom;
 S.viewRot=0;if(typeof _syncViewRotUI==='function')_syncViewRotUI();   
 S.centerXStr=String(d.cx); S.centerYStr=String(d.cy);   
@@ -46079,13 +46149,14 @@ render();
 
 let _userHasInteractedWithCamera=false;
 
+
 const LOCS_BY_TYPE={
 mandelbrot:{
 seahorse:{name:'Seahorse Valley',cx:-.74529,cy:.11307,zoom:250},
 elephant:{name:'Elephant Valley',cx:.30284,cy:.01931,zoom:200},
 spike:{name:'Spike Tip',cx:-1.99999,cy:0,zoom:500},
 triple:{name:'Triple Point',cx:-.15652,cy:1.03225,zoom:300},
-minibrot_neg177:{name:'Mini-Mandelbrot (-1.77)',cx:-1.7691,cy:0,zoom:2000},
+minibrot_neg177:{name:'Mini-Mandelbrot (-1.77)',cx:-1.768,cy:0,zoom:50},
 feigenbaum:{name:'Feigenbaum Point',cx:-1.401155,cy:0,zoom:5000},
 dendrite:{name:'Dendrite',cx:0,cy:1,zoom:100},
 
@@ -46094,36 +46165,35 @@ dendrite:{name:'Dendrite',cx:0,cy:1,zoom:100},
 
 
 
-misiurewicz_2_1:{name:'Misiurewicz M(2,1) − classic',  cx:-.10109,        cy:.95629,    zoom:800},
-misiurewicz_3_1:{name:'Misiurewicz M(3,1) − Myrberg-Feigenbaum',cx:-1.7548776662, cy:0,zoom:1200},
-misiurewicz_4_1:{name:'Misiurewicz M(4,1)',            cx:-1.543689013, cy:0,         zoom:1500},
-misiurewicz_2_2:{name:'Misiurewicz M(2,2)',            cx:-.7756837,     cy:.1364674,  zoom:600},
+misiurewicz_3_1:{name:'Misiurewicz M(3,1)',  cx:-1.543689013, cy:0,         zoom:1500},
+misiurewicz_4_1:{name:'Misiurewicz M(4,1)',  cx:-.10109636,   cy:.95628651, zoom:800},
+misiurewicz_24_1:{name:'Misiurewicz M(24,1)', cx:-.77568377,  cy:.13646737, zoom:600},
 
 bug_spiral:{name:'Bug Spiral (Seahorse double-spiral)',cx:-.745428, cy:.113009, zoom:18000},
 julia_island:{name:'Julia Island (mini-M in Seahorse)',cx:-.7453, cy:.1127, zoom:5500},
 valley_of_spirals:{name:'Valley of Double Spirals',    cx:-.745464, cy:.1131,    zoom:25000},
-leftmost_minibrot:{name:'Leftmost Mini-Mandelbrot',    cx:-1.999600, cy:0,       zoom:1200},
-tropical_forest:{name:'Tropical Forest (period-3 bulb)',cx:-.158, cy:1.034,     zoom:280},
+minibrot_near_tip:{name:'Mini-Mandelbrot near the Tip', cx:-1.985454, cy:0,      zoom:12000},
+tropical_forest:{name:'Tropical Forest (period-3 bulb)',cx:-.125, cy:.85,      zoom:22},
 },
 burningship:{
-main_hull:{name:'Main Hull',cx:-1.762,cy:-.028,zoom:80},
 armada:{name:'Armada',cx:-1.762,cy:-.028,zoom:80},
+main_hull:{name:'Main Hull',cx:-.55,cy:-.55,zoom:1.8},
 antenna:{name:'Antenna',cx:-1.941,cy:.003,zoom:320},
 },
 tricorn:{
+mini_tricorn:{name:'Mini-Tricorn',cx:-1.768,cy:0,zoom:40},
 central_cusp:{name:'Central Cusp',cx:0,cy:0,zoom:1.4},
-triple_bud:{name:'Triple Bud',cx:0,cy:1.04,zoom:12},
 },
 phoenix:{
-spiral_arm:{name:'Spiral Arm',cx:-.557,cy:0,zoom:18},
+bud_chain:{name:'Bud Chain',cx:-.8,cy:0,zoom:18},
 },
 
 
 
 newton3:{
 triple_pt:{name:'Triple Point',cx:0,cy:0,zoom:5},
-root_basin:{name:'Root Basin (cube root of unity)',cx:1,cy:0,zoom:50},
-spiral:{name:'Spiral Eye',cx:0.5,cy:0.866,zoom:200},
+root_basin:{name:'Root Basin (cube root of unity)',cx:1,cy:0,zoom:1.6},
+junction:{name:'Basin Junction',cx:.39685,cy:.68736,zoom:8},
 },
 newton_cayley:{
 triple_root:{name:'Triple Root Cluster',cx:-1,cy:0,zoom:6},
@@ -46145,6 +46215,7 @@ if(!bucket[k]){selectType('mandelbrot');}
 
 
 if(typeof _cancelViewAnims==='function')_cancelViewAnims();
+pushView();
 S.centerX=l.cx;S.centerY=l.cy;S.zoom=l.zoom;
 S.centerXStr=String(l.cx);S.centerYStr=String(l.cy);   
 if(typeof _setCenterProvenance==='function')_setCenterProvenance(S.centerXStr,S.centerYStr);   
@@ -46328,6 +46399,7 @@ if(e.button!==0)return;
 if(typeof _layerMoveActive!=='undefined' && _layerMoveActive)return;
 
 if(typeof _cancelViewAnims==='function')_cancelViewAnims();
+if(S.mode==='fractal')pushView();   
 drag.active=true;drag.moved=false;drag.dx=0;drag.dy=0;
 drag.startX=e.clientX;drag.startY=e.clientY;
 drag.late=_swapHoldsUserWrites();if(!drag.late)_dragStartFromS();   
@@ -46474,7 +46546,7 @@ if(_isFractal3D(S.fractalType)){
 cv.dataset.cursor='grab';
 
 
-if(drag.moved && typeof _attrPvActive==='function' && _attrPvActive()){scheduleRender();pushView();}
+if(drag.moved){if(typeof _attrPvActive==='function' && _attrPvActive())scheduleRender();pushView();}
 }else if(drag.moved){
 const r=cv.getBoundingClientRect(),sc=FRACTAL_VIEW_WIDTH/(Math.min(W,H)*S.zoom);
 
@@ -46549,8 +46621,8 @@ cv.parentElement.style.setProperty('--cv-dx','0');
 cv.parentElement.style.setProperty('--cv-dy','0');
 scheduleRender();
 if(typeof pushView==='function')pushView();   
-}else if(S.mode==='fractal'&&drag.moved&&typeof _attrPvActive==='function'&&_attrPvActive()){
-scheduleRender();   
+}else if(S.mode==='fractal'&&drag.moved){
+if(typeof _attrPvActive==='function'&&_attrPvActive())scheduleRender();   
 if(typeof pushView==='function')pushView();
 }
 drag.active=false;
@@ -46580,7 +46652,7 @@ if(drag.active)return;
 if(typeof _cancelViewAnims==='function')_cancelViewAnims();
 if(S.mode==='fractal'){
 if(_isFractal3D(S.fractalType)){
-S.zoom=Math.max(_zoom3DFloor(S.fractalType),Math.min(50,S.zoom*0.5));updateZoomUI();scheduleRender();if(typeof pushView==='function')pushView();
+pushView();S.zoom=Math.max(_zoom3DFloor(S.fractalType),Math.min(50,S.zoom*0.5));updateZoomUI();scheduleRender();if(typeof pushView==='function')pushView();
 }else{
 const {wx,wy,wxStr,wyStr}=_screenToFractal(e.clientX,e.clientY);
 animZoomTo(wx,wy,0.5,500,wxStr,wyStr);
@@ -46594,7 +46666,6 @@ S.geoScale=Math.max(.2,Math.min(5,S.geoScale*0.5));if(typeof _syncGeoScaleUI==='
 
 cv.addEventListener('mousedown',()=>{_userHasInteractedWithCamera=true;});
 cv.addEventListener('wheel',()=>{_userHasInteractedWithCamera=true;},{passive:true});
-let wheelTimer=null;
 
 
 
@@ -46628,17 +46699,18 @@ const norm=e.deltaMode===1?rawDelta*20:e.deltaMode===2?rawDelta*400:rawDelta;
 const factor=Math.pow(WHEEL_ZOOM_IN,Math.abs(norm)/100);
 if(S.mode==='fractal' && _isFractal3D(S.fractalType)){ 
 e.preventDefault();
+
+
+_viewBurst(scheduleRender);
 const d=norm>0?factor:1/factor;
 S.zoom=Math.max(_zoom3DFloor(S.fractalType),Math.min(50,S.zoom*d));updateZoomUI();
 
 
 
 if(!_attrPvDrawCoalesced()) scheduleRender();
-
-
-clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{ if(typeof scheduleRender==='function')scheduleRender(); pushView(); },400);
 }else if(S.mode==='fractal'){
 e.preventDefault();
+_viewBurst();
 
 
 
@@ -46665,7 +46737,6 @@ if (typeof _touchBuddhaInteract === 'function') _touchBuddhaInteract();
 if (typeof _touchGlInteract === 'function') _touchGlInteract();
 scheduleRender();
 }
-clearTimeout(wheelTimer);wheelTimer=setTimeout(pushView,400);
 }else if(S.mode==='geometry'){
 e.preventDefault();
 const d=norm>0?Math.pow(0.93,Math.abs(norm)/100):Math.pow(1/0.93,Math.abs(norm)/100);
@@ -46749,6 +46820,7 @@ try { cv.setPointerCapture(e.pointerId); } catch (_err) {  }
 if (typeof _cancelViewAnims === 'function') _cancelViewAnims();
 _touchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 if (_touchPointers.size === 1) {
+if (S.mode === 'fractal') pushView();   
 
 _longPressStart = { x: e.clientX, y: e.clientY, t: performance.now() };
 _longPressTimer = setTimeout(function _longPressFire() {
@@ -47723,9 +47795,10 @@ const pc = document.getElementById('julia-preview-canvas');
 if(!pc) return;
 const N = _JX_PREVIEW_N, mi = _JX_PREVIEW_MI, er2 = 16;
 if(pc.width !== N){ pc.width = N; pc.height = N; }
-const pair = _JULIA_PAIR[S.fractalType];
+const pair = _JULIA_PAIR[S.fractalType], pow = pair === 'julia' ? S.fractalPower ?? 2 : 2;
 const kern = pair === 'burningship_julia' ? itBurningJulia
 : pair === 'tricorn_julia'     ? itTricornJulia
+: pow !== 2 ? (zx, zy, cx, cy, m, r2) => itPowerJulia(zx, zy, cx, cy, pow, m, r2)
 : itJulia;
 const ctx2 = pc.getContext('2d');
 if(!_jxPreviewImg || _jxPreviewImg.width !== N){ _jxPreviewImg = ctx2.createImageData(N, N); }
@@ -47742,7 +47815,7 @@ if(it >= mi){
 img.data[idx] = ir; img.data[idx + 1] = ig; img.data[idx + 2] = ib;
 } else {
 const zr2 = Math.max(fzx * fzx + fzy * fzy, 1.0001);
-const sm = it - Math.log2(Math.log(zr2) / Math.log(2));
+const sm = it - Math.log2(Math.log(zr2) / Math.log(2)) / Math.log2(Math.max(2, pow));   
 const n = (sm + 2) / mi;
 const tone = Math.log(1 + Math.max(n, 0) * 99) / Math.log(100);
 const [r, g, b] = palRGB(((tone % 1) + 1) % 1);
@@ -47787,7 +47860,14 @@ const pair = _JULIA_PAIR[S.fractalType];
 
 const re = Math.max(-2, Math.min(2, _jxLastC.re));
 const im = Math.max(-2, Math.min(2, _jxLastC.im));
+const pow = S.fractalPower;
 selectType(pair);
+if(pair === 'julia' && pow != null){   
+S.fractalPower = pow;
+const el = document.getElementById('fractalPower'), badge = document.getElementById('fractalPower-v');
+if(el) _setRangeValue(el, pow);
+if(badge) badge.textContent = _fmtMinus(pow.toFixed(2));
+}
 
 
 if(typeof setJulia === 'function') setJulia(re, im);
@@ -47883,11 +47963,11 @@ const cap = Math.min(_ORBIT_MAX_STEPS, Math.max(16, S.maxIter | 0 || 256));
 let escaped = 0, outcome = 'bounded';
 for(let i = 0; i < cap; i++){
 if(!step(st, cx, cy)){ outcome = 'singular'; break; }
-if(!Number.isFinite(st.zx) || !Number.isFinite(st.zy)){ outcome = 'escaped'; break; }
+if(!Number.isFinite(st.zx) || !Number.isFinite(st.zy)){ outcome = 'escaped'; pts.escapeStep ??= i + 1; break; }
 pts.push({ x: st.zx, y: st.zy });
 if(st.cnv){ outcome = 'converged'; break; }        
 const esc = st.zx * st.zx + st.zy * st.zy > er2;   
-if(esc){ outcome = 'escaped'; if(++escaped >= 2) break; }  
+if(esc){ outcome = 'escaped'; pts.escapeStep ??= i + 1; if(++escaped >= 2) break; }  
 }
 pts.outcome = outcome;
 return pts;
@@ -47966,7 +48046,7 @@ ctx2.beginPath(); ctx2.arc(zN.x, zN.y, 3, 0, TAU); ctx2.strokeStyle = warn; ctx2
 
 
 
-const steps = pts.length - 1;
+const steps = pts.outcome === 'escaped' ? pts.escapeStep : pts.length - 1;   
 let label;
 if(pts.outcome === 'converged'){
 const zr = pts[pts.length - 1];
@@ -49786,15 +49866,30 @@ function _syncOpacRangeSlider(id){
 const el=document.getElementById(id); if(el){ _setRangeValue(el,S[id]); }
 const b=document.getElementById(id+'-v'); if(b) b.textContent=(+S[id]).toFixed(2);
 }
+let _inpPrev=null;   
+
+function _keepOpacRampFalling(moved,kMin,kMax){
+const was=k=>+(k===moved?_inpPrev??S[k]:S[k]), span=_OPAC_RANGE_EPS-1e-9;   
+if(!(was(kMin)-was(kMax)>=span))return false;
+if(S[kMin]-S[kMax]<span){ S[moved]=moved===kMin?+S[kMax]+_OPAC_RANGE_EPS:+S[kMin]-_OPAC_RANGE_EPS; _syncOpacRangeSlider(moved); }
+return true;
+}
 function _clampOpacRangeMin(which){
 const kMin='opacityRange'+which+'Min', kMax='opacityRange'+which+'Max';
 const lim=Math.max(0,(+S[kMax])-_OPAC_RANGE_EPS);
+if(_keepOpacRampFalling(kMin,kMin,kMax))return;
 if((+S[kMin])>lim){ S[kMin]=lim; _syncOpacRangeSlider(kMin); }
 }
 function _clampOpacRangeMax(which){
 const kMin='opacityRange'+which+'Min', kMax='opacityRange'+which+'Max';
 const lim=Math.min(1,(+S[kMin])+_OPAC_RANGE_EPS);
+if(_keepOpacRampFalling(kMax,kMin,kMax))return;
 if((+S[kMax])<lim){ S[kMax]=lim; _syncOpacRangeSlider(kMax); }
+}
+
+
+function _restoreOpacRange(which){
+_clampOpacRangeMin(which); _clampOpacRangeMax(which);
 }
 
 
@@ -49810,7 +49905,7 @@ wrap.classList.toggle('is-hidden', (S&&S.mode)==='fractal'||strokesOnly);
 function _repairDegenerateOpacRange(which){
 const kMin='opacityRange'+which+'Min', kMax='opacityRange'+which+'Max';
 if(typeof S==='undefined'||S[kMin]==null||S[kMax]==null)return;
-if(Math.abs((+S[kMax])-(+S[kMin]))>=_OPAC_RANGE_EPS)return;
+if(Math.abs((+S[kMax])-(+S[kMin]))>=_OPAC_RANGE_EPS-1e-9)return;   
 const mid=((+S[kMin])+(+S[kMax]))/2;
 S[kMin]=Math.max(0,mid-_OPAC_RANGE_EPS/2);
 S[kMax]=Math.min(1,S[kMin]+_OPAC_RANGE_EPS);
@@ -50202,7 +50297,12 @@ triggerDownload(URL.createObjectURL(new Blob([text],{type:mime})),filename);
 
 
 
+function _ugrGradients(text){
+return text.split(/\bgradient:/i).filter(g=>(g.match(/index=\d+\s+color=\d+/g)||[]).length>1);
+}
+
 function parseUGR(text){
+text=_ugrGradients(text)[0]||'';
 const stops=[];
 const re=/index=(\d+)\s+color=(\d+)/g;let m;
 while((m=re.exec(text))!==null){
@@ -50455,7 +50555,8 @@ _normStops();gradSelIdx=null;
 
 if(customStops.length){customStops[0].pos=0;customStops[customStops.length-1].pos=1;}
 initGradCanvas();refreshPalPreview();
-_applyImportedStops('Imported UGR gradient ('+stops.length+' stops → '+customStops.length+')');
+const count=' ('+stops.length+' stops → '+customStops.length+')';
+_applyImportedStops(_ugrGradients(input).length>1?'Imported only the first gradient in this .ugr'+count+'. To import another, paste its text alone':'Imported UGR gradient'+count);
 document.getElementById('pal-import-input').value='';return;
 }
 }
@@ -50470,7 +50571,8 @@ document.getElementById('pal-import-input').value='';return;
 showImportStatus('Could not parse .gpl: need ≥2 "R G B" lines',true);return;
 }
 
-if(/^\s*\d+\s+\d+\s+\d+/m.test(input)){
+
+if(/^[^\S\r\n]*\d{1,3}[^\S\r\n]+\d{1,3}[^\S\r\n]+\d{1,3}(?!\d)/m.test(input)){
 const stops=parseMAP(input);
 if(stops&&stops.length>=2){
 
@@ -50780,6 +50882,78 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.17.3',
+date:'2026-12-27',
+headline:'Timelines that zoom between two centers keep their target in view, and over 60 repairs to pictures, exports and controls.',
+items:[
+'<strong>Getting started</strong> opens over the default view. Choose a different form when you’re ready.',
+'<strong>Motion Studio</strong> keeps the target in view when a timeline zooms between two places. The path used to cross in a straight line, so a deep zoom showed neither place for most of the clip. Saved timelines that zoom between different centers now play along the new path. A pan at one zoom level is unchanged.',
+'<strong>Motion exports</strong> keep the picture you started with: algorithm, interior, trap, antialiasing, geometry, L-system, flame and palette controls and the Julia pad now wait until a video, frame or PNG sequence export ends, as the sliders already did.',
+'<strong>Previous view</strong> goes back to the view you left after any one move: a click, drag, wheel, key, touch, the zoom slider, a typed center or zoom, a landmark or Reset view. It could not return to the view you started from, and skipped typed values. Turning a 3D fractal is now a step too.',
+'<strong>Guided tours</strong> draw what their text describes, whatever was open before. They kept the Power, rotation, mirrors, fill and 3D setting of the open picture, so the Mandelbrot tour after Multibrot showed another set. The last stop of that tour, Minibrot, was one flat color and now shows a whole small Mandelbrot set. Your own settings still come back when the tour ends.',
+'<strong>SVG export</strong> blends the lowest layer with the page background, as the screen does. A layer in Multiply or another blend mode over the background came out too light. Plotter and Monochrome files are unchanged.',
+'<strong>Move on canvas</strong> on a touch screen moves only the layer. The view panned, or the pattern turned, with the same drag.',
+'<strong>Palette import</strong> reads bare hex colors made of digits only, one per line, as those colors. A list such as 000000, 333333, 666666, 999999 came in as black and three reds.',
+'<strong>Palette import</strong> of an Ultra Fractal .ugr file with several gradients takes the first one and says so. It mixed the stops of all of them into one palette.',
+'<strong>Open, Open Recent, Load Project and Versions</strong> work while a figure spins, colors cycle, a Julia set morphs or keyframes play. Motion alone no longer counts as an unsaved edit.',
+'<strong>Restoring your last session</strong> keeps a view whose middle is one color, such as one centered on a mini-Mandelbrot. Only a picture that is one color everywhere returns to the default view.',
+'<strong>Opacity ramps</strong> turned around with Invert open as saved from projects, bookmarks and share links, instead of as a nearly flat fade.',
+'<strong>Reset</strong> in the Shape section puts back every setting that Random params can change, for all 73 figures. Before, 20 kept some of the random values. A mandala built from rings returns to the plain one; Undo brings the rings back.',
+'<strong>Share links</strong> of a view with a very long typed center open again; the link now carries as many digits as the app uses.',
+'<strong>Old bookmarks</strong> of the retired types Multibrot z^4 and Newton z^4 to z^6 open the same picture on every click, not only on the first.',
+'<strong>Opacity Min and Max</strong> move freely after Invert. A small drag no longer jumps to the other end and undoes the inverted ramp.',
+'<strong>Dates</strong> on Gallery cards and in the name of a saved project file are the day on your own clock.',
+'<strong>Gallery search</strong> finds a work by the type name on its card, such as Burning Ship.',
+'<strong>Chladni Figures</strong> draw the diagonal line that was missing from every figure.',
+'<strong>Large exports</strong> keep the line width of the Poincaré Disk, the glow of Metatron\'s Cube and Sri Yantra, the dots of the 4D polytopes and Cassini Ovals, and the cell edges of Voronoi. These stayed at screen size, so they came out thinner than on screen.',
+'<strong>Compound of Five Cubes</strong> with Fill faces fills the 30 squares of the cubes instead of triangles and pentagons between them.',
+'<strong>Domain Coloring with Lift to 3D</strong> draws a pole of 1/z, Weierstrass ℘, Gamma and zeta as the highest point instead of a pit.',
+'<strong>Pinwheel Tiling</strong> keeps the color of every tile while you zoom or resize. Tiles swapped their two colors as others left the frame.',
+'<strong>Data Seeds, Pasted text</strong> changes the colors of every fractal. In most fractals the app said "Applied" and the picture stayed the same.',
+'<strong>Girih Tiles</strong> no longer draw the tiles of rings 2 and 3 on top of the ones inside them.',
+'<strong>Color Field: Radial</strong> gives the rim the last palette color instead of the first. Figures that were one flat color now show a gradient, such as the Klein bottle and the aperiodic tilings. Opacity Field: Radial also fades across the Hopf fibration, the Lissajous knot and those tilings, quasicrystal included.',
+'<strong>Deep zoom</strong> draws the detail around a small Mandelbrot copy centered in the view. Past zoom 1e25 the whole picture could turn into the flat interior color.',
+'<strong>Transparent background</strong> on a 3D fractal or Buddhabrot layer shows the layer below when Use WebGPU is on.',
+'<strong>Composite exports</strong> with Use WebGPU on keep a Buddhabrot layer\'s Color Warp, Repeat, Phase and palette transparency, as the screen does.',
+'<strong>Flame files</strong> that carry the older symmetry attribute without a color speed, from early Apophysis and flam3, open with their own colors. The app also writes the attribute the right way around.',
+'<strong>Flame files</strong> whose chaos rows leave out trailing 1s, as flam3 writes them, draw with those rows instead of without them.',
+'<strong>PNG and print exports</strong> of a 4D polytope taken while it tumbles show the pose on screen. They used to show the shape at rest.',
+'<strong>Monochrome SVG</strong> puts its black lines on a white sheet. It used the canvas background, so with the default dark one the drawing could not be seen.',
+'<strong>The Julia Morph template</strong> switches to the Julia set from Geometry too when Julia was the last fractal. It used to stay in Geometry and play a still picture.',
+'<strong>Motion Studio</strong> exports follow a timeline that switches between Fractal and Geometry. Record Video, Frame-Exact and PNG Sequence kept the mode that was open, so whole clips could show the wrong picture. A switch of fractal type during an export no longer changes the frame size.',
+'<strong>Notable spots</strong> each show detail in a place of their own. Mini-Mandelbrot (-1.77), a Misiurewicz point and spots of the Tricorn, Phoenix and Newton opened on one color, and Main Hull and Armada of the Burning Ship were the same view. The Misiurewicz points now carry the numbers their orbits have, and the Mandelbrot tour names the right bulb beside Seahorse Valley.',
+'<strong>The Zoom slider on the Tricorn</strong> goes to a place with detail, as it does for the other types. From Zoom 20 on it showed one flat color.',
+'<strong>The Zoom slider</strong> zooms on the center of the view after a small pan. It could jump to a listed spot a full screen away.',
+'<strong>The Zoom slider</strong> on 3D fractals rests at the zoom in use. Dragged past the limit of 50, it used to stay where it was dropped.',
+'<strong>The Power slider</strong> shows the Power in use after Newton. It stood at 3 while the Power was 2, so the next key press made the picture jump.',
+'<strong>Print size</strong> fields show the size that is exported after a change of unit. A number outside the limits of the new unit used to stay on screen while the export used the limit.',
+'<strong>The Julia explorer</strong> uses the Power on screen. At any Power but 2 its preview and the set it opened were those of Power 2.',
+'<strong>The orbit view</strong> counts the steps to escape right. It said one too many.',
+'<strong>During a recording</strong> a menu, checkbox or field that refuses a change shows the value in use again. It kept showing the refused one, and choosing that again afterwards did nothing.',
+'<strong>The Info dialog</strong> prints the formulas the app draws for Torus Knot, Chladni and Lissajous, and gets several facts right: among them the twists of a cut Möbius strip, the symmetries of five cubes, and who wrote the equations of the Aizawa attractor.',
+'<strong>Flame variations</strong> with a negative weight, from an imported .flame file, show as on. Switching another variation keeps their sign.',
+'<strong>Distance Estimate</strong> coloring keeps its detail in the deepest zooms. Past about 1e45 everything outside the set had one color.',
+'<strong>Animate emergence</strong> on a strange attractor places an Opacity Field as the still picture and the export do, also with the right panel open.',
+'<strong>Bloom</strong> no longer says that it has no effect while it does. The note measured the picture after Reinhard or Filmic tonemapping had darkened it.',
+'<strong>Motion Studio</strong> starts a new template, a new timeline or an opened project at its first keyframe. After a pause, Play used to begin at the old position.',
+'<strong>The Orbit template</strong> circles the current center at any depth. Past zoom 1e15 the clip used to leave the view.',
+'<strong>Command-line renders</strong> read <code>--iter 1e3</code> as 1000, and the same for <code>--seed</code> and <code>--wait</code>. It used to be 1. A value such as <code>42abc</code> is refused instead of read as 42.',
+'<strong>Command-line renders</strong> with <code>--state</code> use <code>--quality</code> for WebP and for JPEG below 0.6. WebP used to ignore it and JPEG went no lower than 0.6.',
+'<strong>Domain Coloring, zeta</strong> shows each zero of the Riemann zeta function once. Every zero appeared twice, on both sides of the critical line, and the picture jumped there. The false zero at 0 is gone too.',
+'<strong>Mandelbrot landmark labels</strong> name the right period or Misiurewicz point. Seven labels were wrong. Three of those markers now sit on a point that fits the name.',
+'<strong>Pythagoras Tree</strong> spreads the palette over all its squares, level by level. More than half of them had the same color.',
+'<strong>Star of David</strong> gives its outermost ring the last palette color instead of the first.',
+'<strong>Line Weight</strong> changes the line width of Moiré, Truchet Tiles and Poincaré Disk, where the slider did nothing to the lines. Saved work with a Line Weight other than 1.5 looks different in these three. Work at the default of 1.5 stays the same.',
+'<strong>Domain Coloring, zeta and Gamma</strong> keep their colors far from the real axis in the left half of the plane. From about 57i in zeta and 28i in Gamma the picture was white there, as at a pole.',
+'<strong>Lenia</strong> paints cells at full strength in the last palette color. They had the first one, so most of the picture was in the darkest color of the palette. Saved Lenia pictures look clearly different now. The same slip is gone from Superformula, Lissajous Knot, Gray-Scott, Gierer-Meinhardt, the larger 4D polytopes and Sri Yantra with one or two layers, where a few lines or cells change color, also in saved work.',
+'<strong>Motion Studio</strong> exports an IFS, attractor, flame or Buddhabrot at full density when it follows a keyframe of another type. Those frames used to keep the preview\'s point count and came out sparse in large videos and PNG sequences.',
+'<strong>Motion Studio</strong> templates Zoom In, Zoom Out and Deep Dive now move a geometry pattern, through its Scale. They used to make a clip in which nothing moved. Orbit needs a fractal, so in Geometry it keeps your keyframes and says why.',
+'<strong>Projects</strong> reopen a layer that had no flame of its own without one, so switching it to Fractal Flame gives a fresh flame. It used to get a copy of another layer\'s.',
+'<strong>MP4 export</strong> gives slow H.264 encoders more time to finish the test recording. If the check fails, the command line reports which step failed and why.',
+],
+},
+{
+
 version:'7.17.2',
 date:'2026-12-26',
 headline:'Layer settings are kept, a full gallery or bookmark list refuses instead of deleting, and each flame layer keeps its own flame.',
@@ -50934,57 +51108,6 @@ items:[
 '<strong>Shared pictures.</strong> Opening a link or bookmark that needs a custom color table clears the previous picture’s grade while you find the file.',
 '<strong>Older geometry projects.</strong> Opening an earlier drawing now restores its original figure even if you just used a different one, such as Egg or Fruit of Life.',
 '<strong>Sharing older projects.</strong> A deep zoom opened from a file that stores only numeric coordinates now shares its own center instead of the previous picture’s.',
-],
-},
-{
-
-version:'7.16.0',
-date:'2026-12-18',
-headline:'See the file size before you record, large windows stay smooth with Bloom, and edits survive closing and opening.',
-items:[
-'<strong>Estimate size</strong> samples your picture for up to ten seconds before recording. A completed video gives a tighter estimate for the same settings.',
-'On supported graphics cards, large opaque WebGL views preview Bloom at full canvas size when it is the only effect. The final picture and exports keep the same processing.',
-'<strong>Record Video</strong> keeps a slow Open or Open Recent from replacing the picture while the recorder checks video support.',
-'Loading an older state file no longer carries over formulas, L-system rules or custom transforms from your previous view.',
-'Older projects no longer pick up formulas and L-system rules from the file you had open before.',
-'Opening a damaged project no longer replaces your current color table or clears the timeline selection when it fails.',
-'<strong>Save Project and Save State</strong> keep your image or audio seed without including the local filename. Older layers now ask you to pick a file again before applying it.',
-'<strong>Share links, copied reports and picture metadata</strong> leave out formulas and L-system text from other pictures.',
-'<strong>Custom L-systems</strong> warn when an edit exceeds the saved length limit and keep the previous drawing so your project and share link match.',
-'<strong>Custom Domain Coloring</strong> keeps the last applied formula if your draft exceeds 2000 characters. You can shorten the draft and try again.',
-'Print SVG no longer includes a link with pasted text from a layer left out of the drawing.',
-'Selecting a hidden layer no longer replaces the only visible layer in the canvas, exports or embedded links.',
-'Opening a project now keeps the last file you chose as the Save destination even when an earlier file finishes loading later.',
-'Confirming Reset All during a layer preview now keeps the last edit available to Undo.',
-'Save State keeps the selected view even if another layer renders while you confirm the download.',
-'Closing the tab during animation now warns when your latest slider edit cannot be recovered.',
-'Starting playback or a motion export now keeps your last edit in history even when you press Play immediately.',
-'Closing a tab during a layer preview now warns if your latest edit cannot be recovered.',
-'Closing a tab while previewing a palette now protects your latest edits and keeps the selected colors.',
-'<strong>Undo</strong> restores the opening picture even if you move a slider as soon as the app opens.',
-'Undo now restores the opened picture even if you edit it immediately after opening a project.',
-'Shared links and PNGs no longer include pasted text, coordinates or dates you typed into Data Seeds without pressing Fetch &amp; Apply.',
-'Closing a tab just after a slider change now asks before discarding the edit if the browser cannot save a recovery copy.',
-'PNG files and shared links now leave out unrelated text and locations when you return to an earlier keyframe.',
-'After you switch data sources, shared links and new keyframes no longer include statistics from the previous source.',
-'Selecting, hiding or deleting a layer now keeps Live Composite as you set it, so the next export uses the intended layers.',
-'Exported pictures no longer embed the settings or pasted text of a selected layer that the composite hides or draws at zero opacity.',
-'Opening or recovering a project during startup now keeps your edits when the Data Seed panel finishes loading.',
-'Shared snapshots and PNGs now keep color edits made after applying a Data Seed.',
-'Share links and PNGs now keep the result of an image or audio Data Seed without including its local filename.',
-'Opening a Gallery picture or loading a saved view now keeps hand-edited Fractal Flames on other layers.',
-'Opening an ungraded Gallery picture keeps the colors of other layers in your project.',
-'Loading a view without a color grade now keeps the color table used by other layers.',
-'<strong>PNG drop.</strong> A slow PNG no longer replaces a project you opened, edited or reset while the file was loading.',
-'<strong>Open Recent.</strong> Opening a project immediately after moving a slider now asks before discarding the edit.',
-'<strong>File imports.</strong> A slow state or color import no longer changes another project opened during the read, even a copy with the same layers.',
-'<strong>Session recovery.</strong> An expired restore message no longer leaves an invisible button below Compare. Saving a recovered session asks for a destination instead of overwriting the previous file.',
-'<strong>Opening older projects.</strong> Saving a project from before data seeds existed no longer copies pasted text from the previous project into the file.',
-'Save State now keeps imported .cube colors and their input range when you reopen the view.',
-'<strong>Large windows stay responsive with Bloom and other Post-FX.</strong> Zooming, dragging and effect sliders no longer freeze the page. The moving picture is a little softer, more so with several effects at once, and turns sharp when you stop. Recording with Post-FX in a large window can still be slow.',
-'<strong>Orbit traps without WebGL.</strong> The CPU now colors solid interiors and follows the chosen Mandelbrot or Julia power. Transparent interiors stay clear.',
-'<strong>Chaos Game.</strong> Vertex restrictions now hold even when all twelve retries pick forbidden vertices.',
-'<strong>Slider tracks.</strong> The colored bar follows the knob when a gesture, animation or editor changes a slider.',
 ],
 },
 ];
@@ -51210,83 +51333,6 @@ configurable: false,
 }
 
 
-function _pickHeroIdx(){
-let idx = parseInt(_safeGetItem('aeon-hero-idx'), 10);
-if(!Number.isFinite(idx) || idx < 0) idx = 0;
-idx = idx % WELCOME_PRESETS.length;
-_safeSetItem('aeon-hero-idx', String((idx + 1) % WELCOME_PRESETS.length));
-return idx;
-}
-
-
-const _HERO_DARK_FLOOR = 14;   
-function _applyBrightHero(){
-
-
-
-
-
-
-let attempt = 0, best = null;   
-
-
-
-const current = _heroChain = _beginLoad();
-(function tryNext(){
-if (current !== _heroChain || !current()) return;
-const hero = WELCOME_PRESETS[_pickHeroIdx()];
-attempt++;
-if (!hero || !hero.snap) { if (attempt < WELCOME_PRESETS.length) tryNext(); else if (best) { _galleryRestore(best.snap, undefined, undefined, undefined, true); _guideRebase(); }; return; }
-const seq0 = (typeof window !== 'undefined' && window._renderSeq) || 0;
-_galleryRestore(hero.snap, undefined, undefined, undefined, true); _guideRebase();
-
-
-
-
-
-if (typeof navigator !== 'undefined' && navigator.webdriver) return;
-let frames = 0;
-(function settle(){
-const rendered = ((typeof window !== 'undefined' && window._renderSeq) || 0) !== seq0;
-if (rendered || ++frames > 180) {          
-
-requestAnimationFrame(()=>requestAnimationFrame(()=>{
-
-
-
-if (current !== _heroChain || !current() || !_fs) return;
-const mean = _heroCanvasMean();
-if (mean === null || mean >= _HERO_DARK_FLOOR) return;          
-if (!best || mean > best.mean) best = { snap: hero.snap, mean };
-if (attempt < WELCOME_PRESETS.length) tryNext();                
-else if (best) { _galleryRestore(best.snap, undefined, undefined, undefined, true); _guideRebase(); }; 
-}));
-} else {
-requestAnimationFrame(settle);
-}
-})();
-})();
-}
-
-
-function _heroCanvasMean(){
-try {
-const glcv = document.getElementById('glcv');
-const cv = document.getElementById('cv');
-const src = (glcv && glcv.classList.contains('is-shown')) ? glcv : cv;
-if (!src || !src.width) return null;
-const s = 96;                                 
-const off = document.createElement('canvas'); off.width = s; off.height = s;
-const ctx = off.getContext('2d', { willReadFrequently: true });
-ctx.drawImage(src, 0, 0, s, s);
-const d = ctx.getImageData(0, 0, s, s).data;
-let sum = 0, n = 0;
-for (let i = 0; i < d.length; i += 4) { sum += (d[i] + d[i+1] + d[i+2]) / 3; n++; }
-return sum / n;
-} catch (_e) { return null; }
-}
-
-
 
 
 const GUIDE_NUDGE_MS = 15000;
@@ -51294,7 +51340,6 @@ const _FS_KEY = 'aeon-first-steps-v1';
 const _FS_SESSION = 'aeon-first-steps-session';   
 const _GUIDE_STATE = 'aeon-guide-state';          
 const _GUIDE_STEPS = ['zoom','catalog','palette'];
-let _heroChain = null;
 let _fs = null;   
 
 function _fsTestBoot(){ try{ return !!localStorage.getItem('aeon-test-seed'); }catch(_e){ return false; } }
@@ -51317,9 +51362,6 @@ try{ sessionStorage.setItem(_GUIDE_STATE, JSON.stringify({ folded:_fs.folded, do
 }
 function _guideBase(){ return { zoom:S.zoom, palette:S.palette, type:S.fractalType, pattern:S.pattern, mode:S.mode }; }
 
-function _guideRebase(){ if(_fs) _fs.base=_guideBase(); }
-
-
 function _welcomeLinked(){
 try{ return (location.hash||'').startsWith('#state=') || (!!location.search && /[?&](fractal|mode|pattern)=/.test(location.search)); }
 catch(_e){ return false; }   
@@ -51340,20 +51382,15 @@ function _maybeWelcome(){
 const linked=_welcomeLinked();
 if(_safeGetItem(WELCOME_KEY)){ _firstStepsMaybeShow(); return; }   
 
-
 _safeSetItem(WELCOME_KEY,'1');
+_safeSetItem('reactor.onboarded','1');
 _firstStepsArm();
 if(linked){
 
-_safeSetItem('reactor.onboarded','1');
 try{ sessionStorage.setItem(_GUIDE_STATE, JSON.stringify({ folded:true, done:[] })); }catch(_e){ _swallowed('_maybeWelcome', _e); }
 _firstStepsMaybeShow();
 return;
 }
-try{
-_safeSetItem('reactor.onboarded','1');
-_applyBrightHero();
-}catch(_e){  }
 _firstStepsMaybeShow({ focus:true });
 }
 
@@ -51365,38 +51402,8 @@ _firstStepsMaybeShow({ force:true, focus:true });
 
 
 function closeWelcome(remember, skipFocusRestore){
-_heroChain=null;
 if(remember){ _safeSetItem(WELCOME_KEY,'1'); }
 _firstStepsClose(skipFocusRestore===true);
-
-
-
-const hasShareLink = (location.hash||'').startsWith('#state=');
-const hasUrlParams = !!location.search && /[?&](fractal|mode|pattern)=/.test(location.search);
-const onboarded=_safeGetItem('reactor.onboarded');
-if(!onboarded && !hasShareLink && !hasUrlParams && typeof inspireMe==='function'){
-_safeSetItem('reactor.onboarded','1');
-setTimeout(()=>{
-try {
-inspireMe({silent:true,instant:true});   
-const isGeo=S.mode==='geometry';
-
-
-const what=isGeo
-? ((typeof GTYPE_LABELS!=='undefined'&&GTYPE_LABELS[S.pattern])||S.pattern||'pattern')
-: ((typeof FRACTAL_REGISTRY!=='undefined'&&FRACTAL_REGISTRY[S.fractalType]&&FRACTAL_REGISTRY[S.fractalType].label)||S.fractalType||'fractal');
-const palName=S.palette||'palette';
-if(typeof showToast==='function')showToast(t('welcome.first-run-toast',{what,palName}),'info');
-}catch(e){
-
-console.warn('[Aeon] onboarding inspireMe failed:', e);
-
-
-
-if(typeof showToast==='function')showToast(t('welcome.inspire-failed'),'info');
-}
-},350);
-}
 }
 
 
@@ -51422,8 +51429,6 @@ _fs={ el:null, chip:null, base:_guideBase(), done:new Set(st.done), folded:st.fo
 document.body.classList.add('fs-up');
 const wrap=document.getElementById('cv-wrap');
 if(wrap) wrap.addEventListener('pointerdown', _guideTouched, true);
-document.addEventListener('pointerdown', _guideEngaged, true);
-document.addEventListener('keydown', _guideEngaged, true);
 window.addEventListener('resize', _guidePlace);
 _guideRender();
 if(!_fs.folded){
@@ -51434,12 +51439,6 @@ if(o.focus){ const h=document.getElementById('guide-title'); if(h) h.focus({prev
 
 
 function _guideTouched(){ _guideClearNudge(); }
-
-function _guideEngaged(){
-_heroChain=null;
-document.removeEventListener('pointerdown', _guideEngaged, true);
-document.removeEventListener('keydown', _guideEngaged, true);
-}
 
 function _guideStepHtml(id, key, desc){
 const icon=id==='zoom' ? 'ic-plus' : id==='catalog' ? 'ic-grid' : 'ic-palette';
@@ -51578,7 +51577,6 @@ function guideUnfold(){ _guideUnfold(); }
 
 function _firstStepsMark(id){
 if(!_fs || _fs.finished || _fs.done.has(id)) return;
-_heroChain=null;   
 _fs.done.add(id);
 if(id==='zoom') _guideClearNudge();
 _guideSave();
@@ -51619,8 +51617,6 @@ clearTimeout(fs.nudgeTimer);
 document.body.classList.remove('fs-up');
 const wrap=document.getElementById('cv-wrap');
 if(wrap) wrap.removeEventListener('pointerdown', _guideTouched, true);
-document.removeEventListener('pointerdown', _guideEngaged, true);
-document.removeEventListener('keydown', _guideEngaged, true);
 window.removeEventListener('resize', _guidePlace);
 ['guide-ring','guide-nudge'].forEach(id=>{ const n=document.getElementById(id); if(n) n.remove(); });
 const hadFocus=[fs.el, fs.chip].some(n=>n && n.contains(document.activeElement));
@@ -51647,7 +51643,7 @@ if(typeof document!=='undefined' && document.documentElement) document.documentE
 const PATTERN_INFO={
 
 'vesica-piscis':{title:'Vesica Piscis',body:'Two equal circles, each centered on the other\'s circumference. Height-to-width ratio of the lens is √3:1. From this single proportion, ruler-and-compass constructions for the equilateral triangle, regular hexagon, and √2 / √3 / √5 all follow. Italian "mandorla" (almond) in Romanesque iconography. The "Generalized" mode here renders a stylized rosette for decorative use; the canonical mode is the strict two-circle figure. The √3:1 lens appears as Proposition I.1 of Euclid (c. 300 BCE; Heath 1908).'},
-'flower-of-life':{title:'Flower of Life',body:'Hexagonal-lattice pattern of overlapping circles. The canonical figure has 19 complete circles (1 + 6 + 12) plus six partial outer arcs. Carved into the Osirion at Abydos in Egypt, though the markings are now generally dated to early-Roman or Coptic graffiti rather than original New Kingdom work. The 19-circle figure recurs across Roman, Coptic, medieval Christian, and East Asian decorative traditions. In this app, S.layers = 2 reproduces the canonical 19. Hexagonal close-packing dating to the Temple of Osiris at Abydos (c. 1500 BCE); labeled "Flower of Life" by Drunvalo Melchizedek (1990).'},
+'flower-of-life':{title:'Flower of Life',body:'Hexagonal-lattice pattern of overlapping circles. The canonical figure has 19 complete circles (1 + 6 + 12) plus six partial outer arcs. Carved into the Osirion at Abydos in Egypt, though the markings are now generally dated to early-Roman or Coptic graffiti rather than original New Kingdom work. The 19-circle figure recurs across Roman, Coptic, medieval Christian, and East Asian decorative traditions. In this app, S.layers = 2 reproduces the canonical 19. The name "Flower of Life" is Drunvalo Melchizedek\'s (1990).'},
 
 'metatrons-cube':{title:"Metatron's Cube",body:'All 78 line segments connecting the 13 centers of the Fruit of Life. The figure encodes 2D projections of all five Platonic solids. The modern name comes from the Jewish-mystical archangel Metatron (Sefer Yetzirah, Talmudic tradition); the geometric construction predates the name. Thirteen-vertex graph drawn over the Fruit of Life; the modern name is attributable to Melchizedek (1990); the Metatron angel-figure traces to the Talmudic Hagigah (c. 500 CE).'},
 'sri-yantra':{title:'Sri Yantra',body:'Hindu Tantric diagram of nine interlocking triangles (4 upward Shiva, 5 downward Shakti) superimposed on a common center (the bindu). Intersections form 43 smaller triangles in five concentric levels. Surrounded by 16- and 8-petal lotuses, three concentric rings, and a square bhupura with four T-gates. The figure drawn here is a concurrent one: wherever three of its lines should meet in a single point, they do. Its triangles are solved to the conditions set out by Chiodo (2021) from Huet’s parameters, and their intersections form exactly the 43 small triangles.'},
@@ -51662,7 +51658,7 @@ const PATTERN_INFO={
 'rose-curve':{title:'Rose Curve / Rhodonea',body:'Polar curve r = a·cos(kθ) (or sin). For integer k, gives k petals if k is odd, 2k petals if even. Maurer rose: connect every n-th point on a rose curve to its (n·d)-th by a straight line for d = 1..361, producing star-like patterns. Polar curve r = cos(kθ), studied by Guido Grandi (1723).'},
 'butterfly-curve':{title:'Butterfly Curve',body:'A transcendental plane curve introduced by Temple H. Fay (1989): x = sin t·(e^(cos t) − 2cos 4t − sin⁵(t/12)), y = cos t·(same factor). The exponential term sets the overall scale while the cos 4t and sin⁵(t/12) terms carve the wing lobes and the body. Because of the t/12 argument the figure only closes after t runs through 24π, so the wings trace out as one continuous stroke. A compact closed form that encodes an organic, bilaterally symmetric shape.'},
 'fermat-spiral':{title:'Fermat Spiral',body:'The parabolic spiral r = ±a√θ, named for Pierre de Fermat, who studied it in 1636. Squaring gives r² = a²θ, so equal turns sweep equal increments of area, which is why the two point-symmetric arms (the + and − branches) pack the plane evenly. The same equal-area spacing underlies sunflower-seed and phyllotaxis arrangements, where florets sit at radius √n spaced by the golden angle. Its turns crowd together toward the rim rather than staying equidistant like the Archimedean spiral.'},
-'guilloche':{title:'Guilloche Rosette',body:'The engraved rosette of banknotes and watch dials. Each band is an epitrochoid z(t) = ρe^(it) + w·e^(i(1−k)t): a point on a wheel turning k−1 times backward while its center goes once around, which gives k lobes, and loops once w(k−1) exceeds ρ. The band is drawn several times, each copy turned a fraction of one lobe, so the copies weave into a net. Rose-engine lathes cut such patterns into metal from the 16th century; Abraham-Louis Breguet put engine-turned dials on his watches from the 1780s, and security printers adopted machine-ruled rosettes because the dense, exact nets are very hard to copy by hand. Rings, Lobes, Loop size, Lines and Ring twist each change the form.'},
+'guilloche':{title:'Guilloche Rosette',body:'The engraved rosette of banknotes and watch dials. Each band is a hypotrochoid z(t) = ρe^(it) + w·e^(i(1−k)t): a point on a wheel turning k−1 times backward while its center goes once around, which gives k lobes, and loops once w(k−1) exceeds ρ. The band is drawn several times, each copy turned a fraction of one lobe, so the copies weave into a net. Rose-engine lathes cut such patterns into metal from the 16th century; Abraham-Louis Breguet put engine-turned dials on his watches from the 1780s, and security printers adopted machine-ruled rosettes because the dense, exact nets are very hard to copy by hand. Rings, Lobes, Loop size, Lines and Ring twist each change the form.'},
 'moire':{title:'Moiré',body:'Two nearly equal gratings laid over each other produce broad bands that neither grating contains: where the lines fall in step the eye sees light, where they interleave it sees a dense dark mass. For two line gratings of spacing d turned by a small angle α, the bands run nearly perpendicular to the lines with spacing d / (2 sin(α/2)), so a turn of a few degrees magnifies the spacing tenfold or more. Lord Rayleigh used the effect in 1874 to test the evenness of diffraction gratings; Gerald Oster and Yasunori Nishijima surveyed it in Scientific American (1963), and op artists made it a medium. Choose lines, rings or rays, then set the spacing, the turn and the shift between the layers.'},
 'times-table':{title:'Times-Table Circle',body:'Place N points evenly on a circle and join point i to point k·i, counting modulo N. For k = 2 the chords envelope a cardioid, for k = 3 a nephroid, and in general a curve with k−1 cusps (an epicycloid). Letting k run through fractional values morphs smoothly from one envelope to the next, and large k against a fixed N folds the chords into star bursts and nested rosettes. The picture is the multiplication table mod N made visible, popularized by Burkard Polster in a 2015 Mathologer video. Points, Multiplier and Overlays (k, k+1, … drawn together) change the form.'},
 'pursuit-whirl':{title:'Pursuit Whirl',body:'Put a mouse at each corner of a regular polygon, each chasing the next at the same speed: they spiral in to the center along logarithmic spirals. Édouard Lucas posed this "mice problem" in 1877 and Henri Brocard solved it the same year. Drawn in discrete steps, each new polygon has its corners a fraction f of the way along the old one\'s edges; nested hundreds of times, the outlines make the whirl of string art, and the pursuit curves appear as the envelope. Sides, Step, Depth and the layout (one polygon, a fan of triangles, or a grid where neighbors turn opposite ways) each change the form.'},
@@ -51720,16 +51716,16 @@ const PATTERN_INFO={
 'lenia':{title:'Lenia',body:'Continuous cellular automaton (Bert Wang-Chak Chan, 2018; "Lenia: Biology of Artificial Life", arXiv:1812.05433). Generalizes Conway\'s Game of Life to continuous space, time, and state. Each step convolves the field with a smooth radial kernel K and applies a Gaussian-bump growth function G(u) = 2·exp(−(u − μ)²/(2σ²)) − 1, mapping convolution values near μ to growth and values farther away to decay. Produces self-organizing glider-like "lifeforms" (orbium, gyrorhombium, scutium) that translate, rotate, and interact like soft creatures. The parameters μ (growth center) and σ (growth width) select the species.'},
 'gierer-meinhardt':{title:'Gierer–Meinhardt',body:'Two-component reaction-diffusion model (Alfred Gierer & Hans Meinhardt, "A theory of biological pattern formation", Kybernetik 1972). Activator a and inhibitor h with a² self-amplification and a²/h saturation produce stable spots and stripes. Predicts patterns in hydra regeneration and many vertebrate developmental systems. ∂a/∂t = D_a∇²a + ρa²/h − μa ; ∂h/∂t = D_h∇²h + ρa² − μ_h h.'},
 
-'recaman':{title:"Recamán's Sequence",body:"Bernardo Recamán Santos' sequence (1991, OEIS A005132): a₀=0; aₙ = aₙ₋₁ − n if positive and unused, else aₙ₋₁ + n. The visualization alternates semicircles above and below a number-line axis. Open question (Neil Sloane, OEIS): does every non-negative integer eventually appear in the sequence? Verified empirically far past 10¹⁵, but the existence question is unproven. Featured in Numberphile videos that brought it wider exposure."},
+'recaman':{title:"Recamán's Sequence",body:"Bernardo Recamán Santos' sequence (1991, OEIS A005132): a₀=0; aₙ = aₙ₋₁ − n if positive and unused, else aₙ₋₁ + n. The visualization alternates semicircles above and below a number-line axis. Open question (Neil Sloane, OEIS): does every non-negative integer eventually appear in the sequence? After 10⁶¹² terms the smallest number still missing is 852,655 (OEIS). Featured in Numberphile videos that brought it wider exposure."},
 
 
 
-'mobius-strip':{title:'Möbius Strip',body:'The first known non-orientable 2-manifold, discovered independently by August Möbius and Johann Listing in 1858. Constructed by gluing the ends of a long rectangular strip after a half-twist. Has only one side and one boundary curve. Its boundary is a single loop ~ 2× the centerline. Cutting along the centerline produces not two strips but a single double-length strip with a full twist. χ = 0. Fundamental example in algebraic topology and contemporary art (Escher 1963).'},
+'mobius-strip':{title:'Möbius Strip',body:'The first known non-orientable 2-manifold, discovered independently by August Möbius and Johann Listing in 1858. Constructed by gluing the ends of a long rectangular strip after a half-twist. Has only one side and one boundary curve. Its boundary is a single loop ~ 2× the centerline. Cutting along the centerline produces not two strips but a single double-length strip with two full twists. χ = 0. Fundamental example in algebraic topology and contemporary art (Escher 1963).'},
 'klein-bottle':{title:'Klein Bottle',body:'Felix Klein\'s closed non-orientable 2-manifold (1882). Has no boundary, only one side, χ = 0. Cannot be embedded in ℝ³ without self-intersection but can be embedded in ℝ⁴ (or as a smooth immersion in ℝ³, drawn here in the figure-8 immersion). Topologically the connected sum of two real projective planes, ℝP² # ℝP². Named "Fläche" (German for "surface") originally, popular legend that "Bottle" arose by mistranslation of "Fläche" → "Flasche" appears apocryphal.'},
 'enneper':{title:'Enneper Surface',body:'A minimal surface described by Alfred Enneper in 1864, given in closed parametric form: x = u − u³/3 + uv², y = v − v³/3 + vu², z = u² − v². Unlike the catenoid or helicoid it is not embedded, the surface passes through itself as the parameter domain grows, but it is a clean example of a complete minimal surface with a simple Weierstrass-Enneper representation (g = z, dh = z dz). Its umbilic-free saddle geometry and four-fold appearance make it a standard textbook illustration of minimal-surface theory.'},
 'scherk':{title:'Scherk Surface',body:'Heinrich Scherk\'s first surface (1834), the earliest minimal surface found after the plane, catenoid, and helicoid. It is doubly periodic and given explicitly as a graph z = ln(cos y / cos x), defined over a checkerboard of squares where cos x and cos y share a sign. Where two such towers meet, the surface bridges them with saddles, so it reads as a lattice of square chimneys joined edge to edge. Scherk\'s second (singly-periodic) surface is its conjugate. Both arise as limits of more general minimal-surface families.'},
 'geodesic-polyhedron':{title:'Geodesic Polyhedron',body:'A convex polyhedron approximating a sphere, built by subdividing each face of an icosahedron into a triangular grid of frequency ν and projecting every new vertex onto the circumscribed sphere. The result has 10ν² + 2 vertices and near-equal edge lengths, distributing them more evenly than latitude-longitude meshes. Walther Bauersfeld used the principle for the first projection planetarium dome (Jena, 1922); Buckminster Fuller patented and popularized the geodesic dome in 1954. The dual is a Goldberg polyhedron of hexagons and twelve pentagons, the soccer-ball / fullerene family.'},
-'wallpaper':{title:'Wallpaper Group',body:'The 17 plane crystallographic groups, discrete subgroups of the Euclidean motion group containing two linearly independent translations. Classified by Yevgraf Fyodorov (1891) and independently by George Pólya (1924); Pólya\'s exposition inspired M. C. Escher. Notation: p1, p2, pm, pg, cm, pmm, pmg, pgg, cmm, p4, p4m, p4g, p3, p3m1, p31m, p6, p6m (IUC). All 17 are realized in the Alhambra (Granada, ~1350 CE), a fact Escher discovered on his 1936 visit. Each group is drawn on its own lattice (oblique, rectangular, centered, square or hexagonal) with a letter F, which has no symmetry of its own, so every turn, mirror and glide in the picture belongs to the group: three-fold turns in p3, p3m1 and p31m, six-fold in p6 and p6m. Adjust S.layers (1-17) to cycle groups.'},
+'wallpaper':{title:'Wallpaper Group',body:'The 17 plane crystallographic groups, discrete subgroups of the Euclidean motion group containing two linearly independent translations. Classified by Yevgraf Fyodorov (1891) and independently by George Pólya (1924); Pólya\'s exposition inspired M. C. Escher. Notation: p1, p2, pm, pg, cm, pmm, pmg, pgg, cmm, p4, p4m, p4g, p3, p3m1, p31m, p6, p6m (IUC). How many of the 17 appear in the Alhambra (Granada, 14th century) is disputed; M. C. Escher drew its mosaics there in 1936. Each group is drawn on its own lattice (oblique, rectangular, centered, square or hexagonal) with a letter F, which has no symmetry of its own, so every turn, mirror and glide in the picture belongs to the group: three-fold turns in p3, p3m1 and p31m, six-fold in p6 and p6m. Adjust S.layers (1-17) to cycle groups.'},
 'quasicrystal':{title:'Quasicrystal',body:'Long-range ordered but non-periodic structure with classically-forbidden rotational symmetries (5-, 8-, 10-, 12-fold). Mathematically modeled by de Bruijn\'s cut-and-project from a higher-dimensional periodic lattice (1981) and by Penrose tilings (1974). Physically discovered by Dan Shechtman (1982; Nobel 2011) in rapidly-cooled Al-Mn alloys despite Linus Pauling\'s public dismissal. The visualization here sums 5 plane waves at angles k·π/5, contouring bright fringes to expose the 10-fold quasiperiodic order.'},
 
 'polytope-4d':{title:'4D Polytope',body:'The regular polytopes of four dimensions, drawn by projecting them into three dimensions and then onto the screen. Ludwig Schläfli found the six convex ones in the 1850s, the tesseract (8-cell) best known among them. Ten more are star polytopes, whose faces or cells pass through one another; Schläfli found four of them and Edmund Hess the other six in 1883. Nine of those are here, all on the 600-cell\'s vertices, with a long-chord wireframe of the 600-cell in place of the tenth. Projection chooses between the Schlegel view, which looks into one cell as if through a window, and the stereographic view from the 4-sphere; Perspective moves the eye out until the picture is the orthographic shadow.'},
@@ -51758,19 +51754,19 @@ const PATTERN_INFO={
 
 'mandelbrot':{title:'Mandelbrot Set',body:'At the default power of 2, the set contains each c for which zₙ₊₁ = zₙ² + c stays bounded from z₀ = 0. Discovered numerically by Robert Brooks and Peter Matelski (1978) and famously visualized by Benoit Mandelbrot at IBM (1979–1980). The boundary ∂M is a fractal of Hausdorff dimension exactly 2 (Mitsuhiro Shishikura, 1991), surprising because the set itself has positive area while its boundary fills 2-dimensional area. The set is quasi-self-similar (not strictly self-similar): each "minibrot" satellite carries a near-copy of the whole, distorted by a non-trivial conformal map (Tan Lei, 1990). The MLC conjecture, that M is locally connected, remains open; it would imply the full parameter-space Julia-set classification (Yoccoz, Lyubich).'},
 'julia':{title:'Julia Set',body:'At the default power of 2 and for a fixed complex parameter c, the Julia set Jc is the boundary between orbits that escape to infinity and those that remain bounded under iteration of f(z) = z² + c. Pierre Fatou and Gaston Julia developed the theory (1917–1919) decades before computers could render the figures. Each c in the Mandelbrot set defines a connected Julia set; each c outside M defines a Cantor-dust totally-disconnected set (Fatou–Julia dichotomy). The dynamics on Jc are conjugate to the angle-doubling map on a circle for c near 0, and become combinatorially richer as c approaches ∂M. Animation across the c-plane traces a continuous deformation of Julia topology.'},
-'burningship':{title:'Burning Ship',body:'Iterates f(z) = (|Re(z)| + i|Im(z)|)² + c. The absolute-value folding breaks complex-analytic structure (the map is not holomorphic), producing sharp non-self-similar features unlike the smooth Mandelbrot boundary. Discovered and named by Michael Michelitsch and Otto Rössler (1992) for the silhouette of a flaming galleon visible at the canonical view. Antennae, fractal masts, and "armada" satellites at deeper zooms reveal finer non-conformal structure. The non-holomorphic map admits no straightforward perturbation theory, so deep zooms here cost more compute than Mandelbrot at equivalent magnification.'},
+'burningship':{title:'Burning Ship',body:'Iterates f(z) = (|Re(z)| + i|Im(z)|)² + c. The absolute-value folding breaks complex-analytic structure (the map is not holomorphic), producing sharp non-self-similar features unlike the smooth Mandelbrot boundary. Discovered and named by Michael Michelitsch and Otto Rössler (1992) for the silhouette of a flaming galleon visible at the canonical view. Antennae, fractal masts, and "armada" satellites at deeper zooms reveal finer non-conformal structure. Deep zooms need a perturbation formula of their own, one that follows the folds of the absolute value; the app uses it here.'},
 'tricorn':{title:'Tricorn (Mandelbar)',body:'Iterates f(z) = z̄² + c, where z̄ is complex conjugation. The conjugation makes the map anti-holomorphic; the resulting set has 3-fold symmetry and pointed cusps where the Mandelbrot set has rounded cardioids. First named by W. D. Crowe et al. ("On the structure of the Mandelbar set", Nonlinearity 2, 1989); the term "Mandelbar" comes from Milnor (1992). The boundary contains "tricorn-like" satellites at every cusp, mirroring the Mandelbrot satellite structure but in an anti-holomorphic regime. Non-holomorphic dynamics rule out conformal perturbation; deep-zoom costs scale similarly to Burning Ship.'},
 'multibrot3':{title:'Multibrot',body:'Generalization of the Mandelbrot iteration to higher powers: f(z) = zⁿ + c. The Power slider sets n. For integer power d the Multibrot set has (d − 1)-fold rotational symmetry: d = 3 gives 2 bulbs, d = 4 a three-lobed star, higher d more lobes, and fractional n morphs continuously between them. The single critical point z = 0 has multiplicity (d − 1), so one critical orbit suffices to determine boundedness for these unicritical polynomials. The family was studied systematically by Mandelbrot in the 1980s; the integer-degree boundaries have Hausdorff dimension 2 (Shishikura 1991).'},
 'phoenix':{title:'Phoenix Fractal',body:'Iterates f(z) = z² + c + p · z_prev (a degree-2 escape with a memory term, where z_prev is the value from the previous iteration). The Phoenix curve was studied by Shigehiro Ushiki (1988); its parameter space generalizes the Mandelbrot to a memory-augmented dynamical system. The "phoenix" silhouette of upward-curling tendrils at the canonical view gives the figure its name. Memory dynamics make the iteration non-Markovian, closely related to the IFS attractor literature.'},
 'celtic':{title:'Celtic Mandelbrot',body:'Iteration of the map f(z) = |Re(z²)| + i·Im(z²) + c. The asymmetric absolute-value fold (only on the real part) makes f non-holomorphic. It is real-analytic but breaks the Cauchy–Riemann equations along Re(z²) = 0, producing a hybrid between Mandelbrot conformality and Burning Ship roughness. Sometimes called "Mandelbar variants"; the canonical view shows characteristic Celtic-knotwork interleavings along the boundary curve of the bounded-orbit set. Mandelbrot fractal variant z → |Re(z²)| + i·Im(z²) + c; introduced in the fractalforums community (c. 2009).'},
 'newton3':{title:'Newton zⁿ − 1',body:'Newton\'s method applied to f(z) = zⁿ − 1: iterates z ← z − (zⁿ − 1)/(n·zⁿ⁻¹). The Degree slider sets n (3–6). Each starting point converges (almost surely) to one of the n roots of unity; coloring by basin produces the iconic multi-color fractal first plotted for the cubic by John Hubbard (1980) and popularized by Robert Devaney. With three or more basins the boundary has the Wada-lake property (Yoneyama, 1917): every boundary point lies on the boundary of every basin at once. As the degree grows the basins narrow and the Julia set densifies, its fractal dimension approaching 2. Cayley posed the basin-classification problem in 1879; it is solved completely only for degree 2.'},
-'newton_cayley':{title:'Newton–Cayley',body:'Newton iteration on the cubic f(z) = z³ − 2z + 2, the canonical example used by Arthur Cayley (1879) when he posed the (still partly open) problem of fully characterizing the basin geometry for general polynomials of degree ≥ 3. Here Newton’s method has a superattracting 2-cycle (0 maps to 1 and 1 maps back to 0), so besides the three root basins there are open regions whose points converge to no root at all: this is why the polynomial is the classic example of Newton’s method failing on whole regions. For arbitrary user polynomials see also the named Newton fractals (z³−1, z⁴−1, …).'},
-'lyapunov':{title:'Lyapunov Fractal',body:'Generated by the logistic map xₙ₊₁ = rₙ · xₙ · (1 − xₙ), where the parameter r is read out of a binary "AB" sequence (e.g. ABAB, AABBAB). Pixel color encodes the Lyapunov exponent λ = lim (1/n) Σ ln|f′(xₙ)|: λ < 0 (stable) regions form the "swallow" shapes and take the palette; λ > 0 (chaotic) regions are pulled toward red. Discovered as a fractal by Mario Markus and Bruno Hess (1989); the canonical "Markus-Lyapunov" sequence ABBABA generates the eponymous swallow figure. The exponent is well-defined wherever the iteration is bounded.'},
+'newton_cayley':{title:'Newton–Cayley',body:'Newton iteration on the cubic f(z) = z³ − 2z + 2, Steve Smale\'s example of Newton\'s method failing to find a root. Arthur Cayley (1879) had asked which starting points lead to which root, and could answer it only for degree 2. Here Newton’s method has a superattracting 2-cycle (0 maps to 1 and 1 maps back to 0), so besides the three root basins there are open regions whose points converge to no root at all: this is why the polynomial is the classic example of Newton’s method failing on whole regions. For arbitrary user polynomials see also the named Newton fractals (z³−1, z⁴−1, …).'},
+'lyapunov':{title:'Lyapunov Fractal',body:'Generated by the logistic map xₙ₊₁ = rₙ · xₙ · (1 − xₙ), where the parameter r is read out of a binary "AB" sequence (e.g. ABAB, AABBAB). Pixel color encodes the Lyapunov exponent λ = lim (1/n) Σ ln|f′(xₙ)|: λ < 0 (stable) regions form the "swallow" shapes and take the palette; λ > 0 (chaotic) regions are pulled toward red. Discovered as a fractal by Mario Markus and Benno Hess (1989); the canonical "Markus-Lyapunov" sequence ABBABA generates the eponymous swallow figure. The exponent is well-defined wherever the iteration is bounded.'},
 'mandelbulb':{title:'Mandelbulb 3D',body:'A 3D analogue of the Mandelbrot set proposed by Daniel White and Paul Nylander (2009). Coordinates (x, y, z) are mapped to spherical (r, θ, φ); the iteration "cubes" both r → rⁿ and angles → nθ, nφ; then translated by c. With n = 8 (canonical), the surface produces the iconic bulbous-headed figure; varying n changes the symmetry. There is no canonical complex-number generalization to ℝ³ (no 3D division algebra exists, by Frobenius 1877); the Mandelbulb is an analogue built by construction rather than a strict mathematical extension. Distance estimation lets ray-marching converge in O(1) steps per pixel.'},
 'mandelbox':{title:'Mandelbox 3D',body:'A 3D escape-time fractal defined by alternating box folding (clipping each coordinate to [−1, 1] and reflecting on overflow) and ball folding (radius inversion below a threshold). Discovered by Tom Lowe (2010); the resulting figure has cubic symmetry and crystalline self-similarity at every scale. Parameters: scale s (canonical s = 2 or s ≈ 2.5), fold limit (1.0), min radius 0.5 (min-radius² 0.25). Rendered via signed distance estimation against the iterated-fold field.'},
 'menger':{title:'Menger Sponge',body:'A 3D generalization of the Sierpiński carpet defined by recursive subdivision of a cube into 27 (3³) sub-cubes, removing the central cube of each face and the absolute center, leaving 20. Karl Menger (1926) constructed the figure as a "universal" Peano continuum: every 1-dimensional compact metric space embeds in it. Hausdorff dimension = log 20 / log 3 ≈ 2.7268. Total surface area diverges as iteration depth → ∞; total volume → 0. Rendered via signed distance estimation: each iteration refines the SDF.'},
 'sierp_tetra':{title:'Sierpiński Tetrahedron',body:'A 3D Sierpiński fractal: recursively replace each tetrahedron with 4 half-scale copies at its corners. Hausdorff dimension = log 4 / log 2 = 2 exactly, a 2-dimensional set living in 3-space. The figure is the attractor of the IFS with 4 contractions w_i(p) = (p + v_i) / 2 where v_i are the tetrahedron vertices (the "chaos game" generates it). Rendered here via SDF iteration: at each step, fold the point through the nearest vertex and double, terminating when the iterated radius stabilizes. 3D analogue of the Sierpiński triangle; first described by Sierpiński (1915).'},
-'qjulia':{title:'Quaternion Julia',body:'Julia set of f(q) = q² + c in the quaternion algebra ℍ (Hamilton, 1843). q² uses the non-commutative quaternion product. Visualized as a 3D slice of the 4D set: the c-parameter selects which Julia set, the slice plane (typically w = 0) selects the visible "skin". Norton, Hart, and Sandin (1982) first plotted the figure; the resulting forms resemble warped Mandelbrot copies in three dimensions, often with Mandelbulb-like symmetry. Distance estimation works because the iteration is conformal in ℍ.'},
+'qjulia':{title:'Quaternion Julia',body:'Julia set of f(q) = q² + c in the quaternion algebra ℍ (Hamilton, 1843). q² uses the non-commutative quaternion product. Visualized as a 3D slice of the 4D set: the c-parameter selects which Julia set, the slice plane (typically w = 0) selects the visible "skin". Alan Norton (1982) plotted such sets in 3D, and John Hart, Daniel Sandin and Louis Kauffman (1989) ray traced them; the resulting forms resemble warped Mandelbrot copies in three dimensions, often with Mandelbulb-like symmetry. Distance estimation works because the lengths of quaternions multiply, so the growth of the derivative can be followed along the orbit.'},
 'buddhabrot':{title:'Buddhabrot',body:'An alternative rendering of the Mandelbrot set by Melinda Green (1993): instead of coloring c by escape-iteration count, plot the histogram of every orbit point visited by escaping orbits. The resulting density map resembles a meditating Buddha figure (rotated 90° from the standard Mandelbrot orientation). Three-channel "Nebulabrot" coloring uses different escape-iteration depths for R / G / B; here they are the iteration limit, a quarter of it and a sixteenth of it. The orbit-density approach reveals features invisible to the standard escape-time view: tendrils, internal-cardioid structure, and the "cosmic web" of orbit shadows.'},
 'buddhabrot_anti':{title:'Anti-Buddhabrot',body:'Melinda Green\'s variant of the Buddhabrot: histograms only the orbits of c values that DO NOT escape (the points inside M itself). The result reveals the periodic-attractor structure inside the Mandelbrot set, bulbs and cardioids show up as bright clusters where attracting cycles concentrate. Combined with the standard Buddhabrot, the two views together show the complete orbit-density picture of the Mandelbrot dynamics. Density-orbit accumulation over INSIDE-M trajectories; Melinda Green named the Buddhabrot variants (1993).'},
 'attractor_lorenz':{title:'Lorenz Attractor',body:'The first famous strange attractor: the long-time behavior of dx/dt = σ(y − x), dy/dt = x(ρ − z) − y, dz/dt = xy − βz, derived by Edward Lorenz (1963) as a simplified model of atmospheric convection. The canonical parameters σ = 10, ρ = 28, β = 8/3 (entered here as 2.667, the β slider’s 0.001 step) produce two interleaved butterfly-wing lobes; trajectories alternate between them in apparently-random order, the original "butterfly effect" of sensitive dependence on initial conditions. Hausdorff dimension ≈ 2.06 (Sparrow, 1982). Integrated here by classical 4th-order Runge–Kutta at dt = 0.005. Fourth-order local accuracy preserves the chaotic-attractor manifold structure across long trajectory accumulations.'},
@@ -51779,7 +51775,7 @@ const PATTERN_INFO={
 'attractor_dejong':{title:'De Jong Attractor',body:'2D iterated map: xₙ₊₁ = sin(a · yₙ) − cos(b · xₙ), yₙ₊₁ = sin(c · xₙ) − cos(d · yₙ). Studied extensively by Peter de Jong (1980s) and popularized by Pickover. Like the Clifford family, the parameter space hides countless distinct attractors. The interleaved sin/cos terms produce smoothly-curving filaments rather than sharp folds, giving De Jong attractors a characteristic flowing texture.'},
 'attractor_duffing':{title:'Duffing Oscillator',body:'A forced, damped oscillator with a double-well restoring force: ẍ + δẋ − x + αx³ = γ·cos(ωt). Georg Duffing (1918) introduced the forced cubic oscillator; this negative-stiffness double-well form is the one Philip Holmes (1979) showed to be chaotic. Rendered here as the (x, y) = (position, velocity) phase portrait, integrated by 4th-order Runge–Kutta with the drive phase carried as a third coordinate (φ̇ = ω) to keep the system autonomous. Under light damping (δ ≈ 0.25) and a periodic drive (γ ≈ 0.3, ω ≈ 1) the orbit no longer settles into either well: it stretches along the unstable manifold and is reinjected each drive period, folding a strange attractor, a canonical low-dimensional route to chaos in a smooth mechanical system (Ueda, 1979; Holmes, 1979).'},
 'attractor_henon':{title:'Hénon Attractor',body:'2D iterated map: xₙ₊₁ = 1 − a·xₙ² + yₙ, yₙ₊₁ = b·xₙ. Michel Hénon (1976) introduced this map as a simplified Lorenz-like dissipative system. Canonical (a, b) = (1.4, 0.3) produces the iconic horseshoe-fold attractor, a strange attractor whose Hausdorff dimension ≈ 1.26 (Russell, Hanson, Ott 1980). The folding mechanism is exactly Smale\'s horseshoe; the attractor was the first explicit example of a strange attractor in a 2D iterated map.'},
-'attractor_aizawa':{title:'Aizawa Attractor',body:'3D ODE: dx/dt = (z − b)·x − d·y, dy/dt = d·x + (z − b)·y, dz/dt = c + a·z − z³/3 − (x² + y²)·(1 + e·z) + f·z·x³. Yoji Aizawa\'s parameter set produces a striking double-spiral with a connecting central column. Less studied than Lorenz but visually distinctive. The central z-axis behavior creates a vase-like silhouette absent from most chaotic attractors. It comes from his torus-Hopf bifurcation system (1976).'},
+'attractor_aizawa':{title:'Aizawa Attractor',body:'3D ODE: dx/dt = (z − b)·x − d·y, dy/dt = d·x + (z − b)·y, dz/dt = c + a·z − z³/3 − (x² + y²)·(1 + e·z) + f·z·x³. The usual parameters give a double spiral around a central column. Less studied than Lorenz but visually distinctive. The central z-axis behavior creates a vase-like silhouette absent from most chaotic attractors. The equations are W. F. Langford\'s, from his 1984 study of torus bifurcations. They are widely named after Yoji Aizawa, though Fleurantin and Mireles James (2020) did not find them in his work.'},
 'attractor_thomas':{title:'Thomas Attractor',body:'René Thomas (1999) cyclically-symmetric 3D ODE: dx/dt = sin(y) − bx, dy/dt = sin(z) − by, dz/dt = sin(x) − bz. The cyclic symmetry x → y → z → x is unusual among chaotic attractors. For small b (the default here is 0.208) the figure is a 3D weave of curving tendrils filling a roughly cubical region. Dissipation rate b controls the bifurcation from periodic orbits to fully chaotic flow.'},
 'attractor_halvorsen':{title:'Halvorsen Attractor',body:'Cyclically-symmetric 3D ODE: dx/dt = −a·x − 4y − 4z − y², dy/dt = −a·y − 4z − 4x − z², dz/dt = −a·z − 4x − 4y − x². Each equation is a cyclic permutation of the others. Like the Thomas attractor, exhibits 3-fold cyclic symmetry; produces a triangular weave reminiscent of a Borromean ring projection. Halvorsen\'s cyclically symmetric attractor; Vallée et al. (2017).'},
 'attractor_dadras':{title:'Dadras Attractor',body:'3D ODE: dx/dt = y − a·x + b·y·z, dy/dt = c·y − x·z + z, dz/dt = 2·x·y − d·z, with the x·y coupling fixed at 2 and d as the z-damping. Sara Dadras and Hamid Reza Momeni (2009) introduced this as part of a parametric family designed to produce diverse chaotic regimes. Different parameter sets give attractors with strikingly different fractal dimensions and topologies.'},
@@ -51805,7 +51801,7 @@ fruit:{title:'Fruit of Life',body:'13 disjoint circles selected from the Flower 
 construction:{fruit:{exact:true,state:{flowerFigure:'fruit'},claim:{circles:13,radii:1,overlap:0,tangent:18,rotation:6},
 note:'Thirteen equal circles from the Flower of Life lattice, each touching its neighbors and overlapping none.',source:'Melchizedek (1990)'}}},
 'kolam':{key:'kolamStyle',
-info:{chokwe:{title:'Sona (Lusona)',body:'Sand drawing of the Chokwe people (Angola / DR Congo): the akwa kuta sona, masters of the tradition, trace a single unbroken line around a rectangular grid of dots while telling a story. The line must close without lifting the finger. The drawing is exactly a 45° mirror-curve billiard, and it is monolinear precisely when gcd(rows, cols) = 1; this rendering keeps cols = rows + 1 so the classic one-line "plaited mat" always closes. Documented and mathematically analyzed by Paulus Gerdes (Sona Geometry: Reflections on the Tradition of Sand Drawings in Africa South of the Equator, 1994) and Marcia Ascher (Ethnomathematics, 1991).'}},
+info:{chokwe:{title:'Sona (Lusona)',body:'Sand drawing of the Chokwe people (Angola / DR Congo): the akwa kuta sona, masters of the tradition, trace a single unbroken line around a rectangular grid of dots while telling a story. The line must close without lifting the finger. The drawing is exactly a 45° mirror-curve billiard, and it is monolinear precisely when gcd(rows, cols) = 1; it opens with cols = rows + 1, which always gives the classic one-line "plaited mat". Other values of Extra columns can take two or more lines. Documented and mathematically analyzed by Paulus Gerdes (Sona Geometry: Reflections on the Tradition of Sand Drawings in Africa South of the Equator, 1994) and Marcia Ascher (Ethnomathematics, 1991).'}},
 construction:{}},
 
 'geodesic-polyhedron':{key:'geodesicDual',member:(S)=>Math.round(S.layers||3)<=1?(S.geodesicDual?'dodecahedron':'icosahedron'):(S.geodesicDual?'goldberg':''),
@@ -51836,7 +51832,7 @@ info:{'tetrahedron':{title:'Tetrahedron',body:'The simplest convex regular polyh
 'triakis-tetrahedron':{title:'Triakis Tetrahedron',body:'Catalan solid: dual of the truncated tetrahedron. 8 vertices, 18 edges, 12 isosceles-triangle faces. Constructed by erecting a low triangular pyramid on each face of a regular tetrahedron. Eugène Catalan, "Mémoire sur la théorie des polyèdres" (1865).'},
 'rhombic-dodecahedron':{title:'Rhombic Dodecahedron',body:'Catalan solid: dual of the cuboctahedron. 14 vertices, 24 edges, 12 congruent rhombic faces. Tiles 3-space alone (one of five known isohedral parallelohedra after Fedorov). Each face is a rhombus with diagonal ratio √2:1, giving acute and obtuse angles arccos(1/3) ≈ 70.53° and arccos(−1/3) ≈ 109.47°. Constructed by erecting a square pyramid on each face of a cube. Catalan (1865).'},
 'triakis-octahedron':{title:'Triakis Octahedron',body:'Catalan solid: dual of the truncated cube. 14 vertices, 36 edges, 24 isosceles-triangle faces. Constructed by erecting a low triangular pyramid on each face of a regular octahedron. Catalan (1865).'},
-'tetrakis-hexahedron':{title:'Tetrakis Hexahedron',body:'Catalan solid: dual of the truncated octahedron. 14 vertices, 36 edges, 24 isosceles-triangle faces. Constructed by erecting a square pyramid on each face of a cube (= tetrakis cube). The Bauhinia flower icon on the Hong Kong flag is geometrically a tetrakis hexahedron. Catalan (1865).'},
+'tetrakis-hexahedron':{title:'Tetrakis Hexahedron',body:'Catalan solid: dual of the truncated octahedron. 14 vertices, 36 edges, 24 isosceles-triangle faces. Constructed by erecting a square pyramid on each face of a cube (= tetrakis cube). Catalan (1865).'},
 'deltoidal-icositetrahedron':{title:'Deltoidal Icositetrahedron',body:'Catalan solid: dual of the rhombicuboctahedron. 26 vertices, 48 edges, 24 kite faces. Each face is a "deltoid" (kite) with two short and two long edges; the long edge is about 1.29 times the short one (not the golden ratio, which belongs to the icosahedral family). Catalan (1865); also called the trapezoidal icositetrahedron.'},
 'disdyakis-dodecahedron':{title:'Disdyakis Dodecahedron',body:'Catalan solid: dual of the truncated cuboctahedron. 26 vertices, 72 edges, 48 scalene-triangle faces. Also called the hexakis octahedron, it has three distinct edge lengths. Catalan (1865).'},
 'pentagonal-icositetrahedron':{title:'Pentagonal Icositetrahedron',body:'Catalan solid: dual of the snub cube. <em>Chiral.</em> 38 vertices, 60 edges, 24 irregular-pentagonal faces. Has the same chirality as its parent snub cube; left- and right-handed forms exist. Catalan (1865).'},
@@ -51869,7 +51865,7 @@ return k===1?S.compoundOuter:({'tetrahedron|2':'stella-octangula','tetrahedron|5
 info:{'compound-ten-tetrahedra':{title:'Compound of Ten Tetrahedra',body:'Ten regular tetrahedra on the twenty vertices of a regular dodecahedron, each vertex shared by two: the compound of five tetrahedra together with its mirror image. Its symmetry is the full icosahedral group of order 120, and each tetrahedron keeps only its 12 rotations, so 120 / 12 = 10 copies. 20 vertices, 60 edges, 40 triangular faces. It is one of the five regular polyhedral compounds, with the Stella Octangula and the compounds of five tetrahedra, five cubes and five octahedra.'},
 'stella-octangula':{title:'Stella Octangula',body:'Compound of two regular tetrahedra inscribed in a cube, Kepler\'s figure from Harmonices Mundi (1619), originally illustrated in De Stella Octangula (a section of Kepler\'s 1611 Strena seu de Nive Sexangula). 8 vertices = cube vertices, partitioned into the two tetrahedra by the parity of sign₁·sign₂·sign₃. Each tetrahedron is its own dual (tetrahedra are self-dual); the two tetrahedra of the compound are mutually dual under the cube\'s central inversion. Their intersection is the regular octahedron.'},
 'compound-five-tetrahedra':{title:'Compound of Five Tetrahedra',body:'Five regular tetrahedra inscribed in a regular dodecahedron, permuted by the icosahedral rotation group A₅ (order 60); each tetrahedron is fixed by an order-12 subgroup, giving 60/12 = 5 copies. The 20 vertices of the compound are the 20 dodecahedron vertices, with each dodec vertex used by exactly 1 of the 5 tetrahedra (4 verts per tet × 5 = 20). Chiral (left- and right-handed forms are distinct under direct isometries). Edmund Hess described all five regular compounds (1876).'},
-'compound-five-cubes':{title:'Compound of Five Cubes',body:'Five cubes inscribed in a regular dodecahedron, related by the icosahedral rotation group. The 20 vertices of the compound are the 20 dodecahedron vertices, with each dodec vertex shared by exactly 2 of the 5 cubes. The compound has the same vertices as the dodecahedron but is invariant under a smaller subgroup. Edmund Hess described all five regular compounds (1876).'}},
+'compound-five-cubes':{title:'Compound of Five Cubes',body:'Five cubes inscribed in a regular dodecahedron, related by the icosahedral rotation group. The 20 vertices of the compound are the 20 dodecahedron vertices, with each dodec vertex shared by exactly 2 of the 5 cubes. The compound has the same vertices as the dodecahedron and all 120 of its symmetries. Edmund Hess described all five regular compounds (1876).'}},
 construction:{}},
 
 'polytope-4d':{key:'polytope4d',
@@ -52781,10 +52777,6 @@ _itPosition(spot,card,el,step.pl);
 
 
 function startInteractiveTour(){
-
-
-
-
 
 if(typeof _safeSetItem==='function'){ try{ _safeSetItem('reactor.onboarded','1'); }catch(_e){_swallowed('startInteractiveTour', _e);} }
 
@@ -53876,7 +53868,7 @@ id: l.id, name: l.name, visible: l.visible, opacity: l.opacity,
 blend: l.blend, transparentBg: !!l.transparentBg,
 transform: l.transform ? { ...l.transform } : undefined,
 params: _stripTransientParams(l.params), thumb: null,
-flame: i !== _activeCompLayerIdx && l.flame ? structuredClone(l.flame) : undefined,   
+flame: l.flame ? (i === _activeCompLayerIdx ? undefined : structuredClone(l.flame)) : null,   
 })),
 activeLayerIdx: _activeCompLayerIdx,
 
@@ -54057,6 +54049,31 @@ const frames=project?.keyframes || (typeof KEYFRAMES==='undefined'?[]:KEYFRAMES)
 return JSON.stringify([layers.map(l=>[l.opacity,l.transform]),frames.map(k=>k.dur)]);
 }
 let _cleanSliders=null;
+
+
+
+function _stillView(view,held,moving=new Set()){
+if((typeof _animPlaying!=='undefined' && _animPlaying) ||
+(typeof _animWasPlayingAtPause!=='undefined' && _animWasPlayingAtPause) ||
+(typeof _motionBusy!=='undefined' && _motionBusy))return null;
+const current={...view}, move=(...keys)=>keys.forEach(k=>moving.add(k));
+if(typeof colorFlowId!=='undefined' && colorFlowId)move('colorOffset');
+if(typeof juliaMorphId!=='undefined' && juliaMorphId)move('juliaReal','juliaImag');
+if(view.geoAnimate){
+if(typeof _CE_PLAYBACK_PATS!=='undefined' && _CE_PLAYBACK_PATS.has(view.pattern))move('ceIter');
+else if(held ? held.spatial : typeof _isGeo3DOr4D==='function' && _isGeo3DOr4D())move('rotX','rotY');
+else {
+move('geoRotation');
+if(view.pattern==='domain-coloring' && view.cxAnimRot)move('cxRot');
+}
+}
+for(const k of moving)delete current[k];
+if(typeof _palPreviewActive!=='undefined' && _palPreviewActive){
+if(typeof _palPreviewStash==='undefined' || _palPreviewStash===null)return null;
+current.palette=_palPreviewStash;
+}
+return current;
+}
 function _pendingCloseEdit(){
 if(((typeof _layerHistTimer!=='undefined' && _layerHistTimer) ||
 (typeof _kfHistTimer!=='undefined' && _kfHistTimer)) &&
@@ -54064,28 +54081,10 @@ _cleanSliders!==_sliderValues())return true;
 if(typeof S==='undefined')return false;
 const held=typeof _layerCloseView!=='undefined' && _layerCloseView, view=held ? held.state : S;
 if(typeof _userHasInteracted!=='undefined' && !_userHasInteracted)return false;
-if(typeof _histStateEquals!=='function' ||
-(typeof _animPlaying!=='undefined' && _animPlaying) ||
-(typeof _animWasPlayingAtPause!=='undefined' && _animWasPlayingAtPause) ||
-(typeof _motionBusy!=='undefined' && _motionBusy))return false;
+if(typeof _histStateEquals!=='function')return false;
 const baseline=_cleanView || (typeof HIST!=='undefined' && HIST[_histIdx]?.S);
-if(!baseline)return false;
-
-const current={...view};
-if(typeof colorFlowId!=='undefined' && colorFlowId)delete current.colorOffset;
-if(typeof juliaMorphId!=='undefined' && juliaMorphId){delete current.juliaReal;delete current.juliaImag;}
-if(view.geoAnimate){
-if(typeof _CE_PLAYBACK_PATS!=='undefined' && _CE_PLAYBACK_PATS.has(view.pattern))delete current.ceIter;
-else if(held ? held.spatial : typeof _isGeo3DOr4D==='function' && _isGeo3DOr4D()){delete current.rotX;delete current.rotY;}
-else {
-delete current.geoRotation;
-if(view.pattern==='domain-coloring' && view.cxAnimRot)delete current.cxRot;
-}
-}
-if(typeof _palPreviewActive!=='undefined' && _palPreviewActive){
-if(typeof _palPreviewStash==='undefined' || _palPreviewStash===null)return false;
-current.palette=_palPreviewStash;
-}
+const current=_stillView(view,held);
+if(!baseline || !current)return false;
 return !_histStateEquals(baseline,current);
 }
 function _setDocDirty(v,saved,project){
@@ -54227,8 +54226,14 @@ const stale=()=>gen!==_fileModelGen || !request();
 if(stale())return;
 const pending=()=> (typeof _layerHistTimer!=='undefined' && _layerHistTimer) ||
 (typeof _kfHistTimer!=='undefined' && _kfHistTimer);
-const changed=view=>view && typeof _histStateEquals==='function' &&
-!(typeof _layerSwapInProgress==='function' && _layerSwapInProgress()) && !_histStateEquals(view);
+
+const moving=new Set(), comparable=typeof S!=='undefined' && _stillView(S,null,moving);
+const changed=view=>{
+if(!view || typeof _histStateEquals!=='function' ||
+(typeof _layerSwapInProgress==='function' && _layerSwapInProgress()))return false;
+const now=_stillView(S,null,moving);
+return now?!_histStateEquals(view,now):!comparable;
+};
 if(pending() || (!_docDirty && changed(_cleanView))){
 if(typeof _layerHistTimer!=='undefined'){clearTimeout(_layerHistTimer);_layerHistTimer=null;}
 if(typeof _kfHistTimer!=='undefined'){clearTimeout(_kfHistTimer);_kfHistTimer=null;}
@@ -54241,7 +54246,7 @@ title:t('file.discard-title'),confirmLabel:t('file.discard-ok'),danger:true
 }))return;
 const commit=()=>{
 if(stale() || opened!==_openedProjectSeq)return;
-if(pending() || edit!==_docEditSeq || changed(consent)){showToast(t('file.open-changed'),'warning');return;}
+if(pending() || edit!==_docEditSeq || (comparable && changed(consent))){showToast(t('file.open-changed'),'warning');return;}
 try{apply();}catch(err){if(!err?.toastShown)showToast(t('file.open-failed'),'error');}
 };
 if(stale())return;
@@ -54947,7 +54952,7 @@ arr.unshift({
 id,
 name:safeName,
 thumb,
-date:new Date().toISOString().slice(0,10),
+date:_localDay(),
 mode:pressMode,
 type:pressType,
 pal:pressPal,
@@ -55027,12 +55032,18 @@ _gallerySearchT=setTimeout(renderGalleryGrid,140);
 }
 
 
+function _localDay(){ const d=new Date(); return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+
+function _galleryTypeLabel(w){ return (w.mode==='fractal'?FTYPE_LABELS:GTYPE_LABELS)[w.type]||w.type; }
+
+
 function renderGalleryGrid(){
 const arr=_galleryLoad();
 const q=(document.getElementById('gallery-search')?.value||'').toLowerCase();
 const items=q
 ?arr.filter(w=>(w.name||'').toLowerCase().includes(q)
 ||(w.type||'').toLowerCase().includes(q)
+||String(_galleryTypeLabel(w)||'').toLowerCase().includes(q)
 ||(w.pal||'').toLowerCase().includes(q))
 :arr;
 
@@ -55074,9 +55085,7 @@ empty.classList.add('is-hidden');
 
 grid.innerHTML=html.raw`${items.map(w=>{
 const modeIcon=icon(w.mode==='fractal'?'infinity':'sparkle');
-const typeLabel=w.mode==='fractal'
-?(FTYPE_LABELS[w.type]||w.type)
-:(GTYPE_LABELS[w.type]||w.type);
+const typeLabel=_galleryTypeLabel(w);
 return html`<div class="gallery-card">
       <div class="gallery-thumb-wrap">
         <img class="gallery-thumb" src="${w.thumb}" alt="${w.name}" loading="lazy">
@@ -55511,7 +55520,7 @@ const t=(v[y*N+x]-mn)/range;
 if(t<0.05)continue;
 const dist=Math.sqrt((x-N/2)**2+(y-N/2)**2);
 c.globalAlpha=Math.min(1,t*1.4)*S.strokeOpacity;
-c.fillStyle=geoElemColor(Math.round(t*1000),1000,dist,N*Math.SQRT1_2,{field:true});
+c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)),1000,dist,N*Math.SQRT1_2,{field:true});
 c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 }
 }
@@ -55880,7 +55889,7 @@ const a=A[y*N+x];
 if(a<0.02)continue;
 const dist=Math.hypot(x-N/2, y-N/2);
 c.globalAlpha=Math.min(1, a)*S.strokeOpacity;
-c.fillStyle=geoElemColor(Math.round(a*1000), 1000, dist, N*Math.SQRT1_2,{field:true});
+c.fillStyle=geoElemColor(Math.min(999,Math.round(a*1000)), 1000, dist, N*Math.SQRT1_2,{field:true});
 c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 }
 }
@@ -55953,7 +55962,7 @@ const t=(a[y*N+x]-mn)/range;
 if(t<0.05)continue;
 const dist=Math.hypot(x-N/2, y-N/2);
 c.globalAlpha=Math.min(1, t*1.2)*S.strokeOpacity;
-c.fillStyle=geoElemColor(Math.round(t*1000), 1000, dist, N*Math.SQRT1_2,{field:true});
+c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)), 1000, dist, N*Math.SQRT1_2,{field:true});
 c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 }
 }
@@ -56240,7 +56249,7 @@ const editor=document.getElementById('formula-editor-3d');
 if(editor && editor.value===S.customFormula3D) editor.value=kf.customFormula3D;
 S.customFormula3D=kf.customFormula3D;
 }
-if(kf.mode && kf.mode!==S.mode && typeof switchMode==='function') switchMode(kf.mode);
+if(kf.mode && kf.mode!==S.mode && typeof switchMode==='function') switchMode(kf.mode,null,{_skipPushState:true});   
 if(kf.mode==='fractal'){
 
 
@@ -56600,10 +56609,12 @@ S.zoom=_clampZoom(Math.exp(Math.log(Math.max(a.zoom,1e-9))+(Math.log(Math.max(b.
 
 
 
-S.centerX=lerp(a.cx,b.cx);S.centerY=lerp(a.cy,b.cy);
+const r=Math.log(Math.max(b.zoom,1e-9)/Math.max(a.zoom,1e-9)), into=r>0, near=into?b:a, far=into?a:b, u=into?1-e:e;
+const k=r?Math.expm1(u>1?Math.log(near.zoom/S.zoom):Math.abs(r)*u)/Math.expm1(Math.abs(r)):e, pan=(n,f)=>(n||0)+((f||0)-(n||0))*k;
+S.centerX=pan(near.cx,far.cx);S.centerY=pan(near.cy,far.cy);
 if(typeof a.cxStr==='string'&&typeof b.cxStr==='string'&&typeof _hiLerpStr==='function'){
-S.centerXStr=_hiLerpStr(a.cxStr,b.cxStr,e);
-S.centerYStr=_hiLerpStr(a.cyStr,b.cyStr,e);
+S.centerXStr=_hiLerpStr(near.cxStr,far.cxStr,k);
+S.centerYStr=_hiLerpStr(near.cyStr,far.cyStr,k);
 const _dx=parseFloat(S.centerXStr),_dy=parseFloat(S.centerYStr);
 if(Number.isFinite(_dx))S.centerX=_dx;
 if(Number.isFinite(_dy))S.centerY=_dy;
@@ -56715,8 +56726,8 @@ if(_animPlaying){
 
 
 const _el=(performance.now()-_animStartTime)/1000, _tot=_animTotalDuration();
-_animResumeFrom=(_el>0.05 && _el<_tot)?_el:0;
 stopAnimPlayback();
+_animResumeFrom=(_el>0.05 && _el<_tot)?_el:0;   
 _pausedPose=typeof _histEntry==='function'?_histKey(_histEntry()):null;
 }else{
 
@@ -56924,7 +56935,7 @@ const total=_animTotalDuration();
 const u=_animUI();
 if(u.progressBar)u.progressBar.style.setProperty('--progress',(total>0?Math.min(1,elapsed/total)*100:0)+'%');
 _setTextDedup(u.timeDisplay, elapsed.toFixed(1)+' / '+total.toFixed(1)+'s');
-_animScrubT=elapsed;
+_animScrubT=elapsed; if(!elapsed)_animResumeFrom=0;   
 const wrap=document.getElementById('anim-progress-wrap');
 if(wrap){
 const pct=total>0?Math.min(100,Math.round(elapsed/total*100)):0;
@@ -57050,29 +57061,29 @@ const child=(parent,type,skip=0)=>box(type,parent.start+8+skip,parent.end);
 const stsd=['trak','mdia','minf','stbl','stsd'].reduce((p,t)=>child(p,t),box('moov'));
 const avc=child(child(stsd,'avc1',8),'avcC',78);
 const description=bytes.subarray(avc.start+8,avc.end);
-if(description.length<7||description[0]!==1)return false;
+if(description.length<7||description[0]!==1)throw new Error('Invalid AVC configuration');
 const codec='avc1.'+Array.from(description.subarray(1,4),b=>b.toString(16).padStart(2,'0')).join('');
 const moof=box('moof'), run=child(child(moof,'traf'),'trun'), data=box('mdat',moof.end);
 
 const flags=view.getUint32(run.start+8);
-if((flags&0x201)!==0x201||!view.getUint32(run.start+12))return false;
+if((flags&0x201)!==0x201||!view.getUint32(run.start+12))throw new Error('Missing MP4 sample offset or size');
 const offset=moof.start+view.getInt32(run.start+16);
 const sizeAt=run.start+20+((flags&4)?4:0)+((flags&0x100)?4:0);
-if(sizeAt+4>run.end||offset<data.start+8)return false;
+if(sizeAt+4>run.end||offset<data.start+8)throw new Error('Invalid MP4 sample offset');
 const size=view.getUint32(sizeAt);
-if(!size||offset+size>data.end)return false;
-let decoded=false, failed=false, timer;
+if(!size||offset+size>data.end)throw new Error('Empty or truncated MP4 sample');
+let decoded=false, failure;
 const decoder=new VideoDecoder({
 output(frame){decoded=frame.displayWidth===320&&frame.displayHeight===180;frame.close();},
-error(){failed=true;}
+error(e){failure=e||new Error('VideoDecoder error');}
 });
 try{
 decoder.configure({codec,description});
 decoder.decode(new EncodedVideoChunk({type:'key',timestamp:0,data:bytes.subarray(offset,offset+size)}));
-await Promise.race([decoder.flush(),new Promise(resolve=>{timer=setTimeout(resolve,2500);})]);
-return decoded&&!failed;
-}finally{
-clearTimeout(timer);
+await _waitForRecorderProbe(decoder.flush(),'VideoDecoder.flush');
+if(failure||!decoded)throw failure||new Error('No decoded 320x180 frame');
+return true;
+}catch(e){throw failure||e;}finally{
 if(decoder.state!=='closed')decoder.close();
 }
 }
@@ -57212,7 +57223,7 @@ try{
 
 
 
-_rdMotion=_scaleDensitySamples((W*H)/Math.max(1,_densityScreenArea(W,H,o.liveW||W,o.liveH||H)));
+_rdMotion=_scaleDensitySamples((W*H)/Math.max(1,_densityScreenArea(W,H,o.liveW||W,o.liveH||H)),KEYFRAMES);
 
 
 
@@ -57418,9 +57429,15 @@ _runRecordAnimation(st,btn);
 }
 
 
+function _refitAfterMotionExport(){
+if(typeof _refitCanvas==='function')_refitCanvas(S.mode==='fractal'&&VIEWPORT_ASPECT_TYPES.has(S.fractalType)?'viewport':'square');
+}
+
+
 async function _runRecordAnimation(st,btn){
 _flushAutosaveBeforeMotionExport();   
 const sizeControls=typeof _captureVideoControls==='function'?_captureVideoControls('motion'):null;
+seekAnimStart();   
 _motionBusy='record';   
 
 let origW=null,origH=null,origGlW=null,origGlH=null,origGW=null,origGH=null;
@@ -57433,7 +57450,6 @@ const totalFrames=_animFrameCount(total,fps);
 
 stopAnimPlayback();
 _stopBackgroundRenderLoops();   
-seekAnimStart();
 
 
 
@@ -57469,6 +57485,7 @@ if(origGW!==null){W=origGW;H=origGH;}
 cv.classList.remove('no-pointer-events');if(glcv)glcv.classList.remove('no-pointer-events');   
 if(btn)btn.textContent='⏺ Record';
 _motionBusy='';
+_refitAfterMotionExport();
 S.flameMotionTime=0;   
 try{ scheduleRender(); }catch(_){_swallowed('_runRecordAnimation', _);}   
 }
@@ -57609,7 +57626,7 @@ let writeFailed=false;
 
 
 
-_rdPngMotion=_scaleDensitySamples((_pngExpW*_pngExpH)/Math.max(1,_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH)));
+_rdPngMotion=_scaleDensitySamples((_pngExpW*_pngExpH)/Math.max(1,_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH)),KEYFRAMES);
 
 
 
@@ -57876,6 +57893,7 @@ _motionBusy='';
 
 _rdPngMotion();   
 if(_pngOrigW!==null){cv.width=_pngOrigW;cv.height=_pngOrigH;if(glcv){glcv.width=_pngOrigGlW;glcv.height=_pngOrigGlH;}W=_pngOrigGW;H=_pngOrigGH;}
+_refitAfterMotionExport();
 cv.classList.remove('no-pointer-events');if(glcv)glcv.classList.remove('no-pointer-events');   
 S.flameMotionTime=0;   
 try{ if(typeof S!=='undefined'&&S.mode==='fractal'&&typeof renderFractal==='function'){renderFractal();}else if(typeof render==='function'){render();} }catch(_){_swallowed('recordAnimationAsPNGSequence', _);}
@@ -57966,8 +57984,8 @@ if(typeof stopTour==='function')stopTour();
 
 
 
+if(name==='julia-morph' && S.mode!=='fractal' && typeof switchMode==='function')switchMode('fractal',document.getElementById('lp-tab-fractal'));
 if(name==='julia-morph' && S.fractalType!=='julia'){
-if(S.mode!=='fractal' && typeof switchMode==='function')switchMode('fractal',document.getElementById('lp-tab-fractal'));
 const _ft=document.getElementById('fractalType');if(_ft)_ft.value='julia';
 if(typeof changeFractalType==='function')changeFractalType();
 }else if(name==='geo-bloom' && S.mode!=='geometry' && typeof switchMode==='function'){
@@ -57976,38 +57994,39 @@ switchMode('geometry',document.getElementById('lp-tab-geo'));
 const base=_kfSnapshot();
 
 
-let zooms, _ddStart;
-if(name==='deep-dive'||name==='zoom-in'||name==='zoom-out'){
+
+const zooming=name==='deep-dive'||name==='zoom-in'||name==='zoom-out', geo=S.mode==='geometry', viewZoom=base.zoom;
+let zooms, _ddStart, msg='';const fit=geo?v=>Math.max(0.2,Math.min(5,v)):v=>_clampZoom(v);
+if(geo&&name==='orbit')msg='Orbit circles a point of a fractal. A geometry pattern stays centered.';
+else if(geo&&zooming&&_rasterDrawerIgnores('geoScale'))msg='This pattern has no Scale, so it cannot zoom.';
+else if(zooming){
+if(geo)base.zoom=base.geoScale;
 const inward=name==='zoom-in';
 if(name==='deep-dive'){
-_ddStart=Math.min(0.5,Math.max(base.zoom,1e-9)/8);
-_ddStart=_clampZoom(_ddStart);
+_ddStart=Math.min(0.5,Math.max(base.zoom,1e-9)/8);_ddStart=fit(_ddStart);
 }else{
 zooms=[4,16,64].map(f=>inward?base.zoom*f:base.zoom/f);
-const end=_clampZoom(zooms[2]);
+const end=fit(zooms[2]);
 if(end!==zooms[2]){
 const ratio=end/base.zoom;
 zooms=[base.zoom*Math.cbrt(ratio),base.zoom*Math.pow(ratio,2/3),end];
 }
 }
 const target=zooms?zooms[2]:_ddStart;
-if(inward?target<=base.zoom:target>=base.zoom){
-const msg=inward?'Already at maximum zoom. Zoom out first.':'Already at minimum zoom. Zoom in first.';
-const st=document.getElementById('anim-rec-status');
-if(st)st.textContent=msg;
+if(inward?target<=base.zoom:target>=base.zoom)msg=inward?'Already at maximum zoom. Zoom out first.':'Already at minimum zoom. Zoom in first.';
+}
+if(msg){
+const st=document.getElementById('anim-rec-status');if(st)st.textContent=msg;
 if(typeof toastWarning==='function')toastWarning(msg);
 return;
 }
-}
-KEYFRAMES.length=0;
+KEYFRAMES.length=0;_animScrubT=0;
 KEYFRAMES.push({...base,dur:0,ease:'ease',label:'KF 1'});
 
 switch(name){
 case 'zoom-in':
 case 'zoom-out':{
-zooms.forEach((zoom,i)=>{
-KEYFRAMES.push({...base,zoom,dur:3,ease:'ease-in-out',label:'KF '+(i+2)});
-});
+zooms.forEach((zoom,i)=>KEYFRAMES.push({...base,zoom,dur:3,ease:'ease-in-out',label:'KF '+(i+2)}));
 break;
 }
 case 'deep-dive':{
@@ -58022,9 +58041,7 @@ break;
 }
 case 'color-wave':{
 
-[0.25,0.5,0.75,1.0].forEach((frac,i)=>{
-KEYFRAMES.push({...base,colorOffset:(base.colorOffset+frac)%1,colorCycle:(base.colorCycle||1)*1.5,dur:3,ease:'ease',label:'KF '+(i+2)});
-});
+[0.25,0.5,0.75,1.0].forEach((frac,i)=>KEYFRAMES.push({...base,colorOffset:(base.colorOffset+frac)%1,colorCycle:(base.colorCycle||1)*1.5,dur:3,ease:'ease',label:'KF '+(i+2)}));
 break;
 }
 case 'julia-morph':{
@@ -58046,7 +58063,7 @@ pts.slice(1).forEach(([dx,dy],i)=>{
 
 
 
-KEYFRAMES.push({...base,cx:base.cx+dx,cy:base.cy+dy,cxStr:String(base.cx+dx),cyStr:String(base.cy+dy),dur:2,ease:'ease-in-out',label:'KF '+(i+2)});
+KEYFRAMES.push({...base,cx:base.cx+dx,cy:base.cy+dy,cxStr:_hiNavWorldStr(base.cxStr||String(base.cx),dx),cyStr:_hiNavWorldStr(base.cyStr||String(base.cy),dy),dur:2,ease:'ease-in-out',label:'KF '+(i+2)});
 });
 break;
 }
@@ -58069,7 +58086,7 @@ default:
 
 KEYFRAMES.push({...base,zoom:base.zoom*10,dur:5,ease:'ease-in-out',label:'KF 2'});
 }
-
+if(geo&&zooming)for(const k of KEYFRAMES){k.geoScale=k.zoom;k.zoom=viewZoom;}
 _selectedKfIdx=0;
 renderKfList();
 selectKf(0);
@@ -58182,6 +58199,7 @@ return;
 }
 _flushAutosaveBeforeMotionExport();   
 const sizeControls=typeof _captureVideoControls==='function'?_captureVideoControls('exact'):null;
+seekAnimStart();   
 _motionBusy='frames';   
 
 let progressBar=null,bar=null,st=null,btn=null;
@@ -58218,19 +58236,7 @@ origGlW=glcv?glcv.width:null;origGlH=glcv?glcv.height:null;
 
 origGW=W;origGH=H;
 
-
-
-
-
-
 _stopBackgroundRenderLoops();   
-seekAnimStart();
-
-
-
-
-
-{const _st=document.getElementById('anim-rec-status'); if(_st)_st.textContent='Exporting frames…';}
 
 
 
@@ -58264,6 +58270,7 @@ if(btn){btn.disabled=false;}
 if(progressBar)progressBar.classList.add('is-hidden');
 if(bar)bar.style.setProperty('--progress','0%');
 S.flameMotionTime=0;   
+_refitAfterMotionExport();
 
 try { scheduleRender(); } catch(_) {  }
 }
@@ -58543,37 +58550,60 @@ scheduleRender();
 
 
 
-async function _recorderEncodesPlayable(mt,bitrate){
-if(typeof VideoDecoder!=='function'||typeof EncodedVideoChunk!=='function')return false;
-let stream,rc,timer;
+async function _recorderEncodesPlayable(mt,bitrate,onFailure){
+let stream,rc,failure,step='decoder support';
 try{
+if(typeof VideoDecoder!=='function')throw new Error('VideoDecoder unavailable');
+if(typeof EncodedVideoChunk!=='function')throw new Error('EncodedVideoChunk unavailable');
+step='canvas capture';
 const c=document.createElement('canvas');c.width=320;c.height=180;
 const cx=c.getContext('2d'),chunks=[];
 stream=c.captureStream(30);
+step='MediaRecorder construction';
 rc=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:bitrate||2000000});
-let failed=false;
-rc.onerror=()=>{failed=true;};
+let finish;
+const stopped=new Promise(resolve=>{finish=resolve;});
+rc.onerror=e=>{failure=e.error||new Error('MediaRecorder error');finish();};
 rc.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
-const stopped=new Promise(resolve=>{rc.onstop=()=>resolve(true);});
+rc.onstop=finish;
 
 
+step='MediaRecorder.start';
 rc.start(250);
+step='frame capture';
 const start=performance.now();
 for(let f=0;performance.now()-start<1000;f++){
-if(failed||rc.state!=='recording')return false;
+if(failure||rc.state!=='recording')throw failure||new Error('Unexpected recorder state: '+rc.state);
 cx.fillStyle='hsl('+(f*12)+',85%,50%)';cx.fillRect(0,0,320,180);
 cx.fillStyle='#fff';cx.fillRect(f*7%300,80,20,20);
 await new Promise(resolve=>setTimeout(resolve,33));
 }
+if(failure)throw failure;
+step='MediaRecorder.stop';
 rc.stop();
-if(!await Promise.race([stopped,new Promise(resolve=>{timer=setTimeout(()=>resolve(false),2500);})])||failed)return false;
+await _waitForRecorderProbe(stopped,'waiting for stop event');
+if(failure)throw failure;
+if(!chunks.length)throw new Error('No MP4 bytes received');
+step='MP4 validation';
 return await _decodeRecorderMP4(await new Blob(chunks).arrayBuffer());
-}catch(_){return false;}
-finally{
-clearTimeout(timer);
-if(rc&&rc.state==='recording')rc.stop();
+}catch(e){
+if(onFailure)onFailure(step+': '+(e?.message||String(e)));
+return false;
+}finally{
+try{if(rc&&rc.state==='recording')rc.stop();}catch(_){}
 if(stream)stream.getTracks().forEach(t=>t.stop());
 }
+}
+
+
+
+async function _waitForRecorderProbe(work,step){
+let timer;
+try{
+return await Promise.race([work,new Promise((_,reject)=>{
+timer=setTimeout(()=>reject(new Error(step+' timed out after 10 s')),10000);
+})]);
+}finally{clearTimeout(timer);}
 }
 
 let isRecording=false,mediaRecorder=null,recordedChunks=[],_recStream=null,_recBoundIsGl=null;
@@ -59114,8 +59144,8 @@ if(!cache||cache.width!==cv.width||cache.height!==cv.height||!_taCacheCurrent(ca
 return _measureScreenVideo(settings,probe,elapsed);
 }
 const {route,total,fps,size}=settings;
+seekAnimStart();   
 _motionBusy=route==='exact'?'frames':'record';
-seekAnimStart();
 const framing=_motionFraming(...size);
 W=cv.width=glcv.width=framing.w;H=cv.height=glcv.height=framing.h;
 const result=await _runFramePump({sample:probe,framing,totalSec:total,totalFrames:probe.indices.length,
@@ -59213,6 +59243,11 @@ if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',_i
 
 
 let _p4dPhase = 0, _p4dLastMs = null;
+
+const _p4dOtherLayer=()=>{
+const live=typeof _layerCloseView!=='undefined' && _layerCloseView?.state;
+return !!live && ['mode','pattern','polytope4d','rotX','rotY'].some(k=>live[k]!==S[k]);
+};
 
 
 
@@ -59482,11 +59517,11 @@ const _p4dNow=performance.now();
 if(S.geoAnimate){
 const _p4dDt=(_p4dLastMs==null)?0:Math.min(100,Math.max(0,_p4dNow-_p4dLastMs));
 _p4dPhase+=_p4dDt*0.0003*_wr;
-}else{
+}else if(typeof _exportAbortController==='undefined' || !_exportAbortController){   
 _p4dPhase=0;
 }
 _p4dLastMs=_p4dNow;
-const t=_p4dPhase;
+const t=!S.geoAnimate&&_p4dOtherLayer()?0:_p4dPhase;
 
 const cxw=Math.cos(t), sxw=Math.sin(t);
 const czw=Math.cos(t*0.6), szw=Math.sin(t*0.6);
@@ -59579,7 +59614,7 @@ const e=edges[k];
 const z1=pts2D[e[0]][2], z2=pts2D[e[1]][2];
 const depth=(z1+z2)*0.5;
 const dShade=Math.min(1, Math.max(0, (depth+1.2)/2.4));
-const bucket=Math.floor(dShade*32);
+const bucket=Math.min(31,Math.floor(dShade*32));
 if(bucket!==runBucket){
 if(path){
 
@@ -59609,7 +59644,7 @@ for(const i of hiFaces){const f=star.faces[i];c.beginPath();c.moveTo(pts2D[f[0]]
 
 if(S.fill){
 c.globalAlpha=1;
-const dotR=Math.max(1.2, S.lineWeight*0.4);
+const dotR=Math.max(1.2, S.lineWeight*0.4)*_lwK();
 const BUCKETS=Math.min(32,N);
 for(let b=0;b<BUCKETS;b++){
 const lo=Math.floor(b*N/BUCKETS), hi=Math.floor((b+1)*N/BUCKETS);
@@ -61539,6 +61574,7 @@ _replayHeldLayerSwapEvents();
 async function _wgpuBuddhaExportLayer(densScale) {
 if (!S.useWebGPU || typeof _wgpuAvailable === 'undefined' || !_wgpuAvailable || typeof _wgpu === 'undefined' || !_wgpu
 || typeof _wgpuSupportsType !== 'function' || !_wgpuSupportsType(S.fractalType) || typeof renderBuddhabrotWebGPU !== 'function') return false;
+if (_exportTransparentAlpha || _wgpuColorGateReason()) return false;   
 if (typeof _wgpuBbLimit === 'function' && _wgpuBbLimit(cv.width, cv.height, _wgpu.device.limits)) return false;
 const g = _buddhaExportSamples(S.buddhabrotSamples, densScale, 1, 20);
 const o = await _wgpuOwn('export');   
@@ -61953,7 +61989,7 @@ const json = _projectFileJSON(project);
 if (json === null) return;
 const blob = new Blob([json], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
-triggerDownload(url, 'aeon-project-' + new Date().toISOString().slice(0, 10) + '.aeon');   
+triggerDownload(url, 'aeon-project-' + _localDay() + '.aeon');   
 if(typeof _captureProjectVersion==='function')_captureProjectVersion(null,blob);
 _layerStatus('Project saved');
 }
@@ -62188,11 +62224,7 @@ const _pcy=(typeof S.centerYStr==='string'&&Number.isFinite(parseFloat(S.centerY
 if(typeof _setCenterProvenance==='function')_setCenterProvenance(_pcx,_pcy);
 }
 
-
-
-
-if(typeof _clampOpacRangeMin==='function'){_clampOpacRangeMin('Stroke');_clampOpacRangeMin('Fill');}
-if(typeof _clampOpacRangeMax==='function'){_clampOpacRangeMax('Stroke');_clampOpacRangeMax('Fill');}
+if(typeof _restoreOpacRange==='function'){_restoreOpacRange('Stroke');_restoreOpacRange('Fill');}
 
 
 
@@ -62340,6 +62372,7 @@ _activeCompLayerIdx = 0;
 const cap = (typeof _FLAME_MAX_XFORMS === 'number') ? _FLAME_MAX_XFORMS : 256;
 const _projectFlame = project.flameSystem ? _sanitiseList(project.flameSystem).slice(0, cap) : null;
 COMP_LAYERS.forEach((l, i) => {
+if (l.flame === null) return;   
 l.flame = l.flame ? _sanitiseList(l.flame).slice(0, cap) : (i === _activeCompLayerIdx || l.params.fractalType === 'fractal_flame' ? _projectFlame : null);
 });
 const _activeFlame = COMP_LAYERS[_activeCompLayerIdx].flame;
@@ -63674,6 +63707,7 @@ _pfxJob=null;_pfxOnCv=true;
 const keep=_pfxSnapWanted;_pfxSnapWanted=false;
 if(!_pfxDefers()){
 if(keep)try{_preFXSnapshot=c.getImageData(0,0,w,h);}catch(_){_preFXSnapshot=null;}
+if(S.pfxBloom)_syncBloomNote(c.canvas);
 applyPostFX(c,w,h);
 return;
 }
@@ -63728,8 +63762,8 @@ finally{_freeCanvas(work);}
 }
 function _pfxDone(c,w,h){
 _pfxJob=null;
+if(S.pfxBloom)_syncBloomNote(_pfxRawCv);
 if(_preFXSnapshot!==_pfxRawCv)_freeCanvas(_pfxRawCv);
-_syncPfxRelevance(true);
 if(_layerMoveActive)_drawLayerMoveGizmo(c,w,h);
 }
 
@@ -64061,7 +64095,7 @@ scheduleRender();
 showToast(t('postfx.cleared'));
 }
 
-function _syncPfxRelevance(settled){
+function _syncPfxRelevance(){
 const tog=(id,active)=>{
 const el=document.getElementById(id); if(!el)return;
 el.classList.toggle('is-faded',!active);
@@ -64083,22 +64117,23 @@ tog('ctrl-pfxGrainStr',!!S.pfxGrain);
 tog('ctrl-pfxCAOff',!!S.pfxCA);
 
 
-
-const note=document.getElementById('pfx-inert-note');
-if(note&&(settled||!S.pfxBloom||!_pfxDefers())){
-let msg='';
-if(S.pfxBloom){
-const peak=_pfxPeakLuma();
-const thr=(S.pfxBloomThresh!=null)?S.pfxBloomThresh:180;
-if(peak>=0&&peak<thr)msg='Nothing in this view is brighter than the bloom threshold, so bloom has no effect here. Lower the threshold or brighten the image.';
-}
-note.textContent=msg;
-note.classList.toggle('is-hidden',!msg);
-}
+if(!S.pfxBloom||!(_pfxOnCv||_pfxDefers()))_syncBloomNote();
 pfxDrawToneCurve();
 }
 
-function _pfxPeakLuma(){
+function _syncBloomNote(src){
+const note=document.getElementById('pfx-inert-note');if(!note)return;
+let msg='';
+if(S.pfxBloom){
+const peak=_pfxPeakLuma(src);
+const thr=(S.pfxBloomThresh!=null)?S.pfxBloomThresh:180;
+if(peak>=0&&peak<thr)msg='Nothing in this view is brighter than the bloom threshold, so bloom has no effect here. Lower the threshold or brighten the image.';
+}
+if(note.textContent!==msg)note.textContent=msg;
+note.classList.toggle('is-hidden',!msg);
+}
+
+function _pfxPeakLuma(src){
 try{
 
 
@@ -64107,7 +64142,7 @@ try{
 
 
 const _g=document.getElementById('glcv'), _c=document.getElementById('cv');
-const cv=(_g&&_g.classList.contains('is-shown')&&_g.width)?_g:_c;
+const cv=src||((_g&&_g.classList.contains('is-shown')&&_g.width)?_g:_c);
 if(!cv||!cv.width)return -1;
 const t=document.createElement('canvas'); t.width=64; t.height=64;
 const g=t.getContext('2d'); if(!g)return -1;
@@ -65069,26 +65104,31 @@ showToast(t('export.attractor-capped',{m:(ATTRACTOR_EXPORT_MAX_ITER/1e6).toFixed
 }
 
 
-function _densityCapNotice(){
-const ft=S.fractalType||'';
+function _densityCapNotice(ft=S.fractalType||''){
 const cap=ft==='fractal_flame'?(typeof FLAME_MAX_ITER==='number'?FLAME_MAX_ITER:0):(ft.startsWith('ifs_')&&typeof IFS_EXPORT_MAX_ITER==='number'?IFS_EXPORT_MAX_ITER:0);
 const n=ft==='fractal_flame'?S.flameIter:S.ifsIter;
 if(cap>0&&n>cap&&typeof showToast==='function')
 showToast(t(ft==='fractal_flame'?'export.flame-capped':'export.ifs-capped',{m:(cap/1e6).toFixed(0)}),'info',6000);
 }
-function _scaleDensitySamples(scale){
-const t=(typeof S!=='undefined'&&S.fractalType)||'';
+
+function _scaleDensitySamples(scale,keyframes){
+const was={},types=[(typeof S!=='undefined'&&S.fractalType)||''];
+for(const kf of keyframes||[])if(kf.mode!=='geometry'&&typeof kf.fractalType==='string')types.push(kf.fractalType);
+if(!(scale>0)||scale===1)return ()=>{};
+for(const t of types){
 let key=null,dflt=0;
 if(t==='buddhabrot'||t==='buddhabrot_anti'){key='buddhabrotSamples';dflt=800000;}
 else if(t.indexOf('ifs_')===0){key='ifsIter';dflt=0;}                 
 else if(t.indexOf('attractor_')===0){key='chaosIter';dflt=500000;}
 else if(t==='fractal_flame'){key='flameIter';dflt=1000000;}
-if(!key||!(scale>0)||scale===1)return ()=>{};
-const orig=S[key],base=orig||dflt;
+if(!key||key in was)continue;
+was[key]=S[key];
+const base=was[key]||dflt;
 if(base>0)S[key]=Math.round(base*scale);
 
-if(key==='flameIter'||key==='ifsIter')_densityCapNotice();
-return ()=>{S[key]=orig;};
+if(key==='flameIter'||key==='ifsIter')_densityCapNotice(t);
+}
+return ()=>{Object.assign(S,was);};
 }
 
 
@@ -66641,7 +66681,7 @@ const vector=_svgGeoGroupsForState(()=>_makeSVGCtxPrint(isPlotter,isMono,_vw/pw)
 if(vector.ok)patterns.push(S.pattern);
 return vector;
 },
-allowRaster:false, bgRect:!isPlotter&&!isMono
+allowRaster:false, bgRect:!isPlotter&&!isMono, blends:!isMono
 });
 if(typeof scheduleRender==='function') scheduleRender();
 if(!body){showToast(_svgRasterMsg());return;}
@@ -66649,16 +66689,19 @@ if(omitted>0&&typeof showToast==='function') showToast(t('export.svg-layers-omit
 
 
 const _transp=!isPlotter && exportTransparent;
-const bgFill=isPlotter?'white':S.bgColor;
+const bgFill=isPlotter||isMono?'white':S.bgColor;
 const _bgRect=_transp?'':`<rect x="${_vx}" y="${_vy}" width="${_vw.toFixed(1)}" height="${_vh.toFixed(1)}" fill="${bgFill}"/>\n`;
+
+
+const _ink=isPlotter||isMono;
 const title=patterns.join(' + ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const svg=`<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by Reactor ${new Date().toISOString().slice(0,10)} · ${patterns.length}-layer composite · Preset: ${_plotterPreset} -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${_vbAttr}"
   width="${pw}mm" height="${ph}mm">
 <title>${title}</title>
-${_bgRect}${_svgFrameClip(_frame)}<g clip-path="url(#aeon-frame)">
-${body}
+${_ink?_bgRect:''}${_svgFrameClip(_frame)}<g clip-path="url(#aeon-frame)">
+${_ink?'':_bgRect}${body}
 </g>
 </svg>`;
 _downloadSVG(svg,`aeon-composite-${patterns.length}layer${patterns.length===1?'':'s'}-${_plotterSize}.svg`,!omittedActive);
@@ -66682,7 +66725,7 @@ const r=_svgGeoGroupsForState(()=>_makeSVGCtxPrint(isPlotter,isMono,_vw/pw), tru
 if(!r.ok){showToast(r.reason==='dense'?_svgDenseMsg():_svgRasterMsg());return;}
 
 const _transp=!isPlotter && exportTransparent;
-const bgFill=isPlotter?'white':S.bgColor;
+const bgFill=isPlotter||isMono?'white':S.bgColor;
 
 const _bgRect=_transp?'':`<rect x="${_vx}" y="${_vy}" width="${_vw.toFixed(1)}" height="${_vh.toFixed(1)}" fill="${bgFill}"/>\n`;
 const svg=`<?xml version="1.0" encoding="UTF-8"?>
@@ -68267,9 +68310,9 @@ if(grid){
 const _vA=document.activeElement;
 const _vName=(_vA&&_vA.classList&&_vA.classList.contains('flame-var-chip'))?_vA.dataset.varName:null;
 grid.innerHTML=FLAME_VARIATIONS.map(v=>{
-const w=tf.vars[v]||0;const on=w>0?'on':'';
-const wText=w>0?`weight ${w.toFixed(3)}`:'off';
-return `<div class="flame-var-chip ${on}" role="button" tabindex="0" aria-pressed="${w>0}" title="${v}=${w.toFixed(3)}" aria-label="Variation ${v}, ${wText}" data-var-name="${v}">${v}</div>`;
+const w=tf.vars[v]||0;const on=w?'on':'';   
+const wText=w?`weight ${w.toFixed(3)}`:'off';
+return `<div class="flame-var-chip ${on}" role="button" tabindex="0" aria-pressed="${w!==0}" title="${v}=${w.toFixed(3)}" aria-label="Variation ${v}, ${wText}" data-var-name="${v}">${v}</div>`;
 }).join('');
 if(typeof _updateMathNextRow==='function')_updateMathNextRow();
 if(_vName&&typeof _restoreFocusAfterListRender==='function')
@@ -68301,7 +68344,7 @@ if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
 const tf=flameSystem[_flameActiveXform];
 if(tf.vars[name]){delete tf.vars[name]}else{tf.vars[name]=1.0}
 if(Object.keys(tf.vars).length===0){tf.vars[name]=1.0}  
-const vals=Object.values(tf.vars),s=vals.reduce((a,b)=>a+b,0)||1;
+const vals=Object.values(tf.vars),s=vals.reduce((a,b)=>a+Math.abs(b),0)||1;   
 Object.keys(tf.vars).forEach(k=>{tf.vars[k]/=s});
 
 _flameInvalidateVarKeys(tf);
@@ -68866,7 +68909,7 @@ const csAttr=xf.getAttribute('color_speed');
 if(csAttr!=null && Number.isFinite(parseFloat(csAttr))){
 colorSpeed=Math.max(0,Math.min(1,parseFloat(csAttr)));
 } else {
-colorSpeed=Math.max(0,Math.min(1,0.5+(parseFloat(xf.getAttribute('symmetry'))||0)*0.5));
+colorSpeed=Math.max(0,Math.min(1,0.5-(parseFloat(xf.getAttribute('symmetry'))||0)*0.5));
 }
 const tf={
 
@@ -68933,7 +68976,7 @@ const chaos=xf.getAttribute('chaos');
 
 
 
-if(chaos)tf.xaos=chaos.trim().split(/\s+/).map(v=>{const n=Number(v);return Number.isFinite(n)?Math.max(0,n):0;});
+if(chaos?.trim())tf.xaos=chaos.trim().split(/\s+/).map(v=>{const n=Number(v);return Number.isFinite(n)?Math.max(0,n):0;});
 
 
 
@@ -68996,6 +69039,9 @@ if(typeof _syncPaletteDisplay==='function')_syncPaletteDisplay();
 }
 let wt=system.reduce((s,t)=>s+t.w,0);if(!Number.isFinite(wt)||wt<=0)wt=1;
 system.forEach(t=>{t.w/=wt;if(!Number.isFinite(t.w))t.w=1/system.length;});
+
+const nRegular=system.filter(t=>!t.isFinal).length;
+system.forEach(t=>{while(t.xaos&&t.xaos.length<nRegular)t.xaos.push(1);});
 flameSystem=system;_flameActiveXform=0;
 }, function resyncFn(){
 
@@ -69066,7 +69112,7 @@ const coefs=`${precise(tf.a)} ${precise(tf.c)} ${precise(tf.b)} ${precise(tf.d)}
 const pa=tf.paActive && tf.pa ? tf.pa : _paIdentity();
 const post=`${precise(pa.a)} ${precise(pa.c)} ${precise(pa.b)} ${precise(pa.d)} ${precise(pa.e)} ${precise(pa.f)}`;
 const cs=precise(tf.colorSpeed??0.5,3);
-const sym=precise((tf.colorSpeed??0.5)*2-1,3);
+const sym=precise(1-(tf.colorSpeed??0.5)*2,3);
 const chaos=tf.xaos?` chaos="${tf.xaos.map(v=>precise(v,3)).join(' ')}"`:' chaos=""';
 let varAttrs='';Object.entries(tf.vars).forEach(([k,wv])=>{
 if(tf.flam3===true&&(k==='ngon_flam3'||k==='radial_blur_flam3')&&!Object.hasOwn(tf.vars,k.slice(0,-6)))k=k.slice(0,-6);
@@ -69900,6 +69946,7 @@ const img=ctx.createImageData(W,H),id=img.data,bg=hexRgb(S.bgColor),lm=Math.log(
 
 const _wp=S.colorWarp,_rep=Math.max(1,Math.min(8,S.colorRepeat||1)),_ph=S.colorPhase||0;
 const opacField=S.opacityFieldStroke&&S.opacityFieldStroke!=='constant';
+const _ff=opacField?_liveFieldFrame(W):null, _fOx=_ff?_ff.ox:0, _fW=_ff?_ff.rw:W;   
 const byDensity=S.chaosColor==='density';
 for(let i=0;i<W*H;i++){
 if(density[i]===0){if(_exportTransparentAlpha){id[i*4+3]=0;continue}id[i*4]=bg[0];id[i*4+1]=bg[1];id[i*4+2]=bg[2];id[i*4+3]=255;continue}
@@ -69921,7 +69968,7 @@ if(_rep>1)_t=((_t*_rep)%1+1)%1;
 const tc=((_t+_ph)%1+1)%1;
 const[r,g,bl,pa]=palRGBA(tc);
 let a=pa;
-if(opacField){const px=i%W,py=(i/W)|0;a=pa*_pixelAlphaField(px,py,W,H,tc);}
+if(opacField){const px=i%W,py=(i/W)|0;a=pa*_pixelAlphaField(px+_fOx,py,_fW,H,tc);}
 if(_exportTransparentAlpha){
 
 
