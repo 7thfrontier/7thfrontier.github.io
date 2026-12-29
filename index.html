@@ -802,7 +802,7 @@ dd a, .footer-coda a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.4</p>
+    <p class="hero-eyebrow">An instrument for the mathematics of form · v7.17.5</p>
     <h1>Forms<span class="ampersand">&amp;</span>fractals.</h1>
     <p class="hero-tag">Mathematicians found every figure here, some of them centuries ago. AEON draws them as exactly as their proofs allow.</p>
     <div class="hero-cta-row">
@@ -1100,7 +1100,7 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
     <p class="section-lede">The technical details: file size, renderers, formats, accessibility and what we promise about it.</p>
   </header>
   <article class="spec-card">
-    <h2>AEON · v7.17.4</h2>
+    <h2>AEON · v7.17.5</h2>
     <dl class="spec-grid">
       <dt>Form factor</dt>
       <dd><em>One HTML file</em> · ~2.4 MB · ~62 KB bundled fonts · service worker for offline · © <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a></dd>
@@ -1162,20 +1162,25 @@ v<sub>t</sub> = D<sub>v</sub>∇²v + uv² − (F + k)v</code>
 <section class="section" id="changes">
   <header class="section-header">
     <span class="section-num">§ VIII</span>
-    <h2 class="section-title">What's new<br>in 7.17.4.</h2>
-    <p class="section-lede">Unsaved work from every tab can be recovered, and older pictures open the way they were saved · 2026-12-28</p>
+    <h2 class="section-title">What's new<br>in 7.17.5.</h2>
+    <p class="section-lede">Exports match the screen, Undo works in every editor, and Bloom and angle colors are smooth · 2026-12-29</p>
   </header>
   <ul class="prose changes">
-    <li><strong>Session recovery</strong> keeps unsaved work from separate tabs. Open Layers and choose Recover saved sessions even after the reminder disappears.</li>
-    <li><strong>Older pictures</strong> open with defaults for settings added since they were saved. A rotated view no longer turns the next older picture you open.</li>
-    <li><strong>Domain Coloring</strong> keeps the background transparent in Quick and Print PNG exports when Lift to 3D and Transparent background are both on.</li>
+    <li><strong>Command-line rendering</strong> accepts <code>--type-defaults</code> with a saved project. Missing attractor coefficients, center coordinates and zoom come from the selected fractal type. Explicit values, including zero, take precedence.</li>
+    <li><strong>Undo after New</strong> brings back the previous picture and its Data Seed mappings together on the first press.</li>
+    <li><strong>Simulation framing</strong> keeps the same Gray-Scott, Gierer-Meinhardt, Life and Cyclic CA patterns as 7.17.4 in every window. The picture fills the frame. Wide windows show the middle rows and tall windows show the middle columns. If the export has a different shape, it shows the center of the visible picture. By default, a simulation layered over a fractal keeps the whole composition in view.</li>
+    <li><strong>Simulation exports</strong> keep the settled preview’s cells at any output size. Cell boundaries stay sharp. Gray-Scott and Gierer-Meinhardt interpolate the field before applying color.</li>
+    <li><strong>Command-line export</strong> waits for the drawing worker and any pending layer. If a pending export times out, the error identifies the layer and stage. Direct PNG, JPEG and WebP canvas captures reject a single solid color before writing.</li>
+    <li><strong>PNG sequences</strong> keep the frames that fit when a ZIP reaches its 4 GiB limit and report how many were saved.</li>
+    <li><strong>Fractal Flame</strong> edits have their own Undo steps. Undo preserves the preceding edit even when Auto-Cycle advances the colors between clicks.</li>
+    <li><strong>Unsaved work</strong> prompts appear above the Gallery and protect pending edits, including Data Seed text. Playback alone keeps the picture clean. Edits during playback remain recoverable.</li>
   </ul>
 </section>
 
 <footer class="footer">
   <p class="footer-mark">✦</p>
   <p class="footer-coda">© 2026 <a href="https://www.7thfrontier.com/" target="_blank" rel="noopener">7th Frontier, Inc.</a> All Rights Reserved.</p>
-  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.4</p>
+  <p class="footer-meta">Self-contained · single file · zero dependencies · v7.17.5</p>
 </footer>
 
 <script>

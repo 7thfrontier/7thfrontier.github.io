@@ -26,7 +26,7 @@ let _IT_DISPATCH = {};
 
 let IS_3D_ATTRACTORS = new Set();
 let _deriv_lorenz, _deriv_rossler, _deriv_dadras, _deriv_aizawa;
-let _deriv_halvorsen, _deriv_sprott_b, _deriv_thomas, _deriv_chen_lee, _deriv_duffing, _deriv_chua;
+let _orbitSeamMix, _deriv_halvorsen, _deriv_sprott_b, _deriv_thomas, _deriv_chen_lee, _deriv_duffing, _deriv_chua;
 
 let _map_clifford, _map_dejong, _map_hopalong, _map_henon, _map_pickover, _map_tinkerbell, _map_ikeda, _map_gumowski_mira;
 const _RK4_SCRATCH = new Float64Array(12);
@@ -156,6 +156,8 @@ function _renderAttractor(oc){
   var nIter=S.chaosIter||500000,sc=FRACTAL_VIEW_WIDTH/(Math.min(W,H)*S.zoom);  
   var a=S.chaosA,b=S.chaosB,c=S.chaosC,d=S.chaosD;
   var _ac=_acquireAccum(),density=_ac[0],colorAcc=_ac[1],maxD=0;
+  const byDensity=S.chaosColor==='density';
+  const sinAcc=byDensity?null:new Float32Array(W*H);
   var proj=S.chaosProj||'xz';
   var ft=S.fractalType;
   
@@ -211,7 +213,7 @@ function _renderAttractor(oc){
   
   var _wDuffingOriginFixed=ft==='attractor_duffing'&&Math.abs(b)<1e-9;
   if((ft==='attractor_chen_lee'||ft==='attractor_lorenz'||ft==='attractor_halvorsen'||ft==='attractor_thomas'||ft==='attractor_chua'||ft==='attractor_tinkerbell'||ft==='attractor_gumowski_mira'||_wDuffingOriginFixed) && Math.abs(x)+Math.abs(y)+Math.abs(z)<1e-9){var _wr=_wReseedICs(ft);x=_wr[0];y=_wr[1];z=_wr[2];}
-  var TAU=6.283185307;
+  var TAU=Math.PI*2;
   
   
   
@@ -302,13 +304,13 @@ function _renderAttractor(oc){
     if(_sn)_cwz=_sz/_sn;
   }
   for(var i=0;i<nIter;i++){
-    var px2d,py2d,colorT=0;
-    if(_drv){_rk4(_drv,x,y,z,dt,a,b,c,d,_rkOut);x=_rkOut[0];y=_rkOut[1];z=_rkOut[2];if(ft==='attractor_duffing'){px2d=x;py2d=y;}else{var wx,wy,wz;if(proj==='xz'){wx=x;wy=z;wz=y;}else if(proj==='xy'){wx=x;wy=y;wz=z;}else{wx=y;wy=z;wz=x;}if(_rot3D){var _ax=wx-_cX,_az=wz-_cwz,_nx=_ax*_cRY+_az*_sRY,_nz=-_ax*_sRY+_az*_cRY;px2d=_nx+_cX;py2d=(wy-_cY)*_cRX-_nz*_sRX+_cY;}else{px2d=wx;py2d=wy;}}colorT=(Math.atan2(y,x)/TAU+0.5);}
+    var px2d,py2d;
+    if(_drv){_rk4(_drv,x,y,z,dt,a,b,c,d,_rkOut);x=_rkOut[0];y=_rkOut[1];z=_rkOut[2];if(ft==='attractor_duffing'){px2d=x;py2d=y;}else{var wx,wy,wz;if(proj==='xz'){wx=x;wy=z;wz=y;}else if(proj==='xy'){wx=x;wy=y;wz=z;}else{wx=y;wy=z;wz=x;}if(_rot3D){var _ax=wx-_cX,_az=wz-_cwz,_nx=_ax*_cRY+_az*_sRY,_nz=-_ax*_sRY+_az*_cRY;px2d=_nx+_cX;py2d=(wy-_cY)*_cRX-_nz*_sRX+_cY;}else{px2d=wx;py2d=wy;}}}
     else if(_mp){
       _mp(x,y,z,a,b,c,d,_rkOut);x=_rkOut[0];y=_rkOut[1];z=_rkOut[2];
       if(_mp===_map_pickover){var wx,wy,wz;if(proj==='xz'){wx=x;wy=z;wz=y;}else if(proj==='xy'){wx=x;wy=y;wz=z;}else{wx=y;wy=z;wz=x;}if(_rot3D){var _ax=wx-_cX,_az=wz-_cwz,_nx=_ax*_cRY+_az*_sRY,_nz=-_ax*_sRY+_az*_cRY;px2d=_nx+_cX;py2d=(wy-_cY)*_cRX-_nz*_sRX+_cY;}else{px2d=wx;py2d=wy;}}
       else{px2d=x;py2d=y;}
-      colorT=(Math.atan2(y,x)/TAU+0.5);
+
     }
     else{self.postMessage({type:'error',msg:'Unknown attractor type (iteration): '+ft});return;}
     if(!isFinite(x)||!isFinite(y)||!isFinite(z)){
@@ -337,7 +339,15 @@ function _renderAttractor(oc){
     }
     if(ppx>=0&&ppx<W&&ppy>=0&&ppy<H){
       if(dbg)dbg.inBox++;
-      var idx=ppy*W+ppx;density[idx]++;colorAcc[idx]+=colorT;if(density[idx]>maxD)maxD=density[idx];
+      var idx=ppy*W+ppx;
+      density[idx]++;
+      if(sinAcc){
+        
+        const radius=Math.hypot(x,y);
+        colorAcc[idx]+=radius?x/radius:1;
+        sinAcc[idx]+=radius?y/radius:0;
+      }
+      if(density[idx]>maxD)maxD=density[idx];
     }
   }
   
@@ -350,19 +360,40 @@ function _renderAttractor(oc){
     
     var _wp=S.colorWarp,_rep=Math.max(1,Math.min(8,S.colorRepeat||1)),_ph=S.colorPhase||0;
     var _opacField=S.opacityFieldStroke&&S.opacityFieldStroke!=='constant';
-    var _byDen=S.chaosColor==='density';
+    const palettePosition=value=>{
+      let pos=((value*S.colorCycle+S.colorOffset)%1+1)%1;
+      if(_wp&&_wp!=='linear')pos=_warpT(pos,_wp,S.colorWarpAmt||1);
+      if(_rep>1)pos=((pos*_rep)%1+1)%1;
+      return ((pos+_ph)%1+1)%1;
+    };
+    const startColor=byDensity?null:palRGBA(palettePosition(0));
+    const originX=(VCX||W/2)-S.centerX/sc;
+    const originY=!is3D||(!_rot3D&&proj==='xy')?H/2-S.centerY/sc:Infinity;
     for(var ii=0;ii<W*H;ii++){
       if(density[ii]===0){dd[ii*4]=bg[0];dd[ii*4+1]=bg[1];dd[ii*4+2]=bg[2];dd[ii*4+3]=255;continue;}
       
       var brt=Math.pow(Math.log(density[ii]+1)/lm,0.5);
       
-      var raw=_byDen?Math.min(brt,0.9999):colorAcc[ii]/density[ii];
+      var raw=byDensity?Math.min(brt,0.9999):Math.atan2(sinAcc[ii],colorAcc[ii])/TAU+0.5;
       
-      var _t=((raw*S.colorCycle+S.colorOffset)%1+1)%1;
-      if(_wp&&_wp!=='linear')_t=_warpT(_t,_wp,S.colorWarpAmt||1);
-      if(_rep>1)_t=((_t*_rep)%1+1)%1;
-      var tc=((_t+_ph)%1+1)%1;
-      var rgba=palRGBA(tc),pa=rgba[3];
+      let tc=palettePosition(raw);
+      const rgba=palRGBA(tc);
+      const mix=byDensity?0:_orbitSeamMix(raw,ii%W+0.5-originX,Math.floor(ii/W)+0.5-originY);
+      if(mix){
+        for(let channel=0;channel<4;channel++)rgba[channel]+=(startColor[channel]-rgba[channel])*mix;
+      }
+      
+      
+      if(!byDensity){
+        const m=Math.hypot(colorAcc[ii],sinAcc[ii])/density[ii];
+        if(m<0.02){
+          const u=Math.max(0,(m-0.0001)/0.0199), weight=u*u*(3-2*u);
+          const pos=palettePosition(Math.min(brt,0.9999)), fallback=palRGBA(pos);
+          for(let c=0;c<4;c++)rgba[c]=fallback[c]+(rgba[c]-fallback[c])*weight;
+          tc=pos+(tc-pos)*weight;
+        }
+      }
+      const pa=rgba[3];
       var a=pa;
       if(_opacField){var px=ii%W,py=(ii/W)|0;a=pa*_pixelAlphaField(px+VTX,py,VFW||W,H,tc);}
       var nR=rgba[0]*brt|0,nG=rgba[1]*brt|0,nB=rgba[2]*brt|0;
@@ -569,6 +600,7 @@ self.onmessage = function(e){
     _deriv_sprott_b = self._deriv_sprott_b;
     _deriv_thomas = self._deriv_thomas;
     _deriv_chen_lee = self._deriv_chen_lee;
+    _orbitSeamMix = self._orbitSeamMix;
     _deriv_duffing = self._deriv_duffing;
     _deriv_chua = self._deriv_chua;
     _map_clifford = self._map_clifford;

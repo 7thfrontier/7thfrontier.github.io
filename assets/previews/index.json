@@ -5,61 +5,61 @@
     120
   ],
   "canvas": "1440x900",
-  "totalBytes": 495250,
+  "totalBytes": 510592,
   "entries": [
     {
       "mode": "fractal",
       "type": "attractor_aizawa",
       "file": "fractal-attractor_aizawa.jpg",
-      "bytes": 2220
+      "bytes": 2238
     },
     {
       "mode": "fractal",
       "type": "attractor_chen_lee",
       "file": "fractal-attractor_chen_lee.jpg",
-      "bytes": 1664
+      "bytes": 1644
     },
     {
       "mode": "fractal",
       "type": "attractor_chua",
       "file": "fractal-attractor_chua.jpg",
-      "bytes": 2267
+      "bytes": 2169
     },
     {
       "mode": "fractal",
       "type": "attractor_clifford",
       "file": "fractal-attractor_clifford.jpg",
-      "bytes": 2284
+      "bytes": 2281
     },
     {
       "mode": "fractal",
       "type": "attractor_dadras",
       "file": "fractal-attractor_dadras.jpg",
-      "bytes": 1918
+      "bytes": 1884
     },
     {
       "mode": "fractal",
       "type": "attractor_dejong",
       "file": "fractal-attractor_dejong.jpg",
-      "bytes": 3613
+      "bytes": 3591
     },
     {
       "mode": "fractal",
       "type": "attractor_duffing",
       "file": "fractal-attractor_duffing.jpg",
-      "bytes": 1814
+      "bytes": 1796
     },
     {
       "mode": "fractal",
       "type": "attractor_gumowski_mira",
       "file": "fractal-attractor_gumowski_mira.jpg",
-      "bytes": 2011
+      "bytes": 2003
     },
     {
       "mode": "fractal",
       "type": "attractor_halvorsen",
       "file": "fractal-attractor_halvorsen.jpg",
-      "bytes": 2640
+      "bytes": 2555
     },
     {
       "mode": "fractal",
@@ -71,49 +71,49 @@
       "mode": "fractal",
       "type": "attractor_hopalong",
       "file": "fractal-attractor_hopalong.jpg",
-      "bytes": 3930
+      "bytes": 3901
     },
     {
       "mode": "fractal",
       "type": "attractor_ikeda",
       "file": "fractal-attractor_ikeda.jpg",
-      "bytes": 1807
+      "bytes": 1798
     },
     {
       "mode": "fractal",
       "type": "attractor_lorenz",
       "file": "fractal-attractor_lorenz.jpg",
-      "bytes": 2359
+      "bytes": 2346
     },
     {
       "mode": "fractal",
       "type": "attractor_pickover",
       "file": "fractal-attractor_pickover.jpg",
-      "bytes": 1551
+      "bytes": 1554
     },
     {
       "mode": "fractal",
       "type": "attractor_rossler",
       "file": "fractal-attractor_rossler.jpg",
-      "bytes": 1983
+      "bytes": 1954
     },
     {
       "mode": "fractal",
       "type": "attractor_sprott_b",
       "file": "fractal-attractor_sprott_b.jpg",
-      "bytes": 3439
+      "bytes": 3379
     },
     {
       "mode": "fractal",
       "type": "attractor_thomas",
       "file": "fractal-attractor_thomas.jpg",
-      "bytes": 3402
+      "bytes": 3384
     },
     {
       "mode": "fractal",
       "type": "attractor_tinkerbell",
       "file": "fractal-attractor_tinkerbell.jpg",
-      "bytes": 1225
+      "bytes": 1220
     },
     {
       "mode": "fractal",
@@ -407,7 +407,7 @@
       "mode": "geometry",
       "type": "cyclic-ca",
       "file": "geometry-cyclic-ca.jpg",
-      "bytes": 7444
+      "bytes": 11476
     },
     {
       "mode": "geometry",
@@ -485,7 +485,7 @@
       "mode": "geometry",
       "type": "gierer-meinhardt",
       "file": "geometry-gierer-meinhardt.jpg",
-      "bytes": 6586
+      "bytes": 13124
     },
     {
       "mode": "geometry",
@@ -503,7 +503,7 @@
       "mode": "geometry",
       "type": "gray-scott",
       "file": "geometry-gray-scott.jpg",
-      "bytes": 3689
+      "bytes": 6018
     },
     {
       "mode": "geometry",
@@ -581,7 +581,7 @@
       "mode": "geometry",
       "type": "life-like-ca",
       "file": "geometry-life-like-ca.jpg",
-      "bytes": 5216
+      "bytes": 8054
     },
     {
       "mode": "geometry",
@@ -797,7 +797,7 @@
       "mode": "geometry",
       "type": "voronoi",
       "file": "geometry-voronoi.jpg",
-      "bytes": 2724
+      "bytes": 2759
     },
     {
       "mode": "geometry",

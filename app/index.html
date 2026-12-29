@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-V3NKJC7Gat/l2PLMN9RaVuBNjclG9FteKp8kEIQB6Rg='; font-src 'self'; script-src 'self' 'sha256-Q1XzHV4YF+56euk/4JH5verzYk7OeP46wmgrCuHAxsw=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-fGDwyisaQTpvR/apfxOxrQvhXWPhf663oY+jwPEruYw=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -1194,6 +1194,7 @@
         }
         .modal-overlay{display:none;position:fixed;inset:0;z-index:var(--z-overlay-low);background:var(--modal-overlay-bg);align-items:center;justify-content:center}
         .modal-overlay.open{display:flex}
+        #confirm-dialog-modal{z-index:var(--z-overlay-top)}
         
         .modal{background:var(--modal-bg);border:1px solid var(--modal-border);border-radius:var(--modal-radius);padding:var(--modal-padding);width:420px;max-width:calc(100vw - 32px);max-height:min(90vh, calc(100vh - 32px));overflow-y:auto;overscroll-behavior:contain;box-shadow:var(--modal-shadow);position:relative}
         
@@ -4450,12 +4451,12 @@
 
 
 
-<!-- build: e0e892b0ae23 -->
+<!-- build: 3b5bb47c21b0 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.17.4
+ * AEON -- Universal Dynamics Reactor v7.17.5
  * Proprietary. See LICENSE for terms.
  */
 
@@ -5095,6 +5096,8 @@ t=_resolveColorT(idx,total,dist,maxDist,geoColorFieldActive(),opts);
 
 t=_fieldT(idx,total,dist,maxDist,f,Object.assign({},opts,{gen:_opacGenParams()}));
 }
+const tracks=f==='palette'&&geoColorFieldActive()==='angular';
+const mix=f==='angular'?_angularMix(t):tracks?_angularMix(_fieldT(idx,total,dist,maxDist,'angular',opts)):0;
 t=_warpT(t,(S&&S.opacityWarpStroke)||'linear',(S&&S.opacityWarpAmt)||1);
 const ph=(S&&S.opacityPhaseStroke)||0;
 
@@ -5102,6 +5105,10 @@ const ph=(S&&S.opacityPhaseStroke)||0;
 
 t = t + ph;
 t = t<0?0:t>1?1:t;
+if(mix){
+const start=tracks?_warpT(_resolveColorT(0,1,0,1,'angular',{angle:-Math.PI}),S.opacityWarpStroke,S.opacityWarpAmt):0;
+t+=(Math.max(0,Math.min(1,start+ph))-t)*mix;
+}
 const v=mn+(mx-mn)*t;
 return v<0?0:v>1?1:v;
 }
@@ -5155,10 +5162,12 @@ default:
 t=0;
 }
 if(t<0)t=0;else if(t>1)t=1;
+const mix=f==='angular'?_angularMix(t,dx,dy):0;
 t=_warpT(t,(S&&S.opacityWarpStroke)||'linear',(S&&S.opacityWarpAmt)||1);
 const ph=(S&&S.opacityPhaseStroke)||0;
 t=t+ph;
 if(t<0)t=0;else if(t>1)t=1;
+if(mix)t+=(Math.max(0,Math.min(1,ph))-t)*mix;
 const v=mn+(mx-mn)*t;
 return v<0?0:v>1?1:v;
 }
@@ -5182,14 +5191,42 @@ t=_resolveColorT(idx,total,dist,maxDist,geoColorFieldActive(),opts);
 
 t=_fieldT(idx,total,dist,maxDist,f,Object.assign({},opts,{gen:_opacGenParams()}));
 }
+const tracks=f==='palette'&&geoColorFieldActive()==='angular';
+const mix=f==='angular'?_angularMix(t):tracks?_angularMix(_fieldT(idx,total,dist,maxDist,'angular',opts)):0;
 t=_warpT(t,(S&&S.opacityWarpFill)||'linear',(S&&S.opacityWarpAmt)||1);
 const ph=(S&&S.opacityPhaseFill)||0;
 
 
 t = t + ph;
 t = t<0?0:t>1?1:t;
+if(mix){
+const start=tracks?_warpT(_resolveColorT(0,1,0,1,'angular',{angle:-Math.PI}),S.opacityWarpFill,S.opacityWarpAmt):0;
+t+=(Math.max(0,Math.min(1,start+ph))-t)*mix;
+}
 const v=mn+(mx-mn)*t;
 return v<0?0:v>1?1:v;
+}
+
+
+
+function _angularStart(){return 1-0.02;}
+function _angularRadius(){return 16;}
+function _angularMix(turn,dx,dy){
+const edge=_angularStart();
+const u=turn<=edge?0:(turn-edge)/(1-edge);
+const arc=u*u*(3-2*u);
+
+
+if(dx===undefined||Math.abs(dy)>=_angularRadius())return arc;
+const v=Math.min(1,Math.hypot(Math.max(0,dx),dy)/_angularRadius());
+return Math.max(arc,1-v*v*(3-2*v));
+}
+function _angularRGBA(rgba,idx,total,opts,legible){
+const mix=_angularMix(_fieldT(idx,total,0,1,'angular',opts));
+if(!mix)return rgba;
+const t=_resolveColorT(0,1,0,1,'angular',{angle:-Math.PI});
+const start=palRGBA(legible?_legibleT(t):t);
+return rgba.map((v,i)=>i===3?v+(start[i]-v)*mix:Math.round(v+(start[i]-v)*mix));
 }
 
 
@@ -6691,8 +6728,10 @@ else if(_oMode===6){const a=(Math.floor(fy)*7919+Math.floor(fx)+1)*_oNoise;const
 else if(_oMode===7){const ang=_oAxis*0.0174533;t=0.5+0.5*((dxp*Math.cos(ang)+dyp*Math.sin(ang))/maxR);}
 else if(_oMode===8)t=((((fx-0.5)+(fy-0.5))/(_dzFw+h))%1+1)%1;   
 t=Math.max(0,Math.min(1,t));
+const mix=_oMode===4?_angularMix(t,dxp,dyp):0;
 if(_oWarpName!=='linear')t=_warpT(t,_oWarpName,_oWarpAmt);
 t=Math.max(0,Math.min(1,t+_oPhase));
+if(mix)t+=(Math.max(0,Math.min(1,_oPhase))-t)*mix;
 return Math.max(0,Math.min(1,_oMin+(_oMax-_oMin)*t));
 }
 const _icSolid=(S.interiorColor&&S.interiorColor.length===3)?S.interiorColor:[10,0,16];
@@ -7595,7 +7634,6 @@ _floatPoolBytes += buf.byteLength;
 
 
 
-
 const _U8C_POOL_TOTAL_CAP_BYTES = 128 * 1024 * 1024;  
 const _U8C_POOL_SIZE_CAP_BYTES  = 64 * 1024 * 1024;   
 const _U8C_POOL_PER_SIZE        = 2;                   
@@ -7647,7 +7685,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.17.4';
+const APP_VERSION='7.17.5';
 
 
 
@@ -7656,10 +7694,10 @@ const APP_VERSION='7.17.4';
 
 
 
-const MISSION_BUILD_HASH='e0e892b0ae23';
-const MISSION_GIT_SHA='aa2a0d1a8aae0f35d65948abe7d5037c07fa8a0a';
+const MISSION_BUILD_HASH='3b5bb47c21b0';
+const MISSION_GIT_SHA='e7a0be891f723f754807d326831cd37b2a4bbbe7';
 
-const MISSION_RENDER_HASH='d4937894ddd1';
+const MISSION_RENDER_HASH='dce084c6e1cf';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -11868,7 +11906,8 @@ return`rgba(${c[0]},${c[1]},${c[2]},${sa.toFixed(4)})`;
 const t0=_resolveColorT(idx,total,dist,maxDist,field0,opts), t=(opts&&opts.field)?t0:_legibleT(t0);
 
 
-const[r,g,b,pa]=palRGBA(t);
+const rgba=palRGBA(t);
+const[r,g,b,pa]=field0==='angular'?_angularRGBA(rgba,idx,total,opts,!(opts&&opts.field)):rgba;
 const sa=_strokeAlphaField(idx,total,dist,maxDist,opts);
 const a=pa*sa;
 return a>=0.999?`rgb(${r},${g},${b})`:`rgba(${r},${g},${b},${a.toFixed(4)})`;
@@ -11891,7 +11930,8 @@ const c=_bgIsDark()?[128,144,160]:[96,112,128];
 return`rgba(${c[0]},${c[1]},${c[2]},${(fo*ff).toFixed(4)})`;
 }
 const t=_resolveColorT(idx,total,dist,maxDist,field0,opts);
-const[r,g,b,pa]=palRGBA(t);
+const rgba=palRGBA(t);
+const[r,g,b,pa]=field0==='angular'?_angularRGBA(rgba,idx,total,opts,false):rgba;
 return`rgba(${r},${g},${b},${(fo*ff*pa).toFixed(4)})`;
 }
 
@@ -12007,7 +12047,7 @@ function project(x,y,z,bR){const d=3.5,sc=d/(d+z)*bR*2;return[x*sc,y*sc,z]}
 
 
 
-function renderGeometry(){
+function renderGeometry(view){
 const c=ctx,w=W,h=H,bR=Math.min(w,h)*.15;
 
 
@@ -12023,7 +12063,7 @@ c.globalAlpha=S.strokeOpacity;
 const gi=S.glowIntensity;
 if(S.glow&&gi>0){c.shadowBlur=S.lineWeight*6*gi*(Math.min(w,h)/CANVAS_SIZE);c.shadowColor=accentColor()}else c.shadowBlur=0;
 _drawGeoGuides(c,bR);
-_drawGeomWithMirrors(c,bR);
+_drawGeomWithMirrors(c,bR,view);
 c.restore();
 }
 
@@ -16535,7 +16575,9 @@ if(po&&po.open&&typeof pfxPreviewUpdate==='function')pfxPreviewUpdate();
 
 
 function triggerDownload(url,fn){
-const a=document.createElement('a');a.download=fn;a.href=url;a.click();
+
+try{const a=document.createElement('a');a.download=fn;a.href=url;a.click();}
+catch(err){URL.revokeObjectURL(url);throw err;}
 
 
 
@@ -16645,6 +16687,7 @@ const dpi=(typeof _exportResolvedDPI!=='undefined' && _exportResolvedDPI) || (S&
 finalBlob=await stampJPEGDensity(blob,dpi);
 finalBlob=new Blob([injectJPEGComment(new Uint8Array(await finalBlob.arrayBuffer()),_exportProvenanceText(oc.width+'x'+oc.height))],{type:'image/jpeg'});
 }
+_checkAbort(signal);
 const url = URL.createObjectURL(finalBlob);
 const ext = format === 'jpeg' ? 'jpg' : format;
 triggerDownload(url, fname + '.' + ext);   
@@ -16715,6 +16758,7 @@ if (status) status.textContent=`Encoding TIFF… ${pct}%`;
 
 await new Promise(r=>setTimeout(r,0));
 }
+_checkAbort(signal);
 const url=URL.createObjectURL(new Blob([buf],{type:'image/tiff'}));
 triggerDownload(url,fn+'.tif');   
 }
@@ -18284,20 +18328,20 @@ else row[(cols/2)|0]=1;
 return row;
 }
 
-function _lifeRun(N,gens,seed,b,s,c,p,q,stop){
+function _lifeRun(N,gens,seed,b,s,c,p,q,stop,rows=N){
 const B=new Uint8Array(9),K=new Uint8Array(9);for(const n of b)B[n]=1;for(const n of s)K[n]=1;
-let cur=new Uint8Array(N*N),nxt=new Uint8Array(N*N);
+let cur=new Uint8Array(N*rows),nxt=new Uint8Array(N*rows);
 const rng=mulberry32(seed);
 for(let i=0;i<cur.length;i++)cur[i]=rng()<p?1:0;
-const accum=new Float32Array(N*N);
+const accum=new Float32Array(N*rows);
 for(let g=0;g<gens;g++){
 const a=q===1?(g+1)/gens:Math.round((g+1)*q/gens);
-for(let y=0;y<N;y++){
+for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 let n=0;
 for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
 if(dx===0&&dy===0)continue;
-if(cur[((y+dy+N)%N)*N+((x+dx+N)%N)]===1)n++;
+if(cur[((y+dy+rows)%rows)*N+((x+dx+N)%N)]===1)n++;
 }
 const i=y*N+x,st=cur[i];
 const v=st===0?B[n]:st===1?(K[n]?1:(c>2?2:0)):(st+1<c?st+1:0);
@@ -18316,7 +18360,19 @@ return accum;
 
 
 
-function _gsSeed(u,v,N,seed){
+function _gsSeed(u,v,N,seed,rows){
+
+
+if(rows){
+const rng=mulberry32(seed), nx=Math.ceil(N/52), ny=Math.ceil(rows/52);
+for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+const cx=Math.floor((i+0.2+0.6*rng())*N/nx), cy=Math.floor((j+0.2+0.6*rng())*rows/ny);
+for(let y=Math.max(0,cy-8);y<Math.min(rows,cy+8);y++)for(let x=Math.max(0,cx-8);x<Math.min(N,cx+8);x++){
+u[y*N+x]=0.5+rng()*0.1;v[y*N+x]=0.25+rng()*0.1;
+}
+}
+return;
+}
 const rng=mulberry32(seed), rad=Math.max(2,(N/20)|0);
 for(let p=0;p<10;p++){
 const cx=(((p&1)*0.5+0.1+0.3*rng())*N)|0, cy=((((p>>1)&1)*0.5+0.1+0.3*rng())*N)|0;
@@ -18400,17 +18456,17 @@ ${mulberry32.toString()}
 ${_caInitialRow.toString()}
 ${_gsSeed.toString()}
 function computeGrayScott(opts){
-  const N=opts.N, F=opts.F, k=opts.k, steps=opts.steps, seed=opts.seed;
+  const N=opts.N, rows=opts.rows||N, F=opts.F, k=opts.k, steps=opts.steps, seed=opts.seed;
   const Du=0.16, Dv=0.08;
-  const u=new Float32Array(N*N), v=new Float32Array(N*N);
+  const u=new Float32Array(N*rows), v=new Float32Array(N*rows);
   for(let i=0;i<u.length;i++){u[i]=1;v[i]=0}
-  _gsSeed(u,v,N,seed);   
-  const u2=new Float32Array(N*N), v2=new Float32Array(N*N);
+  _gsSeed(u,v,N,seed,rows===N?undefined:rows);   
+  const u2=new Float32Array(N*rows), v2=new Float32Array(N*rows);
   for(let s=0;s<steps;s++){
-    for(let y=0;y<N;y++){
+    for(let y=0;y<rows;y++){
       for(let x=0;x<N;x++){
         const i=y*N+x;
-        const xm=(x-1+N)%N, xp=(x+1)%N, ym=(y-1+N)%N, yp=(y+1)%N;
+        const xm=(x-1+N)%N, xp=(x+1)%N, ym=(y-1+rows)%rows, yp=(y+1)%rows;
         const lu=u[ym*N+x]+u[yp*N+x]+u[y*N+xm]+u[y*N+xp]-4*u[i];
         const lv=v[ym*N+x]+v[yp*N+x]+v[y*N+xm]+v[y*N+xp]-4*v[i];
         const uvv=u[i]*v[i]*v[i];
@@ -18424,7 +18480,7 @@ function computeGrayScott(opts){
 }
 ${_lifeRun.toString()}
 function computeLifeLike(opts){
-  return {accum:_lifeRun(opts.N,opts.gens,opts.seed,opts.b,opts.s,opts.c,opts.p,opts.q).buffer};
+  return {accum:_lifeRun(opts.N,opts.gens,opts.seed,opts.b,opts.s,opts.c,opts.p,opts.q,undefined,opts.rows).buffer};
 }
 function computeElementaryCA(opts){
   const rule=opts.rule|0, rows=opts.rows|0, cols=opts.cols|0;
@@ -22446,7 +22502,7 @@ if(disp)disp.textContent=`c = ${rc.toFixed(3)} ${ic>=0?'+':''}${ic.toFixed(3)}i`
 
 
 function _initGeoWorker(){
-if(_geoWorker){return} 
+if(_geoWorker)return; 
 if(typeof OffscreenCanvas==='undefined'){
 console.info('Reactor: OffscreenCanvas unavailable — geometry on main thread');
 return;
@@ -22499,7 +22555,7 @@ accentColor,palCSS,
 
 
 
-_warpT,_fieldNoise01,_fieldT,_resolveColorT,_strokeAlphaField,_fillAlphaField,_pixelAlphaField,
+_angularStart,_angularRadius,_angularMix,_angularRGBA,_warpT,_fieldNoise01,_fieldT,_resolveColorT,_strokeAlphaField,_fillAlphaField,_pixelAlphaField,
 
 
 
@@ -22582,7 +22638,7 @@ _buildApolloGeometry,drawApollonian,
 
 
 drawHilbertCurve,drawPythagorasTree,
-drawChladni,drawVoronoi,drawLSystem,drawPhyllotaxis,
+drawChladni,_simulationFrame,drawVoronoi,drawLSystem,drawPhyllotaxis,
 drawTruchet,_pentagonFromEdge,drawGirih,
 
 
@@ -22817,11 +22873,12 @@ return;
 
 const helperBundleStr = [
 hexRgb, _palCacheRgb, _palCacheAlpha, palRGB, palAlpha, palRGBA,
-_warpT, _fieldNoise01, _pixelAlphaField, mulberry32,
+_angularStart, _angularRadius, _angularMix, _warpT, _fieldNoise01, _pixelAlphaField, mulberry32,
 _deriv_lorenz, _deriv_rossler, _deriv_dadras, _deriv_aizawa,
 _deriv_halvorsen, _deriv_sprott_b, _deriv_thomas, _deriv_chen_lee, _deriv_duffing, _deriv_chua,
 
 _map_clifford, _map_dejong, _map_hopalong, _map_henon, _map_pickover, _map_tinkerbell, _map_ikeda, _map_gumowski_mira,
+_orbitSeamMix,
 
 
 
@@ -26626,10 +26683,13 @@ en: {
 'file.save-playing':          'Pause keyframe playback before saving.',
 'file.save-busy':             'A composite or export is running. Save when it finishes.',
 'layer.flatten-busy':         'Compositing layers. Try again when it finishes.',
+'file.replace-body':          'This will replace the current picture. Cancel to save your changes first.',
+'file.replace-ok':            'Replace picture',
 'file.discard-body':          'Opening another project discards unsaved changes and clears Undo. Cancel to save your work first.',
 'file.discard-title':         'Discard unsaved changes?',
 'file.discard-ok':            'Discard and open',
 'file.open-changed':          'Your picture changed. Open the file again to replace it.',
+'file.newer-version':         'A newer version of Reactor saved this project. Some settings may be missing. Save a copy under a different name to keep the original.',
 'file.open-failed':           'Could not open that project file.',
 'file.permission-denied':     'Permission to read that file was denied.',
 'file.recents-unavailable':   'Open Recent is unavailable; storage is disabled or unreachable.',
@@ -29406,6 +29466,7 @@ const GL_VERT=`#version 300 es
 in vec2 a_pos;
 void main(){gl_Position=vec4(a_pos,0,1);}`;
 
+
 const GL_FRAG=`#version 300 es
 precision highp float;
 const float PI=3.14159265358979;
@@ -29588,7 +29649,7 @@ float _pixelAlpha(vec2 fragCoord, float colourT){
   if(u_opacityMode==1)t=fract(colourT);                    
   else if(u_opacityMode==2)t=fc.x/max(1.0,res.x-1.0); 
   else if(u_opacityMode==3)t=length(d)/maxR;                
-  else if(u_opacityMode==4)t=atan(d.y,d.x)/6.28318530718+0.5; 
+  else if(u_opacityMode==4)t=all(equal(d,vec2(0.0)))?0.0:atan(d.y,d.x)/6.28318530718+0.5; 
   else if(u_opacityMode==5){                                
     float B=max(2.0,min(32.0,u_colorBands));
     float u=length(d)/maxR;
@@ -29599,8 +29660,10 @@ float _pixelAlpha(vec2 fragCoord, float colourT){
     t=0.5+0.5*((d.x*cos(ang)+d.y*sin(ang))/maxR);
   } else if(u_opacityMode==8)t=mod(((fc.x-0.5)+(fc.y-0.5))/(res.x+res.y),1.0); 
   t=clamp(t,0.0,1.0);
+  float rawTurn=t;
   if(u_opacityWarp!=0)t=_warpA(t);
   t=clamp(t+u_opacityPhase,0.0,1.0);
+  if(u_opacityMode==4)t=mix(t,clamp(u_opacityPhase,0.0,1.0),max(smoothstep(0.98,1.0,rawTurn),1.0-smoothstep(0.0,16.0,length(vec2(max(d.x,0.0),d.y)))));
   return clamp(u_opacityRange.x+(u_opacityRange.y-u_opacityRange.x)*t,0.0,1.0);
 }
 bool _inSetPx=false;
@@ -30469,14 +30532,16 @@ float _pixelAlpha3(vec2 fragCoord, float colourT){
   if(u_opacityMode==1)t=fract(colourT);
   else if(u_opacityMode==2)t=fragCoord.x/max(1.0,res.x-1.0);
   else if(u_opacityMode==3)t=length(d)/maxR;
-  else if(u_opacityMode==4)t=atan(d.y,d.x)/6.28318530718+0.5;
+  else if(u_opacityMode==4)t=all(equal(d,vec2(0.0)))?0.0:atan(d.y,d.x)/6.28318530718+0.5;
   else if(u_opacityMode==5){float B=max(2.0,min(32.0,u_colorBands));float u=length(d)/maxR;t=min(B-1.0,floor(u*B))/max(1.0,B-1.0);}
   else if(u_opacityMode==6)t=_gpuNoise3(floor(fragCoord.y)*7919.0+floor(fragCoord.x));
   else if(u_opacityMode==7){float ang=radians(u_colorAxisAngle);t=0.5+0.5*((d.x*cos(ang)+d.y*sin(ang))/maxR);}
   else if(u_opacityMode==8)t=mod(((fragCoord.x-0.5)+(fragCoord.y-0.5))/(res.x+res.y),1.0); 
   t=clamp(t,0.0,1.0);
+  float rawTurn=t;
   if(u_opacityWarp!=0)t=_warpA3(t);
   t=clamp(t+u_opacityPhase,0.0,1.0);
+  if(u_opacityMode==4)t=mix(t,clamp(u_opacityPhase,0.0,1.0),max(smoothstep(0.98,1.0,rawTurn),1.0-smoothstep(0.0,16.0,length(vec2(max(d.x,0.0),d.y)))));
   return clamp(u_opacityRange.x+(u_opacityRange.y-u_opacityRange.x)*t,0.0,1.0);
 }
 
@@ -30795,14 +30860,16 @@ float _dzAlpha(float colourT){
   if(u_opacityMode==1)t=fract(colourT);
   else if(u_opacityMode==2)t=_fc.x/max(1.0,_R.x-1.0);
   else if(u_opacityMode==3)t=length(d)/maxR;
-  else if(u_opacityMode==4)t=atan(d.y,d.x)/6.28318530718+0.5;
+  else if(u_opacityMode==4)t=all(equal(d,vec2(0.0)))?0.0:atan(d.y,d.x)/6.28318530718+0.5;
   else if(u_opacityMode==5){float B=max(2.0,min(32.0,u_colorBands));float u=length(d)/maxR;t=min(B-1.0,floor(u*B))/max(1.0,B-1.0);}
   else if(u_opacityMode==6)t=_dzNoise(floor(_fc.y)*7919.0+floor(_fc.x));
   else if(u_opacityMode==7){float ang=radians(u_colorAxisAngle);t=0.5+0.5*((d.x*cos(ang)+d.y*sin(ang))/maxR);}
   else if(u_opacityMode==8)t=mod(((_fc.x-0.5)+(_fc.y-0.5))/(_R.x+_R.y),1.0); 
   t=clamp(t,0.0,1.0);
+  float rawTurn=t;
   if(u_opacityWarp!=0)t=_dzWarp(t);
   t=clamp(t+u_opacityPhase,0.0,1.0);
+  if(u_opacityMode==4)t=mix(t,clamp(u_opacityPhase,0.0,1.0),max(smoothstep(0.98,1.0,rawTurn),1.0-smoothstep(0.0,16.0,length(vec2(max(d.x,0.0),d.y)))));
   return clamp(u_opacityRange.x+(u_opacityRange.y-u_opacityRange.x)*t,0.0,1.0);
 }
 
@@ -31084,14 +31151,16 @@ float _dz2Alpha(float colourT){
   if(u_opacityMode==1)t=fract(colourT);
   else if(u_opacityMode==2)t=_fc.x/max(1.0,_R.x-1.0);
   else if(u_opacityMode==3)t=length(d)/maxR;
-  else if(u_opacityMode==4)t=atan(d.y,d.x)/6.28318530718+0.5;
+  else if(u_opacityMode==4)t=all(equal(d,vec2(0.0)))?0.0:atan(d.y,d.x)/6.28318530718+0.5;
   else if(u_opacityMode==5){float B=max(2.0,min(32.0,u_colorBands));float u=length(d)/maxR;t=min(B-1.0,floor(u*B))/max(1.0,B-1.0);}
   else if(u_opacityMode==6)t=_dz2Noise(floor(_fc.y)*7919.0+floor(_fc.x));
   else if(u_opacityMode==7){float ang=radians(u_colorAxisAngle);t=0.5+0.5*((d.x*cos(ang)+d.y*sin(ang))/maxR);}
   else if(u_opacityMode==8)t=mod(((_fc.x-0.5)+(_fc.y-0.5))/(_R.x+_R.y),1.0); 
   t=clamp(t,0.0,1.0);
+  float rawTurn=t;
   if(u_opacityWarp!=0)t=_dz2Warp(t);
   t=clamp(t+u_opacityPhase,0.0,1.0);
+  if(u_opacityMode==4)t=mix(t,clamp(u_opacityPhase,0.0,1.0),max(smoothstep(0.98,1.0,rawTurn),1.0-smoothstep(0.0,16.0,length(vec2(max(d.x,0.0),d.y)))));
   return clamp(u_opacityRange.x+(u_opacityRange.y-u_opacityRange.x)*t,0.0,1.0);
 }
 
@@ -35142,29 +35211,30 @@ function drawVoronoi(c,R){
 
 
 const n=Math.max(3,Math.min(LAYER_CEIL,S.layers|0));
+const view=typeof _simulationFrame==='function' && _simulationFrame.view;
+const screenR=view?Math.min(...view)*.15:R;
+const budget=Math.max(1,Math.min(1400,screenR*6)|0);
+const grid=typeof _simulationFrame==='function' && _simulationFrame(c,budget);
 const L=R*3.2;
+const crop=grid && grid.full;
+const dispSz=grid?(crop.w||c.canvas.width):R*6, dispH=grid?(crop.h||c.canvas.height):dispSz;
+const lx=grid?dispSz/2:L, ly=grid?dispH/2:L;
 const rng=mulberry32(S.seed+7);
 const sites=Array.from({length:n},(_,i)=>[
-(rng()-0.5)*L*1.8,(rng()-0.5)*L*1.8
+(rng()-0.5)*lx*1.8,(rng()-0.5)*ly*1.8
 ]);
 
+const ax=view?view[0]/dispSz:1, ay=view?view[1]/dispH:1;
+const sz=grid?grid.width:budget, rows=grid?grid.height:sz;
 
 
 
 
-
-
-const dispSz=R*6;   
-const sz=Math.min(1400, dispSz)|0;
-
-
-
-
-const offCanvas=document.createElement('canvas');offCanvas.width=sz;offCanvas.height=sz;
+const offCanvas=document.createElement('canvas');offCanvas.width=sz;offCanvas.height=rows;
 const offCtx=offCanvas.getContext('2d');
-const imgData=offCtx.createImageData(sz,sz);
+const imgData=offCtx.createImageData(sz,rows);
 const pd=imgData.data;
-const idx=new Uint8Array(sz*sz);
+const idx=new Uint8Array(sz*rows);
 
 
 
@@ -35187,14 +35257,14 @@ const fillByte=S.fillOpacity>0?200*S.fillOpacity+55:0;
 const siteColors=sites.map(([x,y],i)=>{
 
 const [r,g,b,a]=palRGBA((((_voronoiHueJitter(i)+i/n*0.15)*S.colorCycle+S.colorOffset)%1+1)%1);
-return [r,g,b,Math.round(fillByte*a*_fillAlphaField(i,n,Math.hypot(x,y),L))];
+return [r,g,b,Math.round(fillByte*a*_fillAlphaField(i,n,Math.hypot(x*ax,y*ay),screenR*3.2))];
 });
-for(let py=0;py<sz;py++){
+for(let py=0;py<rows;py++){
 for(let px=0;px<sz;px++){
-const wx=(px/sz-0.5)*L*2,wy=(py/sz-0.5)*L*2;
+const wx=(px/sz-0.5)*lx*2,wy=(py/rows-0.5)*ly*2;
 let minD=Infinity,minI=0;
 sites.forEach(([sx,sy],i)=>{
-const dx=wx-sx,dy=wy-sy;
+const dx=(wx-sx)*ax,dy=(wy-sy)*ay;
 let d;
 if(S.voronoiMetric==='manhattan') d=Math.abs(dx)+Math.abs(dy);
 else if(S.voronoiMetric==='chebyshev') d=Math.max(Math.abs(dx),Math.abs(dy));
@@ -35207,9 +35277,10 @@ pd[ii]=r;pd[ii+1]=g;pd[ii+2]=b;pd[ii+3]=a;
 }
 }
 offCtx.putImageData(imgData,0,0);
-c.save();c.translate(-dispSz/2,-dispSz/2);
+c.save();c.translate(-dispSz/2,-dispH/2);
+if(view)c.imageSmoothingEnabled=false;
 c.globalAlpha=1;
-if(S.fill!==false)c.drawImage(offCanvas,0,0,dispSz,dispSz);
+if(S.fill!==false)c.drawImage(offCanvas,0,0,dispSz,dispH);
 
 
 
@@ -35217,9 +35288,9 @@ if(S.fill!==false)c.drawImage(offCanvas,0,0,dispSz,dispSz);
 
 if(S.strokeOpacity>0 && S.lineWeight!==0){
 const edgeCanvas=document.createElement('canvas');
-edgeCanvas.width=sz;edgeCanvas.height=sz;
+edgeCanvas.width=sz;edgeCanvas.height=rows;
 const edgeCtx=edgeCanvas.getContext('2d');
-const edgeImg=edgeCtx.createImageData(sz,sz);
+const edgeImg=edgeCtx.createImageData(sz,rows);
 const ed=edgeImg.data;
 
 
@@ -35227,12 +35298,12 @@ const ed=edgeImg.data;
 const [er,eg,eb,alpha]=channels(geoElemColor(0,1,0,1));
 const edgeAlpha=Math.round(alpha*255);
 
-const lw=Math.max(1,Math.round((S.lineWeight||1)*sz/(CANVAS_SIZE*0.9)));
-for(let py=0;py<sz;py++){
+const lw=Math.max(1,Math.round((S.lineWeight||1)*Math.min(sz,rows)/(CANVAS_SIZE*0.9)));
+for(let py=0;py<rows;py++){
 for(let px=0;px<sz;px++){
 const k=py*sz+px;
 const cur=idx[k];
-const isEdge=(px+1<sz&&idx[k+1]!==cur)||(py+1<sz&&idx[k+sz]!==cur);
+const isEdge=(px+1<sz&&idx[k+1]!==cur)||(py+1<rows&&idx[k+sz]!==cur);
 if(isEdge){
 
 
@@ -35240,7 +35311,7 @@ if(isEdge){
 for(let dy=0;dy<lw;dy++){
 for(let dx=0;dx<lw;dx++){
 const tx=px+dx,ty=py+dy;
-if(tx<sz&&ty<sz){
+if(tx<sz&&ty<rows){
 const ti=(ty*sz+tx)*4;
 ed[ti]=er;ed[ti+1]=eg;ed[ti+2]=eb;ed[ti+3]=edgeAlpha;
 }
@@ -35251,17 +35322,17 @@ ed[ti]=er;ed[ti+1]=eg;ed[ti+2]=eb;ed[ti+3]=edgeAlpha;
 }
 edgeCtx.putImageData(edgeImg,0,0);
 c.globalAlpha=S.strokeOpacity;
-c.drawImage(edgeCanvas,0,0,dispSz,dispSz);
+c.drawImage(edgeCanvas,0,0,dispSz,dispH);
 }
 c.restore();
 c.globalAlpha=S.strokeOpacity;
 
 
 
-const _mScale=(dispSz/2)/L;
+const _mScale=(dispSz/2)/lx;
 sites.forEach(([sx,sy],i)=>{
-c.fillStyle=geoElemColor(i,n,Math.hypot(sx,sy),L);
-c.beginPath();c.arc(sx*_mScale,sy*_mScale,R*.1,0,TAU);c.fill();
+c.fillStyle=geoElemColor(i,n,Math.hypot(sx*ax,sy*ay),screenR*3.2);
+c.beginPath();c.arc(sx*_mScale,sy*_mScale,crop && crop.w?Math.min(dispSz,dispH)*.015:R*.1,0,TAU);c.fill();
 });
 }
 
@@ -37703,16 +37774,21 @@ c.restore();
 }
 
 
-function _drawGeomWithMirrors(c,bR){
+function _drawGeomWithMirrors(c,bR,view){
 const configs=_mirrorConfigs();
+const previous=view && _simulationFrame.view;
+if(view)_simulationFrame.view=view;
+try{
 let copy=0;
 for(const{r,sx,sy}of configs){
 c.save();
+try{
 if(r)c.rotate(r);
 if(sx!==1||sy!==1)c.scale(sx,sy);
 dispatchGeometryDraw(c,bR,copy++,configs.length);
-c.restore();
+}finally{c.restore();}
 }
+}finally{if(view)_simulationFrame.view=previous;}
 }
 
 
@@ -39626,34 +39702,6 @@ return null;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 function applySeedPayload(payload, snapshot) {
 if (typeof S === 'undefined' || !payload || (snapshot?.current && !snapshot.current())) return [];
 
@@ -39807,17 +39855,55 @@ const _DS_BINDING_PRESETS_KEY = 'reactor-data-seeds-binding-presets';
 
 
 
+
+
+let _dsProjectBindings = null;
+function _ds_restoreBindings(saved) {
+_dsProjectBindings = null;
+if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+_dsProjectBindings = {};
+for (const [key, rows] of Object.entries(saved)) {
+if (!rows || typeof rows !== 'object' || Array.isArray(rows) || key in Object.prototype) continue;
+const pattern = {};
+for (const [id, row] of Object.entries(rows)) {
+if (!/^(default|specific):[0-9]+$/.test(id) || !row || typeof row !== 'object') continue;
+const fields = {};
+if (typeof row.enabled === 'boolean') fields.enabled = row.enabled;
+for (const k of ['scale', 'offset']) if (Number.isFinite(row[k])) fields[k] = row[k];
+pattern[id] = fields;
+}
+_dsProjectBindings[key] = pattern;
+}
+}
+const panel = typeof document !== 'undefined' && document.getElementById('ds-bindings-preview');
+if (panel) {
+panel.replaceChildren();
+panel.classList.add('is-hidden');
+}
+}
 function _ds_loadBindingOverrides() {
+if (_dsProjectBindings !== null) return structuredClone(_dsProjectBindings);
 return _safeGetJSON(_DS_BINDING_OVERRIDES_KEY, {}, v => v && typeof v === 'object' && !Array.isArray(v));
 }
 
-function _ds_saveBindingOverrides(obj) {
+function _ds_recordBindingEdit() {
+if (_dsProjectBindings !== null && typeof _histRecordLive === 'function') _histRecordLive();
+}
+
+function _ds_saveBindingOverrides(obj, commit = true) {
 
 
 
 
 
-return _safeSetItem(_DS_BINDING_OVERRIDES_KEY, JSON.stringify(obj));
+if (_dsProjectBindings !== null) {
+if (typeof _histFlushPendingView === 'function') _histFlushPendingView();
+_dsProjectBindings = structuredClone(obj);
+}
+else if (!_safeSetItem(_DS_BINDING_OVERRIDES_KEY, JSON.stringify(obj))) return false;
+if (typeof _setDocDirty === 'function') _setDocDirty(true);
+if (commit) _ds_recordBindingEdit();
+return true;
 }
 
 function _ds_loadBindingPresets() {
@@ -40480,7 +40566,7 @@ const pattern = current[specificKey] || (current[specificKey] = {});
 const row = pattern[overrideKey] || (pattern[overrideKey] = {});
 if (value === undefined) delete row[field];
 else row[field] = value;
-_ds_saveBindingOverrides(current);
+_ds_saveBindingOverrides(current, field === 'enabled');
 }
 cb.addEventListener('change', () => saveField('enabled', cb.checked));
 const lab = document.createElement('span');
@@ -40502,6 +40588,9 @@ offsetIn.title = 'Add to mapped value (default 0)';
 offsetIn.value = Number.isFinite(+ov.offset) ? ov.offset : '';
 scaleIn.addEventListener('input', () => saveField('scale', scaleIn.value === '' ? undefined : +scaleIn.value));
 offsetIn.addEventListener('input', () => saveField('offset', offsetIn.value === '' ? undefined : +offsetIn.value));
+
+scaleIn.addEventListener('change', _ds_recordBindingEdit);
+offsetIn.addEventListener('change', _ds_recordBindingEdit);
 line.appendChild(cb);
 line.appendChild(lab);
 line.appendChild(scaleIn);
@@ -40843,6 +40932,40 @@ if (!drops || !drops.length || typeof showToast !== 'function') return;
 const ver = (typeof APP_VERSION !== 'undefined') ? APP_VERSION : '?';
 showToast(t('state.load-unknown-ft', {ft: [...new Set(drops)].join(', '), ver}), 'warning');
 }
+
+
+function _projectWithTypeDefaults(project, request) {
+function fill(raw) {
+if (!raw || typeof raw !== 'object' || Array.isArray(raw) ||
+(raw.mode != null && raw.mode !== 'fractal')) return raw;
+const type = raw.fractalType;
+if (typeof type !== 'string' || !Object.hasOwn(FD, type)) return raw;
+const view = FD[type];
+const coeff = Object.hasOwn(ATTRACTOR_DEFAULTS, type) && ATTRACTOR_DEFAULTS[type];
+const out = { ...raw };
+for (const [axis, key] of [['centerX','cx'], ['centerY','cy']]) {
+if (Object.hasOwn(raw, axis)) continue;
+const precise = axis + 'Str';
+const value = Object.hasOwn(raw, precise)
+? (typeof raw[precise] === 'string' && raw[precise].trim() ? Number(raw[precise]) : NaN)
+: view?.[key];
+if (Number.isFinite(value)) out[axis] = value;
+}
+if (!Object.hasOwn(raw, 'zoom') && Number.isFinite(view?.zoom)) out.zoom = view.zoom;
+if (coeff) for (const letter of 'ABCD') {
+const key = 'chaos' + letter, value = coeff[letter.toLowerCase()];
+if (!Object.hasOwn(raw, key) && Number.isFinite(value)) out[key] = value;
+}
+return out;
+}
+const result = { ...project, state: fill(project.state) };
+if (Array.isArray(project.layers)) {
+result.layers = project.layers.map(layer => layer?.params ? { ...layer, params: fill(layer.params) } : layer);
+}
+if (request) request.applied = true;
+return result;
+}
+
 
 function _migrateState(raw, drops, scope, excluded = []) {
 if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { _v: _STATE_V_ROT_CCW };
@@ -43841,6 +43964,31 @@ document.documentElement?.style?.setProperty('--toast-maxw', Math.max(0, right -
 }
 
 
+function _noticeBlocked(){
+return document.hidden || document.querySelector?.('dialog[open], .modal-overlay.open') ||
+(typeof _kbModalOverlayOpen==='function' && _kbModalOverlayOpen());
+}
+function _watchNotice(message,kind,shown){
+if(typeof showToast!=='function'||_noticeBlocked())return;
+showToast(message,kind);
+return new Promise(resolve=>{
+let tries=0;
+function check(){
+if(_noticeBlocked())return resolve();
+const toast=document.getElementById('reactor-toast');
+if(toast?.classList.contains('is-visible') && toast.getClientRects().length &&
+toast.querySelector('.toast-text')?.textContent===message.replace(/^[\u26a0\u2713\u2717]\s*/,'')){
+shown();
+return resolve();
+}
+if(++tries<120)setTimeout(check,250);
+else resolve();
+}
+setTimeout(check,250);
+});
+}
+
+
 
 
 
@@ -45812,6 +45960,14 @@ _INP_dispatch(id, v);
 });
 
 
+document.addEventListener('change',e=>{
+const el=e.target;
+if(/^(?:flame-x(?:color|weight|opacity)|f[ap]-[a-f])$/.test(el.id) || el.classList.contains('xaos-cell')){
+if(typeof _histRecordLive==='function')_histRecordLive();
+}
+});
+
+
 
 
 
@@ -47455,7 +47611,7 @@ if (typeof scheduleRender === 'function') scheduleRender();
 
 
 
-async function resetAll(){
+async function resetAll(newDocument=false){
 
 
 
@@ -47474,7 +47630,8 @@ const unchanged=_observeProjectLoad();
 const documentGen=typeof _fileModelGen==='undefined'?null:_fileModelGen;
 const opened=typeof _openedProjectSeq==='undefined'?null:_openedProjectSeq;
 let _ok;
-if (typeof _confirmDialog === 'function') {
+if (newDocument===true && !_docDirty && !_pendingCloseEdit(true)) _ok=true;
+else if (typeof _confirmDialog === 'function') {
 _ok = await _confirmDialog(_resetMsg, {title:'Reset all parameters to defaults?', confirmLabel:'Reset all', cancelLabel:'Cancel', danger:true});
 } else if (typeof confirm === 'function') {
 try { _ok = confirm('Reset all parameters to defaults?\n\n'+_resetMsg); } catch(_e){ _ok=false; }
@@ -47538,6 +47695,9 @@ try {
 
 const m=S.mode,_zen=(typeof document!=='undefined')?document.body.classList.contains('zen-mode'):S.zenMode;
 Object.assign(S,structuredClone(DS));S.mode=m;S.zenMode=_zen;
+
+
+if(newDocument===true && typeof _ds_restoreBindings==='function') _ds_restoreBindings(null);
 
 
 
@@ -50887,6 +51047,28 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.17.5',
+date:'2026-12-29',
+headline:'Exports match the screen, Undo works in every editor, and Bloom and angle colors are smooth.',
+items:[
+'<strong>Command-line rendering</strong> accepts <code>--type-defaults</code> with a saved project. Missing attractor coefficients, center coordinates and zoom come from the selected fractal type. Explicit values, including zero, take precedence.',
+'<strong>Undo after New</strong> brings back the previous picture and its Data Seed mappings together on the first press.',
+'<strong>Simulation framing</strong> keeps the same Gray-Scott, Gierer-Meinhardt, Life and Cyclic CA patterns as 7.17.4 in every window. The picture fills the frame. Wide windows show the middle rows and tall windows show the middle columns. If the export has a different shape, it shows the center of the visible picture. By default, a simulation layered over a fractal keeps the whole composition in view.',
+'<strong>Simulation exports</strong> keep the settled preview’s cells at any output size. Cell boundaries stay sharp. Gray-Scott and Gierer-Meinhardt interpolate the field before applying color.',
+'<strong>Command-line export</strong> waits for the drawing worker and any pending layer. If a pending export times out, the error identifies the layer and stage. Direct PNG, JPEG and WebP canvas captures reject a single solid color before writing.',
+'<strong>PNG sequences</strong> keep the frames that fit when a ZIP reaches its 4 GiB limit and report how many were saved.',
+'<strong>Fractal Flame</strong> edits have their own Undo steps. Undo preserves the preceding edit even when Auto-Cycle advances the colors between clicks.',
+'<strong>Unsaved work</strong> prompts appear above the Gallery and protect pending edits, including Data Seed text. Playback alone keeps the picture clean. Edits during playback remain recoverable.',
+'<strong>Recovery</strong> checks for newer decisions from other tabs before offering a saved copy.',
+'<strong>Data Seeds</strong> keeps your mapping in the project so it travels with the file.',
+'<strong>Newer projects</strong> open with a warning. Save asks for a new name to protect settings this version cannot read.',
+'<strong>Gallery cards</strong> show the fractal or geometry icon beside the type name.',
+'<strong>Bloom</strong> fades smoothly around fine bright lines on screen and in exports. Existing pictures with Bloom may show softer halos.',
+'<strong>Angle coloring and angular opacity</strong> blend across the seam. Existing pictures can change in the last 2% of a turn and near the seam in pixel fields. Attractor pixels with several hits use the average direction.',
+],
+},
+{
+
 version:'7.17.4',
 date:'2026-12-28',
 headline:'Unsaved work from every tab can be recovered, and older pictures open the way they were saved.',
@@ -51019,43 +51201,6 @@ headline:'Gallery keeps your picture and Undo history when a saved work is damag
 items:[
 '<strong>Large fern and other IFS exports</strong> skip the timer delay between blocks of points in browsers with scheduler support. The point count stays the same.',
 '<strong>Gallery</strong> keeps your current picture, text and Undo history when a saved work has a damaged view or flame list.',
-],
-},
-{
-
-version:'7.16.2',
-date:'2026-12-21',
-headline:'Figures keep their whole shape, gradients and palettes keep every color, and Undo follows your last change.',
-items:[
-'In Geometry, right-click zoom, Back and Forward leave fractal navigation history alone.',
-'Opening a project with its own palette keeps its colors when another tab first saves a palette with a matching name.',
-'Exporting a flame keeps small transition weights and the exact opacity, color speed and tone settings.',
-'Saved palettes with the same long name prefix keep their separate colors after reopening Reactor.',
-'L-system strokes now use the center of the drawing for radial color and opacity.',
-'Opening a perspective 3D link after a panorama restores the perspective camera and export aspect.',
-'Zoomed flame files keep exact camera and transform offsets when reopened.',
-'Importing a gradient with up to 16 stops keeps every color.',
-'SVG exports keep geometry cropped to its layer when you shrink or move it.',
-'Recamán’s Sequence draws smaller so both ends fit at the default scale.',
-'Flower of Life in 3D keeps both rings in proportion at every export size.',
-'In 3D, Egg of Life, Fruit of Life, Metatron’s Cube, Fibonacci Lattice and Phyllotaxis draw smaller to fit the frame.',
-'Harmonograph and Spirograph keep the pen down across color changes. Lissajous curves stay connected and resolve high frequencies.',
-'Parabolic String Art draws a right angle at two axes so the strings form a curve.',
-'Shared links, PNG files and copied reports omit the custom starting row from Elementary CA when sharing another picture.',
-'Shared pictures omit custom Lyapunov sequences and Life rules from inactive editors.',
-'Undo is available immediately after moving Zoom, including with keyboard focus on the slider.',
-'Inspire Me restores the selected sharing mode when leaving a local file source.',
-'Data Seeds shows Off when opening a project stops automatic refresh.',
-'The WebP size warning now matches the exported width of a 360° panorama.',
-'Resizing an A/B comparison fills new margins with the captured background.',
-'Switching layers in an older project leaves Focus Mode in sync with the window.',
-'Motion Studio now describes the actual Color Wave and Geo Bloom frame counts and Deep Dive starting view.',
-'Previewing a keyframe updates the 2D formula editor and preserves unfinished typing.',
-'Opening a project resets the playhead and hides the previous first-frame hint.',
-'Undo accounts for nested variation sheets while keeping every live return picture.',
-'Saving a layer opacity or frame duration change clears its pending Undo timer.',
-'Saving a Zoom change keeps the project clean when its Undo timer fires.',
-'Opening a new project now dismisses late read errors from an earlier choice.',
 ],
 },
 ];
@@ -53866,6 +54011,7 @@ const _state = structuredClone(S);
 for (const k of _TRANSIENT_STATE_EXCLUDE) delete _state[k];
 const project = {
 appVersion: APP_VERSION,
+dataSeedBindings: typeof _ds_loadBindingOverrides === 'function' ? _ds_loadBindingOverrides() : undefined,
 created: new Date().toISOString(),
 state: _state,
 keyframes: KEYFRAMES.map(k => ({...k})),
@@ -54088,9 +54234,35 @@ const layers=project?.layers || (typeof COMP_LAYERS==='undefined'?[]:COMP_LAYERS
 const active=project?.activeLayerIdx ?? (typeof _activeCompLayerIdx==='undefined'?-1:_activeCompLayerIdx);
 const flame=project ? project.flameSystem : (typeof flameSystem==='undefined'?null:flameSystem);
 
-const entry=(state,system)=>[state?.dataSeeds,state?.fractalType==='fractal_flame'?system:null];
+const entry=(state,system)=>{
+const comparable={dataSeeds:state?.dataSeeds};
+_stripSeedPicker(comparable);
+return [comparable.dataSeeds,state?.fractalType==='fractal_flame'?system:null];
+};
 return JSON.stringify([view?.keybindings,entry(view,flame),
 layers.map((l,i)=>i===active?null:entry(l.params,l.flame))]);
+}
+
+
+let _playFrameView=null;
+function _beginPlaybackComparison(){
+
+if(!_docDirty && _pendingCloseEdit(true))_setDocDirty(true);
+}
+function _acceptPlaybackPose(){
+if(!_docDirty)_cleanView=_stripTransientParams(structuredClone(S));
+}
+function _rememberPlaybackFrame(){
+if(_docDirty || typeof _histStateEquals!=='function' || typeof _HIST_ARRAY_KEYS==='undefined')return;
+_playFrameView={...S};
+for(const k of _HIST_ARRAY_KEYS)if(S[k])_playFrameView[k]=structuredClone(S[k]);
+}
+function _playbackEditPending(){
+return _playFrameView && !_histStateEquals(_playFrameView);
+}
+function _checkPlaybackEdit(){
+if(!_docDirty && _playbackEditPending())_setDocDirty(true);
+_playFrameView=null;
 }
 function _pendingCloseEdit(recovery=false){
 if(((typeof _layerHistTimer!=='undefined' && _layerHistTimer) ||
@@ -54100,6 +54272,9 @@ if(typeof S==='undefined')return false;
 const held=typeof _layerCloseView!=='undefined' && _layerCloseView, view=held ? held.state : S;
 if(typeof _userHasInteracted!=='undefined' && !_userHasInteracted)return false;
 if(recovery){
+if(((typeof _animPlaying!=='undefined' && _animPlaying) ||
+(typeof _animWasPlayingAtPause!=='undefined' && _animWasPlayingAtPause)) &&
+typeof _playbackEditPending==='function' && _playbackEditPending())return true;
 try {
 if(_cleanEditors!==null && _recoveryEditors(view)!==_cleanEditors)return true;
 if(_cleanEditors===null && (view.dataSeeds || view.keybindings || view.fractalType==='fractal_flame'))return true;
@@ -54247,7 +54422,7 @@ _fileSaveInFlight = false;
 
 
 
-async function _replaceProjectFile(gen, request, apply){
+async function _replaceProjectFile(gen, request, apply, keepHistory=false){
 const stale=()=>gen!==_fileModelGen || !request();
 if(stale())return;
 const pending=()=> (typeof _layerHistTimer!=='undefined' && _layerHistTimer) ||
@@ -54265,14 +54440,16 @@ if(typeof _layerHistTimer!=='undefined'){clearTimeout(_layerHistTimer);_layerHis
 if(typeof _kfHistTimer!=='undefined'){clearTimeout(_kfHistTimer);_kfHistTimer=null;}
 pushHist();
 }
+const editors=()=>typeof S==='undefined'?null:_recoveryEditors(S);
+const acceptedEditors=editors();
 const opened=_openedProjectSeq, edit=_docEditSeq;
 const consent=_docDirty && typeof S!=='undefined'?_stripTransientParams(structuredClone(S)):_cleanView;
-if(_docDirty && !await _confirmDialog(t('file.discard-body'),{
-title:t('file.discard-title'),confirmLabel:t('file.discard-ok'),danger:true
+if((_docDirty || _pendingCloseEdit(true)) && !await _confirmDialog(keepHistory?t('file.replace-body'):t('file.discard-body'),{
+title:t('file.discard-title'),confirmLabel:keepHistory?t('file.replace-ok'):t('file.discard-ok'),danger:true
 }))return;
 const commit=()=>{
 if(stale() || opened!==_openedProjectSeq)return;
-if(pending() || edit!==_docEditSeq || (comparable && changed(consent))){showToast(t('file.open-changed'),'warning');return;}
+if(pending() || edit!==_docEditSeq || acceptedEditors!==editors() || (comparable && changed(consent))){showToast(t('file.open-changed'),'warning');return;}
 try{apply();}catch(err){if(!err?.toastShown)showToast(t('file.open-failed'),'error');}
 };
 if(stale())return;
@@ -54286,8 +54463,26 @@ _loadProject(read.project);
 _fileVersions.set(handle, read.text);
 _openedProjectSeq++;
 _histRebase();
-_curFileHandle = handle; _curFileName = handle.name; _setDocDirty(false); _updateDocTitle();
+_curFileHandle = handle; _curFileName = handle.name;
+_protectNewerProject(read.project);
+_setDocDirty(false); _updateDocTitle();
 if (remember && typeof _pushRecentFile === 'function') _pushRecentFile(handle);   
+}
+
+function _protectNewerProject(project){
+if (typeof APP_VERSION !== 'string' || typeof project?.appVersion !== 'string') return;
+const parts = version => /^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/.exec(version);
+const saved = parts(project.appVersion), current = parts(APP_VERSION);
+if (!saved || !current) return;
+for (let i=1; i<=3; i++){
+if (+saved[i] === +current[i]) continue;
+if (+saved[i] < +current[i]) return;
+_curFileHandle = null;
+_curFileName = null;
+_updateDocTitle();
+showToast(t('file.newer-version'), 'warning');
+return;
+}
 }
 
 async function fileOpen(){
@@ -54317,7 +54512,7 @@ showToast(t('file.open-failed'), 'error');
 
 async function fileNew(){
 
-if (typeof resetAll === 'function' && (await resetAll()) === false) return;
+if (typeof resetAll === 'function' && (await resetAll(true)) === false) return;
 _curFileHandle = null; _curFileName = null; _fileModelGen++; _setDocDirty(false); _updateDocTitle();
 }
 
@@ -54534,6 +54729,7 @@ if(!current())return;
 if(edit!==_docEditSeq){showToast(t('file.open-changed'),'warning');return;}
 await _replaceProjectFile(gen,current,()=>{
 _loadProject(project);
+_protectNewerProject(project);
 _openedProjectSeq++;
 _histRebase();
 if(!row.handle)_downloadHistory={documentKey:[gen,_openedProjectSeq].join('/'),project:row.project};
@@ -55110,7 +55306,7 @@ return;
 empty.classList.add('is-hidden');
 
 grid.innerHTML=html.raw`${items.map(w=>{
-const modeIcon=icon(w.mode==='fractal'?'infinity':'sparkle');
+const modeIcon=w.mode==='fractal'?'infinity':'sparkle';
 const typeLabel=_galleryTypeLabel(w);
 return html`<div class="gallery-card">
       <div class="gallery-thumb-wrap">
@@ -55122,7 +55318,7 @@ return html`<div class="gallery-card">
       <div class="gallery-card-info">
         <div class="gallery-card-name" title="${w.name}">${w.name}</div>
         <div class="gallery-card-meta">
-          <span class="gallery-chip">${modeIcon} ${typeLabel}</span>
+          <span class="gallery-chip"><svg class="ic" aria-hidden="true" focusable="false"><use href="#ic-${modeIcon}"/></svg> ${typeLabel}</span>
           <span class="gallery-chip">${w.pal||''}</span>
           <span class="gallery-date">${w.date||''}</span>
         </div>
@@ -55141,12 +55337,24 @@ const w=_galleryEntry(id);
 if(!w)return;
 if(typeof _exportOwnsCanvas==='function' && _exportOwnsCanvas() && _exportBusyBail())return;
 const current=_beginLoad();
+
+
+const browsing=typeof _docEditSeq!=='undefined' && galleryRestore.edit===_docEditSeq && HIST[_histIdx] &&
+_histKeyEq(_histKey(_histEntry()),HIST[_histIdx]) &&
+galleryRestore.editors===_recoveryEditors(S);
+if(!browsing && typeof _replaceProjectFile==='function' && (_docDirty || _pendingCloseEdit(true)))
+return _replaceProjectFile(_fileModelGen,current,restore,true);
 restore();
 function restore(){
 if(!current())return;
 if(typeof _exportBusyBail==='function' && _exportBusyBail(()=>restore()))return;
 closeGallery();
 _galleryRestore(w.state, w.pals, w.flameSystem, w.lut);
+if(typeof HIST!=='undefined' && typeof _recoveryEditors==='function'){
+_histRecordLive();
+galleryRestore.edit=_docEditSeq;
+galleryRestore.editors=_recoveryEditors(S);
+}
 if(w.state.pfxLUT && !w.lut && !S.pfxLUT)showToast(t('gallery.lut-reimport-hint'),'info');
 }
 }
@@ -55333,20 +55541,40 @@ function _lifeRule(v=S.lifeRule){return _lifeRuleParse(v)||_lifeRuleParse('B3/S2
 
 
 function _lifeParams(key){return key==='B3/S23'?{n0:64,dn:64,p:0.32,gens:60}:{n0:96,dn:48,p:0.30,gens:80};}
+
+function _simulationFrame(c,n,square=false){
+const view=_simulationFrame.view;
+const cv=view?{width:view[0],height:view[1]}:c.canvas;
+if(!cv || !cv.width || !cv.height)return null;
+
+if(square){
+const m=Math.max(cv.width,cv.height),side=view && Math.max(m*c.canvas.width/cv.width,m*c.canvas.height/cv.height);
+return {width:n,height:n,full:side?{w:side,h:side}:false};
+}
+const scale=n/Math.max(cv.width,cv.height);
+const width=Math.max(1,Math.round(cv.width*scale)),height=Math.max(1,Math.round(cv.height*scale));
+if(!view)return {width,height,full:false};
+const {width:w,height:h}=c.canvas;
+if(w*cv.height===h*cv.width)return {width,height,full:true};
+const cell=Math.max(w/width,h/height);
+return {width,height,full:{w:cell*width,h:cell*height}};
+}
 function drawLifeLike(c,bR){
 const r=_lifeRule(),P=_lifeParams(r.key),q=r.c>2?255:1;
-const N=Math.round(P.n0+(Math.max(1,Math.min(5,S.layers||3))-1)*P.dn);
+const budget=Math.round(P.n0+(Math.max(1,Math.min(5,S.layers||3))-1)*P.dn);
+const grid=typeof _simulationFrame==='function' && _simulationFrame(c,budget,true);
+const frame=grid && grid.full, N=grid?grid.width:budget, rows=grid?grid.height:N;
 
 const gens=(S.ceIter|0)>0?Math.max(1,Math.min(2000,S.ceIter|0)):P.gens;
-const stateKey='life:'+_layerSeedStateHash()+':'+r.key+':'+N+':'+gens;
-const cached=_workerComputeCache.get(stateKey);
+const stateKey=frame?null:'life:'+_layerSeedStateHash()+':'+r.key+':'+N+'x'+rows+':'+gens;
+const cached=!frame && _workerComputeCache.get(stateKey);
 if(cached && cached.accum){
-_renderLifeFromAccum(c, bR, cached.accum, N, q);
+_renderLifeFromAccum(c, bR, cached.accum, N, q, rows, frame);
 return;
 }
-let _caWorkerActive = _geomJobsInFlight.has(stateKey);
-if(typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
-const job=_runInGeomWorker('life-like-ca',{N,gens,seed:S.seed||1,b:r.b,s:r.s,c:r.c,p:P.p,q});
+let _caWorkerActive = !frame && _geomJobsInFlight.has(stateKey);
+if(!frame && typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
+const job=_runInGeomWorker('life-like-ca',{N,rows,gens,seed:S.seed||1,b:r.b,s:r.s,c:r.c,p:P.p,q});
 if(job){
 _geomJobsInFlight.add(stateKey);
 _caWorkerActive = true;
@@ -55358,8 +55586,8 @@ scheduleRender();
 }
 
 
-const accum=_lifeRun(N,gens,S.seed||1,r.b,r.s,r.c,P.p,q,()=>_caWorkerActive && _drawStart && Date.now()-_drawStart>120);
-_renderLifeFromAccum(c, bR, accum, N, q);
+const accum=_lifeRun(N,gens,S.seed||1,r.b,r.s,r.c,P.p,q,()=>_caWorkerActive && _drawStart && Date.now()-_drawStart>120,rows);
+_renderLifeFromAccum(c, bR, accum, N, q, rows, frame);
 }
 
 
@@ -55391,7 +55619,9 @@ if(_ceMemoCache.size>_ceMemoMax) _ceMemoCache.delete(_ceMemoCache.keys().next().
 return v;
 }
 function drawCyclicCA(c,bR){
-const N=Math.round(80+(Math.max(1,Math.min(5,S.layers||3))-1)*40);   
+const budget=Math.round(80+(Math.max(1,Math.min(5,S.layers||3))-1)*40);
+const grid=typeof _simulationFrame==='function' && _simulationFrame(c,budget,true);
+const frame=grid && grid.full, N=grid?grid.width:budget, rows=grid?grid.height:N;
 const K=Math.max(3,Math.min(24,Math.round(S.cyclicStates??14))), thresh=Math.max(1,Math.min(3,Math.round(S.cyclicThreshold??1)));
 const gens=(S.ceIter|0)>0?Math.max(1,Math.min(2000,S.ceIter|0)):60;
 
@@ -55405,17 +55635,17 @@ const _CYCLIC_MAX_GENS=400;
 
 
 const _gensEff=Math.min(gens,_CYCLIC_MAX_GENS);
-const cur=_ceMemo('cyclic_'+N+'_'+_gensEff+'_'+(S.seed||1)+'_'+K+'_'+thresh, ()=>{   
+const cur=_ceMemo('cyclic_'+N+'x'+rows+'_'+_gensEff+'_'+(S.seed||1)+'_'+K+'_'+thresh, ()=>{   
 const rng=mulberry32(S.seed||1);
-let g0=new Uint8Array(N*N), nxt=new Uint8Array(N*N);
+let g0=new Uint8Array(N*rows), nxt=new Uint8Array(N*rows);
 for(let i=0;i<g0.length;i++)g0[i]=(rng()*K)|0;
 for(let g=0;g<_gensEff;g++){
-for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+for(let y=0;y<rows;y++)for(let x=0;x<N;x++){
 const s=g0[y*N+x], next=(s+1)%K;
 let cnt=0;
 for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
 if(dx===0&&dy===0)continue;
-if(g0[((y+dy+N)%N)*N+((x+dx+N)%N)]===next){cnt++;}
+if(g0[((y+dy+rows)%rows)*N+((x+dx+N)%N)]===next){cnt++;}
 }
 nxt[y*N+x]=cnt>=thresh?next:s;
 }
@@ -55423,29 +55653,32 @@ nxt[y*N+x]=cnt>=thresh?next:s;
 }
 return g0;   
 });
-const cell=bR*5.5/N, ox=-N/2*cell, oy=-N/2*cell;   
+const cell=c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N, ox=-N/2*cell, oy=-rows/2*cell;   
 c.save();
-for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+for(let y=0;y<rows;y++)for(let x=0;x<N;x++){
 const s=cur[y*N+x];
 c.fillStyle=geoElemColor(s,K,s/K*bR,bR,{field:true});
-c.fillRect(ox+x*cell, oy+y*cell, cell*1.02, cell*1.02);
+if(frame)_exportCell(c,x,y,N,rows,frame);
+else c.fillRect(ox+x*cell, oy+y*cell, cell*1.02, cell*1.02);
 }
 c.restore();
 }
 
 
 
-function _renderLifeFromAccum(c, bR, accum, N, q){
-const cellSize=bR*5.5/N;
-const ox=-N*cellSize/2, oy=-N*cellSize/2;
-for(let y=0;y<N;y++){
+function _renderLifeFromAccum(c, bR, accum, N, q, rows=N, frame=false){
+const cellSize=c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N;
+const ox=-N*cellSize/2, oy=-rows*cellSize/2;
+const radius=Math.hypot(N,rows)/2;
+for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 const a=accum[y*N+x];
 if(a>0){
-const dist=Math.hypot(x-N/2,y-N/2);
+const dist=Math.hypot(x-N/2,y-rows/2);
 c.globalAlpha=(a/q)*S.strokeOpacity;
-c.fillStyle=geoElemColor(y*N+x,N*N,dist,N*Math.SQRT1_2,{field:true});
-c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
+c.fillStyle=geoElemColor(y*N+x,N*rows,dist,radius,{field:true});
+if(frame)_exportCell(c,x,y,N,rows,frame);
+else c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 }
 }
 }
@@ -55453,7 +55686,7 @@ c.globalAlpha=S.strokeOpacity;
 if(S.showGuides){
 c.save();c.shadowBlur=0;c.lineWidth=1;
 c.strokeStyle=_bgIsDark()?'rgba(160,176,196,0.3)':'rgba(0,0,0,0.25)';  
-c.strokeRect(ox,oy,N*cellSize,N*cellSize);c.restore();
+c.strokeRect(ox,oy,N*cellSize,rows*cellSize);c.restore();
 }
 }
 
@@ -55476,7 +55709,9 @@ if(el) _setRangeValue(el,S.grayScottK);
 if(b) b.textContent=S.grayScottK.toFixed(4);
 }
 function drawGrayScott(c,bR){
-const N=Math.round(96+(Math.max(1,Math.min(5,S.layers||3))-1)*32);
+const budget=Math.round(96+(Math.max(1,Math.min(5,S.layers||3))-1)*32);
+const grid=typeof _simulationFrame==='function' && _simulationFrame(c,budget,true);
+const frame=grid && grid.full, N=grid?grid.width:budget, rows=grid?grid.height:N;
 
 
 
@@ -55487,15 +55722,15 @@ const _legacyGsSteps=Math.max(40,Math.min(1500,400+(S.layers||3)*120));
 const steps=(S.ceIter|0)>0?Math.max(1,Math.min(3000,S.ceIter|0)):_legacyGsSteps;
 
 
-const stateKey='gs:'+_grayScottStateHash()+':'+N+':'+steps;
-const cached=_workerComputeCache.get(stateKey);
+const stateKey=frame?null:'gs:'+_grayScottStateHash()+':'+N+'x'+rows+':'+steps;
+const cached=!frame && _workerComputeCache.get(stateKey);
 if(cached && cached.v){
-_renderGrayScottFromV(c, bR, cached.v, N);
+_renderGrayScottFromV(c, bR, cached.v, N, rows, frame);
 return;
 }
-let _caWorkerActive = _geomJobsInFlight.has(stateKey);
-if(typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
-const job=_runInGeomWorker('gray-scott',{N,F,k,steps,seed:S.seed||1});
+let _caWorkerActive = !frame && _geomJobsInFlight.has(stateKey);
+if(!frame && typeof Worker!=='undefined' && !_geomJobsInFlight.has(stateKey)){
+const job=_runInGeomWorker('gray-scott',{N,rows,F,k,steps,seed:S.seed||1});
 if(job){
 _geomJobsInFlight.add(stateKey);
 _caWorkerActive = true;
@@ -55509,16 +55744,16 @@ scheduleRender();
 }
 }
 const Du=0.16, Dv=0.08;
-const u=new Float32Array(N*N), v=new Float32Array(N*N);
+const u=new Float32Array(N*rows), v=new Float32Array(N*rows);
 for(let i=0;i<u.length;i++){u[i]=1;v[i]=0}
-_gsSeed(u,v,N,S.seed||1);
-const u2=new Float32Array(N*N), v2=new Float32Array(N*N);
+_gsSeed(u,v,N,S.seed||1,rows!==N?rows:undefined);
+const u2=new Float32Array(N*rows), v2=new Float32Array(N*rows);
 const dt=1.0;
 for(let s=0;s<steps;s++){
-for(let y=0;y<N;y++){
+for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 const i=y*N+x;
-const xm=(x-1+N)%N, xp=(x+1)%N, ym=(y-1+N)%N, yp=(y+1)%N;
+const xm=x?x-1:N-1, xp=x+1===N?0:x+1, ym=y?y-1:rows-1, yp=y+1===rows?0:y+1;
 const lu=u[ym*N+x]+u[yp*N+x]+u[y*N+xm]+u[y*N+xp]-4*u[i];
 const lv=v[ym*N+x]+v[yp*N+x]+v[y*N+xm]+v[y*N+xp]-4*v[i];
 const uvv=u[i]*v[i]*v[i];
@@ -55530,23 +55765,25 @@ u.set(u2); v.set(v2);
 if(_caWorkerActive && s>20 && s%80===0 && Date.now()-_drawStart>120)break; 
 }
 
-_renderGrayScottFromV(c, bR, v, N);
+_renderGrayScottFromV(c, bR, v, N, rows, frame);
 }
 
 
-function _renderGrayScottFromV(c, bR, v, N){
-const cellSize=bR*5.5/N;
-const ox=-N*cellSize/2, oy=-N*cellSize/2;
+function _renderGrayScottFromV(c, bR, v, N, rows=N, frame=false){
+const cellSize=c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N;
+const ox=-N*cellSize/2, oy=-rows*cellSize/2;
+const radius=Math.hypot(N,rows)/2;
 let mn=Infinity,mx=-Infinity;
 for(let i=0;i<v.length;i++){if(v[i]<mn)mn=v[i];if(v[i]>mx)mx=v[i]}
 const range=Math.max(1e-6,mx-mn);
-for(let y=0;y<N;y++){
+if(frame)return _exportField(c,v,N,rows,mn,range,1.4,frame);
+for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 const t=(v[y*N+x]-mn)/range;
 if(t<0.05)continue;
-const dist=Math.sqrt((x-N/2)**2+(y-N/2)**2);
+const dist=Math.sqrt((x-N/2)**2+(y-rows/2)**2);
 c.globalAlpha=Math.min(1,t*1.4)*S.strokeOpacity;
-c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)),1000,dist,N*Math.SQRT1_2,{field:true});
+c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)),1000,dist,radius,{field:true});
 c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 }
 }
@@ -55924,7 +56161,9 @@ c.globalAlpha=S.strokeOpacity;
 
 
 function drawGiererMeinhardt(c, bR){
-const N=Math.round(96+(Math.max(1,Math.min(5,S.layers||3))-1)*32);
+const budget=Math.round(96+(Math.max(1,Math.min(5,S.layers||3))-1)*32);
+const grid=typeof _simulationFrame==='function' && _simulationFrame(c,budget,true);
+const frame=grid && grid.full, N=grid?grid.width:budget, rows=grid?grid.height:N;
 const Da=0.005, Dh=0.2;
 
 
@@ -55952,17 +56191,17 @@ const _GM_MAX_STEPS=1500;
 const _stepsEff=Math.min(steps,_GM_MAX_STEPS);
 
 
-const a=_ceMemo('gm_'+N+'_'+muA+'_'+muH+'_'+_stepsEff+'_'+(S.seed||1), ()=>{
+const a=_ceMemo('gm_'+N+'x'+rows+'_'+muA+'_'+muH+'_'+_stepsEff+'_'+(S.seed||1), ()=>{
 const rho=0.04;
-const a=new Float32Array(N*N), h=new Float32Array(N*N);
+const a=new Float32Array(N*rows), h=new Float32Array(N*rows);
 const rng=mulberry32(S.seed||1);
 for(let i=0;i<a.length;i++){a[i]=0.5+rng()*0.5; h[i]=0.5+rng()*0.5}
-const a2=new Float32Array(N*N), h2=new Float32Array(N*N);
+const a2=new Float32Array(N*rows), h2=new Float32Array(N*rows);
 for(let s=0;s<_stepsEff;s++){
-for(let y=0;y<N;y++){
+for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 const i=y*N+x;
-const xm=(x-1+N)%N, xp=(x+1)%N, ym=(y-1+N)%N, yp=(y+1)%N;
+const xm=x?x-1:N-1, xp=x+1===N?0:x+1, ym=y?y-1:rows-1, yp=y+1===rows?0:y+1;
 const la=a[ym*N+x]+a[yp*N+x]+a[y*N+xm]+a[y*N+xp]-4*a[i];
 const lh=h[ym*N+x]+h[yp*N+x]+h[y*N+xm]+h[y*N+xp]-4*h[i];
 
@@ -55977,18 +56216,20 @@ a.set(a2); h.set(h2);
 }
 return a;
 });
-const cellSize=bR*5.5/N;
-const ox=-N*cellSize/2, oy=-N*cellSize/2;
+const cellSize=c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N;
+const ox=-N*cellSize/2, oy=-rows*cellSize/2;
+const radius=Math.hypot(N,rows)/2;
 let mn=Infinity, mx=-Infinity;
 for(let i=0;i<a.length;i++){if(a[i]<mn)mn=a[i];if(a[i]>mx)mx=a[i]}
 const range=Math.max(1e-6, mx-mn);
-for(let y=0;y<N;y++){
+if(frame)return _exportField(c,a,N,rows,mn,range,1.2,frame);
+for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 const t=(a[y*N+x]-mn)/range;
 if(t<0.05)continue;
-const dist=Math.hypot(x-N/2, y-N/2);
+const dist=Math.hypot(x-N/2, y-rows/2);
 c.globalAlpha=Math.min(1, t*1.2)*S.strokeOpacity;
-c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)), 1000, dist, N*Math.SQRT1_2,{field:true});
+c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)), 1000, dist, radius,{field:true});
 c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
 }
 }
@@ -56173,7 +56414,6 @@ const _swAct = _swA && _swA.dataset ? _swA.dataset.kfAction : null;
 const tmp = KEYFRAMES[a];
 KEYFRAMES[a] = KEYFRAMES[b];
 KEYFRAMES[b] = tmp;
-
 KEYFRAMES.forEach((k,i)=>{k.label='KF '+(i+1);});
 if (_selectedKfIdx === a) _selectedKfIdx = b;
 else if (_selectedKfIdx === b) _selectedKfIdx = a;
@@ -56414,7 +56654,6 @@ if(u.colorCycle)_setRangeValue(u.colorCycle,S.colorCycle);
 _setTextDedup(u.colorCycleV, S.colorCycle.toFixed(2));
 if(u.maxIter)_setRangeValue(u.maxIter,S.maxIter);
 _setTextDedup(u.maxIterV, String(parseInt(S.maxIter, 10)));
-
 if(u.juliaReal)_setRangeValue(u.juliaReal,S.juliaReal);
 if(u.juliaImag)_setRangeValue(u.juliaImag,S.juliaImag);
 }
@@ -56462,7 +56701,6 @@ function renderKfList(){
 _invalidateAnimTotal();
 const wrap=document.getElementById('kf-list');if(!wrap)return;
 if(!KEYFRAMES.length){
-
 wrap.innerHTML='<div class="empty-inline">'+
 '<svg class="empty-hero" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+
 '<g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">'+
@@ -56772,6 +57010,7 @@ return;
 }
 stopAnimPlayback();
 _pausedPose=null;
+if(typeof _beginPlaybackComparison==='function')_beginPlaybackComparison();
 _animPlaying=true;
 _animMirrorSyncElapsed=-Infinity;
 _animStartTime=performance.now();
@@ -56800,6 +57039,7 @@ if(typeof _swapHoldsUserWrites==='function'&&_swapHoldsUserWrites()){_animRafId=
 
 
 try{
+if(typeof _checkPlaybackEdit==='function')_checkPlaybackEdit();
 let elapsed=(now-_animStartTime)/1000;
 const total=_animTotalDuration();
 
@@ -56831,6 +57071,7 @@ _animInterpolate(elapsed);
 }
 render();
 _updateAnimProgress(elapsed);
+if(typeof _rememberPlaybackFrame==='function')_rememberPlaybackFrame();
 _animRafId=requestAnimationFrame(frame);
 }catch(err){
 console.error('Animation playback error:', err);
@@ -56842,6 +57083,7 @@ if(typeof showToast==='function') showToast(t('motion.playback-halted',{error:(e
 
 function stopAnimPlayback(){
 const wasPlaying=_animPlaying;
+if(wasPlaying && typeof _checkPlaybackEdit==='function')_checkPlaybackEdit();
 _animPlaying=false;
 
 
@@ -56857,6 +57099,7 @@ btn.setAttribute('aria-label','Play keyframe animation');
 
 
 S.flameMotionTime=0;
+if(wasPlaying && typeof _acceptPlaybackPose==='function')_acceptPlaybackPose();
 _animDsKf=-1;   
 _animMirrorSyncElapsed=-Infinity;
 
@@ -57625,6 +57868,7 @@ zipStream=_createZipStream();
 
 
 
+const requestedFrames=totalFrames;
 const ZIP_MAX_FRAMES=0xFFFF; 
 if(!dirHandle && totalFrames>ZIP_MAX_FRAMES){
 console.warn(`PNG sequence: ${totalFrames} frames exceeds the ${ZIP_MAX_FRAMES}-frame ZIP (non-ZIP64) limit; capping to ${ZIP_MAX_FRAMES}. Use a Chromium-based browser (folder export) for longer sequences.`);
@@ -57644,6 +57888,8 @@ cv.width=_pngExpW;cv.height=_pngExpH;if(glcv){glcv.width=_pngExpW;glcv.height=_p
 cv.classList.add('no-pointer-events');if(glcv)glcv.classList.add('no-pointer-events');   
 
 const zipEntries=[];   
+
+let zipBytes=22, zipFull=false;
 let saved=0;
 let zipFailed=false;
 let writeFailed=false;   
@@ -57805,13 +58051,19 @@ if(typeof showToast==='function')showToast(t('motion.frame-skipped-blank',{n:(i+
 continue;
 }
 let bytes=new Uint8Array(await blob.arrayBuffer());
-
 try {
 if(typeof injectPNGProvenance==='function'){ bytes=injectPNGProvenance(bytes); }
 if(typeof injectPNGMetadata==='function'){ bytes=injectPNGMetadata(bytes,'reactor-state',_buildStateUrl()); }
 if(typeof injectPNGPhys==='function'){ bytes=injectPNGPhys(bytes,(S.exportDPI|0)||300); }
 } catch (_) {  }
 const name=`frame_${String(i+1).padStart(pad,'0')}.png`;
+if(!dirHandle){
+
+
+const nextSize=zipBytes+30+46+2*name.length+bytes.length;
+if(nextSize>0xFFFFFFFF){ zipFull=true; break; }
+zipBytes=nextSize;
+}
 if(dirHandle){
 let w;
 try {
@@ -57905,7 +58157,9 @@ try{ await zipWritable.abort(); }catch(_){_swallowed('recordAnimationAsPNGSequen
 }
 }
 if(st && !zipFailed && !writeFailed){   
-st.textContent=_animRecorder==='PNG_SEQ_ABORT'
+st.textContent=zipFull
+?`Saved ${saved} of ${requestedFrames} frames. ZIP limit: 4 GiB. Choose a folder or smaller frames.`
+:_animRecorder==='PNG_SEQ_ABORT'
 ?`Aborted after ${saved}/${totalFrames} frames`
 :`Saved ${saved} frame${saved===1?'':'s'}${dirHandle?' to chosen folder':' as ZIP'}`;
 }
@@ -57952,23 +58206,18 @@ const fn=_EASING[mode]||_EASING.ease;
 
 ctx.clearRect(0,0,W,H);
 
-
 const bg=getComputedStyle(document.documentElement).getPropertyValue('--surface2').trim()||'#111';
 ctx.fillStyle=bg;
 ctx.fillRect(0,0,W,H);
 
-
 ctx.strokeStyle='rgba(128,128,128,0.18)';
 ctx.lineWidth=1;
-
 ctx.beginPath();
 ctx.moveTo(pad,H-pad);
 ctx.lineTo(W-pad,pad);
 ctx.stroke();
 
-
 const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#39ff14';
-
 
 ctx.strokeStyle=accent;
 ctx.lineWidth=2;
@@ -58066,12 +58315,10 @@ KEYFRAMES.push({...base,dur,ease:'linear',label:'KF 2'});
 break;
 }
 case 'color-wave':{
-
 [0.25,0.5,0.75,1.0].forEach((frac,i)=>KEYFRAMES.push({...base,colorOffset:(base.colorOffset+frac)%1,colorCycle:(base.colorCycle||1)*1.5,dur:3,ease:'ease',label:'KF '+(i+2)}));
 break;
 }
 case 'julia-morph':{
-
 const r=0.7885;
 const angles=[0,Math.PI/2,Math.PI,3*Math.PI/2,TAU];
 angles.slice(1).forEach((a,i)=>{
@@ -58080,7 +58327,6 @@ KEYFRAMES.push({...base,juliaReal:r*Math.cos(a),juliaImag:r*Math.sin(a),dur:2.5,
 break;
 }
 case 'orbit':{
-
 const orbitR=0.5/Math.max(base.zoom,0.001);
 const pts=[[orbitR,0],[0,orbitR],[-orbitR,0],[0,-orbitR],[orbitR,0]];
 pts.slice(1).forEach(([dx,dy],i)=>{
@@ -58109,7 +58355,6 @@ KEYFRAMES.push({...base,...s,dur:2.5,ease:'ease-in-out',label:'KF '+(i+2)});
 break;
 }
 default:
-
 KEYFRAMES.push({...base,zoom:base.zoom*10,dur:5,ease:'ease-in-out',label:'KF 2'});
 }
 if(geo&&zooming)for(const k of KEYFRAMES){k.geoScale=k.zoom;k.zoom=viewZoom;}
@@ -58297,7 +58542,6 @@ if(progressBar)progressBar.classList.add('is-hidden');
 if(bar)bar.style.setProperty('--progress','0%');
 S.flameMotionTime=0;   
 _refitAfterMotionExport();
-
 try { scheduleRender(); } catch(_) {  }
 }
 
@@ -61469,7 +61713,7 @@ const swappedIn = {}; for (const k of Object.keys(S)) swappedIn[k] = JSON.string
 
 
 
-_layerCloseView = {state:savedS, spatial};
+_layerCloseView = {state:savedS, spatial, name:layer.name || (typeof COMP_LAYERS!=='undefined' && COMP_LAYERS.find(l=>l?.params===layer.params)?.name) || layer.params.fractalType};
 _renderFlame = _layerFlameFor(layer);
 window._renderingLayerForComposite = (window._renderingLayerForComposite | 0) + 1;
 try {
@@ -61499,7 +61743,10 @@ return tg;
 }
 }
 if (S.mode === 'geometry') {
-_noteExportEngine('Canvas 2D'); renderGeometry();
+_noteExportEngine('Canvas 2D');
+const view=_exportTile && layer.simulationView;
+if(view && signal)_checkAbort(signal);
+renderGeometry(view);
 
 
 
@@ -61511,7 +61758,7 @@ const t0 = performance.now();
 while (_geomJobsInFlight.size && performance.now() - t0 < 15000 && !(signal && signal.aborted)) {
 await new Promise(r => setTimeout(r, 50));
 }
-if (!_geomJobsInFlight.size) renderGeometry();
+if (!_geomJobsInFlight.size) renderGeometry(view);
 }
 } else {
 const _ft = S.fractalType || '';
@@ -61659,7 +61906,7 @@ if (signal && signal.aborted) throw new DOMException('Composite export aborted',
 
 
 const src = (layer === activeLayer) ? { params: liveState, transparentBg: layer.transparentBg } : layer;
-const tmp = await _densityLayerToCanvasHeld(src, _densScale, true, signal);   
+const tmp = await _densityLayerToCanvasHeld({...src,simulationView:[oCvW,oCvH]}, _densScale, true, signal);   
 octx.globalAlpha = (typeof layer.opacity === 'number') ? layer.opacity : 1;
 octx.globalCompositeOperation = _validBlend(layer.blend);
 _drawLayerTransformed(octx, tmp, layer.transform, _offX, _offY, _dW, _dH);
@@ -62043,6 +62290,7 @@ try {
 const project = JSON.parse(e.target.result);
 await _replaceProjectFile(gen, request, () => {
 _loadProject(project);
+_protectNewerProject(project);
 
 _curFileHandle = null; _curFileName = null; _fileModelGen++; _setDocDirty(false); _updateDocTitle();
 _histRebase();
@@ -62102,12 +62350,12 @@ if (typeof _syncCePlayChrome === 'function') _syncCePlayChrome();
 }
 
 
-function _loadProject(project) {
+function _loadProject(project, request) {
 
 
 
 
-if (typeof _exportBusyBail === 'function' && _exportBusyBail(()=>_loadProject(project))) return;
+if (typeof _exportBusyBail === 'function' && _exportBusyBail(()=>_loadProject(project, request))) return;
 if (!project || !project.state) throw new Error('Invalid .aeon project file');
 
 
@@ -62220,6 +62468,8 @@ project = { ...project, state: remap(project.state, 'palette'),
 layers: Array.isArray(project.layers) ? project.layers.map(l => ({ ...l, params: remap(l.params, 'palette') })) : project.layers,
 keyframes: Array.isArray(project.keyframes) ? project.keyframes.map(k => remap(k, 'pal')) : project.keyframes };
 }
+
+if (request?.typeDefaults === true) project = _projectWithTypeDefaults(project, request);
 const _pState = _normalizeLazyIfsKeys(_migrateState(project.state, _ftDrops, 'project'));
 Object.assign(S, _pState);
 
@@ -62535,6 +62785,7 @@ const _lyV = document.getElementById('layers-v'); if (_lyV) _lyV.textContent = S
 
 
 if (typeof _saveActiveLayerParams === 'function') _saveActiveLayerParams();
+if (typeof _ds_restoreBindings === 'function') _ds_restoreBindings(project.dataSeedBindings);
 
 
 
@@ -62606,6 +62857,7 @@ if (gradeNotice && typeof showToast === 'function') showToast(t(gradeNotice), 'w
 stopLoops: false,   
 snapshotExtra: function(){
 return {
+seedBindings: typeof _dsProjectBindings === 'undefined' ? null : _dsProjectBindings,
 keyframes: structuredClone(KEYFRAMES),
 layers: COMP_LAYERS.map(l => { const { cache, _taCache, ...rest } = l; return structuredClone(rest); }),
 activeIdx: _activeCompLayerIdx,
@@ -62618,6 +62870,7 @@ if(typeof _lutData!=='undefined') _lutData=rollbackLutData;
 if(typeof _builtinLUTName!=='undefined') _builtinLUTName=rollbackLutName;
 if(typeof _selectedKfIdx!=='undefined') _selectedKfIdx=extra.selected;
 if(typeof _animScrubT!=='undefined') _animScrubT=extra.scrub;
+if(typeof _dsProjectBindings !== 'undefined') _dsProjectBindings=extra.seedBindings;
 _rollbackLoadProjectApply(rollbackS, extra.keyframes, extra.layers, extra.activeIdx, rollbackFlameSystem);
 if(typeof _restoreLutState==='function') _restoreLutState(rollbackLutName,rollbackLutData);
 if(extra.selected>=0 && typeof selectKf==='function') selectKf(extra.selected);
@@ -62775,6 +63028,7 @@ return;
 _saveActiveLayerParams();
 const snap = {
 ts: Date.now(),
+dataSeedBindings: typeof _ds_loadBindingOverrides === 'function' ? _ds_loadBindingOverrides() : undefined,
 state: structuredClone(S),
 keyframes: KEYFRAMES.map(k => ({...k})),
 layers: COMP_LAYERS.map(l => ({...l, thumb: null})),
@@ -62852,7 +63106,7 @@ console.warn('Autosave restore failed:', (e && e.name) || e);
 if (typeof showToast === 'function') showToast(t('autosave.restore-failed'), 'error');
 }
 };
-if (_docDirty || _pendingCloseEdit()) return _replaceProjectFile(_fileModelGen, current, apply);
+if (_docDirty || _pendingCloseEdit(true)) return _replaceProjectFile(_fileModelGen, current, apply, true);
 if (typeof _exportBusyBail === 'function' && _exportBusyBail(apply)) return;
 apply();
 }
@@ -62890,12 +63144,27 @@ _startRecoveryOwner();
 const panel = document.getElementById('recovery-panel');
 if (panel) panel.ontoggle = () => { if (panel.open) _showRecoveryList(); };
 if ((location.hash || '').startsWith('#state=')) return;
-const entry = _recoveryEntries()[0];
-if (!entry) return;
+if (typeof navigator!=='undefined' && navigator.locks?.request)
+return navigator.locks.request('aeon-earlier-notice',{ifAvailable:true},lock=>lock && _offerRecoveryNotice()).catch(()=>{});
+return _offerRecoveryNotice();
+}
+function _offerRecoveryNotice(){
+if (_noticeBlocked() || (location.hash || '').startsWith('#state=')) return;
+const entries=_recoveryEntries(), legacy='aeon-autosave-v4', marks='aeon-copy-notices';
+const seen=()=>_safeGetJSON(marks,null)||{}, entry=entries.find(e=>e.key!==legacy);
+function mark(key,ts){
+const prev=seen(), next={legacy:prev.legacy};
+if(key!== 'legacy' && (_safeGetJSON(key,null)?.ts!==ts || prev[key]>=ts))return;
+for(const e of _recoveryEntries())if(prev[e.key])next[e.key]=prev[e.key];
+next[key]=ts;
+_safeSetItem(marks,JSON.stringify(next));
+}
+if(!entry || seen()[entry.key]>=entry.snap.ts || Date.now()-(entry.snap.ts||0)>7*86400000){
+if(!entries.some(e=>e.key===legacy) || seen().legacy)return;
+return _watchNotice('Earlier copies of your work are available in Layers.','info',()=>mark('legacy',true));
+}
 entry.bytes = JSON.stringify(entry.snap);
 const age = Date.now() - (entry.snap.ts || 0);
-
-if (age > 7 * 86400000) return;
 const ageStr = age < 60000 ? 'moments ago' : age < 3600000 ? Math.round(age / 60000) + 'm ago' : Math.round(age / 3600000) + 'h ago';
 const label = entry.label ? ' · ' + entry.label : '';
 _layerStatus('Autosave found (' + ageStr + label + '); click to restore', {sticky:true});
@@ -62919,7 +63188,7 @@ el.classList.remove('is-clickable');
 el.title = '';
 }, 12000);
 }
-if (typeof showToast === 'function') showToast(t('session.autosave-found', {age: ageStr}), 'warning');
+return _watchNotice(t('session.autosave-found', {age: ageStr}), 'warning',()=>mark(entry.key,entry.snap.ts));
 }
 
 
@@ -62953,13 +63222,13 @@ function _pfxPxScale(W,H){
 const s=Math.min(W,H)/SQUARE_SIZE;
 return (isFinite(s)&&s>0)?s:1;
 }
-function _boxBlur1D(src,dst,w,h,r,horiz){
+function _boxBlur1D(src,dst,w,h,r,horiz,start=0,end=horiz?h:w){
 
 
 
 const invCnt = 1 / (2*r + 1);   
 if(horiz){
-for(let y=0;y<h;y++){
+for(let y=start;y<end;y++){
 const rowBase = y*w*4;
 
 
@@ -62996,7 +63265,7 @@ dst[o+3] = 255;
 }
 } else {
 
-for(let x=0;x<w;x++){
+for(let x=start;x<end;x++){
 const colByteOff = x*4;
 let rS=0, gS=0, bS=0;
 for(let d=-r; d<=r; d++){
@@ -63030,44 +63299,85 @@ dst[o+3] = 255;
 }
 
 
-function applyBloom(ctx,W,H){
-const id=ctx.getImageData(0,0,W,H);const src=id.data;
+function applyBloom(ctx,W,H,tone=false,chunked=false,signal){
+const id=ctx.getImageData(0,0,W,H), src=id.data;
+const r=Math.max(2,Math.round(Math.max(2,Math.min(30,S.pfxBloomR|0))*_pfxPxScale(W,H)));
+const n=2*r+1, stride=4*W;
+const threshold=Math.max(0,Math.min(254,S.pfxBloomThresh??180));
+const strength=Math.max(0.05,Math.min(1,S.pfxBloomStr));
 
 
+const buffers=[];
+function floats(Type,count){
+const bytes=_u8cAcquire(count*Type.BYTES_PER_ELEMENT);
+buffers.push(bytes);
+return new Type(bytes.buffer,bytes.byteOffset,count);
+}
+function release(){for(const bytes of buffers)_u8cRelease(bytes);}
+function vertical(){
+const ring=floats(Float32Array,n*stride), sum=floats(Float64Array,stride);
+let pos=0;
+return (row,out)=>{
+for(let i=0;i<stride;i++){
+sum[i]+=row[i]-ring[pos+i];
+ring[pos+i]=row[i];
+out[i]=sum[i]/n;
+}
+pos=(pos+stride)%ring.length;
+};
+}
+function* rows(){
+const first=vertical(), second=vertical();
+const work=floats(Float32Array,stride), a=floats(Float32Array,stride), b=floats(Float32Array,stride);
 
 
-
-const bright=_u8cAcquire(src.length);
-
-const threshold=Math.max(0,Math.min(254,(S&&S.pfxBloomThresh!=null)?S.pfxBloomThresh:180));
-for(let i=0;i<src.length;i+=4){
-const lum=0.2126*src[i]+0.7152*src[i+1]+0.0722*src[i+2];
-if(lum>threshold){
-const f=(lum-threshold)/(255-threshold);
-bright[i]=src[i]*f;bright[i+1]=src[i+1]*f;bright[i+2]=src[i+2]*f;bright[i+3]=255;
+for(let y=-r;y<H+2*r;y++){
+if(y<H+r){
+if(y===-r || (y>=0 && y<H)){
+const base=Math.max(0,y)*stride;
+for(let i=0;i<stride;i+=4){
+const j=base+i;
+const lum=0.2126*src[j]+0.7152*src[j+1]+0.0722*src[j+2];
+const f=Math.max(0,lum-threshold)/(255-threshold);
+work[i]=src[j]*f; work[i+1]=src[j+1]*f; work[i+2]=src[j+2]*f;
+}
+_boxBlur1D(work,a,W,1,r,true);
+}
+first(a,work);
+if(y>=r){
+_boxBlur1D(work,b,W,1,r,true);
+if(y===r)for(let k=0;k<r;k++)second(b,work);
 }
 }
-
-const tmp=_u8cAcquire(bright.length);
-const _rAuth=Math.max(2,Math.min(30,S.pfxBloomR|0));   
-const r=Math.max(2,Math.round(_rAuth*_pfxPxScale(W,H)));   
-_boxBlur1D(bright,tmp,W,H,r,true);
-_boxBlur1D(tmp,bright,W,H,r,false);
-_boxBlur1D(bright,tmp,W,H,r,true);
-_boxBlur1D(tmp,bright,W,H,r,false);
-
-
-
-
-
-const str=Math.max(0.05,Math.min(1.0,S.pfxBloomStr));
-for(let i=0;i<src.length;i+=4){
-src[i]=Math.min(255,src[i]+bright[i]*str);
-src[i+1]=Math.min(255,src[i+1]+bright[i+1]*str);
-src[i+2]=Math.min(255,src[i+2]+bright[i+2]*str);
+if(y>=r)second(b,work);
+if(y>=2*r){
+const base=(y-2*r)*stride;
+for(let i=0;i<stride;i+=4){
+for(let c=0;c<3;c++){
+const j=base+i+c, value=Math.min(255,src[j]+strength*work[i+c]);
+src[j]=tone?255*pfxToneCurve(value/255):value;
+}
+}
+}
+if((y+r+1)%POST_FX_CHUNK_ROWS===0)yield;
+}
+}
+const steps=rows();
+async function run(){
+try{
+_checkAbort(signal);
+while(!steps.next().done){
+await new Promise(resolve=>setTimeout(resolve,0));
+_checkAbort(signal);
 }
 ctx.putImageData(id,0,0);
-_u8cRelease(bright); _u8cRelease(tmp);
+}finally{release();}
+}
+if(chunked)return run();
+try{
+while(!steps.next().done){  }
+ctx.putImageData(id,0,0);
+}finally{release();}
 }
 
 
@@ -63475,8 +63785,8 @@ ctx.putImageData(id,0,0);
 
 
 function applyPostFX(ctx,W,H,screenW=W){
-if(S.pfxBloom)applyBloom(ctx,W,H);
-if(S.pfxTonemap!=='none')applyTonemap(ctx,W,H);
+if(S.pfxBloom)applyBloom(ctx,W,H,S.pfxTonemap!=='none');
+else if(S.pfxTonemap!=='none')applyTonemap(ctx,W,H);
 if(S.pfxVignette)applyVignette(ctx,W,H,screenW);
 if(S.pfxGrain)applyGrain(ctx,W,H);
 if(S.pfxCA)applyCA(ctx,W,H);
@@ -63494,134 +63804,18 @@ if(S.pfxLUT&&_lutData)applyLUT(ctx,W,H);
 const POST_FX_CHUNK_ROWS = 256;
 
 
-async function _boxBlur1DChunked(src, dst, w, h, r, horiz, signal) {
-const invCnt = 1 / (2 * r + 1);   
-if (horiz) {
-for (let yStart = 0; yStart < h; yStart += POST_FX_CHUNK_ROWS) {
+async function _boxBlur1DChunked(src,dst,w,h,r,horiz,signal){
+const length=horiz?h:w;
+for(let start=0;start<length;start+=POST_FX_CHUNK_ROWS){
 _checkAbort(signal);
-const yEnd = Math.min(yStart + POST_FX_CHUNK_ROWS, h);
-for (let y = yStart; y < yEnd; y++) {
-const rowBase = y * w * 4;
-let rS = 0, gS = 0, bS = 0;
-for (let d = -r; d <= r; d++) {
-const sx = d < 0 ? 0 : (d >= w ? w - 1 : d);
-const i = rowBase + sx * 4;
-rS += src[i]; gS += src[i + 1]; bS += src[i + 2];
-}
-let o = rowBase;
-dst[o]   = rS * invCnt;
-dst[o+1] = gS * invCnt;
-dst[o+2] = bS * invCnt;
-dst[o+3] = 255;
-for (let x = 1; x < w; x++) {
-const outIdx = x - r - 1;
-const inIdx  = x + r;
-const sxOut = outIdx < 0 ? 0 : (outIdx >= w ? w - 1 : outIdx);
-const sxIn  = inIdx  < 0 ? 0 : (inIdx  >= w ? w - 1 : inIdx);
-const iOut = rowBase + sxOut * 4;
-const iIn  = rowBase + sxIn  * 4;
-rS += src[iIn]   - src[iOut];
-gS += src[iIn+1] - src[iOut+1];
-bS += src[iIn+2] - src[iOut+2];
-o = rowBase + x * 4;
-dst[o]   = rS * invCnt;
-dst[o+1] = gS * invCnt;
-dst[o+2] = bS * invCnt;
-dst[o+3] = 255;
-}
-}
-await new Promise(r => setTimeout(r, 0));
-}
-} else {
-
-
-
-
-for (let xStart = 0; xStart < w; xStart += POST_FX_CHUNK_ROWS) {
-_checkAbort(signal);
-const xEnd = Math.min(xStart + POST_FX_CHUNK_ROWS, w);
-for (let x = xStart; x < xEnd; x++) {
-const colByteOff = x * 4;
-let rS = 0, gS = 0, bS = 0;
-for (let d = -r; d <= r; d++) {
-const sy = d < 0 ? 0 : (d >= h ? h - 1 : d);
-const i = sy * w * 4 + colByteOff;
-rS += src[i]; gS += src[i + 1]; bS += src[i + 2];
-}
-let o = colByteOff;
-dst[o]   = rS * invCnt;
-dst[o+1] = gS * invCnt;
-dst[o+2] = bS * invCnt;
-dst[o+3] = 255;
-for (let y = 1; y < h; y++) {
-const outIdx = y - r - 1;
-const inIdx  = y + r;
-const syOut = outIdx < 0 ? 0 : (outIdx >= h ? h - 1 : outIdx);
-const syIn  = inIdx  < 0 ? 0 : (inIdx  >= h ? h - 1 : inIdx);
-const iOut = syOut * w * 4 + colByteOff;
-const iIn  = syIn  * w * 4 + colByteOff;
-rS += src[iIn]   - src[iOut];
-gS += src[iIn+1] - src[iOut+1];
-bS += src[iIn+2] - src[iOut+2];
-o = y * w * 4 + colByteOff;
-dst[o]   = rS * invCnt;
-dst[o+1] = gS * invCnt;
-dst[o+2] = bS * invCnt;
-dst[o+3] = 255;
-}
-}
-await new Promise(r => setTimeout(r, 0));
-}
+_boxBlur1D(src,dst,w,h,r,horiz,start,Math.min(length,start+POST_FX_CHUNK_ROWS));
+await new Promise(resolve=>setTimeout(resolve,0));
 }
 }
 
 
-async function applyBloomChunked(ctx, W, H, signal) {
-const id = ctx.getImageData(0, 0, W, H);
-const src = id.data;
-const bright = _u8cAcquire(src.length);
-const tmp = _u8cAcquire(src.length);
-try {
-const threshold = Math.max(0,Math.min(254,(S&&S.pfxBloomThresh!=null)?S.pfxBloomThresh:180));
-
-for (let yStart = 0; yStart < H; yStart += POST_FX_CHUNK_ROWS) {
-_checkAbort(signal);
-const yEnd = Math.min(yStart + POST_FX_CHUNK_ROWS, H);
-const iStart = yStart * W * 4, iEnd = yEnd * W * 4;
-for (let i = iStart; i < iEnd; i += 4) {
-const lum = 0.2126 * src[i] + 0.7152 * src[i + 1] + 0.0722 * src[i + 2];
-if (lum > threshold) {
-const f = (lum - threshold) / (255 - threshold);
-bright[i] = src[i] * f; bright[i + 1] = src[i + 1] * f; bright[i + 2] = src[i + 2] * f; bright[i + 3] = 255;
-}
-}
-await new Promise(r => setTimeout(r, 0));
-}
-
-const _rAuth = Math.max(2,Math.min(30,S.pfxBloomR|0));   
-const r = Math.max(2,Math.round(_rAuth*_pfxPxScale(W,H)));   
-await _boxBlur1DChunked(bright, tmp, W, H, r, true, signal);
-await _boxBlur1DChunked(tmp, bright, W, H, r, false, signal);
-await _boxBlur1DChunked(bright, tmp, W, H, r, true, signal);
-await _boxBlur1DChunked(tmp, bright, W, H, r, false, signal);
-
-const str = Math.max(0.05,Math.min(1.0,S.pfxBloomStr));
-for (let yStart = 0; yStart < H; yStart += POST_FX_CHUNK_ROWS) {
-_checkAbort(signal);
-const yEnd = Math.min(yStart + POST_FX_CHUNK_ROWS, H);
-const iStart = yStart * W * 4, iEnd = yEnd * W * 4;
-for (let i = iStart; i < iEnd; i += 4) {
-src[i] = Math.min(255, src[i] + bright[i] * str);
-src[i + 1] = Math.min(255, src[i + 1] + bright[i + 1] * str);
-src[i + 2] = Math.min(255, src[i + 2] + bright[i + 2] * str);
-}
-await new Promise(r => setTimeout(r, 0));
-}
-ctx.putImageData(id, 0, 0);
-} finally {
-_u8cRelease(bright);
-_u8cRelease(tmp);
-}
+async function applyBloomChunked(ctx,W,H,signal,tone=false){
+await applyBloom(ctx,W,H,tone,true,signal);
 }
 
 
@@ -63659,8 +63853,8 @@ const setStatus = msg => { if (status) status.textContent = msg; };
 
 
 const phases = [];
-if (S.pfxBloom)             phases.push({ name: 'Bloom',     w: 50, fn: () => applyBloomChunked(ctx, W, H, signal) });
-if (S.pfxTonemap !== 'none') phases.push({ name: 'Tonemap',   w: 5,  fn: () => applyTonemapChunked(ctx, W, H, signal) });
+if (S.pfxBloom)             phases.push({ name: 'Bloom',     w: 50, fn: () => applyBloomChunked(ctx, W, H, signal, S.pfxTonemap!=='none') });
+else if (S.pfxTonemap !== 'none') phases.push({ name: 'Tonemap',   w: 5,  fn: () => applyTonemapChunked(ctx, W, H, signal) });
 
 
 
@@ -64394,6 +64588,7 @@ function _bloomCreate(){
 if(_bloomSurface===undefined)_bloomSurface=_bloomOpen();
 if(!_bloomSurface)return null;
 const {canvas,g}=_bloomSurface;
+if(!g.getExtension('EXT_color_buffer_float')&&!g.getExtension('EXT_color_buffer_half_float'))return null;
 const vertex = `#version 300 es
 void main(){
   vec2 pos = vec2(float((gl_VertexID << 1) & 2),float(gl_VertexID & 2));
@@ -64413,7 +64608,7 @@ void main(){
     vec3 c=round(texelFetch(image0,p,0).rgb*255.0);
     float lum=dot(c,vec3(0.2126,0.7152,0.0722));
     float f=max(0.0,lum-threshold)/(255.0-threshold);
-    result=vec4(roundEven(c*f)/255.0,1.0);
+    result=vec4(c*f/255.0,1.0);
     return;
   }
   ivec2 last=textureSize(source,0)-1;
@@ -64422,8 +64617,7 @@ void main(){
     ivec2 q=clamp(p+i*axis,ivec2(0),last);
     sum+=texelFetch(source,q,0).rgb;
   }
-  
-  vec3 blur=roundEven(sum*(255.0/float(2*radius+1)));
+  vec3 blur=sum*(255.0/float(2*radius+1));
   if(stage==4){
     vec4 raw=texelFetch(image0,p,0);
     vec3 rgb=roundEven(round(raw.rgb*255.0)+strength*blur);
@@ -64463,7 +64657,7 @@ for(const {tex,fb} of buffers){
 g.bindTexture(T,tex);
 g.texParameteri(T,g.TEXTURE_MIN_FILTER,g.NEAREST);
 g.texParameteri(T,g.TEXTURE_MAG_FILTER,g.NEAREST);
-g.texImage2D(T,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
+g.texImage2D(T,0,tex===raw.tex?g.RGBA8:g.RGBA16F,w,h,0,g.RGBA,tex===raw.tex?g.UNSIGNED_BYTE:g.HALF_FLOAT,null);
 g.bindFramebuffer(F,fb);
 g.framebufferTexture2D(F,g.COLOR_ATTACHMENT0,T,tex,0);
 if(g.checkFramebufferStatus(F)!==g.FRAMEBUFFER_COMPLETE)return false;
@@ -64853,10 +65047,10 @@ else { ctx.fillStyle=S.bgColor; ctx.fillRect(0,0,w,h); }
 
 
 
-function _drawExportGeometry(c,bR,alphaCapable){
+function _drawExportGeometry(c,bR,alphaCapable,view){
 const previous=_exportTransparentAlpha;
 _exportTransparentAlpha=!!(exportTransparent && alphaCapable);
-try{ _drawGeomWithMirrors(c,bR); }
+try{ _drawGeomWithMirrors(c,bR,view); }
 finally{ _exportTransparentAlpha=previous; }
 }
 
@@ -65424,16 +65618,19 @@ return {heapHeadroom: heapLimit * 0.55, probeNote};
 }
 
 
-async function doPrintExport(){
+async function doPrintExport(request){
 
-if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => doPrintExport())) return;
+if(request)request.check();
+if(typeof _layerSwapInProgress==='function' && _layerSwapInProgress())
+return new Promise(resolve=>_deferDuringLayerSwap(()=>resolve(doPrintExport(request))));
 
-if(typeof _exportBusyBail==='function' && _exportBusyBail())return;
+if(typeof _exportBusyBail==='function' && _exportBusyBail()){if(request)throw Error('Export refused: busy');return;}
 
 
 
 if((typeof isRecording!=='undefined' && isRecording) || (typeof _recStarting!=='undefined' && _recStarting)){
 if(typeof showToast==='function')showToast(t('export.recording-in-progress'),'error',6000);
+if(request)throw Error('Export refused: recording');
 return;
 }
 
@@ -65456,10 +65653,7 @@ const _dpeLoopSnapshot=(typeof _snapshotAndStopBackgroundLoops==='function')?_sn
 
 if(_pendingCloseModalTimer){clearTimeout(_pendingCloseModalTimer);_pendingCloseModalTimer=null;}
 
-
-
-_exportAbortController = new AbortController();
-_exportEngines = new Set(); const signal = _exportAbortController.signal;
+const controller=new AbortController(),signal=controller.signal;
 
 
 
@@ -65512,6 +65706,8 @@ showToast(t('export.supersample-adjusted',{ss:ssRaw,ss2:supersample,peak:(peakBy
 }
 }
 const [W2,H2]=_printWorkingSize(W2_target,H2_target,supersample);
+
+
 if(Math.max(W2_target,H2_target)*supersample>32768 && typeof showToast==='function')
 showToast(t('export.size-capped',{w:W2,h:H2}),'info',5000);
 
@@ -65544,14 +65740,17 @@ _hideExportCancel();
 const msg=`Browser cannot allocate a ${W2}×${H2} canvas. Try a smaller export size or use TIFF for very large prints.`;
 if(typeof showToast==='function')showToast(t('app.warning-prefixed',{msg}),'error',8000);
 console.warn('doPrintExport: canvas probe failed at '+W2+'×'+H2);
-_exportAbortController=null;   
 
 
 
 if(typeof _restoreBackgroundLoops==='function') _restoreBackgroundLoops(_dpeLoopSnapshot);
+if(request)throw Error('Export refused: '+msg);
 return;
 }
 
+_exportAbortController=controller;
+_exportEngines=new Set();
+if(request)request.controller=controller;
 let _turnRelease=null; try {
 const oc=_trackCanvas(document.createElement('canvas'));oc.width=W2;oc.height=H2;
 const octx=oc.getContext('2d');_exportBgFill(octx,W2,H2,_pfmtAlpha);
@@ -65559,7 +65758,7 @@ let _pfxOnArtP=false;
 
 
 
-_turnRelease=await _layerRenderAcquire(); const _stateAtStart=_exportStateKey();   
+_turnRelease=await _layerRenderAcquire(); if(request)request.check(); const _stateAtStart=_exportStateKey();   
 
 
 
@@ -65614,7 +65813,8 @@ applyStrokeStyle(c,S.lineWeight*(Math.min(W2,H2)/CANVAS_SIZE));wrapGeoFill(c);
 c.globalAlpha=S.strokeOpacity;
 if(S.glow&&S.glowIntensity>0){c.shadowBlur=S.lineWeight*6*S.glowIntensity*(Math.min(W2,H2)/CANVAS_SIZE);c.shadowColor=accentColor();}
 if(typeof _drawGeoGuides==='function')_drawGeoGuides(c,bR);   
-_drawExportGeometry(c,bR,_pfmtAlpha);c.restore();
+try{_checkAbort(signal);_drawExportGeometry(c,bR,_pfmtAlpha,[oW,oH]);}
+finally{c.restore();}
 octx.drawImage(oc2,0,0);
 }finally{W=oW;H=oH;}   
 bar.style.setProperty('--progress','70%');status.textContent='Applying Post-FX…';await new Promise(r=>setTimeout(r,10));
@@ -65678,6 +65878,7 @@ bar.style.setProperty('--progress','100%');status.textContent='Done!';
 if(typeof showToast==='function')showToast(t('export.completed',{w:_out.w,h:_out.h,fname:_out.fname}),undefined,undefined,_exportToastThumb(finalCanvas));
 _pendingCloseModalTimer=setTimeout(closeExportModal,1200);
 } catch (err) {
+if(request)throw err;
 if (err && err.name === 'AbortError') {
 console.info('doPrintExport: canceled by user');
 status.textContent = 'Export canceled';
@@ -66053,21 +66254,74 @@ await _writeImageBlob(c, fname, fmt, q, signal);
 return {w:_outW,h:_outH,fname};
 }
 
-async function doExport(preview){
+
+function _exportCell(c,x,y,n,rows,frame){
+if(frame && frame.w){
+const dx=(c.canvas.width-frame.w)/2,dy=(c.canvas.height-frame.h)/2;
+const left=Math.round(dx+x*frame.w/n),top=Math.round(dy+y*frame.h/rows);
+c.fillRect(left-c.canvas.width/2,top-c.canvas.height/2,
+Math.round(dx+(x+1)*frame.w/n)-left,Math.round(dy+(y+1)*frame.h/rows)-top);
+return;
+}
+const {width:w,height:h}=c.canvas;
+const l=Math.round(x*w/n),top=Math.round(y*h/rows);
+c.fillRect(l-w/2,top-h/2,Math.round((x+1)*w/n)-l,Math.round((y+1)*h/rows)-top);
+}
+
+
+
+function _exportField(c,a,n,rows,min,range,gain,frame){
+const {width:w,height:h}=c.canvas, radius=Math.hypot(n,rows)/2;
+const fw=frame?.w||w,fh=frame?.h||h,dx=(fw-w)/2,dy=(fh-h)/2;
+const strip=document.createElement('canvas');
+strip.width=w;strip.height=Math.min(h,64);
+const ctx=strip.getContext('2d'), image=ctx.createImageData(w,strip.height), p=image.data;
+const lut=geoColorFieldActive()!=='radial' && S.opacityFieldStroke!=='radial'?[]:null;
+c.globalAlpha=S.strokeOpacity;
+for(let top=0;top<h;top+=strip.height){
+const count=Math.min(h-top,strip.height);
+let i=0;
+for(let y=top;y<top+count;y++){
+const v=Math.max(0,Math.min(rows-1,(y+.5+dy)*rows/fh-.5)), iy=Math.floor(v), fy=v-iy;
+const lo=iy*n,hi=Math.min(iy+1,rows-1)*n;
+for(let x=0;x<w;x++,i+=4){
+const u=Math.max(0,Math.min(n-1,(x+.5+dx)*n/fw-.5)), l=Math.floor(u), r=Math.min(l+1,n-1), fx=u-l;
+const t=((a[lo+l]*(1-fx)+a[lo+r]*fx)*(1-fy)+(a[hi+l]*(1-fx)+a[hi+r]*fx)*fy-min)/range;
+if(t<.05){p[i+3]=0;continue;}
+const key=Math.min(999,Math.round(t*1000));
+let rgb=lut && lut[key];
+if(!rgb){
+const css=geoElemColor(key,1000,Math.hypot(u-n/2,v-rows/2),radius,{field:true});
+rgb=css.startsWith('#')?hexRgb(css):css.slice(css.indexOf('(')+1,-1).split(',').map(Number);
+if(lut)lut[key]=rgb;
+}
+p[i]=rgb[0];p[i+1]=rgb[1];p[i+2]=rgb[2];p[i+3]=255*(rgb[3]??1)*Math.min(1,t*gain);
+}
+}
+ctx.putImageData(image,0,0);
+c.drawImage(strip,0,0,w,count,-w/2,top-h/2,w,count);
+}
+strip.width=strip.height=0;
+}
+
+async function doExport(preview,request){
 
 preview=typeof preview==='function'?preview:null;
 if(preview && (_exportInFlight() || _recStarting || _layerSwapInProgress()))return;
 
 
-if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => doExport())) return;
+if(request)request.check();
+if(typeof _layerSwapInProgress==='function' && _layerSwapInProgress())
+return new Promise(resolve=>_deferDuringLayerSwap(()=>resolve(doExport(null,request))));
 
-if(typeof _exportBusyBail==='function' && _exportBusyBail())return;
+if(typeof _exportBusyBail==='function' && _exportBusyBail()){if(request)throw Error('Export refused: busy');return;}
 
 
 
 
 if((typeof isRecording!=='undefined' && isRecording) || (typeof _recStarting!=='undefined' && _recStarting)){
 if(!preview && typeof showToast==='function')showToast(t('export.recording-in-progress'),'error',6000);
+if(request)throw Error('Export refused: recording');
 return;
 }
 
@@ -66101,8 +66355,7 @@ if(S.mode==='geometry'){await doSVGExport();return;}
 
 if(_pendingCloseModalTimer){clearTimeout(_pendingCloseModalTimer);_pendingCloseModalTimer=null;}
 
-_exportAbortController = new AbortController();
-_exportEngines = new Set(); const signal = _exportAbortController.signal;
+const controller=new AbortController(),signal=controller.signal;
 let _pfxOnArt=false;
 
 
@@ -66142,15 +66395,14 @@ if(!preview && typeof showToast==='function')showToast(t('app.warning-prefixed',
 console.warn('doExport: canvas probe failed at '+W2+'×'+H2);
 
 
-
-
-_exportAbortController=null;
-
-
 if(typeof _restoreBackgroundLoops==='function') _restoreBackgroundLoops(_dxLoopSnapshot);
+if(request)throw Error('Export refused: '+msg);
 return preview?false:undefined;
 }
-let _turnRelease=null; try { _turnRelease=await _layerRenderAcquire(); const _stateAtStart=_exportStateKey();   
+_exportAbortController=controller;
+_exportEngines=new Set();
+if(request)request.controller=controller;
+let _turnRelease=null; try { _turnRelease=await _layerRenderAcquire(); if(request)request.check(); const _stateAtStart=_exportStateKey();   
 const oc=_trackCanvas(document.createElement('canvas'));oc.width=W2;oc.height=H2;let octx=oc.getContext('2d');
 
 
@@ -66172,7 +66424,8 @@ applyStrokeStyle(c,S.lineWeight*(Math.min(W2,H2)/CANVAS_SIZE));wrapGeoFill(c);
 c.globalAlpha=S.strokeOpacity;
 const gi=S.glowIntensity;if(S.glow&&gi>0){c.shadowBlur=S.lineWeight*6*gi*(Math.min(W2,H2)/CANVAS_SIZE);c.shadowColor=accentColor();}
 if(typeof _drawGeoGuides==='function')_drawGeoGuides(c,bR);   
-_drawExportGeometry(c,bR,alphaCapable);c.restore();octx.drawImage(oc2,0,0);
+try{_checkAbort(signal);_drawExportGeometry(c,bR,alphaCapable,[oW,oH]);}
+finally{c.restore();}octx.drawImage(oc2,0,0);
 }finally{W=oW;H=oH;}   
 } else {
 
@@ -66418,6 +66671,7 @@ status.textContent='Done!';btn.disabled=false;btn.textContent='Export Again';
 if(!preview && typeof showToast==='function')showToast(t('export.completed',{w:_out.w,h:_out.h,fname:_out.fname}),undefined,undefined,_exportToastThumb(oc));   
 _pendingCloseModalTimer=setTimeout(closeExportModal,1200);
 } catch (err) {
+if(request){btn.disabled=false;btn.textContent='Retry Export';throw err;}
 if (err && err.name === 'AbortError') {
 console.info('doExport: canceled by user');
 status.textContent = 'Export canceled';
@@ -67807,8 +68061,10 @@ return system;
 }
 
 function randomizeFlame(){
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 flameSystem=buildRandomFlame(Date.now());_flameActiveXform=0;
 renderFlameXformList();updateFlameEditor();scheduleRender();
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
@@ -68423,6 +68679,7 @@ if(tf.pa){['a','b','c','d','e','f'].forEach(k=>{const el=document.getElementById
 
 function flameToggleVar(name){
 if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 const tf=flameSystem[_flameActiveXform];
 if(tf.vars[name]){delete tf.vars[name]}else{tf.vars[name]=1.0}
 if(Object.keys(tf.vars).length===0){tf.vars[name]=1.0}  
@@ -68431,6 +68688,7 @@ Object.keys(tf.vars).forEach(k=>{tf.vars[k]/=s});
 
 _flameInvalidateVarKeys(tf);
 updateFlameEditor();renderFlameXformList();scheduleRender();
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
@@ -68450,6 +68708,7 @@ function flameSetCoef(k,val){
 if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
 const n=parseFloat(val);
 if(!Number.isFinite(n)){if(typeof showToast==='function')showToast(t('flame.invalid-coef'),'warning');return;}
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 flameSystem[_flameActiveXform][k]=_flameClampCoef(n);
 scheduleRender();if(_flameHandlesActive)_drawFlameHandles();
 }
@@ -68459,6 +68718,7 @@ function flameSetPostCoef(k,val){
 if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
 const n=parseFloat(val);
 if(!Number.isFinite(n)){if(typeof showToast==='function')showToast(t('flame.invalid-coef'),'warning');return;}
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 if(!flameSystem[_flameActiveXform].pa)flameSystem[_flameActiveXform].pa=_paIdentity();
 flameSystem[_flameActiveXform].pa[k]=_flameClampCoef(n);scheduleRender();
 }
@@ -68466,6 +68726,7 @@ flameSystem[_flameActiveXform].pa[k]=_flameClampCoef(n);scheduleRender();
 
 function flameSetXformColor(val){
 if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 flameSystem[_flameActiveXform].color=parseFloat(val);
 document.getElementById('flame-xcolor-v').textContent=parseFloat(val).toFixed(2);
 const sw=document.getElementById('flame-xcolor-swatch');
@@ -68476,6 +68737,7 @@ renderFlameXformList();scheduleRender();
 
 function flameSetXformWeight(val){
 if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 flameSystem[_flameActiveXform].w=Math.max(0.01,parseFloat(val));
 const wt=flameSystem.reduce((s,t)=>s+t.w,0)||1;flameSystem.forEach(t=>t.w/=wt);
 
@@ -68490,6 +68752,7 @@ renderFlameXformList();scheduleRender();
 
 function flameSetXformOpacity(val){
 if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 flameSystem[_flameActiveXform].opacity=parseFloat(val);
 document.getElementById('flame-xopacity-v').textContent=parseFloat(val).toFixed(2);
 scheduleRender();
@@ -68507,9 +68770,11 @@ const hdr=icon&&icon.closest('[data-action]');if(hdr)hdr.setAttribute('aria-expa
 
 function flameTogglePostActive(checked){
 if(!flameSystem||_flameActiveXform>=flameSystem.length)return;
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 flameSystem[_flameActiveXform].paActive=checked;
 const badge=document.getElementById('flame-pa-badge');if(badge)badge.textContent=checked?'on':'off';
 scheduleRender();
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
@@ -68535,14 +68800,14 @@ const grid=document.getElementById('flame-xaos-grid');if(!grid)return;
 const reg=flameSystem.some(t=>t&&t.isFinal)?flameSystem.filter(t=>!(t&&t.isFinal)):flameSystem;
 const n=reg.length;
 const _tn=reg.map(tf=>flameSystem.indexOf(tf)+1);   
-reg.forEach(tf=>{if(!tf.xaos||tf.xaos.length!==n)tf.xaos=Array(n).fill(1)});
+
 let html='<table class="xaos-table"><tr><td class="xaos-label"></td>';
 for(let j=0;j<n;j++)html+=`<td class="xaos-label">T${_tn[j]}</td>`;
 html+='</tr>';
 for(let i=0;i<n;i++){
 html+=`<tr><td class="xaos-label">T${_tn[i]}</td>`;
 for(let j=0;j<n;j++){
-html+=`<td><input class="xaos-cell" type="number" min="0" max="10" step="0.1" value="${reg[i].xaos[j].toFixed(1)}" data-xaos-from="${i}" data-xaos-to="${j}" aria-label="Xaos weight from T${_tn[i]} to T${_tn[j]}"></td>`;
+html+=`<td><input class="xaos-cell" type="number" min="0" max="10" step="0.1" value="${(reg[i].xaos?.length===n?reg[i].xaos[j]:1).toFixed(1)}" data-xaos-from="${i}" data-xaos-to="${j}" aria-label="Xaos weight from T${_tn[i]} to T${_tn[j]}"></td>`;
 }
 html+='</tr>';
 }
@@ -68555,7 +68820,9 @@ function flameSetXaos(from,to,val){
 if(!flameSystem)return;
 const reg=flameSystem.some(t=>t&&t.isFinal)?flameSystem.filter(t=>!(t&&t.isFinal)):flameSystem;
 if(from>=reg.length||to>=reg.length)return;
-if(!reg[from].xaos||reg[from].xaos.length!==reg.length)reg[from].xaos=Array(reg.length).fill(1);
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
+
+for(const tf of reg)if(!tf.xaos||tf.xaos.length!==reg.length)tf.xaos=Array(reg.length).fill(1);
 reg[from].xaos[to]=Math.min(10,Math.max(0,parseFloat(val)||0));scheduleRender();
 }
 
@@ -68576,6 +68843,7 @@ else if(t.xaos.length>n)t.xaos.length=n;
 flameSystem.forEach(t=>{if(t&&t.isFinal&&t.xaos)t.xaos=null;});
 }
 function flameAddXform(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>flameAddXform()))return;
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 if(!flameSystem)flameSystem=[];
 const n=flameSystem.length;
 flameSystem.push({a:1,b:0,c:0,d:1,e:(Math.random()-.5),f:(Math.random()-.5),
@@ -68585,11 +68853,13 @@ const wt=flameSystem.reduce((s,t)=>s+t.w,0)||1;flameSystem.forEach(t=>t.w/=wt);
 _flameSyncXaosLen();   
 _flameActiveXform=flameSystem.length-1;
 renderFlameXformList();updateFlameEditor();scheduleRender();
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
 function flameDupXform(){if(typeof _exportBusyBail==='function'&&_exportBusyBail(()=>flameDupXform()))return;
 if(!flameSystem||!flameSystem[_flameActiveXform])return;
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 const dup=structuredClone(flameSystem[_flameActiveXform]);
 dup.color=(dup.color+0.1)%1;dup.e+=0.1;dup.f+=0.1;
 
@@ -68601,6 +68871,7 @@ const wt=flameSystem.reduce((s,t)=>s+t.w,0)||1;flameSystem.forEach(t=>t.w/=wt);
 _flameSyncXaosLen();   
 _flameActiveXform=flameSystem.length-1;
 renderFlameXformList();updateFlameEditor();scheduleRender();
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
@@ -68609,6 +68880,7 @@ function flameDelXform(){if(typeof _exportBusyBail==='function'&&_exportBusyBail
 
 
 if(!flameSystem||flameSystem.length<=1){ if(typeof showToast==='function')showToast(t('flame.needs-transform')); return; }
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 
 
 
@@ -68624,10 +68896,12 @@ _flameActiveXform=Math.min(_flameActiveXform,flameSystem.length-1);
 const wt=flameSystem.reduce((s,t)=>s+t.w,0)||1;flameSystem.forEach(t=>t.w/=wt);
 _flameSyncXaosLen();   
 renderFlameXformList();updateFlameEditor();scheduleRender();
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
-function flameApplySymmetry(n){
+function flameApplySymmetry(n,deferHistory=false){
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 if(!flameSystem||!flameSystem.length)flameSystem=buildRandomFlame(S.seed);   
 if(!n){renderFlameXformList();updateFlameEditor();scheduleRender();return}
 
@@ -68650,16 +68924,18 @@ e:0,f:0,pa:_paIdentity(),paActive:false,color:0,colorSpeed:0,w:1/n,vars:{linear:
 flameSystem.push(rot);
 const wt=flameSystem.reduce((s,t)=>s+t.w,0)||1;flameSystem.forEach(t=>t.w/=wt);
 _flameActiveXform=0;renderFlameXformList();updateFlameEditor();scheduleRender();
+if(!deferHistory && typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
 function flameApplySymmetryDihedral(n){
-flameApplySymmetry(n);
+flameApplySymmetry(n,true);
 const ref={a:-1,b:0,c:0,d:1,e:0,f:0,pa:_paIdentity(),paActive:false,
 color:0.5,colorSpeed:0,w:0.5/n,vars:{linear:1},xaos:null,opacity:1};
 flameSystem.push(ref);
 const wt=flameSystem.reduce((s,t)=>s+t.w,0)||1;flameSystem.forEach(t=>t.w/=wt);
 renderFlameXformList();updateFlameEditor();scheduleRender();
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 function _syncFlameGlobalUI(){
@@ -68776,6 +69052,7 @@ if(d<bestDist){bestDist=d;best={i,h,tf0:structuredClone(tf),startMX:mx,startMY:m
 });
 });
 if(best){
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 _fhDragState=best; if(best.i!==_flameActiveXform)flameSelectXform(best.i);
 
 
@@ -68801,6 +69078,7 @@ if(!_fhDragState)return;
 e.stopPropagation();
 _fhDragState=null;
 const wrap=_fhWrap(); if(wrap && e && e.pointerId!=null){ try{ wrap.releasePointerCapture(e.pointerId); }catch(_e){_swallowed('_fhPointerUp', _e);} }
+if(typeof _histRecordLive==='function')_histRecordLive();
 }
 
 
@@ -68929,6 +69207,7 @@ showToast(t('flame.too-large'));return;
 const unknown=new Set();
 let rotation=0;
 let system;   
+if(typeof _histFlushPendingView==='function')_histFlushPendingView();
 applySnapshot(function applyFields(){
 const doc=new DOMParser().parseFromString(xml,'text/xml');
 if(doc.querySelector('parsererror')){showToast(t('flame.invalid-xml'));return false}
@@ -69827,6 +70106,8 @@ const sc=FRACTAL_VIEW_WIDTH/(Math.min(W,H)*S.zoom);
 const a=S.chaosA,b=S.chaosB,c=S.chaosC,d=S.chaosD;
 
 const _rs=(typeof _densityResumeFor==='function'?_densityResumeFor(signal):null),_rsS=_rs&&_rs.state;if(_rsS)_rs.state=null;
+const byDensity=S.chaosColor==='density';
+const sinAcc=byDensity?null:(_rsS?_rsS.sinAcc:new Float32Array(W*H));
 const {density,colorAcc}=_rsS?_rsS:_rs?{density:new Float32Array(W*H),colorAcc:new Float32Array(W*H)}:_getAttrBuffers(W*H);
 let maxD=0;
 const proj=S.chaosProj||'xz';
@@ -69957,7 +70238,7 @@ if(_sn)_cwz=_sz/_sn;
 }
 if(_rsS){x=_rsS.x;y=_rsS.y;z=_rsS.z;maxD=_rsS.maxD;}
 for(let base=_rsS?_rsS.base:0;base<nIter;base+=CHUNK){
-if(_rs){_rs.done=base;_rs.total=nIter;if(t!==tok||signal.aborted)_rs.state={base,x,y,z,maxD,density,colorAcc};}
+if(_rs){_rs.done=base;_rs.total=nIter;if(t!==tok||signal.aborted)_rs.state={base,x,y,z,maxD,density,colorAcc,sinAcc};}
 if(t!==tok){document.getElementById('pill').classList.remove('show');return}
 
 
@@ -69968,7 +70249,7 @@ const end=Math.min(base+CHUNK,nIter);
 for(let i=base;i<end;i++){
 
 
-let px2d,py2d,colorT=0;
+let px2d,py2d;
 if(_rk4){
 _rk4(x,y,z,dt,a,b,c,d,_rk4Out);
 x=_rk4Out[0];y=_rk4Out[1];z=_rk4Out[2];
@@ -69977,14 +70258,12 @@ x=_rk4Out[0];y=_rk4Out[1];z=_rk4Out[2];
 if(S.fractalType==='attractor_duffing'){px2d=x;py2d=y;}
 else{let wx,wy,wz;if(proj==='xz'){wx=x;wy=z;wz=y;}else if(proj==='xy'){wx=x;wy=y;wz=z;}else{wx=y;wy=z;wz=x;}
 if(_rot3D){const _ax=wx-_cX,_az=wz-_cwz,_nx=_ax*_cRY+_az*_sRY,_nz=-_ax*_sRY+_az*_cRY;px2d=_nx+_cX;py2d=(wy-_cY)*_cRX-_nz*_sRX+_cY;}else{px2d=wx;py2d=wy;}}
-colorT=(Math.atan2(y,x)/(TAU)+0.5);
 } else if(_map){
 _map(x,y,z,a,b,c,d,_rk4Out);x=_rk4Out[0];y=_rk4Out[1];z=_rk4Out[2];
 
 if(_map===_map_pickover){let wx,wy,wz;if(proj==='xz'){wx=x;wy=z;wz=y;}else if(proj==='xy'){wx=x;wy=y;wz=z;}else{wx=y;wy=z;wz=x;}
 if(_rot3D){const _ax=wx-_cX,_az=wz-_cwz,_nx=_ax*_cRY+_az*_sRY,_nz=-_ax*_sRY+_az*_cRY;px2d=_nx+_cX;py2d=(wy-_cY)*_cRX-_nz*_sRX+_cY;}else{px2d=wx;py2d=wy;}}
 else{px2d=x;py2d=y;}
-colorT=(Math.atan2(y,x)/(TAU)+0.5);
 }
 
 
@@ -70007,7 +70286,13 @@ _dbgLast.push([+x.toFixed(4),+y.toFixed(4),+z.toFixed(4),ppx,ppy]);
 if(ppx>=0&&ppx<W&&ppy>=0&&ppy<H){
 if(_attrDbg)_dbgInBoxCount++;
 const idx=ppy*W+ppx;
-density[idx]++;colorAcc[idx]+=colorT;
+density[idx]++;
+if(sinAcc){
+
+const radius=Math.hypot(x,y);
+colorAcc[idx]+=radius?x/radius:1;
+sinAcc[idx]+=radius?y/radius:0;
+}
 if(density[idx]>maxD)maxD=density[idx];
 }
 }
@@ -70029,7 +70314,15 @@ const img=ctx.createImageData(W,H),id=img.data,bg=hexRgb(S.bgColor),lm=Math.log(
 const _wp=S.colorWarp,_rep=Math.max(1,Math.min(8,S.colorRepeat||1)),_ph=S.colorPhase||0;
 const opacField=S.opacityFieldStroke&&S.opacityFieldStroke!=='constant';
 const _ff=opacField?_liveFieldFrame(W):null, _fOx=_ff?_ff.ox:0, _fW=_ff?_ff.rw:W;   
-const byDensity=S.chaosColor==='density';
+const palettePosition=value=>{
+let pos=((value*S.colorCycle+S.colorOffset)%1+1)%1;
+if(_wp&&_wp!=='linear')pos=_warpT(pos,_wp,S.colorWarpAmt||1);
+if(_rep>1)pos=((pos*_rep)%1+1)%1;
+return ((pos+_ph)%1+1)%1;
+};
+const startColor=byDensity?null:palRGBA(palettePosition(0));
+const originX=_viewCenterPx()-S.centerX/sc;
+const originY=!is3D||(!_rot3D&&proj==='xy')?H/2-S.centerY/sc:Infinity;
 for(let i=0;i<W*H;i++){
 if(density[i]===0){if(_exportTransparentAlpha){id[i*4+3]=0;continue}id[i*4]=bg[0];id[i*4+1]=bg[1];id[i*4+2]=bg[2];id[i*4+3]=255;continue}
 
@@ -70037,18 +70330,31 @@ if(density[i]===0){if(_exportTransparentAlpha){id[i*4+3]=0;continue}id[i*4]=bg[0
 
 const brt=Math.min(1,Math.pow(Math.log(density[i]+1)/lm,0.5));
 
-const raw=byDensity?Math.min(brt,0.9999):colorAcc[i]/density[i];
+const raw=byDensity?Math.min(brt,0.9999):Math.atan2(sinAcc[i],colorAcc[i])/TAU+0.5;
 
 
 
 
 
 
-let _t=((raw*S.colorCycle+S.colorOffset)%1+1)%1;
-if(_wp&&_wp!=='linear')_t=_warpT(_t,_wp,S.colorWarpAmt||1);
-if(_rep>1)_t=((_t*_rep)%1+1)%1;
-const tc=((_t+_ph)%1+1)%1;
-const[r,g,bl,pa]=palRGBA(tc);
+let tc=palettePosition(raw);
+const rgba=palRGBA(tc);
+const mix=byDensity?0:_orbitSeamMix(raw,i%W+0.5-originX,Math.floor(i/W)+0.5-originY);
+if(mix){
+for(let channel=0;channel<4;channel++)rgba[channel]+=(startColor[channel]-rgba[channel])*mix;
+}
+
+
+if(!byDensity){
+const m=Math.hypot(colorAcc[i],sinAcc[i])/density[i];
+if(m<0.02){
+const u=Math.max(0,(m-0.0001)/0.0199), weight=u*u*(3-2*u);
+const pos=palettePosition(Math.min(brt,0.9999)), fallback=palRGBA(pos);
+for(let c=0;c<4;c++)rgba[c]=fallback[c]+(rgba[c]-fallback[c])*weight;
+tc=pos+(tc-pos)*weight;
+}
+}
+const [r,g,bl,pa]=rgba;
 let a=pa;
 if(opacField){const px=i%W,py=(i/W)|0;a=pa*_pixelAlphaField(px+_fOx,py,_fW,H,tc);}
 if(_exportTransparentAlpha){
@@ -70207,6 +70513,15 @@ const pts=_attrPvPts, n=_ATTR_PV_N, proj=S.chaosProj||'xz';
 if(!pts) return null;
 if(_attrPvCwzProj!==proj){ let _s=0; for(let i=0;i<n;i++){ _s+=(proj==='xz')?pts[i*3+1]:(proj==='xy')?pts[i*3+2]:pts[i*3]; } _attrPvCwz=_s/n; _attrPvCwzProj=proj; }
 return _attrPvCwz;
+}
+
+
+
+function _orbitSeamMix(raw,dx,dy){
+const u=Math.max(0,(raw-0.98)*50), arc=u*u*(3-2*u);
+if(Math.abs(dy)>=16||dx>=16)return arc;
+const v=Math.min(1,Math.hypot(Math.max(0,dx),dy)/16);
+return Math.max(arc,1-v*v*(3-2*v));
 }
 
 
@@ -70416,6 +70731,8 @@ entry._flameSystem = structuredClone(flameSystem);
 entry._flameActiveXform = typeof _flameActiveXform === 'number' ? _flameActiveXform : 0;
 }
 
+if (typeof _dsProjectBindings !== 'undefined') entry._seedBindings = structuredClone(_dsProjectBindings);
+
 try {
 entry._bytes = JSON.stringify(entry).length * 2; 
 } catch (_) { entry._bytes = 0; }
@@ -70569,6 +70886,16 @@ return true;
 }
 
 
+
+
+
+function _histFlushPendingView(){
+if (_histPause || _histIdx < 0) return;
+const view = _stillView(S, null);
+if (view && !_histStateEquals(HIST[_histIdx].S, view)) _histRecordLive();
+}
+
+
 function _checkpointSlidersBeforeSave(){
 const layer = typeof _layerHistTimer !== 'undefined' && _layerHistTimer;
 const frame = typeof _kfHistTimer !== 'undefined' && _kfHistTimer;
@@ -70625,7 +70952,7 @@ function _histKey(e) {
 
 
 const layers = e.layers.map((l, i) => i === e.ali ? {...l, params: undefined, flame: undefined} : l);
-return { sig: JSON.stringify([e.S, e.kf, layers, e.ali, e._lutName, e._palKey], _histSigReplacer),
+return { sig: JSON.stringify([e.S, e.kf, layers, e.ali, e._lutName, e._palKey, e._seedBindings], _histSigReplacer),
 flame: JSON.stringify(e._flameSystem),
 lut: e._lutData, pal: e._palStops };
 }
@@ -70636,7 +70963,13 @@ function _histKeyEq(a, e) { const b = _histKey(e); return a.sig === b.sig && a.f
 
 
 function _histRecordLive() {
-let live = _histKey(_histEntry());
+
+
+
+const entry = _histEntry();
+if (_histIdx >= 0 && typeof colorFlowId !== 'undefined' && colorFlowId)
+entry.S.colorOffset = HIST[_histIdx].S.colorOffset;
+let live = _histKey(entry);
 if (_histIdx >= 0 && !_histKeyEq(live, HIST[_histIdx])) { pushHist(); live = _histKey(_histEntry()); }
 return live;
 }
@@ -70730,6 +71063,7 @@ const _rollbackS = structuredClone(S);
 const _rollbackKeyframes = structuredClone(KEYFRAMES);
 const _rollbackLayers = COMP_LAYERS.map(l => { const { cache, _taCache, ...rest } = l; return structuredClone(rest); });
 const _rollbackActiveIdx = _activeCompLayerIdx;
+const previousBindings = typeof _dsProjectBindings === 'undefined' ? null : _dsProjectBindings;
 const _rollbackFlameSystem = (typeof flameSystem !== 'undefined') ? flameSystem : undefined;
 try {
 
@@ -70907,11 +71241,16 @@ if (S.liveComposite && COMP_LAYERS.length >= 2 && typeof _populateLayerCaches ==
 setTimeout(() => { _populateLayerCaches().catch(() => {}); }, 60);
 }
 }
+if (typeof _ds_restoreBindings === 'function' && '_seedBindings' in e &&
+JSON.stringify(previousBindings) !== JSON.stringify(e._seedBindings)) {
+_ds_restoreBindings(e._seedBindings);
+}
 scheduleRender();
 
 if (typeof clearViewHistory==='function' && _rollbackLayers[_rollbackActiveIdx]?.id!==COMP_LAYERS[_activeCompLayerIdx]?.id) clearViewHistory();
 } catch (err) {
 console.error('[_applyHist] state-application error — an app bug, not necessarily the entry:', err);
+if (typeof _dsProjectBindings !== 'undefined') _dsProjectBindings = previousBindings;
 _rollbackLoadProjectApply(_rollbackS, _rollbackKeyframes, _rollbackLayers, _rollbackActiveIdx, _rollbackFlameSystem);
 throw err;
 }
