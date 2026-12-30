@@ -4,7 +4,7 @@
 
 
 
-const CACHE_VERSION = 'reactor-v7.17.5';
+const CACHE_VERSION = 'reactor-v7.17.6';
 
 
 

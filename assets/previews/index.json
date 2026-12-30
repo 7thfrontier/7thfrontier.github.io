@@ -5,7 +5,7 @@
     120
   ],
   "canvas": "1440x900",
-  "totalBytes": 510592,
+  "totalBytes": 511738,
   "entries": [
     {
       "mode": "fractal",
@@ -557,7 +557,7 @@
       "mode": "geometry",
       "type": "kleinian",
       "file": "geometry-kleinian.jpg",
-      "bytes": 2706
+      "bytes": 3852
     },
     {
       "mode": "geometry",

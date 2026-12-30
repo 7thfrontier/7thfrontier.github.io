@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-fGDwyisaQTpvR/apfxOxrQvhXWPhf663oY+jwPEruYw=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-z3f50uPwhc/wZofNc23KQXX8RkaJOOcZn7Si+k/JMcI=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4451,12 +4451,12 @@
 
 
 
-<!-- build: 3b5bb47c21b0 -->
+<!-- build: 834c513fb0fb -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.17.5
+ * AEON -- Universal Dynamics Reactor v7.17.6
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7685,7 +7685,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.17.5';
+const APP_VERSION='7.17.6';
 
 
 
@@ -7694,10 +7694,10 @@ const APP_VERSION='7.17.5';
 
 
 
-const MISSION_BUILD_HASH='3b5bb47c21b0';
-const MISSION_GIT_SHA='e7a0be891f723f754807d326831cd37b2a4bbbe7';
+const MISSION_BUILD_HASH='834c513fb0fb';
+const MISSION_GIT_SHA='761ff05228b653282177a7996487971f8a403f21';
 
-const MISSION_RENDER_HASH='dce084c6e1cf';
+const MISSION_RENDER_HASH='f401cb28bf12';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -14199,7 +14199,7 @@ const PATTERN_CONFIG={
 'pinwheel':{minLayers:2,layers:'Depth',hint:'Subdivision depth (2–5)',sym:false,rot:true,defaultLayers:2,maxLayers:5},
 'quasicrystal':{minLayers:7,layers:'Density',hint:'Sampling grid resolution (×16 cells)',sym:false,rot:true,defaultLayers:7,maxLayers:20},
 
-'kleinian':{minLayers:2,layers:'Depth',hint:'Limit-set recursion depth (2–6)',sym:false,rot:true,defaultLayers:3,maxLayers:6},
+'kleinian':{minLayers:2,layers:'Depth',hint:'Limit-set recursion depth (2–6)',sym:false,rot:true,defaultLayers:6,maxLayers:6},
 'dla':{layers:'Particles',hint:'Aggregation size (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
 'elementary-ca':{layers:'Scale',hint:'Grid resolution (1–4) · rows follow playback',sym:false,rot:true,defaultLayers:3,maxLayers:4},
 'life-like-ca':{layers:'Grid',hint:'Grid resolution (1–5)',sym:false,rot:true,defaultLayers:3,maxLayers:5},
@@ -14360,7 +14360,9 @@ if(typeof _recordRecentType==='function')_recordRecentType(S.pattern);
 
 if(_userInitiatedPatternChange)Object.assign(S,_patternPickDefaults(S.pattern));
 const cfg=PATTERN_CONFIG[S.pattern]||{layers:false,sym:false,rot:true};
-_applyPatternConfigToUI(cfg,{useDefaultLayers:true});
+
+const legacyKleinian=S.pattern==='kleinian'&&!_userInitiatedPatternChange;
+_applyPatternConfigToUI(legacyKleinian?{...cfg,defaultLayers:3}:cfg,{useDefaultLayers:true});
 _syncPatternPanels();
 _finalizePatternChange();
 }
@@ -15021,6 +15023,8 @@ function _patternPickDefaults(pattern){
 const d={geoScale:1,geoRotation:0};
 if(_4D_PATTERN_SET.has(pattern))d.use4DSchlegel=_SCHLEGEL_DEFAULT_SET.has(_p4dMember());   
 if(pattern==='voronoi')d.fill=true;
+
+if(pattern==='kleinian')Object.assign(d,{kleinianMuRe:0.9,kleinianMuIm:0.9});
 
 if(pattern==='star-polyhedron')d.polyFill=true;
 return d;
@@ -36878,6 +36882,7 @@ if (body == null) return null;
 return `#version 300 es
 precision highp float;
 uniform vec2 u_resolution;
+uniform vec2 u_tileOrigin;
 uniform vec2 u_center;
 uniform float u_halfRe, u_halfIm;
 uniform float u_cosV, u_sinV;
@@ -36894,7 +36899,7 @@ vec2 fn(vec2 z){
 ${body}
 }
 void main(){
-  vec2 uv=gl_FragCoord.xy/u_resolution*2.0-1.0;
+  vec2 uv=(gl_FragCoord.xy+u_tileOrigin)/u_resolution*2.0-1.0;
   
   vec2 r=vec2(uv.x*u_cosV-uv.y*u_sinV,uv.x*u_sinV+uv.y*u_cosV);
   vec2 z=u_center+r*vec2(u_halfRe,u_halfIm);
@@ -36976,6 +36981,7 @@ if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { gl.deleteProgram(program
 return {
 program,
 a_pos:           gl.getAttribLocation(program, 'a_pos'),
+u_tileOrigin:    gl.getUniformLocation(program, 'u_tileOrigin'),
 u_resolution:    gl.getUniformLocation(program, 'u_resolution'),
 u_center:        gl.getUniformLocation(program, 'u_center'),
 u_halfRe:        gl.getUniformLocation(program, 'u_halfRe'),
@@ -37021,10 +37027,18 @@ typeof t === 'function' ? t('gpu.no-webgl2') : 'Domain Coloring is rendering in 
 return false;
 }
 
-if (gl.canvas.width !== p.Wi || gl.canvas.height !== p.Hi) {
-gl.canvas.width = p.Wi; gl.canvas.height = p.Hi;
-}
-gl.viewport(0, 0, p.Wi, p.Hi);
+
+const ss = p.ss|0 || 1;
+const exporting = typeof _simulationFrame !== 'undefined' && _simulationFrame.view;
+const rw = exporting && ss === 4 ? Math.min(4096,p.Wi) : p.Wi;
+const rh = exporting && ss === 4 ? Math.min(4096,p.Hi) : p.Hi;
+if (gl.canvas.width !== rw) gl.canvas.width = rw;
+if (gl.canvas.height !== rh) gl.canvas.height = rh;
+
+
+const tw = exporting ? Math.floor(Math.min(rw,gl.drawingBufferWidth)/ss)*ss : rw;
+const th = exporting ? Math.floor(Math.min(rh,gl.drawingBufferHeight)/ss)*ss : rh;
+if (!(tw && th)) { _dcDropGL(); return false; }
 
 
 
@@ -37079,26 +37093,30 @@ gl.uniform1i(prog.u_N, p.N);
 gl.uniform2f(prog.u_tau, p.tauR, p.tauI);
 gl.uniform1f(prog.u_bandFreq, p.bandFreq);
 gl.uniform1f(prog.u_bandStrength, p.bandStr);
-gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-
-const ss = p.ss|0 || 1;
 const cw = p.canvasWi|0, ch = p.canvasHi|0;
-const px = new Uint8Array(p.Wi * p.Hi * 4);
-gl.readPixels(0, 0, p.Wi, p.Hi, gl.RGBA, gl.UNSIGNED_BYTE, px);
-if (gl.isContextLost()) { _dcDropGL(); if(fnId==='custom')_dcCustomUnavailable(); return false; }
-if(fnId==='custom')_dcCustomUnavailable(true);
+const px = new Uint8Array(tw * th * 4);
 const img = c.createImageData(cw, ch);
+for (let y=0; y<p.Hi; y+=th) for (let x=0; x<p.Wi; x+=tw) {
+const w=Math.min(tw,p.Wi-x), h=Math.min(th,p.Hi-y);
+gl.viewport(0,0,w,h);
+gl.uniform2f(prog.u_tileOrigin,x,y);
+gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+if (gl.isContextLost() || (exporting && gl.getError() !== gl.NO_ERROR)) {
+_dcDropGL(); if(fnId==='custom')_dcCustomUnavailable(); return false;
+}
 if (ss === 1) {
-const rowBytes = p.Wi * 4;
-for (let y = 0; y < p.Hi; y++) {
-const srcOff = (p.Hi - 1 - y) * rowBytes;
-const dstOff = y * rowBytes;
-img.data.set(px.subarray(srcOff, srcOff + rowBytes), dstOff);
+const rowBytes = w * 4;
+for (let row = 0; row < h; row++) {
+const srcOff = (h - 1 - row) * rowBytes;
+img.data.set(px.subarray(srcOff, srcOff + rowBytes), ((ch-y-h+row)*cw+x)*4);
 }
 } else {
-_dcDownsampleYFlip(px, p.Wi, p.Hi, img.data, cw, ch, ss);
+const start = ((ch-(y+h)/ss)*cw + x/ss)*4;
+_dcDownsampleYFlip(px,w,h,img.data.subarray(start),w/ss,h/ss,ss,cw);
 }
+}
+if(fnId==='custom')_dcCustomUnavailable(true);
 c.save();
 c.setTransform(1, 0, 0, 1, 0, 0);
 c.putImageData(img, 0, 0);
@@ -37108,7 +37126,7 @@ return true;
 
 
 
-function _dcDownsampleYFlip(src, srcW, srcH, dst, dstW, dstH, ss){
+function _dcDownsampleYFlip(src, srcW, srcH, dst, dstW, dstH, ss, stride=dstW){
 const N = ss * ss;
 for (let y = 0; y < dstH; y++) {
 
@@ -37125,7 +37143,7 @@ const i = rowOff + (srcXBase + dx) * 4;
 r += src[i]; g += src[i+1]; b += src[i+2];
 }
 }
-const o = (y * dstW + x) * 4;
+const o = (y * stride + x) * 4;
 dst[o] = (r / N) | 0;
 dst[o+1] = (g / N) | 0;
 dst[o+2] = (b / N) | 0;
@@ -43502,7 +43520,8 @@ _setRangeValue(document.getElementById('layers'),S.layers);document.getElementBy
 _setRangeValue(document.getElementById('symmetry'),S.symmetry);document.getElementById('symmetry-v').textContent=S.symmetry;
 _setRangeValue(document.getElementById('geoRotation'),S.geoRotation);document.getElementById('rotation-v').textContent=S.geoRotation.toFixed(1)+'°';
 _syncGeoScaleUI();
-if(typeof selectPattern==='function')selectPattern(S.pattern);
+
+if(typeof selectPattern==='function')selectPattern(S.pattern,{suppressDefaultView:S.pattern==='kleinian'});
 
 
 
@@ -51047,6 +51066,21 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.17.6',
+date:'2026-12-29',
+headline:'Large exports fill the frame, the Kleinian ring opens whole, and older projects keep their timeline.',
+items:[
+'<strong>Large Domain Coloring exports</strong> fill the frame even when the graphics buffer is smaller than requested. Reactor draws the picture in tiles and keeps all 16 samples per pixel at 4× supersampling.',
+'<strong>Command-line renders</strong> allow Chrome 30 seconds to start, then start it once more and say so. A Chrome that opened without answering used to end the command after a minute, or after ten with <code>--state</code> or a simulation pattern.',
+'<strong>Command-line renders</strong> print the real size of the image they wrote, and say when a small <code>--size</code> was raised or a large one lowered.',
+'<strong>Gierer-Meinhardt exports</strong> keep the bright square spots you see on screen.',
+'<strong>Indra’s Pearls</strong> opens on a connected Kleinian ring at depth 6. Existing projects and shared views keep their original settings.',
+'<strong>Attractor layers</strong> release interrupted renders when removed or changed. A cancelled render cannot paint over the next picture.',
+'<strong>Older projects</strong> with incomplete keyframes open without losing the timeline. Missing zoom starts at 1× and missing center coordinates at zero.',
+],
+},
+{
+
 version:'7.17.5',
 date:'2026-12-29',
 headline:'Exports match the screen, Undo works in every editor, and Bloom and angle colors are smooth.',
@@ -51191,16 +51225,6 @@ date:'2026-12-23',
 headline:'Flame imports and Load State keep your newest choice when an older load finishes late.',
 items:[
 '<strong>Flame imports and Load State</strong> respect newer choices on the same layer and Gallery restores. Loading another layer keeps the first layer’s pending read.',
-],
-},
-{
-
-version:'7.16.4',
-date:'2026-12-22',
-headline:'Gallery keeps your picture and Undo history when a saved work is damaged, and large IFS exports skip timer delays.',
-items:[
-'<strong>Large fern and other IFS exports</strong> skip the timer delay between blocks of points in browsers with scheduler support. The point count stays the same.',
-'<strong>Gallery</strong> keeps your current picture, text and Undo history when a saved work has a damaged view or flame list.',
 ],
 },
 ];
@@ -56216,13 +56240,13 @@ a.set(a2); h.set(h2);
 }
 return a;
 });
-const cellSize=c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N;
+const cellSize=frame?frame.w/N:c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N;
 const ox=-N*cellSize/2, oy=-rows*cellSize/2;
 const radius=Math.hypot(N,rows)/2;
 let mn=Infinity, mx=-Infinity;
 for(let i=0;i<a.length;i++){if(a[i]<mn)mn=a[i];if(a[i]>mx)mx=a[i]}
 const range=Math.max(1e-6, mx-mn);
-if(frame)return _exportField(c,a,N,rows,mn,range,1.2,frame);
+const pad=frame?0.5*cellSize/Math.max(_simulationFrame.view[0]/N,_simulationFrame.view[1]/rows):0.5; 
 for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 const t=(a[y*N+x]-mn)/range;
@@ -56230,7 +56254,7 @@ if(t<0.05)continue;
 const dist=Math.hypot(x-N/2, y-rows/2);
 c.globalAlpha=Math.min(1, t*1.2)*S.strokeOpacity;
 c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)), 1000, dist, radius,{field:true});
-c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+0.5, cellSize+0.5);
+c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+pad, cellSize+pad);
 }
 }
 c.globalAlpha=S.strokeOpacity;
@@ -56547,6 +56571,11 @@ const x=a[k],y=b[k],v=Number.isFinite(x)&&Number.isFinite(y)?x+(y-x)*t:t>=1?y:x;
 if(Number.isFinite(v)&&Number.isFinite(Math.fround(v)))S[k]=v;
 }
 }
+
+function _kfColorOffset(value){
+const n=typeof value==='string'?Number(value):value;
+return Number.isFinite(n)?((n%1)+1)%1:0;
+}
 function previewKeyframe(idx){
 if(_kfEditBusy())return;
 const kf=KEYFRAMES[idx];if(!kf)return;
@@ -56585,7 +56614,7 @@ if(typeof _restoreCenterDigits==='function')_restoreCenterDigits(_kfDigits(kf.cx
 
 
 S.zoom=_clampZoom(kf.zoom);
-S.colorOffset=kf.colorOffset;
+S.colorOffset=_kfColorOffset(kf.colorOffset);
 if(kf.colorCycle!==undefined)S.colorCycle=kf.colorCycle;
 
 
@@ -56673,7 +56702,7 @@ if(u.juliaImag)_setRangeValue(u.juliaImag,S.juliaImag);
 const _KF_DELTA_FIELDS=[
 ['pal',         'pal', v=>String(v)],
 ['colorCycle',  'cyc', v=>String(+(+v).toFixed(2))],
-['colorOffset', 'off', v=>(+v).toFixed(2)],
+['colorOffset', 'off', v=>_kfColorOffset(v).toFixed(2)],
 ['maxIter',     'it',  v=>String(v|0)],
 ['fractalPower','pow', v=>String(+v)],
 ['geoRotation', 'rot', v=>(+v).toFixed(0)+'°'],
@@ -56900,8 +56929,8 @@ _restoreCenterDigits(Math.min(_aX,_bX),Math.min(_aY,_bY));
 S.centerXStr=String(S.centerX);S.centerYStr=String(S.centerY);
 }
 
-const aC=((((a.colorOffset||0)%1)+1)%1);
-const bC=((((b.colorOffset||0)%1)+1)%1);
+const aC=_kfColorOffset(a.colorOffset);
+const bC=_kfColorOffset(b.colorOffset);
 let dC=bC-aC;
 if(dC>0.5)dC-=1;else if(dC<-0.5)dC+=1;
 S.colorOffset=((aC+dC*e)%1+1)%1;
@@ -60577,6 +60606,7 @@ if (typeof _animPlaying !== 'undefined' && _animPlaying) return;
 if (_layerSwapInProgress()) return;
 const layer=COMP_LAYERS[_activeCompLayerIdx],prev=layer.params;
 layer.params = _layerSnapshot();
+if(typeof _densityResumeValidate==='function')_densityResumeValidate();
 
 if(prev && (prev.mode!==S.mode || prev.pattern!==S.pattern || prev.fractalType!==S.fractalType)){
 const tag=document.getElementById('layer-row-'+_activeCompLayerIdx)?.querySelector('.layer-tags');
@@ -60599,6 +60629,7 @@ return tagMode + (tagBlend ? ' · ' + tagBlend : '') + ' · ' + Math.round(l.opa
 }
 
 function renderCompLayerList() {
+if(typeof _densityResumeValidate==='function')_densityResumeValidate();
 
 if (typeof _varSheetSync === 'function') _varSheetSync();
 const el = document.getElementById('layer-list');
@@ -62560,7 +62591,24 @@ showToast(t('layer.keyframes-capped',{cap:MAX_KEYFRAMES,had:project.keyframes.le
 
 
 
-KEYFRAMES.push(..._sanitiseList(project.keyframes).slice(0, MAX_KEYFRAMES).map(k => {
+KEYFRAMES.push(..._sanitiseList(project.keyframes).slice(0, MAX_KEYFRAMES).map((frame,i) => {
+
+
+const k = { ...frame };
+if (!Number.isFinite(k.zoom)) k.zoom = 1;
+for (const axis of ['cx','cy']) {
+if (!Number.isFinite(k[axis])) {
+const precise = Number(k[axis+'Str']);
+k[axis] = Number.isFinite(precise) ? precise : 0;
+}
+}
+
+if (typeof k.cxStr === 'string' || typeof k.cyStr === 'string') {
+if (typeof k.cxStr !== 'string') k.cxStr = String(k.cx);
+if (typeof k.cyStr !== 'string') k.cyStr = String(k.cy);
+}
+if (!Number.isFinite(k.dur)) k.dur = 1;
+if (k.label == null) k.label = 'KF '+(i+1);
 if (!k || typeof _migrateState !== 'function') return k;
 
 
@@ -67156,7 +67204,23 @@ let _densityRefineCtl=null,_densityRefineTimer=0,_densityLastInputMs=-Infinity;
 let _densityResume=null;   
 
 function _densityResumeFor(signal){const r=_densityResume;return r&&signal&&r.signal===signal?r:null;}
-function _densityResumeDrop(){const r=_densityResume;_densityResume=null;if(r&&r.state&&r.state.free)r.state.free();}
+function _densityResumeDrop(){
+const r=_densityResume;
+if(!r)return;
+_densityResume=null;
+const held=r.state;
+r.state=null;
+if(r.signal)_densityRefineAbort();
+if(held&&held.free)held.free();
+}
+
+function _densityResumeValidate(){
+const r=_densityResume;
+if(!r)return;
+const l=r.owner;
+if(!COMP_LAYERS.includes(l)||COMP_LAYERS[_activeCompLayerIdx]===l||
+r.key!==JSON.stringify([l.params,l.flame])+'@'+cv.width+'x'+cv.height)_densityResumeDrop();
+}
 
 function _densityRefineProgress(){const r=_densityResume;return r?{key:r.key,done:r.done,total:r.total}:null;}
 
@@ -67178,6 +67242,7 @@ _densityRefineTimer=setTimeout(()=>{_thumbRefreshChain=_thumbRefreshChain.then(_
 }
 async function _densityRefineOnce(){
 if(typeof COMP_LAYERS==='undefined')return;
+_densityResumeValidate();
 const layer=_densityRefineCell();
 if(!layer){_densityResumeDrop();return;}   
 
@@ -67189,7 +67254,7 @@ const idle=performance.now()-_densityLastInputMs;
 if(idle<_DENSITY_REFINE_IDLE_MS||!_renderSettled()||_layerSwapInProgress()||_exportOwnsCanvas()){_scheduleDensityRefine(Math.max(50,_DENSITY_REFINE_IDLE_MS-idle));return;}
 const W2=cv.width,H2=cv.height,key=JSON.stringify([layer.params,layer.flame]),ctl=_densityRefineCtl=new AbortController();
 const rkey=key+'@'+W2+'x'+H2;
-if(!_densityResume||_densityResume.key!==rkey){_densityResumeDrop();_densityResume={key:rkey,signal:null,state:null,done:0,total:0};}
+if(!_densityResume||_densityResume.owner!==layer||_densityResume.key!==rkey){_densityResumeDrop();_densityResume={owner:layer,key:rkey,signal:null,state:null,done:0,total:0};}
 _densityResume.signal=ctl.signal;
 const held=_densityResume.state;_densityRefineStats.passes++;
 let c=null;
@@ -67199,12 +67264,14 @@ const p=_pill();if(p)p.classList.remove('show','cancellable');
 
 if(!ctl.signal.aborted){_swallowed('_densityRefineOnce',e);if(layer.cache)layer.cache._densityPreview=false;_densityResumeDrop();}
 }finally{_densityRefineCtl=null;if(_densityResume)_densityResume.signal=null;}
+_densityResumeValidate();
 const left=_densityResume&&_densityResume.key===rkey?_densityResume.state:null;
 if(held&&left!==held)_densityRefineStats.resumed++;
-if(c)_densityRefineStats.completed++;
+const finished=c&&_densityResume&&_densityResume.owner===layer&&_densityResume.key===rkey;
+if(finished)_densityRefineStats.completed++;
 else if(ctl.signal.aborted){_densityRefineStats.aborts++;if(left&&left!==held)_densityRefineStats.saved++;}
-if(c&&_densityResume&&_densityResume.key===rkey)_densityResumeDrop();   
-if(c&&COMP_LAYERS.includes(layer)&&COMP_LAYERS[_activeCompLayerIdx]!==layer&&layer.cache&&layer.cache._densityPreview
+if(finished)_densityResumeDrop();   
+if(finished&&COMP_LAYERS.includes(layer)&&COMP_LAYERS[_activeCompLayerIdx]!==layer&&layer.cache&&layer.cache._densityPreview
 &&JSON.stringify([layer.params,layer.flame])===key&&cv.width===W2&&cv.height===H2){
 layer.cache=_swapLayerCanvas(layer.cache,c);
 const tc=document.createElement('canvas');tc.width=tc.height=36;_drawCover(tc.getContext('2d'),c,36,36);
@@ -70092,6 +70159,7 @@ _setPillProgress('ATTRACTOR',null);
 
 
 await new Promise(r=>setTimeout(r,0));
+_checkAbort(signal);
 
 
 
@@ -70105,7 +70173,7 @@ const nIter=Math.min((typeof window!=='undefined'&&window._renderingForExport>0)
 const sc=FRACTAL_VIEW_WIDTH/(Math.min(W,H)*S.zoom);  
 const a=S.chaosA,b=S.chaosB,c=S.chaosC,d=S.chaosD;
 
-const _rs=(typeof _densityResumeFor==='function'?_densityResumeFor(signal):null),_rsS=_rs&&_rs.state;if(_rsS)_rs.state=null;
+const _rs=(typeof _densityResumeFor==='function'?_densityResumeFor(signal):null),_rsS=_rs&&_rs.state;
 const byDensity=S.chaosColor==='density';
 const sinAcc=byDensity?null:(_rsS?_rsS.sinAcc:new Float32Array(W*H));
 const {density,colorAcc}=_rsS?_rsS:_rs?{density:new Float32Array(W*H),colorAcc:new Float32Array(W*H)}:_getAttrBuffers(W*H);
@@ -70238,13 +70306,17 @@ if(_sn)_cwz=_sz/_sn;
 }
 if(_rsS){x=_rsS.x;y=_rsS.y;z=_rsS.z;maxD=_rsS.maxD;}
 for(let base=_rsS?_rsS.base:0;base<nIter;base+=CHUNK){
-if(_rs){_rs.done=base;_rs.total=nIter;if(t!==tok||signal.aborted)_rs.state={base,x,y,z,maxD,density,colorAcc,sinAcc};}
 if(t!==tok){document.getElementById('pill').classList.remove('show');return}
 
 
 _checkAbort(signal);
 _setPillProgress('ATTRACTOR',((base/1e6).toFixed(1))+'M / '+((nIter/1e6).toFixed(1))+'M');
 if(opts.onProgress)opts.onProgress(base,nIter);
+_checkAbort(signal);
+if(t!==tok)return;
+
+
+if(_rs&&_rs.state){_rs.state=null;_rs.done=0;}
 const end=Math.min(base+CHUNK,nIter);
 for(let i=base;i<end;i++){
 
@@ -70368,6 +70440,11 @@ if(a<0.999){nR=bg[0]*(1-a)+nR*a|0;nG=bg[1]*(1-a)+nG*a|0;nB=bg[2]*(1-a)+nB*a|0;}
 id[i*4]=Math.min(255,nR);id[i*4+1]=Math.min(255,nG);id[i*4+2]=Math.min(255,nB);id[i*4+3]=255;
 }
 ctx.putImageData(img,0,0);
+}
+
+if(_rs&&end<nIter&&_densityResumeFor(signal)===_rs){
+_rs.done=end;_rs.total=nIter;
+_rs.state={base:end,x,y,z,maxD,density,colorAcc,sinAcc};
 }
 if(!signal||end<nIter)await new Promise(r=>opts.animate?requestAnimationFrame(()=>r()):setTimeout(r,0));   
 }
