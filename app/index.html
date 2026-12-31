@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-z3f50uPwhc/wZofNc23KQXX8RkaJOOcZn7Si+k/JMcI=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-lek/U0RzIgElPsEbUmNfVF6ADo8rz9782XwEw8bHubk=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4252,6 +4252,7 @@
           <div class="custom-size" id="custom-aspect-row"><div class="export-lbl">Custom aspect (1–100 each)</div><input type="number" id="custom-ar-w" value="16" min="1" max="100" step="any" aria-label="Custom aspect width"><span>: </span><input type="number" id="custom-ar-h" value="9" min="1" max="100" step="any" aria-label="Custom aspect height"></div>
           <div id="export-caveat-quick" class="ctrl-inactive-hint is-hidden" role="status" aria-live="polite"></div>
           <div id="jpeg-quality-row" class="is-hidden"><div class="ctrl"><label class="inline-25" for="jpeg-quality">JPEG Quality <span class="badge" id="jpeg-q-v">92</span></label><div class="slider-row"><input type="range" id="jpeg-quality" min="60" max="100" step="1" value="92" aria-label="JPEG quality, percent (60–100)" aria-describedby="slider-keys-hint"></div></div></div>
+          <label class="row-meta-clickable" title="Soften cell edges in Life-like CA, Cyclic CA, Lenia, Gray-Scott and Gierer-Meinhardt. This does not add simulation detail."><input type="checkbox" id="smooth-export" autocomplete="off"> Smooth export for simulations</label>
           <div id="export-transparent-row" class="is-hidden"><label class="row-meta-clickable" title="Export with a transparent background instead of the background color. PNG, WebP, and GIF only; JPEG, TIFF and EXR stay opaque."><input type="checkbox" id="exportTransparent"> Transparent background</label>
             <div id="alpha-preview" hidden>
               <canvas id="alpha-preview-picture" hidden role="img" aria-label="Transparency preview"></canvas>
@@ -4451,12 +4452,12 @@
 
 
 
-<!-- build: 834c513fb0fb -->
+<!-- build: 4761a97e4ecd -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.17.6
+ * AEON -- Universal Dynamics Reactor v7.18.0
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7685,7 +7686,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.17.6';
+const APP_VERSION='7.18.0';
 
 
 
@@ -7694,10 +7695,10 @@ const APP_VERSION='7.17.6';
 
 
 
-const MISSION_BUILD_HASH='834c513fb0fb';
-const MISSION_GIT_SHA='761ff05228b653282177a7996487971f8a403f21';
+const MISSION_BUILD_HASH='4761a97e4ecd';
+const MISSION_GIT_SHA='749d6c78a942c03a4c40e8e929e9f86550f19eb8';
 
-const MISSION_RENDER_HASH='f401cb28bf12';
+const MISSION_RENDER_HASH='6a1f54e2d5e7';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -16361,14 +16362,14 @@ setTimeout(()=>{ el.textContent='Render complete'; }, 50);
 }
 
 function _showExportCancel(preview){
-for(const id of ['exportTransparent','jpeg-quality']){
+for(const id of ['exportTransparent','jpeg-quality','smooth-export']){
 const field=document.getElementById(id);if(field)field.disabled=!preview;
 }
 const cb=document.getElementById('export-cancel-btn');
 if(cb) cb.classList.remove('is-hidden');
 }
 function _hideExportCancel(){
-for(const id of ['exportTransparent','jpeg-quality']){
+for(const id of ['exportTransparent','jpeg-quality','smooth-export']){
 const field=document.getElementById(id);if(field)field.disabled=false;
 }
 const cb=document.getElementById('export-cancel-btn');
@@ -16508,7 +16509,8 @@ return _exportTab==='quick' && exportTransparent && ['png','webp','gif'].include
 function _alphaPreviewState(){
 const layers=COMP_LAYERS.map((layer,i)=>[layer.visible,layer.opacity,layer.blend,layer.transform,layer.transparentBg,
 i===_activeCompLayerIdx?null:layer.params]);
-return JSON.stringify([exportFormat,_alphaPreviewPixels(),_docEditSeq,_exportStateKey(),_activeCompLayerIdx,layers]);
+const smooth=!!document.getElementById('smooth-export')?.checked;
+return JSON.stringify([exportFormat,smooth,_alphaPreviewPixels(),_docEditSeq,_exportStateKey(),_activeCompLayerIdx,layers]);
 }
 function _syncAlphaPreview(){
 const panel=document.getElementById('alpha-preview');
@@ -23807,6 +23809,12 @@ exportTransparent=!!e.target.checked;
 _syncExportTransparentUI();
 
 if(exportTransparent)setTimeout(_requestAlphaPreview,0);
+});
+document.getElementById('smooth-export')?.addEventListener('change',()=>{
+
+_alphaPreviewGeneration++;
+_alphaPreviewKey=null;
+_syncAlphaPreview();
 });
 document.getElementById('alpha-preview-update')?.addEventListener('click',_requestAlphaPreview);
 
@@ -51066,6 +51074,18 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.18.0',
+date:'2026-12-30',
+headline:'Smooth export for simulations, and command-line renders that say when a picture lost detail.',
+items:[
+'<strong>Smooth export</strong> softens cell edges in Life-like CA, Cyclic CA, Lenia, Gray-Scott and Gierer-Meinhardt. Turn it on in Export or use <code>--smooth-export</code> for a raster image. It starts off and leaves the simulation and saved project unchanged.',
+'<strong>Command-line rendering</strong> accepts <code>--allow-blank</code> with <code>--state</code> for a picture that is meant to be one solid color.',
+'<strong>Command-line renders</strong> print the app\'s notices about reduced detail: capped samples, dropped layers and low memory. They appear even with <code>--quiet</code>.',
+'<strong>Command-line renders</strong> with <code>--state</code> refuse to write a picture that is one solid color, and leave the existing file untouched.',
+],
+},
+{
+
 version:'7.17.6',
 date:'2026-12-29',
 headline:'Large exports fill the frame, the Kleinian ring opens whole, and older projects keep their timeline.',
@@ -51216,15 +51236,6 @@ items:[
 'The command line now exports TIFF, GIF stills, EXR, SVG, WebM, MP4 and PNG sequences using the app’s encoders.',
 '<strong>File > Versions</strong> keeps up to five saves per project in this browser. Restore an earlier version without overwriting the file. Clearing site data removes the history.',
 '<strong>Record Video</strong> checks a one-second H.264 recording before choosing MP4, and falls back to WebM when that recording is empty.',
-],
-},
-{
-
-version:'7.16.5',
-date:'2026-12-23',
-headline:'Flame imports and Load State keep your newest choice when an older load finishes late.',
-items:[
-'<strong>Flame imports and Load State</strong> respect newer choices on the same layer and Gallery restores. Loading another layer keeps the first layer’s pending read.',
 ],
 },
 ];
@@ -55678,6 +55689,7 @@ nxt[y*N+x]=cnt>=thresh?next:s;
 return g0;   
 });
 const cell=c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N, ox=-N/2*cell, oy=-rows/2*cell;   
+if(frame && typeof _smoothExport==='function' && _smoothExport())return _smoothCells(c,frame,N,rows,cur,{states:K,bR});
 c.save();
 for(let y=0;y<rows;y++)for(let x=0;x<N;x++){
 const s=cur[y*N+x];
@@ -55694,7 +55706,8 @@ function _renderLifeFromAccum(c, bR, accum, N, q, rows=N, frame=false){
 const cellSize=c.canvas?Math.max(c.canvas.width/N,c.canvas.height/rows):bR*5.5/N;
 const ox=-N*cellSize/2, oy=-rows*cellSize/2;
 const radius=Math.hypot(N,rows)/2;
-for(let y=0;y<rows;y++){
+if(frame && typeof _smoothExport==='function' && _smoothExport())_smoothCells(c,frame,N,rows,accum,{q});
+else for(let y=0;y<rows;y++){
 for(let x=0;x<N;x++){
 const a=accum[y*N+x];
 if(a>0){
@@ -56168,6 +56181,7 @@ field.set(A2);
 if(_live<_need) field.set(A0); }
 return field;
 });
+if(typeof _smoothExport==='function' && _smoothExport())return _exportField(c,A,N,N,0,1,1,{w:bR*5.5,h:bR*5.5,lenia:true});
 const cellSize=bR*5.5/N;
 const ox=-N*cellSize/2, oy=-N*cellSize/2;
 for(let y=0;y<N;y++){
@@ -56196,7 +56210,6 @@ const Da=0.005, Dh=0.2;
 
 
 
-
 const muA=Math.max(0.01, Math.min(0.07, S.gmA||0.04));
 
 
@@ -56204,10 +56217,6 @@ const muH=Math.max(muA>0.06?0.05:0.035,Math.min(0.3,  S.gmB||0.06));
 
 const _legacyGmSteps=Math.max(200, Math.min(1500, 400+(S.layers||3)*180));
 const steps=(S.ceIter|0)>0?Math.max(1,Math.min(3000,S.ceIter|0)):_legacyGmSteps;
-
-
-
-
 
 const _GM_MAX_STEPS=1500;
 
@@ -56246,16 +56255,22 @@ const radius=Math.hypot(N,rows)/2;
 let mn=Infinity, mx=-Infinity;
 for(let i=0;i<a.length;i++){if(a[i]<mn)mn=a[i];if(a[i]>mx)mx=a[i]}
 const range=Math.max(1e-6, mx-mn);
+const round=frame && typeof _smoothExport==='function' && _smoothExport();
 const pad=frame?0.5*cellSize/Math.max(_simulationFrame.view[0]/N,_simulationFrame.view[1]/rows):0.5; 
-for(let y=0;y<rows;y++){
-for(let x=0;x<N;x++){
-const t=(a[y*N+x]-mn)/range;
+
+const order=round && Array.from(a.keys()).sort((i,j)=>a[i]-a[j]);
+for(let k=0;k<a.length;k++){
+const i=round?order[k]:k, t=(a[i]-mn)/range;
+const x=i%N, y=(i/N)|0;
 if(t<0.05)continue;
 const dist=Math.hypot(x-N/2, y-rows/2);
 c.globalAlpha=Math.min(1, t*1.2)*S.strokeOpacity;
 c.fillStyle=geoElemColor(Math.min(999,Math.round(t*1000)), 1000, dist, radius,{field:true});
-c.fillRect(ox+x*cellSize, oy+y*cellSize, cellSize+pad, cellSize+pad);
-}
+const left=ox+x*cellSize, top=oy+y*cellSize, side=cellSize+pad;
+if(round){
+
+c.beginPath();c.arc(left+side/2,top+side/2,side/Math.sqrt(Math.PI),0,2*Math.PI);c.fill();
+}else c.fillRect(left,top,side,side);
 }
 c.globalAlpha=S.strokeOpacity;
 }
@@ -66278,11 +66293,6 @@ function _exportAlphaFormat(fmt){ return fmt==='png'||fmt==='webp'||fmt==='gif';
 
 async function _encodeStillExport(c,W2,H2,fmt,bar,status,signal){
 
-
-
-
-
-
 let _outW=W2,_outH=H2;
 if(fmt==='gif' && typeof _GIF_MAX_DIM!=='undefined' && Math.max(W2,H2)>_GIF_MAX_DIM){
 const _sc=_GIF_MAX_DIM/Math.max(W2,H2);_outW=Math.max(1,Math.round(W2*_sc));_outH=Math.max(1,Math.round(H2*_sc));
@@ -66302,6 +66312,24 @@ await _writeImageBlob(c, fname, fmt, q, signal);
 return {w:_outW,h:_outH,fname};
 }
 
+function _smoothExport(){return typeof _simulationFrame==='function' && _simulationFrame.view && document.getElementById?.('smooth-export')?.checked;}
+
+function _smoothCells(c,frame,n,rows,a,{states,bR,q}){
+const grid=document.createElement('canvas');
+grid.width=n;grid.height=rows;
+const g=grid.getContext('2d'), radius=Math.hypot(n,rows)/2;
+for(let y=0,i=0;y<rows;y++)for(let x=0;x<n;x++,i++){
+const t=a[i];
+if(q&&!t)continue;
+g.globalAlpha=states?c.globalAlpha:S.strokeOpacity*(t/q);
+g.fillStyle=states?geoElemColor(t,states,t/states*bR,bR,{field:true}):
+geoElemColor(i,n*rows,Math.hypot(x-n/2,y-rows/2),radius,{field:true});
+g.fillRect(x,y,1,1);
+}
+c.save();c.globalAlpha=1;c.imageSmoothingEnabled=true;
+c.drawImage(grid,-frame.w/2,-frame.h/2,frame.w,frame.h);
+c.restore();grid.width=grid.height=0;
+}
 
 function _exportCell(c,x,y,n,rows,frame){
 if(frame && frame.w){
@@ -66319,7 +66347,8 @@ c.fillRect(l-w/2,top-h/2,Math.round((x+1)*w/n)-l,Math.round((y+1)*h/rows)-top);
 
 
 function _exportField(c,a,n,rows,min,range,gain,frame){
-const {width:w,height:h}=c.canvas, radius=Math.hypot(n,rows)/2;
+const smooth=typeof _smoothExport==='function' && _smoothExport(), cutoff=frame?.lenia ? .02 : .05;
+const w=frame?.lenia?Math.ceil(frame.w):c.canvas.width,h=frame?.lenia?w:c.canvas.height,radius=Math.hypot(n,rows)/2;
 const fw=frame?.w||w,fh=frame?.h||h,dx=(fw-w)/2,dy=(fh-h)/2;
 const strip=document.createElement('canvas');
 strip.width=w;strip.height=Math.min(h,64);
@@ -66335,7 +66364,7 @@ const lo=iy*n,hi=Math.min(iy+1,rows-1)*n;
 for(let x=0;x<w;x++,i+=4){
 const u=Math.max(0,Math.min(n-1,(x+.5+dx)*n/fw-.5)), l=Math.floor(u), r=Math.min(l+1,n-1), fx=u-l;
 const t=((a[lo+l]*(1-fx)+a[lo+r]*fx)*(1-fy)+(a[hi+l]*(1-fx)+a[hi+r]*fx)*fy-min)/range;
-if(t<.05){p[i+3]=0;continue;}
+if(t<(smooth?cutoff/2:cutoff)){p[i+3]=0;continue;}
 const key=Math.min(999,Math.round(t*1000));
 let rgb=lut && lut[key];
 if(!rgb){
@@ -66343,7 +66372,7 @@ const css=geoElemColor(key,1000,Math.hypot(u-n/2,v-rows/2),radius,{field:true});
 rgb=css.startsWith('#')?hexRgb(css):css.slice(css.indexOf('(')+1,-1).split(',').map(Number);
 if(lut)lut[key]=rgb;
 }
-p[i]=rgb[0];p[i+1]=rgb[1];p[i+2]=rgb[2];p[i+3]=255*(rgb[3]??1)*Math.min(1,t*gain);
+p[i]=rgb[0];p[i+1]=rgb[1];p[i+2]=rgb[2];p[i+3]=255*(rgb[3]??1)*Math.min(1,t*gain)*(smooth?Math.min(1,t/cutoff-.5):1);
 }
 }
 ctx.putImageData(image,0,0);

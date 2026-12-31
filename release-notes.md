@@ -1,11 +1,8 @@
-Large exports fill the frame, the Kleinian ring opens whole, and older projects keep their timeline · 2026-12-29
+Smooth export for simulations, and command-line renders that say when a picture lost detail · 2026-12-30
 
-- **Large Domain Coloring exports** fill the frame even when the graphics buffer is smaller than requested. Reactor draws the picture in tiles and keeps all 16 samples per pixel at 4× supersampling.
-- **Command-line renders** allow Chrome 30 seconds to start, then start it once more and say so. A Chrome that opened without answering used to end the command after a minute, or after ten with `--state` or a simulation pattern.
-- **Command-line renders** print the real size of the image they wrote, and say when a small `--size` was raised or a large one lowered.
-- **Gierer-Meinhardt exports** keep the bright square spots you see on screen.
-- **Indra’s Pearls** opens on a connected Kleinian ring at depth 6. Existing projects and shared views keep their original settings.
-- **Attractor layers** release interrupted renders when removed or changed. A cancelled render cannot paint over the next picture.
-- **Older projects** with incomplete keyframes open without losing the timeline. Missing zoom starts at 1× and missing center coordinates at zero.
+- **Smooth export** softens cell edges in Life-like CA, Cyclic CA, Lenia, Gray-Scott and Gierer-Meinhardt. Turn it on in Export or use `--smooth-export` for a raster image. It starts off and leaves the simulation and saved project unchanged.
+- **Command-line rendering** accepts `--allow-blank` with `--state` for a picture that is meant to be one solid color.
+- **Command-line renders** print the app's notices about reduced detail: capped samples, dropped layers and low memory. They appear even with `--quiet`.
+- **Command-line renders** with `--state` refuse to write a picture that is one solid color, and leave the existing file untouched.
 
 © 2026 [7th Frontier, Inc.](https://www.7thfrontier.com/) All Rights Reserved.
