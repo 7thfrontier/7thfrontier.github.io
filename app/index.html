@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-lek/U0RzIgElPsEbUmNfVF6ADo8rz9782XwEw8bHubk=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-C1qlbdoLS8/W53WWRftEhwci0o40o6PZFA92O6yBAdQ=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4452,12 +4452,12 @@
 
 
 
-<!-- build: 4761a97e4ecd -->
+<!-- build: 54d5e8ffce18 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.18.0
+ * AEON -- Universal Dynamics Reactor v7.18.1
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7686,7 +7686,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.18.0';
+const APP_VERSION='7.18.1';
 
 
 
@@ -7695,8 +7695,8 @@ const APP_VERSION='7.18.0';
 
 
 
-const MISSION_BUILD_HASH='4761a97e4ecd';
-const MISSION_GIT_SHA='749d6c78a942c03a4c40e8e929e9f86550f19eb8';
+const MISSION_BUILD_HASH='54d5e8ffce18';
+const MISSION_GIT_SHA='43a27ebfdb575d3bce3e8dc94fe8b0b21e8cb916';
 
 const MISSION_RENDER_HASH='6a1f54e2d5e7';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
@@ -51074,6 +51074,15 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.18.1',
+date:'2026-12-31',
+headline:'Command-line renders refuse an unknown fractal type.',
+items:[
+'Command-line renders now report an unknown fractal type instead of producing the wrong picture.',
+],
+},
+{
+
 version:'7.18.0',
 date:'2026-12-30',
 headline:'Smooth export for simulations, and command-line renders that say when a picture lost detail.',
@@ -51224,18 +51233,6 @@ items:[
 '<strong>Command-line renders</strong> start the app\'s geometry and CPU fractal workers, as the app does, instead of running on the main thread because the page was opened from a file.',
 '<strong>Command-line renders</strong> print each warning the app logs to standard error, so a problem during a render is visible. A warning does not change the exit code.',
 '<strong>Share links</strong> keep a scene\'s color offset, phase, repeat and warp at full precision, so a link renders exactly like the project it came from. A link for such a scene is up to about 60 characters longer.',
-],
-},
-{
-
-version:'7.17.0',
-date:'2026-12-25',
-headline:'File > Versions restores earlier saves, the command line exports every app format, and Record Video gives MP4.',
-items:[
-'<strong>Motion Studio and PNG Sequence</strong> offer a 3840×2160 size, so an animation can match a 4K still.',
-'The command line now exports TIFF, GIF stills, EXR, SVG, WebM, MP4 and PNG sequences using the app’s encoders.',
-'<strong>File > Versions</strong> keeps up to five saves per project in this browser. Restore an earlier version without overwriting the file. Clearing site data removes the history.',
-'<strong>Record Video</strong> checks a one-second H.264 recording before choosing MP4, and falls back to WebM when that recording is empty.',
 ],
 },
 ];
