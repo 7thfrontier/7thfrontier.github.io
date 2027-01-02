@@ -38,7 +38,7 @@
         `X-Frame-Options: DENY` or `Content-Security-Policy: frame-ancestors
         'none'` as an HTTP response header server-side.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-1pmNxTFFtQ1dzbY/Loz2dODJ5Z+B/c8LzyHIckTEIGQ=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'sha256-TTP4D+cQni+ywLvP/tuZNIY7Hl1ZQqU6jdurybkGOOA='; font-src 'self'; script-src 'self' 'sha256-LD2alT7L9NaQs5gyUmU3S8fa+D92RBFbNHxrmd1fF3M=' 'sha256-5WGcNAKD5oK/CRMHYKHYhhE3mv7faOBt5gNls6RJBd8='; connect-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'">
     <title>AEON: Universal Dynamics Reactor</title>
     <!-- v5.2 launch: external font CDN removed for offline operation.
          The brand fonts (Fraunces, Inter Tight, EB Garamond) gracefully
@@ -4452,12 +4452,12 @@
 
 
 
-<!-- build: bfec4233d03e -->
+<!-- build: 10f967088415 -->
 <script>
 'use strict';
 // BUILD:INLINE_SCRIPT_START
 /*
- * AEON -- Universal Dynamics Reactor v7.18.2
+ * AEON -- Universal Dynamics Reactor v7.18.3
  * Proprietary. See LICENSE for terms.
  */
 
@@ -7686,7 +7686,7 @@ return JSON.parse(JSON.stringify(v));
 };
 }
 
-const APP_VERSION='7.18.2';
+const APP_VERSION='7.18.3';
 
 
 
@@ -7695,10 +7695,10 @@ const APP_VERSION='7.18.2';
 
 
 
-const MISSION_BUILD_HASH='bfec4233d03e';
-const MISSION_GIT_SHA='7fbc4d21b1773af5c06596dbdfd398f1aef1ab14';
+const MISSION_BUILD_HASH='10f967088415';
+const MISSION_GIT_SHA='eaacf15af6869679ca5d6c50830a8ea573076878';
 
-const MISSION_RENDER_HASH='6a1f54e2d5e7';
+const MISSION_RENDER_HASH='f430a0310e4e';
 const _MBH_SENTINEL='__'+'BUILD_HASH'+'__';
 const _MGS_SENTINEL='__'+'GIT_SHA'+'__';
 function _missionBuildId(){
@@ -10571,6 +10571,10 @@ const code=ta.value.trim() ? ta.value : '';
 
 
 if(!code){ if(typeof showToast==='function')showToast(t('shader.formula-empty'),'warning'); return; }
+if(code.length>4096){
+if(typeof showToast==='function')showToast(t('shader.formula-limit',{max:4096}),'warning');
+return;
+}
 
 
 
@@ -15345,7 +15349,6 @@ document.querySelectorAll('input[type=range]').forEach(_setRangeFill);
 document.addEventListener('input',function(e){
 if(e.target&&e.target.type==='range'){
 _setRangeFill(e.target);
-_syncSliderAriaValuetext(e.target);
 }
 });
 
@@ -17363,10 +17366,33 @@ return ()=>order.layers.get(target)===ticket;
 }
 
 
+function _detachViewFile(){
+if(typeof _curFileHandle==='undefined' || (!_curFileHandle && !_curFileName))return;
+_curFileHandle=null; _curFileName=null; _fileModelGen++;
+_setDocDirty(true); _updateDocTitle();
+}
+function _viewSaveSuffix(){
+const n=typeof COMP_LAYERS==='undefined'?0:COMP_LAYERS.length-1;
+return n>0?' · '+(n===1?t('state.one-layer-left'):t('state.layers-left',{count:n})):'';
+}
+function _viewLook(){
+return typeof COMP_LAYERS!=='undefined' && COMP_LAYERS.length===1 && typeof _shareLoneLayerLook==='function'
+? {_layerLook:_shareLoneLayerLook()} : {};
+}
+function _restoreViewLook(look){
+if(!look || typeof COMP_LAYERS==='undefined' || COMP_LAYERS.length!==1)return;
+const valid=_validateHash(look);
+if(!valid.ok)return;
+const l=COMP_LAYERS[_activeCompLayerIdx];
+if(!l)return;
+delete l.transform; l.opacity=1; l.blend='source-over'; l.transparentBg=false;
+_applyShareLoneLayerLook(valid.snap);
+}
+
 
 async function saveState(){
 
-const state={...S,_v:_STATE_V_ROT_CCW,_ts:Date.now()};
+const state={...S,..._viewLook(),_v:_STATE_V_ROT_CCW,_ts:Date.now()};
 
 
 
@@ -17503,7 +17529,8 @@ if(typeof _histRecordLive==='function')_histRecordLive();
 
 if(typeof dsClear==='function') dsClear();
 const _ftDrops=[];
-const incoming=typeof _restorePaletteSnapshot==='function' ? _restorePaletteSnapshot(state,state.pals) : state;
+const {_layerLook,...params}=state;
+const incoming=typeof _restorePaletteSnapshot==='function' ? _restorePaletteSnapshot(params,state.pals) : params;
 
 const migrated=_migrateState(incoming,_ftDrops);
 Object.assign(S,typeof _normalizeLazyIfsKeys==='function'?_normalizeLazyIfsKeys(migrated):migrated);
@@ -17656,6 +17683,7 @@ if (typeof _syncHandlerShapedInspector === 'function') _syncHandlerShapedInspect
 
 
 if(typeof _saveActiveLayerParams==='function')_saveActiveLayerParams();
+_restoreViewLook(state._layerLook);
 if(typeof renderCompLayerList==='function')renderCompLayerList();
 
 
@@ -21071,6 +21099,10 @@ if(!ta)return;
 
 const _c3=ta.value.trim();
 if(!_c3){ if(typeof showToast==='function')showToast(t('shader.formula-empty'),'warning'); return; }
+if(ta.value.length>4096){
+if(typeof showToast==='function')showToast(t('shader.formula-limit',{max:4096}),'warning');
+return;
+}
 S.customFormula3D=ta.value;
 _warnUnboundedLoop(ta.value);
 
@@ -24467,6 +24499,11 @@ if (hashIdx === -1) {
 if (typeof showToast === 'function') showToast(t('state.png-bad-fragment'), 'warning');
 return;
 }
+if(typeof _replaceProjectFile==='function' && (_docDirty || _pendingCloseEdit(true)))
+return await _replaceProjectFile(gen,current,applyPNG,true);
+applyPNG();
+function applyPNG(){
+if(!current() || (layer!=null && layer!==_dsActiveLayerId()) || original!==_exportStateKey())return;
 const newHash = stateUrl.slice(hashIdx);
 
 
@@ -24485,6 +24522,7 @@ window.location.hash = newHash;
 if (typeof loadFromHash === 'function') {
 const ok = loadFromHash();
 if (ok) {
+_detachViewFile();
 if (S.mode === 'fractal' && typeof selectType === 'function') {
 try { selectType(S.fractalType, {suppressDefaultView: true}); } catch (_e) {  }
 }
@@ -24492,6 +24530,7 @@ if (typeof scheduleRender === 'function') scheduleRender();
 if (typeof showToast === 'function') showToast(t('state.png-restored', {filename: f.name}), 'success');
 } else {
 
+}
 }
 }
 } catch (err) {
@@ -25286,7 +25325,7 @@ if (typeof _recResumeFromHide === 'function') _recResumeFromHide();
 
 if (typeof _scheduleCoordFold === 'function') _scheduleCoordFold();
 
-scheduleRender();
+if(typeof _motionBusy==='undefined'||_motionBusy!=='pngseq')scheduleRender();
 
 if (S.geoAnimate && !animFrame) {
 animFrame = requestAnimationFrame(geoTick);
@@ -26548,6 +26587,7 @@ en: {
 'lut.none':                   'None',
 'construction.none':          'No construction notes for this figure yet.',
 'construction.source':        'Source: {source}',
+'palette.fractal-only':       'Fractal mode only',
 'palette.no-matches':         'No matches',
 
 
@@ -26569,6 +26609,7 @@ en: {
 
 
 
+'layer.project-missing-pal': "Palette '{pal}' is missing from this project. The colors may look different.",
 'state.share-unknown-pal':    "The shared link's palette '{pal}' isn't in this build, so the default palette is shown. Everything else from the link was applied.",
 
 
@@ -26599,6 +26640,7 @@ en: {
 'shader.3d-rejected':         '3D formula rejected: {reason}',
 'shader.3d-error':            '3D shader error: {line}',
 'shader.webgl2-unavailable':  'WebGL2 unavailable: try Chrome 105+, Edge 105+, Firefox 105+, or Safari 16.4+',
+'shader.formula-limit':       'Edit skipped. A formula accepts up to {max} characters.',
 'shader.formula-empty':       'Formula is empty. Enter an expression (e.g. cmul(z,z)).',
 'lyapunov.sanitized':         'Lyapunov sequence uses only A and B (R/L map to A/B); other characters were removed.',
 'shader.formula-applied':     'Formula compiled.',
@@ -26620,9 +26662,10 @@ en: {
 
 
 
+'file.grade-off-omitted':     'The switched-off color table is too large to include. Keep the original table to import it again.',
 'file.grade-too-large':       'This color grade is too large for the 10 MB project file limit. Choose a smaller color table to save the project.',
 'file.grade-unreadable':      'The color grade in this file could not be read. Everything else opened.',
-'autosave.grade-too-large':   'This color grade is too large for automatic recovery. Save the project to keep it.',
+'autosave.grade-too-large':   'Automatic recovery left out this color grade. Keep the original color table so you can import it again.',
 'autosave.grade-missing':     'Your work was recovered without its color grade. Import the color table to restore the grade.',
 'autosave.restore-failed':    'That autosave could not be restored. Your current work is untouched.',
 
@@ -26723,6 +26766,8 @@ en: {
 
 'recording.mode-changed':     'Recording stopped: the view changed render mode',
 'app.warning-prefixed':       '{msg}',
+'state.one-layer-left':       'Current view only. 1 layer left out. Use Save Project to keep the layer stack.',
+'state.layers-left':          'Current view only. {count} layers left out. Use Save Project to keep the layer stack.',
 'state.save-file-too-large':  'State file too large ({mb} MB; cap is 10 MB)',
 'state.png-file-too-large':   'PNG file too large ({mb} MB; cap is 32 MB)',
 'state.read-file-failed':     'Could not read state file · {m}',
@@ -26770,6 +26815,7 @@ en: {
 'gallery.item-deleted':       'Deleted "{name}"',
 'slider.invalid-number':     'Enter a complete number. The slider value has not changed.',
 'gradient.position-invalid':  'Position must be a number 0–1',
+'palette.saved-as':           'Palette saved as {name}',
 'palette.deleted-confirm':    'Palette deleted: {name}',
 'motion.playback-halted':     'Animation playback halted: {error}',
 'motion.frame-skipped-timeout': 'Frame {n} skipped (render timed out) · the PNG sequence will have a gap here.',
@@ -43542,6 +43588,11 @@ if(snap.gs!=null){S.geoScale=snap.gs;const _gs=document.getElementById('geoScale
 
 
 if(snap.fil!=null){S.fill=!!snap.fil;document.querySelectorAll('#seg-fill .seg-opt').forEach(b=>b.classList.toggle('active',b.dataset.geoVal===String(!!S.fill)));}
+if(snap.pfl!=null){
+S.polyFill=!!snap.pfl;
+const checkbox=document.getElementById('polyFill');
+if(checkbox)checkbox.checked=S.polyFill;
+}
 
 
 
@@ -44456,6 +44507,7 @@ _focusRaf=requestAnimationFrame(()=>{ _focusRaf=0; if(cancelBtn.isConnected && d
 
 
 async function saveBookmark(){
+const suffix=_viewSaveSuffix();
 
 if (typeof _deferDuringLayerSwap === 'function' && _deferDuringLayerSwap(() => saveBookmark())) return;
 
@@ -44551,7 +44603,7 @@ return;
 renderBookmarks();
 
 
-if (typeof showToast === 'function') showToast(t(omittedPaste?'bookmark.saved-no-paste':'bookmark.saved',{name:name}), 'success');
+if (typeof showToast === 'function') showToast(t(omittedPaste?'bookmark.saved-no-paste':'bookmark.saved',{name:name})+suffix, suffix?'warning':'success');
 
 
 document.querySelectorAll('[data-action="saveBookmark"]').forEach(b=>{
@@ -44611,7 +44663,11 @@ return true;
 function gotoBookmark(bm,current){
 if(current && !current())return;
 if(typeof _exportOwnsCanvas==='function' && _exportOwnsCanvas() && _exportBusyBail())return;
-current ??= _beginLoad();
+if(!current){
+current=_beginLoad();
+if(typeof _replaceProjectFile==='function' && (_docDirty || _pendingCloseEdit(true)) && !_browsingSavedView())
+return _replaceProjectFile(_fileModelGen,current,()=>gotoBookmark(bm,current),true);
+}
 
 
 
@@ -45052,8 +45108,12 @@ throw e;
 }
 });
 } finally { _histPause = _hp; }
+_detachViewFile();
 
-if (!_hp && typeof _histRecordLive==='function') _histRecordLive();
+if (!_hp && typeof _histRecordLive==='function'){
+_histRecordLive();
+if(typeof _rememberSavedView==='function')_rememberSavedView();
+}
 }
 
 
@@ -45984,6 +46044,7 @@ function _bindGenericInputDispatch(){
 document.addEventListener('input',e=>{
 const id=e.target.id, v=e.target.value;
 _INP_dispatch(id, v);
+if(e.target.type==='range' && id!=='zoomSlider') _syncSliderAriaValuetext(e.target);
 });
 
 
@@ -49474,8 +49535,12 @@ if(!(key in previous) && savedPalettes[key] && typeof PALS !== 'undefined' && PA
 (changed || JSON.stringify(savedPalStops[key] || []) !== JSON.stringify(parsed[key].stops || []))){
 _moveProjectPalette(key,parsed);
 }
+
+
+const sameEntry=!changed && savedPalettes[key]===parsed[key].name &&
+JSON.stringify(savedPalStops[key])===JSON.stringify(parsed[key].stops);
 savedPalettes[key] = parsed[key].name;
-if (typeof PALS !== 'undefined') {
+if (!sameEntry && typeof PALS !== 'undefined') {
 PALS[key] = parsed[key].colors;
 if (changed) {
 _refreshPaletteLayers(key);
@@ -50202,25 +50267,44 @@ return a>=0.999?hex:[hex,Math.round(a*1000)/1000];
 
 function saveCustomPalette(){
 _syncSavedPals();
-const name=document.getElementById('pal-name').value.trim()||'Custom';
+const field=document.getElementById('pal-name');
+const requested=(field.value.trim()||'Custom').slice(0,64);
+let name=requested;
+const editing=savedPalettes[S.palette]?.slice(0,64)===name;
+if(!editing){
+const names=new Set(Object.values(savedPalettes).map(value=>value.slice(0,64)));
+
+const match=/^(.+) ([1-9][0-9]*)$/.exec(requested);
+const count=match?Number(match[2]):0;
+const numbered=count>=2 && count<=names.size && names.has(match[1]) &&
+(count===2 || names.has(match[1]+' '+(count-1)));
+const stem=numbered?match[1]:requested;
+for(let n=numbered?count+1:2;names.has(name);n++){
+const suffix=' '+n;
+name=stem.slice(0,64-suffix.length)+suffix;
+}
+}
 
 
 
 
 const safe=name.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60)||'palette';
-let key='custom_'+safe;
 
-
-
-if(savedPalettes[key]!==undefined && savedPalettes[key]!==name){
-let n=2,cand;
-do{
-const suffix='_'+n++;
-cand='custom_'+safe.slice(0,60-suffix.length)+suffix;
-}while(savedPalettes[cand]!==undefined && savedPalettes[cand]!==name);
-key=cand;
+let key=editing?S.palette:'custom_'+safe;
+for(let n=2;!editing && savedPalettes[key]!==undefined;n++){
+const suffix='_'+n;
+key='custom_'+safe.slice(0,60-suffix.length)+suffix;
 }
-PALS[key]=_stopsToHexArray(16);
+const colors=_stopsToHexArray(16);
+if(editing && typeof pushHist==='function'){
+pushHist();
+
+
+const series=_paletteEdits.get(PALS[key]) || {};
+_paletteEdits.set(PALS[key],series);
+_paletteEdits.set(colors,series);
+}
+PALS[key]=colors;
 _refreshPaletteLayers(key);
 
 
@@ -50236,6 +50320,10 @@ savedPalStops[key]=customStops.map(s=>({color:s.color,pos:s.pos,alpha:(typeof s.
 
 const _palPersisted=_persistSavedPals();
 if(!_palPersisted&&typeof showToast==='function')showToast(typeof t==='function'?t('palette.save-not-persisted'):'Palette applied but not saved: storage unavailable.','warning');
+field.value=name;
+if(name!==requested){
+if(_palPersisted && typeof showToast==='function')showToast(t('palette.saved-as',{name}),'success');
+}
 const sel=document.getElementById('paletteSelect');
 if(!sel.querySelector(`option[value="${CSS.escape(String(key))}"]`)){
 const opt=document.createElement('option');opt.value=key;opt.textContent='✦ '+name;sel.appendChild(opt);
@@ -50261,6 +50349,7 @@ if(typeof pushHist==='function')pushHist();
 function _reassignDeletedPaletteRefs(key){
 const fallback='ultraviolet';
 if(S.palette===key){S.palette=fallback;const sel=document.getElementById('paletteSelect');if(sel)sel.value=fallback;if(typeof drawSwatches==='function')drawSwatches();if(typeof syncBuilderToPalette==='function')syncBuilderToPalette();if(typeof scheduleRender==='function')scheduleRender();}
+if(typeof KEYFRAMES!=='undefined')for(const frame of KEYFRAMES)if(frame.pal===key)frame.pal=fallback;
 _refreshPaletteLayers(key, fallback);
 }
 
@@ -50378,6 +50467,29 @@ const saved=_writeSavedPals(text);
 if(saved)_savedPalsSnapshot=text;
 return saved;
 }catch(_e){return false;}
+}
+
+const _paletteEdits=new WeakMap();
+
+
+function _persistPaletteHistory(key, previous, stops){
+if(!_paletteEdits.has(previous) || _paletteEdits.get(previous)!==_paletteEdits.get(PALS[key]))return;
+const raw=_safeGetJSON(SAVED_PALS_KEY,null);
+const entry=raw?.[key];
+if(!entry || entry.name!==savedPalettes[key] ||
+JSON.stringify(entry.colors)!==JSON.stringify(previous) ||
+JSON.stringify(entry.stops)!==JSON.stringify(stops))return;
+entry.colors=PALS[key];
+if(savedPalStops[key])entry.stops=savedPalStops[key];
+else delete entry.stops;
+const text=JSON.stringify(raw);
+if(_writeSavedPals(text)){
+if(_savedPalsSnapshot!==undefined){
+const snapshot=JSON.parse(_savedPalsSnapshot);
+snapshot[key]=entry;
+_savedPalsSnapshot=JSON.stringify(snapshot);
+}
+}else if(typeof showToast==='function')showToast(t('palette.save-not-persisted'),'warning');
 }
 
 function _writeSavedPals(text){
@@ -51074,6 +51186,24 @@ const WHATS_NEW_AFTER_RELOAD_KEY='aeon-open-whats-new-after-reload';
 const WHATS_NEW=[
 {
 
+version:'7.18.3',
+date:'2027-01-02',
+headline:'Saved work is kept, and exports name what is missing.',
+items:[
+'<strong>Saving a new palette with a name you already use now keeps both palettes.</strong> Undo restores saved colors after an edit, and deleting a palette updates keyframes that used it.',
+'<strong>Saved settings survive reopening.</strong> Projects and recovered sessions keep imported color tables even when switched off, when space allows. Shared star polyhedra keep the Fill faces setting. The 2D and 3D editors warn and skip edits longer than 4,096 characters.',
+'<strong>Opening a bookmark or dropped PNG asks before replacing unsaved work.</strong> Gallery and bookmark saves tell you how many layers they leave out. Gallery and Save State keep a single layer’s position, opacity, blend and transparent background.',
+'<strong>Undo keeps your Fractal Flame edits when you switch back.</strong> You can now undo a setting on another fractal type without losing the flame you edited.',
+'<strong>PNG sequences report missing frames.</strong> A slow render can no longer save an unfinished picture as a completed frame. The sequence pauses while the tab is hidden.',
+'<strong>Projects warn about missing palettes.</strong> When saved colors are unavailable, the warning names the missing palette.',
+'<strong>Cancel stops layered GPU exports between tiles.</strong> You can also see which tile is rendering.',
+'<strong>Command-line exports</strong> now flag solid frames and stills across raster formats, explain the 4 GiB ZIP limit and suggest a longer wait when a render times out.',
+'<strong>Slider values.</strong> Screen readers now get the value shown beside the slider on each key press.',
+'<strong>Command palette.</strong> Geometry now shows Save bookmark, Toggle Julia morph animation and both zoom history commands as unavailable.',
+],
+},
+{
+
 version:'7.18.1',
 date:'2026-12-31',
 headline:'Command-line renders refuse an unknown fractal type.',
@@ -51222,17 +51352,6 @@ items:[
 '<strong>Gallery and bookmarks</strong> now ask you to delete an item before saving beyond 60 works or 100 bookmarks. Your oldest saved item stays in place.',
 '<strong>Composition layers</strong> keep their saved pattern settings when you switch or delete a layer, undo, or redo. For example, a Voronoi layer with 20 sites now keeps all 20 when you save again.',
 '<strong>Fractal Flame layers</strong> each keep their own flame. A new or edited flame on one layer no longer replaces the flame of the others, on screen, in exports or in the saved project.',
-],
-},
-{
-
-version:'7.17.1',
-date:'2026-12-26',
-headline:'Command-line renders use the app\'s workers and show its warnings, and share links keep exact colors.',
-items:[
-'<strong>Command-line renders</strong> start the app\'s geometry and CPU fractal workers, as the app does, instead of running on the main thread because the page was opened from a file.',
-'<strong>Command-line renders</strong> print each warning the app logs to standard error, so a problem during a render is visible. A warning does not change the exit code.',
-'<strong>Share links</strong> keep a scene\'s color offset, phase, repeat and warp at full precision, so a link renders exactly like the project it came from. A link for such a scene is up to about 60 characters longer.',
 ],
 },
 ];
@@ -53608,11 +53727,14 @@ function _paletteSource(){
 const menu = APP_ACTIONS.filter(a => a.id !== 'view-command');
 if (typeof KEYBINDINGS_DEFAULTS !== 'object' || typeof _KEYBINDING_HANDLERS !== 'object') return menu;
 const taken = new Set(menu.map(a => a.keybindingId).filter(Boolean));
+const fractalOnly = new Set(['saveBookmark', 'juliaMorph', 'navBack', 'navForward']);
 const keys = Object.keys(KEYBINDINGS_DEFAULTS)
 .filter(action => typeof _KEYBINDING_HANDLERS[action] === 'function' && !taken.has(action))
 .map(action => {
 const desc = KEYBINDINGS_DEFAULTS[action].desc;
-return { id:'kb:'+action, label:desc, keybindingId:action,
+const enabled = fractalOnly.has(action) ? ()=>S.mode==='fractal' : undefined;
+const label = enabled && !enabled() ? desc+' ('+t('palette.fractal-only')+')' : desc;
+return { id:'kb:'+action, label, keybindingId:action, enabled,
 run:_KEYBINDING_HANDLERS[action],
 search:(desc+' '+action).toLowerCase() };
 });
@@ -53755,7 +53877,7 @@ li.textContent = a.label;
 
 
 if (typeof _syncActionEnabledEl === 'function') _syncActionEnabledEl(li, a);
-li.addEventListener('click', () => { closeCommandPalette(); _palActivate(a); });
+li.addEventListener('click', () => { if (a.enabled && !a.enabled()) return; closeCommandPalette(); _palActivate(a); });
 list.appendChild(li);
 });
 
@@ -53771,7 +53893,7 @@ function _palKeydown(e){
 if (e.key === 'ArrowDown'){ e.preventDefault(); _palMove(1); }
 else if (e.key === 'ArrowUp'){ e.preventDefault(); _palMove(-1); }
 else if (e.key === 'Enter'){ e.preventDefault();
-const a = _palResults[_palIdx]; if (a){ closeCommandPalette(); _palActivate(a); } }
+const a = _palResults[_palIdx]; if (a && (!a.enabled || a.enabled())){ closeCommandPalette(); _palActivate(a); } }
 }
 function _palMove(d){
 const items = document.querySelectorAll('#cp-list .cp-item');
@@ -53859,6 +53981,15 @@ const json = JSON.stringify(project, null, 2);
 if (json.length <= MAX_AEON_BYTES / 3) return json;
 const bytes = new Blob([json]).size;
 if (bytes > MAX_AEON_BYTES){
+
+if (project.customLut && project.state?.pfxLUT === false && !_otherLayerUsesLut(project)) {
+const copy = { ...project };
+delete copy.customLut;
+copy._stamp = _stampChecksum(copy);
+const smaller = _projectFileJSON(copy);
+if (smaller) showToast(t('file.grade-off-omitted'), 'warning');
+return smaller;
+}
 showToast(t('file.save-too-large', { size: (Math.ceil(bytes * 10 / (1024 * 1024)) / 10).toFixed(1), cap: MAX_AEON_BYTES / (1024 * 1024) }), 'warning');
 return null;
 }
@@ -53896,10 +54027,8 @@ i !== project.activeLayerIdx && layer?.params?.pfxLUT === true);
 }
 
 function _customTableForSave(project) {
-if (!S.pfxLUT) {
-if (!_otherLayerUsesLut(project)) return null;
+
 if (typeof _builtinLUTName !== 'undefined' && _builtinLUTName) project.lut = _builtinLUTName;
-}
 return !project.lut && typeof _lutData !== 'undefined' && _lutData;
 }
 
@@ -53916,7 +54045,7 @@ _lutData = LUT_PRESETS[project.lut]; _builtinLUTName = project.lut; S.pfxLUT = t
 _lutData = null; _builtinLUTName = null; S.pfxLUT = false;
 if (project.customLutOmitted === true) gradeNotice = 'autosave.grade-missing';
 }
-if (project.state?.pfxLUT === false && _otherLayerUsesLut(project)) S.pfxLUT = false;
+if (project.state?.pfxLUT === false) S.pfxLUT = false;
 if (typeof _restoreLutState === 'function') _restoreLutState(_builtinLUTName, _lutData);
 return gradeNotice;
 }
@@ -54069,7 +54198,14 @@ pals: (typeof _collectCustomPalettes === 'function')
 const table = _customTableForSave(project);
 if (table) {
 project.customLut = _packProjectLut(table);
-if (!project.customLut) { showToast(t('file.grade-too-large'), 'warning'); return null; }
+if (!project.customLut) {
+if (project.state.pfxLUT !== false || _otherLayerUsesLut(project)) {
+showToast(t('file.grade-too-large'), 'warning');
+return null;
+}
+delete project.customLut;
+showToast(t('file.grade-off-omitted'), 'warning');
+}
 }
 _stripSeedPicker(project.state);
 for(const layer of project.layers)_stripSeedPicker(layer.params);
@@ -54295,6 +54431,17 @@ return _playFrameView && !_histStateEquals(_playFrameView);
 function _checkPlaybackEdit(){
 if(!_docDirty && _playbackEditPending())_setDocDirty(true);
 _playFrameView=null;
+}
+
+
+let _browsedView;
+function _rememberSavedView(){
+_browsedView={edit:_docEditSeq,gen:_fileModelGen,entry:HIST[_histIdx],editors:_recoveryEditors(S)};
+}
+function _browsingSavedView(){
+const v=_browsedView;
+return v && v.edit===_docEditSeq && v.gen===_fileModelGen && v.entry && v.entry===HIST[_histIdx] &&
+_histKeyEq(_histKey(_histEntry()),v.entry) && v.editors===_recoveryEditors(S);
 }
 function _pendingCloseEdit(recovery=false){
 if(((typeof _layerHistTimer!=='undefined' && _layerHistTimer) ||
@@ -54897,7 +55044,7 @@ let snap;
 try{ snap = structuredClone(S); }
 catch(_e){ try{ snap = JSON.parse(JSON.stringify(S)); }catch(_e2){ snap = {...S}; } }
 for(const k of _GALLERY_SNAPSHOT_EXCLUDE) delete snap[k];
-return snap;
+return Object.assign(snap,_viewLook());
 }
 
 
@@ -54926,6 +55073,8 @@ try {
 
 
 
+const {_layerLook,...params}=snap;
+snap=params;
 const _ftDrops = [];
 if(typeof _restorePaletteSnapshot==='function')snap=_restorePaletteSnapshot(snap,pals);
 snap = (typeof _migrateState === 'function') ? _migrateState(snap, _ftDrops, 'gallery', _GALLERY_SNAPSHOT_EXCLUDE) : snap;
@@ -55123,6 +55272,7 @@ if(typeof _recomputePhysResolved==='function')_recomputePhysResolved();
 
 
 if(typeof _saveActiveLayerParams==='function')_saveActiveLayerParams();
+_restoreViewLook(_layerLook);
 if(typeof renderCompLayerList==='function')renderCompLayerList();
 
 
@@ -55180,7 +55330,7 @@ const pressFlame=(S.fractalType==='fractal_flame' && typeof flameSystem!=='undef
 
 
 const pressLut=(S.pfxLUT && typeof _builtinLUTName!=='undefined' && _builtinLUTName)?_builtinLUTName:undefined;
-const pressState=_gallerySnapshot();
+const pressState=_gallerySnapshot(), suffix=_viewSaveSuffix();
 
 const settledThumb=_renderSettled()?null:_galleryThumbWhenSettled(JSON.stringify(pressState));
 let name;
@@ -55225,7 +55375,7 @@ if(typeof showToast==='function')showToast(t('gallery.save-failed'),'error');
 return;
 }
 renderGalleryCount();
-showToast(t('gallery.saved', {name: safeName}));
+showToast(t('gallery.saved', {name: safeName})+suffix,suffix?'warning':'success');
 
 if(settledThumb)settledThumb.then((st)=>{
 const cur=st&&_galleryLoad(), e=cur&&cur.find((x)=>x.id===id);
@@ -55369,12 +55519,7 @@ const w=_galleryEntry(id);
 if(!w)return;
 if(typeof _exportOwnsCanvas==='function' && _exportOwnsCanvas() && _exportBusyBail())return;
 const current=_beginLoad();
-
-
-const browsing=typeof _docEditSeq!=='undefined' && galleryRestore.edit===_docEditSeq && HIST[_histIdx] &&
-_histKeyEq(_histKey(_histEntry()),HIST[_histIdx]) &&
-galleryRestore.editors===_recoveryEditors(S);
-if(!browsing && typeof _replaceProjectFile==='function' && (_docDirty || _pendingCloseEdit(true)))
+if(typeof _replaceProjectFile==='function' && (_docDirty || _pendingCloseEdit(true)) && !_browsingSavedView())
 return _replaceProjectFile(_fileModelGen,current,restore,true);
 restore();
 function restore(){
@@ -55384,8 +55529,7 @@ closeGallery();
 _galleryRestore(w.state, w.pals, w.flameSystem, w.lut);
 if(typeof HIST!=='undefined' && typeof _recoveryEditors==='function'){
 _histRecordLive();
-galleryRestore.edit=_docEditSeq;
-galleryRestore.editors=_recoveryEditors(S);
+_rememberSavedView();
 }
 if(w.state.pfxLUT && !w.lut && !S.pfxLUT)showToast(t('gallery.lut-reimport-hint'),'info');
 }
@@ -57932,6 +58076,32 @@ const zipEntries=[];
 
 let zipBytes=22, zipFull=false;
 let saved=0;
+const missing=[];
+
+
+async function visibleWait(work,paint=true){
+let timer,remaining=30000,start;
+function arm(){
+if(timer!==undefined){
+clearTimeout(timer);timer=undefined;
+remaining-=performance.now()-start;
+}
+if(!document.hidden){
+start=performance.now();
+timer=setTimeout(expire,Math.max(0,remaining));
+}
+}
+let expire;
+const deadline=new Promise((_,reject)=>{
+expire=()=>{
+if(paint)++tok;
+reject(new Error('PNG sequence timeout (30s)'));
+};
+});
+document.addEventListener?.('visibilitychange',arm);
+try{arm();return await Promise.race([work(),deadline]);}
+finally{clearTimeout(timer);document.removeEventListener?.('visibilitychange',arm);}
+}
 let zipFailed=false;
 let writeFailed=false;   
 
@@ -57951,10 +58121,12 @@ _animDsKf=-1;
 
 let _pngGlSnap=null;
 for(let i=0;i<totalFrames;i++){
+if(_pngTurn){_pngTurn();_pngTurn=null;}
+while(document.hidden&&_animRecorder!=='PNG_SEQ_ABORT')await new Promise(r=>requestAnimationFrame(r));
 if(_animRecorder==='PNG_SEQ_ABORT')break;
 
 
-if(_pngTurn)_pngTurn(); _pngTurn=await _layerRenderAcquire();
+_pngTurn=await _layerRenderAcquire();
 if(st)st.textContent=`Rendering ${i+1}/${totalFrames}…`;
 
 
@@ -57987,58 +58159,27 @@ if(S.fractalType.startsWith('ifs_')||S.fractalType.startsWith('attractor_')){
 
 glcv.classList.remove('is-shown'); if(typeof cv!=='undefined'&&cv)cv.classList.remove('is-hidden');
 ++tok; ctx.fillStyle=S.bgColor; ctx.fillRect(0,0,W,H);
-
-
-
-
-let _pngAttractorOk=true;
-try{ if(typeof _beginExportPaint==='function')_beginExportPaint(_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH));
-
-
-
-
-
-
-try{ await Promise.race([
-_densityPaintAtScreenArea(_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH),()=>S.fractalType.startsWith('ifs_') ? _exportRenderRetryOnce(t=>renderIFS(t)) : _exportRenderRetryOnce(t=>renderAttractor(t,null))),
-new Promise((_,rej)=>setTimeout(()=>rej(new Error('PNG seq: IFS/attractor render timeout (30s)')), 30000))
-]); }
-finally{ if(typeof _endExportPaint==='function')_endExportPaint(); }
-if(typeof pfxAdvanceGrainFrame==='function')pfxAdvanceGrainFrame(); if(typeof _applyPostFXOnScreen==='function')_applyPostFXOnScreen(); }
-catch(err){
-console.warn('PNG seq: IFS/attractor render threw or timed out:', err);
-_pngAttractorOk=false;
 }
-
-
-
-
+try{
+const area=_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH);
+if(typeof _beginExportPaint==='function')_beginExportPaint(area);
+try{
+await _densityPaintAtScreenArea(area,()=>{
+if(S.fractalType.startsWith('ifs_'))return _exportRenderRetryOnce(token=>visibleWait(()=>renderIFS(token)));
+if(S.fractalType.startsWith('attractor_'))return _exportRenderRetryOnce(token=>visibleWait(()=>renderAttractor(token,null)));
+return visibleWait(()=>renderFractal());
+});
+}finally{if(typeof _endExportPaint==='function')_endExportPaint();}
+if(typeof pfxAdvanceGrainFrame==='function')pfxAdvanceGrainFrame();
+if(typeof _applyPostFXOnScreen==='function')_applyPostFXOnScreen();
+}catch(err){
 if(_animRecorder==='PNG_SEQ_ABORT')break;
-
-
-
-
-
-
-if(!_pngAttractorOk){
+console.warn('PNG sequence frame skipped:',err);
+missing.push(i+1);
 if(typeof showToast==='function')showToast(t('motion.frame-skipped-blank',{n:(i+1)}),'warning',6000);
 continue;
 }
-} else {
-try{ if(typeof _beginExportPaint==='function')_beginExportPaint(_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH));
-
-
-
-
-try{ await Promise.race([
-_densityPaintAtScreenArea(_densityScreenArea(_pngExpW,_pngExpH,_pngOrigGW,_pngOrigGH),()=>renderFractal()),
-new Promise((_,rej)=>setTimeout(()=>rej(new Error('PNG seq: renderFractal timeout (30s)')), 30000))
-]); }
-finally{ if(typeof _endExportPaint==='function')_endExportPaint(); }
-if(typeof pfxAdvanceGrainFrame==='function')pfxAdvanceGrainFrame(); if(typeof _applyPostFXOnScreen==='function')_applyPostFXOnScreen(); }   
-catch(err){ console.warn('PNG seq: renderFractal threw or timed out, falling back to render():', err); const _seq0=_frameSeqBefore(); render(); try{ if(!(await _awaitRenderPaint(_seq0)))_reportStaleFrame(i+1); }catch(_){_swallowed('recordAnimationAsPNGSequence', _);} }
-if(_animRecorder==='PNG_SEQ_ABORT')break;   
-}
+if(_animRecorder==='PNG_SEQ_ABORT')break;
 } else {
 
 
@@ -58046,7 +58187,7 @@ if(_animRecorder==='PNG_SEQ_ABORT')break;
 if(typeof pfxAdvanceGrainFrame==='function')pfxAdvanceGrainFrame();
 const _seq0=_frameSeqBefore();
 render();
-if(!(await _awaitRenderPaint(_seq0)))_reportStaleFrame(i+1);   
+if(!(await _awaitRenderPaint(_seq0))){missing.push(i+1);_reportStaleFrame(i+1);continue;}   
 }
 
 
@@ -58076,11 +58217,9 @@ const src=_pngFraming.frame(_pngGlSnap||(glcv&&glcv.classList.contains('is-shown
 
 let blob;
 try{
-blob=await Promise.race([
-new Promise(res=>src.toBlob(res,'image/png')),
-new Promise((_,rej)=>setTimeout(()=>rej(new Error('toBlob timeout (30s)')), 30000))
-]);
+blob=await visibleWait(()=>new Promise(res=>src.toBlob(res,'image/png')),false);
 }catch(timeoutErr){
+missing.push(i+1);
 
 
 console.warn('PNG sequence frame skipped:', timeoutErr.message);
@@ -58088,6 +58227,7 @@ if(typeof showToast==='function')showToast(t('motion.frame-skipped-timeout',{n:(
 continue;
 }
 if(!blob){
+missing.push(i+1);
 if(typeof showToast==='function')showToast(t('motion.frame-skipped-blank',{n:(i+1)}),'warning',6000);
 continue;
 }
@@ -58203,6 +58343,11 @@ st.textContent=zipFull
 :_animRecorder==='PNG_SEQ_ABORT'
 ?`Aborted after ${saved}/${totalFrames} frames`
 :`Saved ${saved} frame${saved===1?'':'s'}${dirHandle?' to chosen folder':' as ZIP'}`;
+}
+if(st&&missing.length){
+const gaps='Missing frames: '+missing.slice(0,20).join(', ')+(missing.length>20?' (and '+(missing.length-20)+' more)':'');
+if(!zipFailed&&!writeFailed&&!zipFull&&_animRecorder!=='PNG_SEQ_ABORT')st.textContent='Incomplete: '+saved+' of '+totalFrames+' frames.';
+st.textContent+=' '+gaps;
 }
 } finally {
 if(_pngTurn)_pngTurn();   
@@ -61773,15 +61918,17 @@ const _isDensity = ft === 'buddhabrot' || ft === 'buddhabrot_anti'
 || ft.startsWith('ifs_') || ft.startsWith('attractor_') || ft === 'fractal_flame';
 const _isDeepCPU = (typeof _dzNeedsCpu === 'function') && _dzNeedsCpu();
 const _isF64CPU = (typeof _f64NeedsCpu === 'function') && _f64NeedsCpu();
+const bar = signal && document.getElementById('export-bar');
+const status = signal && document.getElementById('export-status');
 if (_is3D && typeof _tileRenderFractal3D === 'function') {
 const t3 = document.createElement('canvas'); t3.width = cv.width; t3.height = cv.height;
-await _tileRenderFractal3D(t3.getContext('2d'), t3.width, t3.height, null, null, null, !!_exportTransparentAlpha);   
+await _tileRenderFractal3D(t3.getContext('2d'), t3.width, t3.height, bar, status, signal, !!_exportTransparentAlpha);   
 return t3;
 }
 if (!_is3D && !_isDensity && !_isDeepCPU && !_isF64CPU) {
 const tg = document.createElement('canvas'); tg.width = cv.width; tg.height = cv.height;
-await _tileRenderFractalGL(tg.getContext('2d'), tg.width, tg.height, null, null,
-ft === 'formula' ? renderFractalCustom : undefined, null);
+await _tileRenderFractalGL(tg.getContext('2d'), tg.width, tg.height, bar, status,
+ft === 'formula' ? renderFractalCustom : undefined, signal);
 return tg;
 }
 }
@@ -62490,7 +62637,7 @@ _histPause = true;
 
 
 try {
-let gradeNotice;
+let gradeNotice, missingPal;
 applySnapshot(function applyFields(){
 
 
@@ -62513,6 +62660,9 @@ keyframes: Array.isArray(project.keyframes) ? project.keyframes.map(k => remap(k
 }
 
 if (request?.typeDefaults === true) project = _projectWithTypeDefaults(project, request);
+
+missingPal = [project.state.palette, ...(Array.isArray(project.layers) ? project.layers.slice(0,32).map(l=>l?.params?.palette) : [])]
+.find(k=>typeof k==='string' && k && !Object.hasOwn(PALS,k));
 const _pState = _normalizeLazyIfsKeys(_migrateState(project.state, _ftDrops, 'project'));
 Object.assign(S, _pState);
 
@@ -62912,6 +63062,7 @@ if (_img) _img.src = l.thumb;
 }, 300);
 }
 _layerStatus('Project loaded · ' + COMP_LAYERS.length + (COMP_LAYERS.length === 1 ? ' layer' : ' layers'));
+if (missingPal && typeof showToast === 'function') showToast(t('layer.project-missing-pal',{pal:missingPal.slice(0,64)}),'warning');
 if (gradeNotice && typeof showToast === 'function') showToast(t(gradeNotice), 'warning');
 }, {
 stopLoops: false,   
@@ -70828,8 +70979,8 @@ if (typeof savedPalStops !== 'undefined' && typeof S.palette === 'string' && S.p
 entry._palEditorStops = Array.isArray(savedPalStops[S.palette]) ? structuredClone(savedPalStops[S.palette]) : null;
 }
 
-if (typeof flameSystem !== 'undefined' && Array.isArray(flameSystem) &&
-(S.fractalType === 'fractal_flame' || _otherLayerUsesFlame(entry.layers,entry.ali))) {
+
+if (typeof flameSystem !== 'undefined' && Array.isArray(flameSystem)) {
 entry._flameSystem = structuredClone(flameSystem);
 entry._flameActiveXform = typeof _flameActiveXform === 'number' ? _flameActiveXform : 0;
 }
@@ -71056,7 +71207,8 @@ function _histKey(e) {
 
 const layers = e.layers.map((l, i) => i === e.ali ? {...l, params: undefined, flame: undefined} : l);
 return { sig: JSON.stringify([e.S, e.kf, layers, e.ali, e._lutName, e._palKey, e._seedBindings], _histSigReplacer),
-flame: JSON.stringify(e._flameSystem),
+
+flame: e.S.fractalType==='fractal_flame'||_otherLayerUsesFlame(e.layers,e.ali) ? JSON.stringify(e._flameSystem) : undefined,
 lut: e._lutData, pal: e._palStops };
 }
 function _histKeyEq(a, e) { const b = _histKey(e); return a.sig === b.sig && a.flame === b.flame && a.lut === b.lut && a.pal === b.pal; }
@@ -71163,6 +71315,8 @@ function _applyHist(e) {
 
 
 const _rollbackS = structuredClone(S);
+const oldColors = e._palKey && e._palKey === S.palette && typeof PALS !== 'undefined' ? PALS[e._palKey] : null;
+const oldStops = oldColors && typeof savedPalStops !== 'undefined' ? savedPalStops[e._palKey] : undefined;
 const _rollbackKeyframes = structuredClone(KEYFRAMES);
 const _rollbackLayers = COMP_LAYERS.map(l => { const { cache, _taCache, ...rest } = l; return structuredClone(rest); });
 const _rollbackActiveIdx = _activeCompLayerIdx;
@@ -71351,6 +71505,8 @@ _ds_restoreBindings(e._seedBindings);
 scheduleRender();
 
 if (typeof clearViewHistory==='function' && _rollbackLayers[_rollbackActiveIdx]?.id!==COMP_LAYERS[_activeCompLayerIdx]?.id) clearViewHistory();
+if (oldColors && oldColors !== e._palStops && typeof _persistPaletteHistory === 'function')
+_persistPaletteHistory(e._palKey, oldColors, oldStops);
 } catch (err) {
 console.error('[_applyHist] state-application error — an app bug, not necessarily the entry:', err);
 if (typeof _dsProjectBindings !== 'undefined') _dsProjectBindings = previousBindings;
